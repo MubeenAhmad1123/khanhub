@@ -594,19 +594,24 @@ export async function clearStaffProfileDebtAction(payload: {
   }
 }
 
-export interface HideStaffFromPayrollPayload {
+export interface StaffPayrollVisibilityPayload {
   staffId: string;
   staffName?: string;
   dept: StaffDept;
-  hiddenBy?: string;
+  actorName?: string;
 }
 
-/**
- * Permanently excludes a staff member from HQ Payroll views (`payrollHidden: true`)
- * without deleting their user document, login access, or historical records.
- */
-export async function hideStaffFromPayrollAction(
-  payload: HideStaffFromPayrollPayload
+export type HideStaffFromPayrollPayload = StaffPayrollVisibilityPayload & {
+  hiddenBy?: string;
+};
+
+export type RestoreStaffToPayrollPayload = StaffPayrollVisibilityPayload & {
+  restoredBy?: string;
+};
+
+async function updateStaffPayrollVisibility(
+  payload: StaffPayrollVisibilityPayload & { hiddenBy?: string; restoredBy?: string },
+  hidden: boolean
 ): Promise<{ success: boolean; error?: string }> {
   try {
     const session = await readHqSessionCookie();
@@ -631,44 +636,85 @@ export async function hideStaffFromPayrollAction(
       return { success: false, error: 'Staff record not found.' };
     }
 
-    const actor = session.name || session.customId || payload.hiddenBy || 'HQ Manager';
-    const hiddenFields = {
-      payrollHidden: true,
-      payrollHiddenAt: FieldValue.serverTimestamp(),
-      payrollHiddenBy: actor,
-      updatedAt: FieldValue.serverTimestamp(),
-    };
+    const actor =
+      session.name ||
+      session.customId ||
+      payload.actorName ||
+      (hidden ? payload.hiddenBy : payload.restoredBy) ||
+      'HQ Manager';
 
-    await staffDocRef.update(hiddenFields);
+    const updateFields: Record<string, any> = hidden
+      ? {
+          payrollHidden: true,
+          payrollHiddenAt: FieldValue.serverTimestamp(),
+          payrollHiddenBy: actor,
+          updatedAt: FieldValue.serverTimestamp(),
+        }
+      : {
+          payrollHidden: FieldValue.delete(),
+          payrollHiddenAt: FieldValue.delete(),
+          payrollHiddenBy: FieldValue.delete(),
+          payrollRestoredAt: FieldValue.serverTimestamp(),
+          payrollRestoredBy: actor,
+          updatedAt: FieldValue.serverTimestamp(),
+        };
+
+    await staffDocRef.update(updateFields);
 
     if (payload.dept === 'rehab') {
       try {
         const rehabStaffRef = adminDb.collection('rehab_staff').doc(staffId);
         const rehabStaffSnap = await rehabStaffRef.get();
         if (rehabStaffSnap.exists) {
-          await rehabStaffRef.update(hiddenFields);
+          await rehabStaffRef.update(updateFields);
         }
       } catch (rErr) {
-        console.warn('[hideStaffFromPayrollAction] rehab_staff sync notice:', rErr);
+        console.warn('[updateStaffPayrollVisibility] rehab_staff sync notice:', rErr);
       }
     }
 
     try {
       await adminDb.collection('hq_audit').add({
-        action: 'staff_hidden_from_payroll',
+        action: hidden ? 'staff_hidden_from_payroll' : 'staff_restored_to_payroll',
         dept: payload.dept,
         staffId,
         staffName: payload.staffName || '',
-        hiddenBy: actor,
+        [hidden ? 'hiddenBy' : 'restoredBy']: actor,
         timestamp: FieldValue.serverTimestamp(),
       });
     } catch {}
 
     return { success: true };
   } catch (err: any) {
-    console.error('[hideStaffFromPayrollAction] Error:', err);
-    return { success: false, error: err.message || 'Failed to permanently remove row from payroll' };
+    console.error('[updateStaffPayrollVisibility] Error:', err);
+    return {
+      success: false,
+      error:
+        err.message ||
+        (hidden
+          ? 'Failed to permanently remove row from payroll'
+          : 'Failed to restore staff profile to payroll'),
+    };
   }
+}
+
+/**
+ * Permanently excludes a staff member from HQ Payroll views (`payrollHidden: true`)
+ * without deleting their user document, login access, or historical records.
+ */
+export async function hideStaffFromPayrollAction(
+  payload: HideStaffFromPayrollPayload
+): Promise<{ success: boolean; error?: string }> {
+  return updateStaffPayrollVisibility(payload, true);
+}
+
+/**
+ * Restores a previously hidden staff profile back into HQ Payroll views.
+ */
+export async function restoreStaffToPayrollAction(
+  payload: RestoreStaffToPayrollPayload
+): Promise<{ success: boolean; error?: string }> {
+  return updateStaffPayrollVisibility(payload, false);
 }
 
 export interface DeleteStaffFinePayload {

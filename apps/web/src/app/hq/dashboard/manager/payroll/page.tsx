@@ -12,10 +12,11 @@ import {
   Plus, X, Receipt, Trash2, Building2, Eye, CheckCircle2,
   SlidersHorizontal, PlusCircle, MinusCircle,
   Save, AlertTriangle, RefreshCw, FileText, Sun, CreditCard,
-  CheckCheck, Check, ShieldAlert, WifiOff, HelpCircle, Info
+  CheckCheck, Check, ShieldAlert, WifiOff, HelpCircle, Info,
+  RotateCcw, Search
 } from 'lucide-react';
 import { SalarySlipPrintable } from '@/components/hq/SalarySlipPrintable';
-import { markStaffPayrollAsPaid, saveSalaryCustomizationAction, syncStaffProfileBalanceAction, clearStaffProfileDebtAction, deleteStaffFineAction, deleteStaffAdvanceAction, hideStaffFromPayrollAction } from '@/app/hq/actions/payroll';
+import { markStaffPayrollAsPaid, saveSalaryCustomizationAction, syncStaffProfileBalanceAction, clearStaffProfileDebtAction, deleteStaffFineAction, deleteStaffAdvanceAction, hideStaffFromPayrollAction, restoreStaffToPayrollAction } from '@/app/hq/actions/payroll';
 import { uploadToCloudinary } from '@/lib/cloudinaryUpload';
 
 const MONTHS = [
@@ -587,11 +588,21 @@ export default function ManagerPayrollPage() {
   const [bulkProgress, setBulkProgress] = useState<{ current: number; total: number; staffName: string; step: string } | null>(null);
   const [captureStaff, setCaptureStaff] = useState<any | null>(null);
 
-  // Row deletion / temporary hide states
+  // Row deletion / temporary hide / hidden profiles restore states
   const [tempRemovedKeys, setTempRemovedKeys] = useState<string[]>([]);
   const [deleteRowTarget, setDeleteRowTarget] = useState<any | null>(null);
   const [permanentlyDeletingRow, setPermanentlyDeletingRow] = useState(false);
   const [deleteRowError, setDeleteRowError] = useState<string | null>(null);
+  const [showHiddenProfilesModal, setShowHiddenProfilesModal] = useState(false);
+  const [hiddenSearch, setHiddenSearch] = useState('');
+  const [hiddenDeptFilter, setHiddenDeptFilter] = useState<string>('all');
+  const [restoringRowKey, setRestoringRowKey] = useState<string | null>(null);
+  const [restoreError, setRestoreError] = useState<string | null>(null);
+  const [lastPermanentlyHidden, setLastPermanentlyHidden] = useState<{
+    dept: StaffDept;
+    id: string;
+    name: string;
+  } | null>(null);
 
   const openMarkPaidModal = (staffRow: any) => {
     let defaultDate = todayStr;
@@ -1026,7 +1037,7 @@ export default function ManagerPayrollPage() {
             }
             throw staffErr;
           }
-          const allStaff = staffSnap.docs
+          const eligibleActiveStaff = staffSnap.docs
             .map(d => ({ id: d.id, ...d.data() as any, dept }))
             .filter((s: any) => {
               const name = String(s.name || s.displayName || '').toLowerCase();
@@ -1061,11 +1072,25 @@ export default function ManagerPayrollPage() {
               }
 
               const statusStr = String(s.status || '').toLowerCase();
-              return s.isActive !== false && s.payrollHidden !== true && !['inactive', 'resigned', 'terminated', 'executive', 'hide'].includes(statusStr);
+              return s.isActive !== false && !['inactive', 'resigned', 'terminated', 'executive', 'hide'].includes(statusStr);
             })
             .sort((a: any, b: any) => (a.name || a.displayName || '').localeCompare(b.name || b.displayName || ''));
 
-          if (allStaff.length === 0) return { dept, salaryRows: [], allFines: [], allStaff: [] };
+          const hiddenPayrollStaff = eligibleActiveStaff
+            .filter((s: any) => s.payrollHidden === true)
+            .map((s: any) => ({
+              id: s.id,
+              dept,
+              name: s.name || s.displayName || s.id,
+              designation: s.designation || '',
+              employeeCode: s.employeeId || s.customId || s.id,
+              payrollHiddenBy: s.payrollHiddenBy || '',
+              payrollHiddenAt: formatDateString(s.payrollHiddenAt),
+            }));
+
+          const allStaff = eligibleActiveStaff.filter((s: any) => s.payrollHidden !== true);
+
+          if (allStaff.length === 0) return { dept, salaryRows: [], allFines: [], allStaff: [], hiddenPayrollStaff };
 
           // Fines
           const finesCol = `${prefix}_fines`;
@@ -1366,7 +1391,7 @@ export default function ManagerPayrollPage() {
             staffName: staffMap[f.staffId] || f.staffId
           }));
 
-          return { dept, salaryRows, allFines: monthFinesFiltered, allStaff };
+          return { dept, salaryRows, allFines: monthFinesFiltered, allStaff, hiddenPayrollStaff };
         } catch (e: any) {
           console.error(`Error loading dept ${dept}:`, e);
           const msg = String(e?.message || e || '').toLowerCase();
@@ -1374,19 +1399,21 @@ export default function ManagerPayrollPage() {
             permCollector.push(`${dept}_users`);
           }
           failedCollector.push(dept);
-          return { dept, salaryRows: [], allFines: [], allStaff: [] };
+          return { dept, salaryRows: [], allFines: [], allStaff: [], hiddenPayrollStaff: [] };
         }
       }));
 
       const allSalaryRows = results.flatMap(r => r.salaryRows);
       const allFines = results.flatMap(r => r.allFines);
       const allStaff = results.flatMap(r => r.allStaff);
+      const hiddenPayrollStaff = results.flatMap(r => r.hiddenPayrollStaff || []);
 
       setData({
         byDept: Object.fromEntries(results.map(r => [r.dept, r])),
         allSalaryRows,
         allFines,
         allStaff,
+        hiddenPayrollStaff,
         allHolidays: monthHolidays,
         totalGross: allSalaryRows.reduce((s, r) => s + r.gross, 0),
         totalNet: allSalaryRows.reduce((s, r) => s + r.netPayable, 0),
@@ -2106,13 +2133,24 @@ export default function ManagerPayrollPage() {
       }
 
       const targetKey = getPayrollRowKey(deleteRowTarget);
+      const hiddenEntry = {
+        id: deleteRowTarget.id,
+        dept: deleteRowTarget.dept,
+        name: deleteRowTarget.name || deleteRowTarget.id,
+        designation: deleteRowTarget.designation || '',
+        employeeCode: deleteRowTarget.employeeCode || deleteRowTarget.id,
+        payrollHiddenBy: session?.displayName || session?.name || session?.customId || 'HQ Manager',
+        payrollHiddenAt: todayStr,
+      };
       setTempRemovedKeys((prev) => prev.filter((k) => k !== targetKey));
       setData((prev: any) => {
         if (!prev?.allSalaryRows) return prev;
         const remainingRows = prev.allSalaryRows.filter((r: any) => getPayrollRowKey(r) !== targetKey);
+        const existingHidden = (prev.hiddenPayrollStaff || []).filter((h: any) => getPayrollRowKey(h) !== targetKey);
         return {
           ...prev,
           allSalaryRows: remainingRows,
+          hiddenPayrollStaff: [...existingHidden, hiddenEntry],
           totalGross: remainingRows.reduce((s: number, r: any) => s + r.gross, 0),
           totalNet: remainingRows.reduce((s: number, r: any) => s + r.netPayable, 0),
           totalAdditions: remainingRows.reduce((s: number, r: any) => s + r.totalCustomAdditions, 0),
@@ -2123,6 +2161,11 @@ export default function ManagerPayrollPage() {
           totalPreviousDebtAmount: remainingRows.reduce((s: number, r: any) => s + (r.previousMonthDebt || 0), 0),
         };
       });
+      setLastPermanentlyHidden({
+        dept: deleteRowTarget.dept as StaffDept,
+        id: deleteRowTarget.id,
+        name: deleteRowTarget.name || deleteRowTarget.id,
+      });
       setDeleteRowTarget(null);
     } catch (err: any) {
       setDeleteRowError(err?.message || 'Unexpected error removing row permanently.');
@@ -2131,17 +2174,48 @@ export default function ManagerPayrollPage() {
     }
   };
 
+  const handleRestoreHiddenStaff = async (hiddenStaff: { id: string; dept: StaffDept; name?: string }) => {
+    const targetKey = getPayrollRowKey(hiddenStaff);
+    if (restoringRowKey === targetKey) return;
+    setRestoringRowKey(targetKey);
+    setRestoreError(null);
+    try {
+      const res = await restoreStaffToPayrollAction({
+        staffId: hiddenStaff.id,
+        staffName: hiddenStaff.name,
+        dept: hiddenStaff.dept,
+        restoredBy: session?.displayName || session?.name || session?.customId || 'HQ Manager',
+      });
+      if (!res.success) {
+        setRestoreError(res.error || 'Failed to restore profile to payroll.');
+        return;
+      }
+      if (lastPermanentlyHidden && getPayrollRowKey(lastPermanentlyHidden) === targetKey) {
+        setLastPermanentlyHidden(null);
+      }
+      await handleLoad();
+    } catch (err: any) {
+      setRestoreError(err?.message || 'Unexpected error restoring staff to payroll.');
+    } finally {
+      setRestoringRowKey(null);
+    }
+  };
+
   useEffect(() => {
-    if (!deleteRowTarget) return;
+    if (!deleteRowTarget && !showHiddenProfilesModal) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !permanentlyDeletingRow) {
+      if (e.key !== 'Escape') return;
+      if (deleteRowTarget && !permanentlyDeletingRow) {
         setDeleteRowTarget(null);
         setDeleteRowError(null);
+      } else if (showHiddenProfilesModal && !restoringRowKey) {
+        setShowHiddenProfilesModal(false);
+        setRestoreError(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [deleteRowTarget, permanentlyDeletingRow]);
+  }, [deleteRowTarget, permanentlyDeletingRow, showHiddenProfilesModal, restoringRowKey]);
 
   // Visible salary rows (excluding session-temporary removals)
   const visibleAllSalaryRows = data?.allSalaryRows?.filter(
@@ -2504,6 +2578,38 @@ export default function ManagerPayrollPage() {
             {tab === 'salary' && (
               <div className="bg-white rounded-2xl border border-gray-100 p-6 space-y-4">
 
+                {/* Permanent removal quick undo notice */}
+                {lastPermanentlyHidden && (
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-rose-50 border border-rose-200 rounded-xl px-4 py-2.5 text-xs no-print">
+                    <span className="font-semibold text-rose-900">
+                      Permanently removed <strong>{lastPermanentlyHidden.name}</strong> from Payroll. Need to bring them back?
+                    </span>
+                    <div className="flex items-center gap-2 self-start sm:self-auto">
+                      <button
+                        type="button"
+                        onClick={() => handleRestoreHiddenStaff(lastPermanentlyHidden)}
+                        disabled={restoringRowKey === getPayrollRowKey(lastPermanentlyHidden)}
+                        className="px-3 py-1 bg-white hover:bg-rose-100 text-rose-900 border border-rose-300 rounded-lg font-bold transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-60"
+                      >
+                        {restoringRowKey === getPayrollRowKey(lastPermanentlyHidden) ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        ) : (
+                          <RotateCcw className="w-3.5 h-3.5" />
+                        )}
+                        Undo / Restore
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setLastPermanentlyHidden(null)}
+                        className="p-1 text-rose-500 hover:text-rose-800 cursor-pointer"
+                        aria-label="Dismiss undo notice"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
                 {/* Temporary removal restore notice */}
                 {tempRemovedKeys.length > 0 && (
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 text-xs no-print">
@@ -2535,7 +2641,23 @@ export default function ManagerPayrollPage() {
                       </button>
                     ))}
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setRestoreError(null);
+                        setShowHiddenProfilesModal(true);
+                      }}
+                      className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                        (data?.hiddenPayrollStaff?.length || 0) > 0
+                          ? 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-300 shadow-xs'
+                          : 'bg-gray-100 hover:bg-gray-200 text-gray-700 border-gray-200'
+                      }`}
+                      title="Find permanently hidden staff profiles and restore them back to Payroll"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      Hidden Profiles ({data?.hiddenPayrollStaff?.length || 0})
+                    </button>
                     <button
                       onClick={handlePrint}
                       className="flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-xs font-black tracking-wider uppercase shadow-md transition-all transform hover:scale-105 cursor-pointer"
@@ -4741,6 +4863,168 @@ export default function ManagerPayrollPage() {
                   className="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs transition-colors cursor-pointer disabled:opacity-50"
                 >
                   Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── HIDDEN PAYROLL PROFILES (FIND & RESTORE) MODAL ── */}
+      {showHiddenProfilesModal && (
+        <div
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto no-print"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="hidden-payroll-profiles-title"
+          onClick={() => {
+            if (!restoringRowKey) {
+              setShowHiddenProfilesModal(false);
+              setRestoreError(null);
+            }
+          }}
+        >
+          <div
+            className="bg-white rounded-3xl shadow-2xl max-w-2xl w-full border border-gray-200 overflow-hidden animate-in zoom-in-95 duration-200 my-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="bg-gray-950 text-white p-5 flex items-start justify-between gap-3">
+              <div>
+                <h3 id="hidden-payroll-profiles-title" className="text-lg font-black flex items-center gap-2">
+                  <RotateCcw className="w-5 h-5 text-amber-400 shrink-0" />
+                  Hidden Payroll Profiles ({data?.hiddenPayrollStaff?.length || 0})
+                </h3>
+                <p className="text-xs text-gray-300 mt-1">
+                  Search staff removed permanently from the Payroll sheet and restore them back anytime.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!restoringRowKey) {
+                    setShowHiddenProfilesModal(false);
+                    setRestoreError(null);
+                  }
+                }}
+                disabled={Boolean(restoringRowKey)}
+                className="text-gray-300 hover:text-white bg-white/10 p-2 rounded-full transition-colors cursor-pointer disabled:opacity-50"
+                aria-label="Close hidden profiles modal"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-4">
+              {/* Search & Dept Filter */}
+              <div className="flex flex-col sm:flex-row gap-2.5">
+                <div className="relative flex-1">
+                  <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={hiddenSearch}
+                    onChange={(e) => setHiddenSearch(e.target.value)}
+                    placeholder="Search by name, designation, or ID..."
+                    className="w-full pl-9 pr-3 py-2 text-xs font-medium bg-gray-50 border border-gray-200 rounded-xl text-gray-900 outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                </div>
+                <select
+                  value={hiddenDeptFilter}
+                  onChange={(e) => setHiddenDeptFilter(e.target.value)}
+                  className="px-3 py-2 text-xs font-bold bg-gray-50 border border-gray-200 rounded-xl text-gray-800 outline-none focus:ring-2 focus:ring-emerald-500"
+                >
+                  <option value="all">All Departments</option>
+                  {ALL_DEPTS.map((d) => (
+                    <option key={d} value={d}>{DEPT_LABELS[d] || d}</option>
+                  ))}
+                </select>
+              </div>
+
+              {restoreError && (
+                <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+                  {restoreError}
+                </div>
+              )}
+
+              {/* Hidden Staff List */}
+              {(() => {
+                const q = hiddenSearch.trim().toLowerCase();
+                const filteredHidden = (data?.hiddenPayrollStaff || []).filter((h: any) => {
+                  if (hiddenDeptFilter !== 'all' && h.dept !== hiddenDeptFilter) return false;
+                  if (!q) return true;
+                  return (
+                    String(h.name || '').toLowerCase().includes(q) ||
+                    String(h.designation || '').toLowerCase().includes(q) ||
+                    String(h.employeeCode || '').toLowerCase().includes(q) ||
+                    String(h.id || '').toLowerCase().includes(q) ||
+                    String(DEPT_LABELS[h.dept] || h.dept).toLowerCase().includes(q)
+                  );
+                });
+
+                if (filteredHidden.length === 0) {
+                  return (
+                    <div className="py-10 text-center border-2 border-dashed border-gray-200 rounded-2xl text-gray-500 text-xs space-y-1">
+                      <div className="font-bold text-gray-700">
+                        {(data?.hiddenPayrollStaff?.length || 0) === 0
+                          ? 'No hidden staff profiles on Payroll right now.'
+                          : 'No hidden profiles match your search filter.'}
+                      </div>
+                      <div>Staff permanently removed from Payroll will appear here so you can bring them back.</div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div className="max-h-80 overflow-y-auto divide-y divide-gray-100 border border-gray-200 rounded-2xl">
+                    {filteredHidden.map((h: any) => {
+                      const rowKey = getPayrollRowKey(h);
+                      const isRestoring = restoringRowKey === rowKey;
+                      return (
+                        <div key={rowKey} className="p-3.5 flex items-center justify-between gap-3 hover:bg-gray-50">
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className="font-bold text-sm text-gray-900 truncate">{h.name}</span>
+                              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${DEPT_COLORS[h.dept] || 'bg-gray-100 text-gray-600'}`}>
+                                {DEPT_LABELS[h.dept] || h.dept}
+                              </span>
+                            </div>
+                            <div className="text-[11px] text-gray-500 mt-0.5 flex items-center gap-2 flex-wrap">
+                              {h.designation && <span>{h.designation}</span>}
+                              {h.employeeCode && <span>• ID: {h.employeeCode}</span>}
+                              {h.payrollHiddenBy && <span>• Hidden by: {h.payrollHiddenBy}</span>}
+                              {h.payrollHiddenAt && <span>({h.payrollHiddenAt})</span>}
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => handleRestoreHiddenStaff(h)}
+                            disabled={Boolean(restoringRowKey)}
+                            className="shrink-0 flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer disabled:opacity-50 shadow-xs"
+                          >
+                            {isRestoring ? (
+                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                            ) : (
+                              <RotateCcw className="w-3.5 h-3.5" />
+                            )}
+                            Restore to Payroll
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
+
+              <div className="pt-1 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowHiddenProfilesModal(false);
+                    setRestoreError(null);
+                  }}
+                  disabled={Boolean(restoringRowKey)}
+                  className="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  Close
                 </button>
               </div>
             </div>
