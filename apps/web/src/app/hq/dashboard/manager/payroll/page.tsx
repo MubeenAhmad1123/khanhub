@@ -15,7 +15,7 @@ import {
   CheckCheck, Check, ShieldAlert, WifiOff, HelpCircle, Info
 } from 'lucide-react';
 import { SalarySlipPrintable } from '@/components/hq/SalarySlipPrintable';
-import { markStaffPayrollAsPaid, saveSalaryCustomizationAction, syncStaffProfileBalanceAction, clearStaffProfileDebtAction, deleteStaffFineAction, deleteStaffAdvanceAction } from '@/app/hq/actions/payroll';
+import { markStaffPayrollAsPaid, saveSalaryCustomizationAction, syncStaffProfileBalanceAction, clearStaffProfileDebtAction, deleteStaffFineAction, deleteStaffAdvanceAction, hideStaffFromPayrollAction } from '@/app/hq/actions/payroll';
 import { uploadToCloudinary } from '@/lib/cloudinaryUpload';
 
 const MONTHS = [
@@ -588,6 +588,12 @@ export default function ManagerPayrollPage() {
   const [bulkProgress, setBulkProgress] = useState<{ current: number; total: number; staffName: string; step: string } | null>(null);
   const [captureStaff, setCaptureStaff] = useState<any | null>(null);
 
+  // Row deletion / temporary hide states
+  const [tempRemovedKeys, setTempRemovedKeys] = useState<string[]>([]);
+  const [deleteRowTarget, setDeleteRowTarget] = useState<any | null>(null);
+  const [permanentlyDeletingRow, setPermanentlyDeletingRow] = useState(false);
+  const [deleteRowError, setDeleteRowError] = useState<string | null>(null);
+
   const openMarkPaidModal = (staffRow: any) => {
     let defaultDate = todayStr;
     if (!todayStr.startsWith(monthStr)) {
@@ -937,6 +943,7 @@ export default function ManagerPayrollPage() {
     try {
       setLoading(true);
       setLoadError(null);
+      setTempRemovedKeys([]);
 
       const [globalTxns, holidaysSnap, ...attSnaps] = await Promise.all([
         fetchGlobalTransactionsForMonth(permCollector),
@@ -1051,7 +1058,7 @@ export default function ManagerPayrollPage() {
               }
 
               const statusStr = String(s.status || '').toLowerCase();
-              return s.isActive !== false && !['inactive', 'resigned', 'terminated', 'executive', 'hide'].includes(statusStr);
+              return s.isActive !== false && s.payrollHidden !== true && !['inactive', 'resigned', 'terminated', 'executive', 'hide'].includes(statusStr);
             })
             .sort((a: any, b: any) => (a.name || a.displayName || '').localeCompare(b.name || b.displayName || ''));
 
@@ -2063,10 +2070,86 @@ export default function ManagerPayrollPage() {
     await downloadElementAsPng(el, `salary-slip-${safeName}-${monthStr}.png`, { scale: 2, backgroundColor: '#ffffff' });
   };
 
-  // Filtered salary rows
-  const salaryRows = data?.allSalaryRows?.filter((r: any) =>
-    deptFilter === 'all' || r.dept === deptFilter
+  const getPayrollRowKey = (r: { dept: string; id: string }) => `${r.dept}::${r.id}`;
+
+  const handleRemoveRowForNow = () => {
+    if (!deleteRowTarget) return;
+    const key = getPayrollRowKey(deleteRowTarget);
+    setTempRemovedKeys((prev) => (prev.includes(key) ? prev : [...prev, key]));
+    setDeleteRowTarget(null);
+    setDeleteRowError(null);
+  };
+
+  const handlePermanentlyDeleteRow = async () => {
+    if (!deleteRowTarget || permanentlyDeletingRow) return;
+    setPermanentlyDeletingRow(true);
+    setDeleteRowError(null);
+    try {
+      const res = await hideStaffFromPayrollAction({
+        staffId: deleteRowTarget.id,
+        staffName: deleteRowTarget.name,
+        dept: deleteRowTarget.dept as StaffDept,
+        hiddenBy: session?.displayName || session?.name || session?.customId || 'HQ Manager',
+      });
+      if (!res.success) {
+        setDeleteRowError(res.error || 'Could not permanently delete this row.');
+        return;
+      }
+
+      const targetKey = getPayrollRowKey(deleteRowTarget);
+      setTempRemovedKeys((prev) => prev.filter((k) => k !== targetKey));
+      setData((prev: any) => {
+        if (!prev?.allSalaryRows) return prev;
+        const remainingRows = prev.allSalaryRows.filter((r: any) => getPayrollRowKey(r) !== targetKey);
+        return {
+          ...prev,
+          allSalaryRows: remainingRows,
+          totalGross: remainingRows.reduce((s: number, r: any) => s + r.gross, 0),
+          totalNet: remainingRows.reduce((s: number, r: any) => s + r.netPayable, 0),
+          totalAdditions: remainingRows.reduce((s: number, r: any) => s + r.totalCustomAdditions, 0),
+          totalSecurityFees: remainingRows.reduce((s: number, r: any) => s + r.securityFee, 0),
+          totalDeductions: remainingRows.reduce((s: number, r: any) => s + r.deductions, 0),
+          totalAbsentDeductions: remainingRows.reduce((s: number, r: any) => s + r.totalAbsentDeduction, 0),
+          totalAdvancesAmount: remainingRows.reduce((s: number, r: any) => s + r.totalAdvance, 0),
+          totalPreviousDebtAmount: remainingRows.reduce((s: number, r: any) => s + (r.previousMonthDebt || 0), 0),
+        };
+      });
+      setDeleteRowTarget(null);
+    } catch (err: any) {
+      setDeleteRowError(err?.message || 'Unexpected error removing row permanently.');
+    } finally {
+      setPermanentlyDeletingRow(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!deleteRowTarget) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !permanentlyDeletingRow) {
+        setDeleteRowTarget(null);
+        setDeleteRowError(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [deleteRowTarget, permanentlyDeletingRow]);
+
+  // Visible salary rows (excluding session-temporary removals)
+  const visibleAllSalaryRows = data?.allSalaryRows?.filter(
+    (r: any) => !tempRemovedKeys.includes(getPayrollRowKey(r))
   ) || [];
+
+  const visibleTotalGross = visibleAllSalaryRows.reduce((s: number, r: any) => s + r.gross, 0);
+  const visibleTotalNet = visibleAllSalaryRows.reduce((s: number, r: any) => s + r.netPayable, 0);
+  const visibleTotalAdditions = visibleAllSalaryRows.reduce((s: number, r: any) => s + r.totalCustomAdditions, 0);
+  const visibleTotalDeductions = visibleAllSalaryRows.reduce((s: number, r: any) => s + r.deductions, 0);
+  const visibleTotalAdvances = visibleAllSalaryRows.reduce((s: number, r: any) => s + r.totalAdvance, 0);
+  const visibleTotalPreviousDebt = visibleAllSalaryRows.reduce((s: number, r: any) => s + (r.previousMonthDebt || 0), 0);
+
+  // Filtered salary rows
+  const salaryRows = visibleAllSalaryRows.filter((r: any) =>
+    deptFilter === 'all' || r.dept === deptFilter
+  );
 
   const filteredTotalGross = salaryRows.reduce((s: number, r: any) => s + r.gross, 0);
   const filteredTotalNet = salaryRows.reduce((s: number, r: any) => s + r.netPayable, 0);
@@ -2344,30 +2427,30 @@ export default function ManagerPayrollPage() {
             <div className={`grid grid-cols-2 sm:grid-cols-6 gap-3 ${deptFilter !== 'all' ? 'print:hidden' : ''}`}>
               <div className="bg-white border border-gray-100 rounded-2xl p-4 text-center shadow-sm">
                 <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Total Staff</div>
-                <div className="text-2xl font-black text-gray-900">{data.allSalaryRows.length}</div>
+                <div className="text-2xl font-black text-gray-900">{visibleAllSalaryRows.length}</div>
               </div>
               <div className="bg-teal-50 border border-teal-100 p-4 rounded-2xl text-center shadow-sm">
                 <div className="text-[10px] font-bold text-teal-600 uppercase tracking-wider mb-1">Gross Base</div>
-                <div className="text-sm font-black text-teal-800">{formatPKR(data.totalGross)}</div>
+                <div className="text-sm font-black text-teal-800">{formatPKR(visibleTotalGross)}</div>
               </div>
               <div className="bg-green-50 border border-green-100 p-4 rounded-2xl text-center shadow-sm">
                 <div className="text-[10px] font-bold text-green-700 uppercase tracking-wider mb-1">Additions (Rem/Bonus)</div>
-                <div className="text-sm font-black text-green-800">+{formatPKR(data.totalAdditions)}</div>
+                <div className="text-sm font-black text-green-800">+{formatPKR(visibleTotalAdditions)}</div>
               </div>
               <div className="bg-amber-50 border border-amber-100 p-4 rounded-2xl text-center shadow-sm">
                 <div className="text-[10px] font-bold text-amber-600 uppercase tracking-wider mb-1">Advances & Prev Due</div>
-                <div className="text-sm font-black text-amber-800">{formatPKR(data.totalAdvancesAmount + data.totalPreviousDebtAmount)}</div>
-                {data.totalPreviousDebtAmount > 0 && (
-                  <div className="text-[9px] text-rose-600 font-bold mt-0.5">Prev Due: {formatPKR(data.totalPreviousDebtAmount)}</div>
+                <div className="text-sm font-black text-amber-800">{formatPKR(visibleTotalAdvances + visibleTotalPreviousDebt)}</div>
+                {visibleTotalPreviousDebt > 0 && (
+                  <div className="text-[9px] text-rose-600 font-bold mt-0.5">Prev Due: {formatPKR(visibleTotalPreviousDebt)}</div>
                 )}
               </div>
               <div className="bg-red-50 border border-red-100 p-4 rounded-2xl text-center shadow-sm">
                 <div className="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Total Deductions</div>
-                <div className="text-sm font-black text-red-700">{formatPKR(data.totalDeductions)}</div>
+                <div className="text-sm font-black text-red-700">{formatPKR(visibleTotalDeductions)}</div>
               </div>
-              <div className={`p-4 rounded-2xl text-center shadow-sm col-span-2 sm:col-span-1 border ${data.totalNet < 0 ? 'bg-rose-100 border-rose-300' : 'bg-emerald-50 border-emerald-200'}`}>
-                <div className={`text-[10px] font-bold uppercase tracking-wider mb-1 ${data.totalNet < 0 ? 'text-rose-800' : 'text-emerald-700'}`}>Total Net Payout</div>
-                <div className={`text-base font-black ${data.totalNet < 0 ? 'text-rose-900 font-extrabold' : 'text-emerald-900'}`}>{formatPKR(data.totalNet)}</div>
+              <div className={`p-4 rounded-2xl text-center shadow-sm col-span-2 sm:col-span-1 border ${visibleTotalNet < 0 ? 'bg-rose-100 border-rose-300' : 'bg-emerald-50 border-emerald-200'}`}>
+                <div className={`text-[10px] font-bold uppercase tracking-wider mb-1 ${visibleTotalNet < 0 ? 'text-rose-800' : 'text-emerald-700'}`}>Total Net Payout</div>
+                <div className={`text-base font-black ${visibleTotalNet < 0 ? 'text-rose-900 font-extrabold' : 'text-emerald-900'}`}>{formatPKR(visibleTotalNet)}</div>
               </div>
             </div>
 
@@ -2398,7 +2481,7 @@ export default function ManagerPayrollPage() {
             {/* Tabs */}
             <div className="flex bg-white rounded-2xl border border-gray-100 p-1 w-full no-print">
               <button onClick={() => setTab('salary')} className={`flex-1 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${tab === 'salary' ? 'bg-emerald-600 text-white shadow' : 'text-gray-500 hover:text-gray-800'}`}>
-                Salary Sheet ({data.allSalaryRows.length} staff)
+                Salary Sheet ({visibleAllSalaryRows.length} staff)
               </button>
               <button onClick={() => setTab('holidays')} className={`flex-1 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${tab === 'holidays' ? 'bg-emerald-600 text-white shadow' : 'text-gray-500 hover:text-gray-800'}`}>
                 Paid Leaves & Holidays ({data.allHolidays?.length || 0} days)
@@ -2411,6 +2494,22 @@ export default function ManagerPayrollPage() {
             {/* ── SALARY SHEET ── */}
             {tab === 'salary' && (
               <div className="bg-white rounded-2xl border border-gray-100 p-6 space-y-4">
+
+                {/* Temporary removal restore notice */}
+                {tempRemovedKeys.length > 0 && (
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 text-xs no-print">
+                    <span className="font-semibold text-amber-900">
+                      {tempRemovedKeys.length} row{tempRemovedKeys.length > 1 ? 's' : ''} hidden temporarily for this session (refreshing the page will restore {tempRemovedKeys.length > 1 ? 'them' : 'it'}).
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setTempRemovedKeys([])}
+                      className="self-start sm:self-auto px-3 py-1 bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-lg font-bold transition-colors cursor-pointer"
+                    >
+                      Restore Temporary Rows
+                    </button>
+                  </div>
+                )}
 
                 {/* Dept filter & print action row */}
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 no-print">
@@ -2706,6 +2805,20 @@ export default function ManagerPayrollPage() {
                                 title="Click to view date-wise deduction breakdown and mark paid leaves"
                               >
                                 <Eye className="w-4 h-4" />
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setDeleteRowError(null);
+                                  setDeleteRowTarget(r);
+                                }}
+                                className="p-1.5 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 hover:border-rose-600 rounded-lg transition-colors flex items-center gap-1 text-xs font-bold px-2 py-1 cursor-pointer"
+                                title="Remove this row now or permanently delete from Payroll"
+                                aria-label={`Remove ${r.name} from payroll`}
+                              >
+                                <Trash2 className="w-3.5 h-3.5" /> Remove
                               </button>
                             </div>
                           </td>
@@ -4510,6 +4623,118 @@ export default function ManagerPayrollPage() {
                 })()}
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* ── REMOVE / DELETE PAYROLL ROW CONFIRMATION MODAL ── */}
+      {deleteRowTarget && (
+        <div
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto no-print"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-payroll-row-title"
+          onClick={() => {
+            if (!permanentlyDeletingRow) {
+              setDeleteRowTarget(null);
+              setDeleteRowError(null);
+            }
+          }}
+        >
+          <div
+            className="bg-white rounded-3xl shadow-2xl max-w-md w-full border border-gray-200 overflow-hidden animate-in zoom-in-95 duration-200 my-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="bg-gray-950 text-white p-5 relative flex items-start justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-amber-300 border border-amber-400/30 uppercase">
+                    {DEPT_LABELS[deleteRowTarget.dept] || deleteRowTarget.dept}
+                  </span>
+                  <span className="text-xs text-gray-300 font-medium">{data?.monthLabel || monthStr}</span>
+                </div>
+                <h3 id="delete-payroll-row-title" className="text-lg font-black flex items-center gap-2">
+                  <Trash2 className="w-5 h-5 text-rose-400 shrink-0" />
+                  Remove Row from Payroll?
+                </h3>
+                <p className="text-xs text-gray-300 mt-1">
+                  {deleteRowTarget.name} {deleteRowTarget.designation ? `(${deleteRowTarget.designation})` : ''}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!permanentlyDeletingRow) {
+                    setDeleteRowTarget(null);
+                    setDeleteRowError(null);
+                  }
+                }}
+                disabled={permanentlyDeletingRow}
+                className="text-gray-300 hover:text-white bg-white/10 p-2 rounded-full transition-colors cursor-pointer disabled:opacity-50"
+                aria-label="Close modal"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-4 text-xs text-gray-700">
+              <p className="leading-relaxed">
+                Choose whether to remove <strong>{deleteRowTarget.name}</strong> only for this session or permanently from the Payroll sheet:
+              </p>
+
+              <div className="space-y-2.5">
+                <button
+                  type="button"
+                  onClick={handleRemoveRowForNow}
+                  disabled={permanentlyDeletingRow}
+                  className="w-full text-left p-3.5 rounded-2xl border-2 border-amber-200 bg-amber-50 hover:bg-amber-100 transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  <div className="font-black text-amber-950 text-sm">
+                    Remove for Only This Time
+                  </div>
+                  <div className="text-[11px] text-amber-900 mt-0.5">
+                    Hides this row right now (and updates totals & printout). When you refresh the page, it will appear again.
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handlePermanentlyDeleteRow}
+                  disabled={permanentlyDeletingRow}
+                  className="w-full text-left p-3.5 rounded-2xl border-2 border-rose-300 bg-rose-50 hover:bg-rose-100 transition-colors cursor-pointer disabled:opacity-60 flex items-start justify-between gap-3"
+                >
+                  <div>
+                    <div className="font-black text-rose-900 text-sm flex items-center gap-2">
+                      {permanentlyDeletingRow && <Loader2 className="w-4 h-4 animate-spin text-rose-700 shrink-0" />}
+                      Permanently Delete Row from Payroll
+                    </div>
+                    <div className="text-[11px] text-rose-800 mt-0.5">
+                      Saves to database so even after refreshing, this row will NOT appear on Payroll. Their login, attendance, and staff profile remain safe.
+                    </div>
+                  </div>
+                </button>
+              </div>
+
+              {deleteRowError && (
+                <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 font-semibold">
+                  {deleteRowError}
+                </div>
+              )}
+
+              <div className="pt-1 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDeleteRowTarget(null);
+                    setDeleteRowError(null);
+                  }}
+                  disabled={permanentlyDeletingRow}
+                  className="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}

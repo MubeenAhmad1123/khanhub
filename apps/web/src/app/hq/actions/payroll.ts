@@ -3,7 +3,20 @@
 
 import { getAdminDb } from '@/lib/firebaseAdmin';
 import { FieldValue, Timestamp } from 'firebase-admin/firestore';
-import { getDeptPrefix, type StaffDept } from '@/lib/hq/superadmin/staff';
+import { getDeptCollection, getDeptPrefix, type StaffDept } from '@/lib/hq/superadmin/staff';
+import { readHqSessionCookie } from '@/app/hq/actions/auth';
+
+const VALID_STAFF_DEPTS = new Set<StaffDept>([
+  'hq',
+  'rehab',
+  'spims',
+  'hospital',
+  'sukoon',
+  'welfare',
+  'job-center',
+  'social-media',
+  'it',
+]);
 
 export interface MarkPaidPayload {
   staffId: string;
@@ -578,6 +591,83 @@ export async function clearStaffProfileDebtAction(payload: {
   } catch (err: any) {
     console.error('[clearStaffProfileDebtAction] Error:', err);
     return { success: false, error: err.message || 'Failed to clear debt from profile' };
+  }
+}
+
+export interface HideStaffFromPayrollPayload {
+  staffId: string;
+  staffName?: string;
+  dept: StaffDept;
+  hiddenBy?: string;
+}
+
+/**
+ * Permanently excludes a staff member from HQ Payroll views (`payrollHidden: true`)
+ * without deleting their user document, login access, or historical records.
+ */
+export async function hideStaffFromPayrollAction(
+  payload: HideStaffFromPayrollPayload
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const session = await readHqSessionCookie();
+    if (!session || !['manager', 'superadmin'].includes(session.role)) {
+      return { success: false, error: 'Unauthorized: manager or superadmin HQ session required.' };
+    }
+
+    const staffId = String(payload.staffId || '').trim();
+    if (!staffId || staffId.includes('/')) {
+      return { success: false, error: 'Valid staffId is required.' };
+    }
+    if (!VALID_STAFF_DEPTS.has(payload.dept)) {
+      return { success: false, error: 'Invalid department.' };
+    }
+
+    const adminDb = getAdminDb();
+    const staffColName = getDeptCollection(payload.dept);
+    const staffDocRef = adminDb.collection(staffColName).doc(staffId);
+    const staffSnap = await staffDocRef.get();
+
+    if (!staffSnap.exists) {
+      return { success: false, error: 'Staff record not found.' };
+    }
+
+    const actor = session.name || session.customId || payload.hiddenBy || 'HQ Manager';
+    const hiddenFields = {
+      payrollHidden: true,
+      payrollHiddenAt: FieldValue.serverTimestamp(),
+      payrollHiddenBy: actor,
+      updatedAt: FieldValue.serverTimestamp(),
+    };
+
+    await staffDocRef.update(hiddenFields);
+
+    if (payload.dept === 'rehab') {
+      try {
+        const rehabStaffRef = adminDb.collection('rehab_staff').doc(staffId);
+        const rehabStaffSnap = await rehabStaffRef.get();
+        if (rehabStaffSnap.exists) {
+          await rehabStaffRef.update(hiddenFields);
+        }
+      } catch (rErr) {
+        console.warn('[hideStaffFromPayrollAction] rehab_staff sync notice:', rErr);
+      }
+    }
+
+    try {
+      await adminDb.collection('hq_audit').add({
+        action: 'staff_hidden_from_payroll',
+        dept: payload.dept,
+        staffId,
+        staffName: payload.staffName || '',
+        hiddenBy: actor,
+        timestamp: FieldValue.serverTimestamp(),
+      });
+    } catch {}
+
+    return { success: true };
+  } catch (err: any) {
+    console.error('[hideStaffFromPayrollAction] Error:', err);
+    return { success: false, error: err.message || 'Failed to permanently remove row from payroll' };
   }
 }
 
