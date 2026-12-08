@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { auth, db } from '@/lib/firebase';
 import { collection, getDocs, query, where, addDoc, deleteDoc, doc, Timestamp, setDoc, updateDoc, enableNetwork } from 'firebase/firestore';
@@ -507,11 +507,10 @@ export default function ManagerPayrollPage() {
   const router = useRouter();
   const { session, loading: sessionLoading } = useHqSession();
 
-  const now = new Date();
-  const [selectedMonth, setSelectedMonth] = useState(now.getMonth());
-  const [selectedYear, setSelectedYear] = useState(now.getFullYear());
+  const [selectedMonth, setSelectedMonth] = useState(() => new Date().getMonth());
+  const [selectedYear, setSelectedYear] = useState(() => new Date().getFullYear());
 
-  const today = new Date();
+  const today = useMemo(() => new Date(), []);
   const currentMonthStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
   const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 
@@ -621,6 +620,7 @@ export default function ManagerPayrollPage() {
   const [showDiagnostics, setShowDiagnostics] = useState(false);
 
   const printRef = useRef<HTMLDivElement>(null);
+  const inFlightLoadKeyRef = useRef<string | null>(null);
 
   const generateAndUploadSalarySlip = async (staffRow: any): Promise<string | null> => {
     try {
@@ -938,6 +938,9 @@ export default function ManagerPayrollPage() {
   };
 
   const handleLoad = useCallback(async () => {
+    const loadKey = `${selectedYear}-${selectedMonth}`;
+    if (inFlightLoadKeyRef.current === loadKey) return;
+    inFlightLoadKeyRef.current = loadKey;
     const permCollector: string[] = [];
     const failedCollector: string[] = [];
     try {
@@ -1415,6 +1418,9 @@ export default function ManagerPayrollPage() {
         setOfflineDetected(true);
       }
     } finally {
+      if (inFlightLoadKeyRef.current === loadKey) {
+        inFlightLoadKeyRef.current = null;
+      }
       setPermissionErrors(Array.from(new Set(permCollector)));
       setFailedDepts(Array.from(new Set(failedCollector)));
       setLoading(false);
@@ -1456,15 +1462,18 @@ export default function ManagerPayrollPage() {
     router.push('/hq/login');
   };
 
+  const sessionUid = session?.uid;
+  const sessionRole = session?.role;
+
   // Auto-load on mount & month/year change
   useEffect(() => {
     if (sessionLoading) return;
-    if (!session || !['manager', 'superadmin'].includes(session.role)) {
+    if (!sessionUid || !sessionRole || !['manager', 'superadmin'].includes(sessionRole)) {
       router.push('/hq/login');
       return;
     }
     handleLoad();
-  }, [session, sessionLoading, router, handleLoad]);
+  }, [sessionUid, sessionRole, sessionLoading, router, handleLoad]);
 
   // Customization Form Handler
   const openCustomizeModal = (staffRow: any) => {
