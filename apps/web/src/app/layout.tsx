@@ -1,18 +1,38 @@
 // apps/web/src/app/layout.tsx
 import type { Metadata, Viewport } from 'next'
+import { Sora, DM_Sans, JetBrains_Mono } from 'next/font/google'
 import { Toaster } from 'react-hot-toast'
 import '@/styles/globals.css'
 import ConditionalShell from '@/components/layout/ConditionalShell'
+
+const sora = Sora({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-sora',
+  display: 'swap',
+})
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+})
 
 // ─── Viewport ────────────────────────────────────────────────────────────────
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#005EB8' },
-    { media: '(prefers-color-scheme: dark)', color: '#005EB8' },
+    { media: '(prefers-color-scheme: light)', color: '#0B0B0B' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B0B0B' },
   ],
 }
 
@@ -136,7 +156,7 @@ export const metadata: Metadata = {
     'apple-mobile-web-app-title': 'Khan Hub',
     'apple-mobile-web-app-status-bar-style': 'black-translucent',
     'application-name': 'Khan Hub',
-    'msapplication-TileColor': '#005EB8',
+    'msapplication-TileColor': '#0B0B0B',
     'msapplication-TileImage': '/icons/icon-144x144.png',
   },
 }
@@ -151,8 +171,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className="antialiased selection:bg-primary-100 selection:text-primary-900">
+    <html lang="en" className={`${sora.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}>
+      <body className="antialiased selection:bg-[#D4A017]/25 selection:text-[#0B0B0B]">
         <AuthProvider>
           <SiteBlockGate>
             <ConditionalShell>

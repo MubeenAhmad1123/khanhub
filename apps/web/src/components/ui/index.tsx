@@ -76,8 +76,8 @@ export function StatCard({ icon, value, label }: StatCardProps) {
   return (
     <div className="card-glass text-center p-6 hover:scale-105 transition-transform duration-300">
       <div className="text-3xl mb-2">{icon}</div>
-      <div className="font-display font-bold text-2xl md:text-3xl text-white">{value}</div>
-      <div className="text-neutral-500 text-sm mt-1">{label}</div>
+      <div className="font-display font-bold text-2xl md:text-3xl text-neutral-900">{value}</div>
+      <div className="text-neutral-600 text-sm mt-1">{label}</div>
     </div>
   );
 }
@@ -211,7 +211,7 @@ export function PageHero({
                 image
               )}
               {/* Decorative elements */}
-              <div className="absolute -top-6 -right-6 w-32 h-32 bg-primary-500/10 blur-3xl rounded-full" />
+              <div className="absolute -top-6 -right-6 w-32 h-32 bg-[#D4A017]/15 blur-3xl rounded-full" />
               <div className="absolute -bottom-8 -left-8 w-40 h-40 bg-success-500/10 blur-3xl rounded-full" />
             </div>
           )}
