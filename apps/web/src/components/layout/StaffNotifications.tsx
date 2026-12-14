@@ -31,7 +31,16 @@ export default function StaffNotifications({ uid, dept }: StaffNotificationsProp
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
 
-  const glassStyle = "bg-white/70 backdrop-blur-xl border border-white shadow-[20px_20px_60px_#d1d9e6,-20px_-20px_60px_#ffffff]";
+  const glassStyle = "bg-white border-2 border-[#D4A017]/50 shadow-2xl";
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
 
   useEffect(() => {
     if (!uid) return;
@@ -84,24 +93,27 @@ export default function StaffNotifications({ uid, dept }: StaffNotificationsProp
 
   const getIcon = (type: string) => {
     switch (type) {
-      case 'meeting': return <Calendar className="text-blue-500" size={16} />;
-      case 'task': return <Target className="text-orange-500" size={16} />;
-      default: return <Info className="text-slate-400" size={16} />;
+      case 'meeting': return <Calendar className="text-[#8A6508]" size={16} />;
+      case 'task': return <Target className="text-[#0B0B0B]" size={16} />;
+      default: return <Info className="text-neutral-500" size={16} />;
     }
   };
 
   return (
     <div className="relative">
       <button
+        type="button"
+        aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ''}`}
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "p-3 rounded-2xl transition-all active:scale-95 relative",
-          isOpen ? "bg-orange-600 text-white shadow-lg" : "bg-white/50 border border-white text-slate-600 hover:bg-white"
+          "p-2.5 sm:p-3 rounded-2xl transition-all active:scale-95 relative cursor-pointer border",
+          isOpen ? "bg-[#D4A017] border-[#D4A017] text-[#0B0B0B] shadow-lg" : "bg-white/10 border-white/15 text-white hover:bg-white/20 hover:border-[#D4A017]/60"
         )}
       >
-        <Bell size={22} />
+        <Bell size={20} />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-[10px] font-black rounded-full flex items-center justify-center border-2 border-white animate-bounce">
+          <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#D32F2F] text-white text-[10px] font-black rounded-full flex items-center justify-center border-2 border-[#0B0B0B]">
             {unreadCount}
           </span>
         )}
@@ -110,52 +122,60 @@ export default function StaffNotifications({ uid, dept }: StaffNotificationsProp
       {isOpen && (
         <>
           <div 
-            className="fixed inset-0 z-40 bg-black/5" 
+            className="fixed inset-0 z-40 bg-black/25" 
             onClick={() => setIsOpen(false)} 
           />
-          <div className={cn(
-            "absolute right-0 mt-4 w-[320px] md:w-[400px] rounded-[2.5rem] z-50 overflow-hidden animate-in fade-in slide-in-from-top-4 duration-300",
-            glassStyle
-          )}>
-            <div className="p-6 border-b border-white flex items-center justify-between">
+          <div
+            role="dialog"
+            aria-label="Notifications"
+            className={cn(
+              "fixed sm:absolute right-3 sm:right-0 left-3 sm:left-auto top-16 sm:top-auto sm:mt-4 sm:w-[380px] rounded-[2rem] z-50 overflow-hidden animate-in fade-in slide-in-from-top-4 duration-300",
+              glassStyle
+            )}
+          >
+            <div className="p-5 sm:p-6 bg-[#0B0B0B] border-b border-white/10 flex items-center justify-between text-white">
               <div>
-                <h3 className="text-lg font-black text-slate-900">Notifications</h3>
-                <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mt-1">Updates • {unreadCount} Unread</p>
+                <h3 className="text-base sm:text-lg font-black text-white">Notifications</h3>
+                <p className="text-[10px] font-black uppercase tracking-widest text-[#D4A017] mt-1">Updates • {unreadCount} Unread</p>
               </div>
               <div className="flex items-center gap-2">
                 {unreadCount > 0 && (
                   <button 
+                    type="button"
                     onClick={markAllRead}
-                    className="p-2 rounded-xl bg-orange-50 text-orange-600 hover:bg-orange-100 transition-colors"
+                    className="p-2 rounded-xl bg-[#D4A017] text-[#0B0B0B] hover:bg-[#B88912] transition-colors cursor-pointer"
                     title="Mark all as read"
+                    aria-label="Mark all notifications as read"
                   >
                     <Check size={16} />
                   </button>
                 )}
                 <button 
+                  type="button"
                   onClick={() => setIsOpen(false)}
-                  className="p-2 rounded-xl bg-slate-50 text-slate-400 hover:bg-slate-100 transition-colors"
+                  className="p-2 rounded-xl bg-white/10 text-neutral-300 hover:bg-white/20 hover:text-white transition-colors cursor-pointer"
+                  aria-label="Close notifications"
                 >
                   <X size={16} />
                 </button>
               </div>
             </div>
 
-            <div className="max-h-[450px] overflow-y-auto no-scrollbar">
+            <div className="max-h-[420px] overflow-y-auto no-scrollbar bg-white">
               {notifications.length > 0 ? (
-                <div className="divide-y divide-white/50">
+                <div className="divide-y divide-neutral-100">
                   {notifications.map((notif) => (
                     <div 
                       key={notif.id}
                       onClick={() => !notif.isRead && markAsRead(notif.id)}
                       className={cn(
-                        "p-5 flex gap-4 transition-colors cursor-pointer group",
-                        !notif.isRead ? "bg-orange-50/30" : "hover:bg-slate-50/50"
+                        "p-4 sm:p-5 flex gap-4 transition-colors cursor-pointer group",
+                        !notif.isRead ? "bg-[#FBF6E6]" : "hover:bg-neutral-50"
                       )}
                     >
                       <div className={cn(
-                        "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm",
-                        !notif.isRead ? "bg-white" : "bg-slate-100/50"
+                        "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border",
+                        !notif.isRead ? "bg-white border-[#D4A017]/50" : "bg-neutral-100 border-neutral-200"
                       )}>
                         {getIcon(notif.type)}
                       </div>
@@ -163,37 +183,37 @@ export default function StaffNotifications({ uid, dept }: StaffNotificationsProp
                         <div className="flex items-center justify-between gap-2">
                           <h4 className={cn(
                             "text-sm font-black truncate",
-                            !notif.isRead ? "text-slate-900" : "text-slate-500"
+                            !notif.isRead ? "text-[#0B0B0B]" : "text-neutral-600"
                           )}>
                             {notif.title}
                           </h4>
-                          <span className="text-[9px] font-bold text-slate-400 whitespace-nowrap">
+                          <span className="text-[9px] font-bold text-neutral-500 whitespace-nowrap">
                             {notif.createdAt?.toDate ? formatDateDMY(notif.createdAt.toDate()) : 'Recently'}
                           </span>
                         </div>
                         <p className={cn(
                           "text-xs mt-1 leading-relaxed line-clamp-2",
-                          !notif.isRead ? "text-slate-600" : "text-slate-400"
+                          !notif.isRead ? "text-neutral-700" : "text-neutral-500"
                         )}>
                           {notif.body}
                         </p>
                       </div>
                       {!notif.isRead && (
-                        <div className="w-2 h-2 rounded-full bg-orange-500 mt-2 shrink-0" />
+                        <div className="w-2 h-2 rounded-full bg-[#D4A017] mt-2 shrink-0" />
                       )}
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="py-20 text-center opacity-30">
-                  <Bell size={40} className="mx-auto mb-4 text-slate-400" />
+                <div className="py-16 text-center text-neutral-500">
+                  <Bell size={36} className="mx-auto mb-3 text-neutral-400" />
                   <p className="text-xs font-black uppercase tracking-[0.2em]">All Caught Up!</p>
                 </div>
               )}
             </div>
             
-            <div className="p-4 bg-white/50 border-t border-white">
-               <p className="text-[9px] font-black text-center text-slate-400 uppercase tracking-widest">End of Notifications</p>
+            <div className="p-3 bg-[#F7F7F5] border-t border-neutral-200">
+               <p className="text-[9px] font-black text-center text-neutral-500 uppercase tracking-widest">End of Notifications</p>
             </div>
           </div>
         </>

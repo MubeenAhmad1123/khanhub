@@ -202,17 +202,26 @@ export default function WelfareDashboardLayout({ children }: { children: React.R
     return () => unsub();
   }, [user, handleSignOut]);
 
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const onEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSidebarOpen(false);
+    };
+    window.addEventListener('keydown', onEscape);
+    return () => window.removeEventListener('keydown', onEscape);
+  }, [sidebarOpen]);
+
   if (isChecking) {
     return (
-      <div className="min-h-screen bg-[#FAFBFC] flex items-center justify-center">
+      <div className="min-h-screen bg-[#0B0B0B] flex items-center justify-center">
         <div className="flex flex-col items-center gap-6">
           <div className="relative w-12 h-12">
-            <div className="absolute inset-0 border-4 border-amber-100 rounded-full" />
-            <div className="absolute inset-0 border-4 border-amber-500 border-t-transparent rounded-full animate-spin" />
+            <div className="absolute inset-0 border-4 border-[#D4A017]/20 rounded-full" />
+            <div className="absolute inset-0 border-4 border-[#D4A017] border-t-transparent rounded-full animate-spin" />
           </div>
           <div className="space-y-1 text-center">
-            <p className="text-amber-600 text-xs font-bold uppercase tracking-[0.2em] animate-pulse">Initializing</p>
-            <p className="text-slate-400 text-[9px] font-medium uppercase tracking-wider">Welfare Portal</p>
+            <p className="text-[#D4A017] text-xs font-bold uppercase tracking-[0.2em] animate-pulse">Initializing</p>
+            <p className="text-neutral-400 text-[9px] font-medium uppercase tracking-wider">Welfare Portal</p>
           </div>
         </div>
       </div>
@@ -228,28 +237,28 @@ export default function WelfareDashboardLayout({ children }: { children: React.R
     const [portalOpen, setPortalOpen] = useState(false);
 
     return (
-      <div className="flex flex-col h-full bg-white border-r border-slate-100">
+      <div className="flex flex-col h-full bg-[#0B0B0B] text-white border-r border-white/10">
         {/* Header */}
         <div className="p-6">
           <Link 
             href={viewMode === 'hq' ? "/hq/dashboard/superadmin" : "/"} 
-            className="flex items-center gap-2 text-slate-400 hover:text-slate-800 text-[10px] font-bold mb-6 transition-all group uppercase tracking-widest"
+            className="flex items-center gap-2 text-neutral-300 hover:text-[#D4A017] text-[10px] font-bold mb-6 transition-all group uppercase tracking-widest"
           >
-            <div className="w-5 h-5 rounded-full border border-slate-100 flex items-center justify-center group-hover:border-slate-300 transition-colors">
+            <div className="w-5 h-5 rounded-full border border-white/15 flex items-center justify-center group-hover:border-[#D4A017] transition-colors">
               <ArrowLeft size={10} className="group-hover:-translate-x-0.5 transition-transform" />
             </div>
             {viewMode === 'hq' ? 'Return to Nexus' : 'Main Hub'}
           </Link>
 
           <div className="flex items-center gap-3 mb-6">
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-sm transition-all duration-500 bg-slate-900`}>
-              {viewMode === 'hq' ? <Shield size={18} /> : <Heart size={18} />}
+            <div className="w-10 h-10 rounded-xl bg-white border-2 border-[#D4A017] p-1 flex items-center justify-center shadow-sm flex-shrink-0">
+              <img src="/logo.webp" alt="Khan Hub" className="w-full h-full object-contain" />
             </div>
             <div>
-              <p className="font-bold text-base text-slate-900 tracking-tight">
+              <p className="font-bold text-base text-white tracking-tight">
                 {viewMode === 'hq' ? 'HQ Admin' : 'Welfare'}
               </p>
-              <p className="text-slate-400 text-[9px] font-bold uppercase tracking-widest">
+              <p className="text-[#D4A017] text-[9px] font-bold uppercase tracking-widest">
                 {viewMode === 'hq' ? 'System Core' : 'Department'}
               </p>
             </div>
@@ -259,18 +268,19 @@ export default function WelfareDashboardLayout({ children }: { children: React.R
           {isHqAdmin && (
             <div className="relative mb-4">
               <button
+                type="button"
                 onClick={() => setPortalOpen(!portalOpen)}
-                className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl border border-slate-100 bg-white hover:bg-slate-50 transition-all group"
+                className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl border border-white/15 hover:border-[#D4A017]/60 bg-white/5 hover:bg-white/10 transition-all group cursor-pointer"
               >
                 <div className="flex items-center gap-2">
-                  <ExternalLink size={12} className="text-slate-400 group-hover:rotate-12 transition-transform" />
-                  <span className="text-[10px] font-bold uppercase tracking-tight text-slate-700">Switch Grid</span>
+                  <ExternalLink size={12} className="text-[#D4A017] group-hover:rotate-12 transition-transform" />
+                  <span className="text-[10px] font-bold uppercase tracking-tight text-white">Switch Grid</span>
                 </div>
-                <ChevronLeft size={12} className={`text-slate-400 transition-transform duration-300 ${portalOpen ? '-rotate-90' : ''}`} />
+                <ChevronLeft size={12} className={`text-neutral-300 transition-transform duration-300 ${portalOpen ? '-rotate-90' : ''}`} />
               </button>
 
               {portalOpen && (
-                <div className="absolute top-full left-0 right-0 mt-2 z-50 rounded-2xl border border-slate-100 bg-white shadow-lg p-2 animate-in fade-in duration-300 overflow-hidden">
+                <div className="absolute top-full left-0 right-0 mt-2 z-50 rounded-2xl border border-white/15 bg-[#141414] shadow-2xl p-2 animate-in fade-in duration-300 overflow-hidden">
                   <div className="space-y-1">
                     {Object.entries(DEPT_INFO).map(([key, info]) => (
                       <Link
@@ -279,14 +289,14 @@ export default function WelfareDashboardLayout({ children }: { children: React.R
                         onClick={() => setPortalOpen(false)}
                         className={`flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all group ${
                           pathname.includes(key)
-                            ? 'bg-slate-900 text-white'
-                            : 'hover:bg-slate-50 text-slate-600'
+                            ? 'bg-[#D4A017] text-[#0B0B0B] font-black'
+                            : 'hover:bg-white/10 text-neutral-200 hover:text-white'
                         }`}
                       >
                         <div className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
-                          pathname.includes(key) ? 'bg-white/10' : 'bg-slate-50 group-hover:bg-slate-100'
+                          pathname.includes(key) ? 'bg-[#0B0B0B]/15 text-[#0B0B0B]' : 'bg-white/5 text-[#D4A017]'
                         }`}>
-                          {React.cloneElement(info.icon as React.ReactElement, { size: 12 })}
+                          {React.cloneElement(info.icon as React.ReactElement, { size: 12, className: 'text-current' })}
                         </div>
                         <span className="text-[11px] font-bold uppercase tracking-tight">{info.label}</span>
                       </Link>
@@ -299,19 +309,21 @@ export default function WelfareDashboardLayout({ children }: { children: React.R
 
           {/* Nav Switcher */}
           {isHqAdmin && (
-            <div className="flex p-1 bg-slate-50 rounded-xl border border-slate-100 mb-6">
+            <div className="flex p-1 bg-white/5 rounded-xl border border-white/10 mb-6">
               <button
+                type="button"
                 onClick={() => setViewMode('dept')}
-                className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-[9px] font-bold tracking-wider transition-all ${
-                  viewMode === 'dept' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-400 hover:text-slate-600'
+                className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-[9px] font-black tracking-wider transition-all cursor-pointer ${
+                  viewMode === 'dept' ? 'bg-[#D4A017] shadow-sm text-[#0B0B0B]' : 'text-neutral-300 hover:text-white'
                 }`}
               >
                 LOCAL
               </button>
               <button
+                type="button"
                 onClick={() => setViewMode('hq')}
-                className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-[9px] font-bold tracking-wider transition-all ${
-                  viewMode === 'hq' ? 'bg-white shadow-sm text-indigo-600' : 'text-slate-400 hover:text-slate-600'
+                className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-[9px] font-black tracking-wider transition-all cursor-pointer ${
+                  viewMode === 'hq' ? 'bg-[#D4A017] shadow-sm text-[#0B0B0B]' : 'text-neutral-300 hover:text-white'
                 }`}
               >
                 CORE
@@ -331,40 +343,38 @@ export default function WelfareDashboardLayout({ children }: { children: React.R
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all relative group ${
                   isActive 
-                    ? 'bg-slate-50 text-slate-900 border border-slate-100' 
-                    : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
+                    ? 'bg-[#D4A017] text-[#0B0B0B] font-black shadow-sm' 
+                    : 'text-neutral-300 hover:text-white hover:bg-white/10'
                 }`}
               >
-                <div className={`transition-transform duration-300 ${isActive ? 'text-slate-900' : 'text-slate-400'}`}>
+                <div className={`transition-transform duration-300 ${isActive ? 'text-[#0B0B0B]' : 'text-[#D4A017]'}`}>
                   {item.icon}
                 </div>
                 <span className="flex-1 font-bold uppercase tracking-tight text-[10px]">{item.label}</span>
-                {isActive && (
-                  <div className="w-1 h-1 rounded-full bg-slate-900" />
-                )}
               </Link>
             );
           })}
         </nav>
 
         {/* User & Bottom */}
-        <div className="p-6 space-y-4">
+        <div className="p-6 space-y-4 border-t border-white/10">
           <div className="flex items-center gap-3 px-1">
-            <div className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 font-bold text-xs border border-slate-200">
+            <div className="w-8 h-8 rounded-xl bg-[#D4A017] flex items-center justify-center text-[#0B0B0B] font-black text-xs border border-[#D4A017] flex-shrink-0">
               {user?.displayName?.[0]?.toUpperCase()}
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-bold truncate text-slate-900 uppercase tracking-tight">{user?.displayName}</p>
+              <p className="text-xs font-bold truncate text-white uppercase tracking-tight">{user?.displayName}</p>
               <div className="flex items-center gap-1.5 mt-0.5">
-                 <div className="w-1 h-1 rounded-full bg-emerald-500" />
-                 <p className="text-[9px] font-bold text-slate-400 truncate tracking-wider uppercase">{user?.customId}</p>
+                 <div className="w-1 h-1 rounded-full bg-emerald-400" />
+                 <p className="text-[9px] font-bold text-neutral-400 truncate tracking-wider uppercase">{user?.customId}</p>
               </div>
             </div>
           </div>
 
           <button 
+            type="button"
             onClick={handleSignOut} 
-            className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-slate-100 bg-slate-50 text-[10px] font-bold text-rose-600 hover:bg-rose-50 hover:border-rose-100 transition-all group"
+            className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-rose-500/30 bg-rose-500/10 text-[10px] font-bold text-rose-300 hover:bg-rose-500 hover:text-white transition-all group cursor-pointer"
           >
             <LogOut size={14} className="group-hover:-translate-x-0.5 transition-transform" />
             DISCONNECT
@@ -375,26 +385,36 @@ export default function WelfareDashboardLayout({ children }: { children: React.R
   };
 
   return (
-    <div className={`min-h-screen flex bg-[#FAFBFC] text-slate-900 font-sans`}>
+    <div className="min-h-screen flex bg-[#F7F7F5] text-[#0B0B0B] overflow-x-hidden font-sans">
       {/* Sidebar Desktop */}
-      <aside className={`hidden lg:flex flex-col w-64 fixed left-0 top-0 h-screen z-30`}>
+      <aside className="hidden lg:flex flex-col w-64 fixed left-0 top-0 h-screen z-30">
         <SidebarContent />
       </aside>
 
       {/* Mobile Sidebar */}
       {sidebarOpen && (
         <div 
-          className="fixed inset-0 bg-slate-900/40 z-40 lg:hidden animate-in fade-in duration-300" 
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden animate-in fade-in duration-300" 
           onClick={() => setSidebarOpen(false)} 
         />
       )}
 
-      <aside className={`fixed left-0 top-0 h-screen w-72 z-50 lg:hidden transform transition-all duration-300 ease-in-out ${
-        sidebarOpen ? 'translate-x-0' : '-translate-x-full shadow-none'
-      } bg-white shadow-xl`}>
+      <aside
+        id="welfare-mobile-drawer"
+        role="dialog"
+        aria-modal={sidebarOpen || undefined}
+        aria-hidden={!sidebarOpen}
+        aria-label="Welfare navigation drawer"
+        {...(!sidebarOpen ? ({ inert: '' } as Record<string, string>) : {})}
+        className={`fixed left-0 top-0 h-screen w-72 z-50 lg:hidden transform transition-transform duration-300 ease-in-out ${
+          sidebarOpen ? 'translate-x-0 visible shadow-2xl' : '-translate-x-full invisible pointer-events-none shadow-none'
+        } bg-[#0B0B0B] border-r border-white/10`}
+      >
         <button 
+          type="button"
           onClick={() => setSidebarOpen(false)} 
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-700 z-50 hover:bg-slate-100 transition-all"
+          aria-label="Close navigation menu"
+          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white hover:border-[#D4A017] hover:text-[#D4A017] z-50 transition-all cursor-pointer"
         >
           <X size={16} />
         </button>
@@ -402,51 +422,58 @@ export default function WelfareDashboardLayout({ children }: { children: React.R
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 lg:ml-64 flex flex-col min-h-screen relative">
+      <div className="flex-1 lg:ml-64 flex flex-col min-h-screen min-w-0 relative overflow-x-hidden">
         {/* Mobile Header */}
-        <header className="lg:hidden sticky top-0 z-20 bg-white border-b border-slate-100 px-4 py-3 flex items-center justify-between">
+        <header className="lg:hidden sticky top-0 z-20 bg-[#0B0B0B] border-b border-white/10 px-4 py-3 flex items-center justify-between gap-2 text-white">
           <button 
+            type="button"
             onClick={() => setSidebarOpen(true)} 
-            className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-100"
+            aria-label="Open navigation menu"
+            aria-expanded={sidebarOpen}
+            aria-controls="welfare-mobile-drawer"
+            className="w-9 h-9 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-white hover:border-[#D4A017] cursor-pointer flex-shrink-0"
           >
-            <Menu size={16} />
+            <Menu size={18} />
           </button>
-          <div className="flex flex-col items-center">
-            <span className="font-bold text-xs uppercase tracking-wider text-slate-900">Welfare Portal</span>
+          <div className="flex flex-col items-center min-w-0">
+            <span className="font-bold text-xs uppercase tracking-wider text-white truncate">Welfare Portal</span>
           </div>
-          <div className="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center text-white text-xs font-bold shadow-sm">
-            {user?.displayName?.[0]}
+          <div className="flex items-center gap-2 flex-shrink-0">
+            {user?.uid && <StaffNotifications uid={user.uid} dept="welfare" />}
+            <div className="w-8 h-8 rounded-lg bg-[#D4A017] flex items-center justify-center text-[#0B0B0B] text-xs font-black shadow-sm">
+              {user?.displayName?.[0]}
+            </div>
           </div>
         </header>
 
         {/* Desktop Header */}
-        <header className="hidden lg:flex sticky top-0 z-20 bg-white border-b border-slate-100 px-10 py-4 items-center justify-between shadow-sm shadow-slate-100/50">
+        <header className="hidden lg:flex sticky top-0 z-20 bg-[#0B0B0B] border-b border-white/10 px-10 py-4 items-center justify-between text-white">
           <div className="flex flex-col">
-            <h2 className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Khan Hub Network</h2>
-            <p className="text-xs font-bold text-slate-900 mt-0.5">Welfare Portal</p>
+            <h2 className="text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-400">Khan Hub Network</h2>
+            <p className="text-xs font-bold text-[#D4A017] mt-0.5">Welfare Portal</p>
           </div>
           
           <div className="flex items-center gap-6">
              {user?.uid && <StaffNotifications uid={user.uid} dept="welfare" />}
              
-             <div className="h-6 w-px bg-slate-100" />
+             <div className="h-6 w-px bg-white/15" />
 
              <div className="flex items-center gap-3 pl-1">
                 <div className="flex flex-col items-end">
-                   <p className="text-xs font-bold text-slate-800 uppercase tracking-tight">{user?.displayName}</p>
-                   <span className="px-1.5 py-0.5 rounded bg-slate-50 text-slate-600 text-[8px] font-bold uppercase mt-0.5 border border-slate-100">
+                   <p className="text-xs font-bold text-white uppercase tracking-tight">{user?.displayName}</p>
+                   <span className="px-2 py-0.5 rounded bg-[#D4A017] text-[#0B0B0B] text-[8px] font-black uppercase mt-0.5">
                       {role && ROLE_LABELS[role]}
                    </span>
                 </div>
-                <div className="w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-800 font-bold text-xs shadow-sm">
+                <div className="w-8 h-8 rounded-lg bg-[#D4A017] border border-[#D4A017] flex items-center justify-center text-[#0B0B0B] font-black text-xs shadow-sm">
                    {user?.displayName?.[0]}
                 </div>
              </div>
           </div>
         </header>
 
-        <main className={`flex-1 p-4 lg:p-8 transition-all duration-500 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}>
-          <div className="max-w-7xl mx-auto relative">{children}</div>
+        <main className={`flex-1 p-4 sm:p-6 lg:p-8 transition-opacity duration-500 ${mounted ? 'opacity-100' : 'opacity-0'}`}>
+          <div className="max-w-7xl mx-auto relative w-full">{children}</div>
         </main>
       </div>
     </div>

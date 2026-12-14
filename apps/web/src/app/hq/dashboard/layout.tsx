@@ -49,7 +49,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Audit Log', href: '/hq/dashboard/superadmin/audit', icon: <FileText size={16} />, roles: ['superadmin'] },
   { label: 'Reconciliation', href: '/hq/dashboard/superadmin/reconciliation', icon: <Calculator size={16} />, roles: ['superadmin'] },
   { label: 'Passwords', href: '/hq/dashboard/superadmin/passwords', icon: <KeyRound size={16} />, roles: ['superadmin'] },
-  { label: 'Welfare Tree', href: '/hq/dashboard/superadmin/welfare/donor-tree', icon: <GitFork size={16} className="rotate-180 text-teal-600" />, roles: ['superadmin'] },
+  { label: 'Welfare Tree', href: '/hq/dashboard/superadmin/welfare/donor-tree', icon: <GitFork size={16} className="rotate-180" />, roles: ['superadmin'] },
   { label: 'Settings', href: '/hq/dashboard/superadmin/settings', icon: <User size={16} />, roles: ['superadmin'] },
   { label: 'Overview', href: '/hq/dashboard/manager', icon: <LayoutDashboard size={16} />, roles: ['manager'] },
   { label: 'Staff List', href: '/hq/dashboard/manager/staff', icon: <UserCog size={16} />, roles: ['manager'] },
@@ -72,10 +72,10 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 const ROLE_COLORS: Record<HqRole, string> = {
-  superadmin: 'bg-indigo-50 text-indigo-600 border border-indigo-100 font-semibold',
-  manager: 'bg-emerald-50 text-emerald-600 border border-emerald-100 font-semibold',
-  cashier: 'bg-blue-50 text-blue-600 border border-blue-100 font-semibold',
-  staff: 'bg-gray-50 text-gray-600 border border-gray-100 font-semibold',
+  superadmin: 'bg-[#D4A017] text-[#0B0B0B] border border-[#D4A017] font-black',
+  manager: 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold',
+  cashier: 'bg-white/10 text-[#D4A017] border border-[#D4A017]/40 font-semibold',
+  staff: 'bg-white/10 text-neutral-200 border border-white/15 font-semibold',
 };
 
 const ROLE_LABELS: Record<HqRole, string> = {
@@ -87,14 +87,14 @@ const ROLE_LABELS: Record<HqRole, string> = {
 
 // Dept label map for sidebar shortcuts
 const DEPT_INFO: Record<string, { label: string; adminUrl: string; color: string; icon: React.ReactNode }> = {
-  rehab:        { label: 'Rehab',      adminUrl: '/departments/rehab/dashboard/admin',       color: 'text-black',   icon: <Heart size={16} /> },
-  spims:        { label: 'SPIMS',      adminUrl: '/departments/spims/dashboard/admin',       color: 'text-black',   icon: <GraduationCap size={16} /> },
-  it:           { label: 'IT',         adminUrl: '/departments/it/dashboard/admin',          color: 'text-black',   icon: <Shield size={16} /> },
-  'social-media': { label: 'Media',    adminUrl: '/departments/social-media/dashboard/admin', color: 'text-black',   icon: <Eye size={16} /> },
-  sukoon:       { label: 'Sukoon',     adminUrl: '/departments/sukoon/dashboard/admin',      color: 'text-black', icon: <Heart size={16} /> },
-  welfare:      { label: 'Welfare',    adminUrl: '/departments/welfare/dashboard/admin',     color: 'text-black',  icon: <Heart size={16} /> },
-  hospital:     { label: 'Hospital',   adminUrl: '/departments/hospital/dashboard/admin',    color: 'text-black',   icon: <Building2 size={16} /> },
-  'job-center': { label: 'Job Center', adminUrl: '/departments/job-center/dashboard/admin',  color: 'text-black', icon: <User size={16} /> },
+  rehab:        { label: 'Rehab',      adminUrl: '/departments/rehab/dashboard/admin',       color: 'text-[#D4A017]', icon: <Heart size={16} /> },
+  spims:        { label: 'SPIMS',      adminUrl: '/departments/spims/dashboard/admin',       color: 'text-[#D4A017]', icon: <GraduationCap size={16} /> },
+  it:           { label: 'IT',         adminUrl: '/departments/it/dashboard/admin',          color: 'text-[#D4A017]', icon: <Shield size={16} /> },
+  'social-media': { label: 'Media',    adminUrl: '/departments/social-media/dashboard/admin', color: 'text-[#D4A017]', icon: <Eye size={16} /> },
+  sukoon:       { label: 'Sukoon',     adminUrl: '/departments/sukoon/dashboard/admin',      color: 'text-[#D4A017]', icon: <Heart size={16} /> },
+  welfare:      { label: 'Welfare',    adminUrl: '/departments/welfare/dashboard/admin',     color: 'text-[#D4A017]', icon: <Heart size={16} /> },
+  hospital:     { label: 'Hospital',   adminUrl: '/departments/hospital/dashboard/admin',    color: 'text-[#D4A017]', icon: <Building2 size={16} /> },
+  'job-center': { label: 'Job Center', adminUrl: '/departments/job-center/dashboard/admin',  color: 'text-[#D4A017]', icon: <User size={16} /> },
 };
 
 const DEPARTMENT_NAV: Record<string, NavItem[]> = {
@@ -173,6 +173,15 @@ export default function HqDashboardLayout({ children }: { children: React.ReactN
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const onEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSidebarOpen(false);
+    };
+    window.addEventListener('keydown', onEscape);
+    return () => window.removeEventListener('keydown', onEscape);
+  }, [sidebarOpen]);
 
   // FCM push notifications
   const { permission, isRequesting, requestPermission } = useFcmNotifications(user);
@@ -319,9 +328,9 @@ export default function HqDashboardLayout({ children }: { children: React.ReactN
 
   if (isChecking) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#FCFBF8]">
-        <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
-        <p className="mt-4 text-indigo-600 text-xs font-bold uppercase tracking-widest animate-pulse">Loading HQ Portal...</p>
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#0B0B0B]">
+        <div className="w-8 h-8 border-4 border-[#D4A017] border-t-transparent rounded-full animate-spin" />
+        <p className="mt-4 text-[#D4A017] text-xs font-bold uppercase tracking-widest animate-pulse">Loading HQ Portal...</p>
       </div>
     );
   }
@@ -349,18 +358,18 @@ export default function HqDashboardLayout({ children }: { children: React.ReactN
     const [portalOpen, setPortalOpen] = useState(false);
     
     return (
-      <div className="flex flex-col h-full bg-white text-gray-900 border-r border-gray-100">
+      <div className="flex flex-col h-full bg-[#0B0B0B] text-white border-r border-white/10">
         {/* Header / Branding */}
-        <div className="px-4 lg:px-6 pt-7 pb-6 border-b border-gray-50 bg-white">
+        <div className="px-4 lg:px-6 pt-7 pb-6 border-b border-white/10 bg-[#0B0B0B]">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-indigo-500/20 bg-indigo-600 flex-shrink-0">
-              <Shield size={24} strokeWidth={2.5} />
+            <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-white border-2 border-[#D4A017] p-1 shadow-lg shadow-[#D4A017]/15 flex-shrink-0">
+              <img src="/logo.webp" alt="Khan Hub" className="w-full h-full object-contain" />
             </div>
             <div className="flex-1 min-w-0 md:hidden md:group-hover/sidebar:block lg:block transition-all duration-200 truncate">
-              <p className="font-black tracking-tight text-base leading-none">
+              <p className="font-black tracking-tight text-base leading-none text-white">
                 {viewMode === 'hq' ? 'Khan Hub HQ' : DEPT_INFO[viewMode]?.label}
               </p>
-              <p className="text-[10px] font-black uppercase tracking-widest mt-1.5 text-black/50">
+              <p className="text-[10px] font-black uppercase tracking-widest mt-1.5 text-[#D4A017]">
                 {viewMode === 'hq' ? 'Central Console' : 'Management'}
               </p>
             </div>
@@ -370,18 +379,19 @@ export default function HqDashboardLayout({ children }: { children: React.ReactN
           {role === 'superadmin' && (
             <div className="relative md:hidden md:group-hover/sidebar:block lg:block transition-all duration-200">
               <button
+                type="button"
                 onClick={() => setPortalOpen(!portalOpen)}
-                className="w-full flex items-center justify-between gap-2 px-4 py-3 border border-gray-100 text-xs font-black transition-all bg-white hover:bg-gray-50 shadow-sm rounded-xl active:scale-[0.98]"
+                className="w-full flex items-center justify-between gap-2 px-4 py-3 border border-white/15 hover:border-[#D4A017]/60 text-xs font-black transition-all bg-white/5 hover:bg-white/10 text-white shadow-sm rounded-xl active:scale-[0.98] cursor-pointer"
               >
                 <div className="flex items-center gap-2">
-                  <ExternalLink size={14} className="text-purple-500" />
+                  <ExternalLink size={14} className="text-[#D4A017]" />
                   <span className="uppercase tracking-tight">Jump to Portal</span>
                 </div>
-                <ChevronLeft size={14} className={`transition-transform duration-200 text-black ${portalOpen ? '-rotate-90' : 'rotate-0'}`} />
+                <ChevronLeft size={14} className={`transition-transform duration-200 text-neutral-300 ${portalOpen ? '-rotate-90' : 'rotate-0'}`} />
               </button>
 
               {portalOpen && (
-                <div className="absolute top-full left-0 right-0 mt-2 p-2 border border-gray-100 shadow-2xl rounded-2xl z-50 animate-in fade-in slide-in-from-top-2 bg-white max-h-[220px] overflow-y-auto scrollbar-thin">
+                <div className="absolute top-full left-0 right-0 mt-2 p-2 border border-white/15 shadow-2xl rounded-2xl z-50 animate-in fade-in slide-in-from-top-2 bg-[#141414] max-h-[220px] overflow-y-auto scrollbar-thin">
                   {Object.keys(DEPT_INFO).map(dept => {
                     const info = DEPT_INFO[dept];
                     return (
@@ -389,9 +399,9 @@ export default function HqDashboardLayout({ children }: { children: React.ReactN
                         key={dept}
                         href={info.adminUrl}
                         onClick={() => setPortalOpen(false)}
-                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl border border-transparent hover:border-indigo-100 hover:bg-indigo-50 text-xs font-bold transition-all text-gray-700 uppercase tracking-tight"
+                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl border border-transparent hover:border-[#D4A017]/40 hover:bg-white/10 text-xs font-bold transition-all text-neutral-200 hover:text-white uppercase tracking-tight"
                       >
-                        <div className="p-1.5 rounded-lg border border-gray-100 bg-white">
+                        <div className="p-1.5 rounded-lg border border-white/10 bg-white/5">
                           {React.cloneElement(info.icon as React.ReactElement, { size: 12, className: info.color })}
                         </div>
                         <span>{info.label} Dashboard</span>
@@ -406,37 +416,40 @@ export default function HqDashboardLayout({ children }: { children: React.ReactN
 
         {/* Console Switcher for HQ Superadmin */}
         {role === 'superadmin' && viewMode === 'hq' && (
-          <div className="px-4 pt-4 pb-1 bg-white md:hidden md:group-hover/sidebar:block lg:block transition-all duration-200">
-            <p className="px-4 text-[9px] font-black uppercase tracking-[0.2em] mb-2 text-black/40">
+          <div className="px-4 pt-4 pb-1 bg-[#0B0B0B] md:hidden md:group-hover/sidebar:block lg:block transition-all duration-200">
+            <p className="px-4 text-[9px] font-black uppercase tracking-[0.2em] mb-2 text-neutral-400">
               Active Console
             </p>
-            <div className="p-1 rounded-2xl bg-gray-50 flex gap-1">
+            <div className="p-1 rounded-2xl bg-white/5 border border-white/10 flex gap-1">
               <button
+                type="button"
                 onClick={() => setActiveRole('superadmin')}
-                className={`flex-1 py-2 rounded-xl text-[9px] font-black transition-all ${
+                className={`flex-1 py-2 rounded-xl text-[9px] font-black transition-all cursor-pointer ${
                   currentRole === 'superadmin'
-                    ? 'bg-white text-indigo-600 shadow-sm border border-gray-100'
-                    : 'text-gray-400 hover:text-gray-600'
+                    ? 'bg-[#D4A017] text-[#0B0B0B] shadow-sm'
+                    : 'text-neutral-300 hover:text-white'
                 }`}
               >
                 SUPER
               </button>
               <button
+                type="button"
                 onClick={() => setActiveRole('manager')}
-                className={`flex-1 py-2 rounded-xl text-[9px] font-black transition-all ${
+                className={`flex-1 py-2 rounded-xl text-[9px] font-black transition-all cursor-pointer ${
                   currentRole === 'manager'
-                    ? 'bg-white text-indigo-600 shadow-sm border border-gray-100'
-                    : 'text-gray-400 hover:text-gray-600'
+                    ? 'bg-[#D4A017] text-[#0B0B0B] shadow-sm'
+                    : 'text-neutral-300 hover:text-white'
                 }`}
               >
                 MANAGER
               </button>
               <button
+                type="button"
                 onClick={() => setActiveRole('cashier')}
-                className={`flex-1 py-2 rounded-xl text-[9px] font-black transition-all ${
+                className={`flex-1 py-2 rounded-xl text-[9px] font-black transition-all cursor-pointer ${
                   currentRole === 'cashier'
-                    ? 'bg-white text-indigo-600 shadow-sm border border-gray-100'
-                    : 'text-gray-400 hover:text-gray-600'
+                    ? 'bg-[#D4A017] text-[#0B0B0B] shadow-sm'
+                    : 'text-neutral-300 hover:text-white'
                 }`}
               >
                 CASHIER
@@ -459,11 +472,11 @@ export default function HqDashboardLayout({ children }: { children: React.ReactN
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center justify-start md:justify-center md:group-hover/sidebar:justify-start lg:justify-start gap-4 px-4 py-3.5 border text-xs font-black transition-all group uppercase tracking-widest rounded-2xl ${
                   isActive
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-xl shadow-indigo-600/20'
-                    : 'text-gray-500 border-transparent hover:border-gray-100 hover:bg-white hover:text-gray-900'
+                    ? 'bg-[#D4A017] text-[#0B0B0B] border-[#D4A017] shadow-lg shadow-[#D4A017]/20'
+                    : 'text-neutral-300 border-transparent hover:border-white/10 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                <div className={`p-1 transition-colors flex-shrink-0 ${isActive ? 'text-white' : 'text-black'}`}>
+                <div className={`p-1 transition-colors flex-shrink-0 ${isActive ? 'text-[#0B0B0B]' : 'text-[#D4A017]'}`}>
                   {React.cloneElement(item.icon as React.ReactElement, { size: 18, strokeWidth: isActive ? 3 : 2 })}
                 </div>
                 <span className="flex-1 md:hidden md:group-hover/sidebar:block lg:block truncate">{item.label}</span>
@@ -481,19 +494,21 @@ export default function HqDashboardLayout({ children }: { children: React.ReactN
         </nav>
 
         {/* Bottom Section: Profile & Logout */}
-        <div className="px-4 py-6 mt-auto border-t border-gray-50 bg-gray-50/30">
-          <div className="mb-4 p-4 border border-gray-100 flex items-center justify-start md:justify-center md:group-hover/sidebar:justify-start lg:justify-start gap-4 bg-white shadow-sm rounded-2xl overflow-hidden">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm bg-indigo-50 text-indigo-600 border border-indigo-100 flex-shrink-0">
+        <div className="px-4 py-6 mt-auto border-t border-white/10 bg-[#0B0B0B]">
+          <div className="mb-4 p-4 border border-white/10 flex items-center justify-start md:justify-center md:group-hover/sidebar:justify-start lg:justify-start gap-4 bg-white/5 shadow-sm rounded-2xl overflow-hidden">
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm bg-[#D4A017] text-[#0B0B0B] border border-[#D4A017] flex-shrink-0">
               {user?.name?.[0]?.toUpperCase() || '?'}
             </div>
             <div className="flex-1 min-w-0 md:hidden md:group-hover/sidebar:block lg:block truncate">
-              <p className="text-xs font-black truncate text-black uppercase">{user?.name}</p>
-              <p className="text-[9px] font-black uppercase tracking-widest text-black/50 truncate">{ROLE_LABELS[currentRole]}</p>
+              <p className="text-xs font-black truncate text-white uppercase">{user?.name}</p>
+              <p className="text-[9px] font-black uppercase tracking-widest text-[#D4A017] truncate">{ROLE_LABELS[currentRole]}</p>
             </div>
             <button 
+              type="button"
               onClick={handleSignOut}
-              className="p-2 rounded-lg border border-transparent hover:border-rose-100 transition-all text-gray-400 hover:text-rose-600 hover:bg-rose-50 md:hidden md:group-hover/sidebar:block lg:block flex-shrink-0"
+              className="p-2 rounded-lg border border-transparent hover:border-rose-500/30 transition-all text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 md:hidden md:group-hover/sidebar:block lg:block flex-shrink-0 cursor-pointer"
               title="Sign Out"
+              aria-label="Sign Out"
             >
               <LogOut size={16} />
             </button>
@@ -502,7 +517,7 @@ export default function HqDashboardLayout({ children }: { children: React.ReactN
           <div className="flex gap-2">
             <Link 
               href="/"
-              className="w-full flex items-center justify-center gap-3 py-3 border border-gray-100 text-[10px] font-black uppercase tracking-[0.2em] transition-all bg-white text-gray-400 hover:text-rose-600 hover:bg-rose-50 shadow-sm rounded-xl active:scale-[0.98]"
+              className="w-full flex items-center justify-center gap-3 py-3 border border-white/15 text-[10px] font-black uppercase tracking-[0.2em] transition-all bg-white/5 text-neutral-300 hover:text-[#D4A017] hover:border-[#D4A017]/50 shadow-sm rounded-xl active:scale-[0.98]"
             >
               <ArrowLeft size={14} className="flex-shrink-0" />
               <span className="md:hidden md:group-hover/sidebar:inline lg:inline">Go Back</span>
@@ -515,24 +530,34 @@ export default function HqDashboardLayout({ children }: { children: React.ReactN
 
   return (
     <VoiceAssistantProvider>
-      <div className="min-h-screen flex overflow-x-hidden bg-white print:overflow-visible print:bg-white">
-      <aside className="hidden md:flex flex-col w-20 lg:w-64 hover:w-64 fixed left-0 top-0 h-screen z-30 bg-white border-r border-gray-100 transition-all duration-300 group/sidebar print:hidden">
+      <div className="min-h-screen flex overflow-x-hidden bg-[#F7F7F5] text-[#0B0B0B] print:overflow-visible print:bg-white">
+      <aside className="hidden md:flex flex-col w-20 lg:w-64 hover:w-64 fixed left-0 top-0 h-screen z-30 bg-[#0B0B0B] border-r border-white/10 transition-all duration-300 group/sidebar print:hidden">
         <SidebarContent />
       </aside>
 
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-gray-900/10 backdrop-blur-sm z-40 md:hidden transition-opacity print:hidden"
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 md:hidden transition-opacity print:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
-      <aside className={`fixed left-0 top-0 h-screen w-72 z-50 md:hidden transform transition-transform duration-300 ease-out shadow-2xl ${
-        sidebarOpen ? 'translate-x-0' : '-translate-x-full shadow-none'
-      } bg-white border-r border-gray-100 print:hidden`}>
+      <aside
+        id="hq-mobile-drawer"
+        role="dialog"
+        aria-modal={sidebarOpen || undefined}
+        aria-hidden={!sidebarOpen}
+        aria-label="HQ navigation drawer"
+        {...(!sidebarOpen ? ({ inert: '' } as Record<string, string>) : {})}
+        className={`fixed left-0 top-0 h-screen w-72 z-50 md:hidden transform transition-transform duration-300 ease-out ${
+          sidebarOpen ? 'translate-x-0 visible shadow-2xl' : '-translate-x-full invisible pointer-events-none shadow-none'
+        } bg-[#0B0B0B] border-r border-white/10 print:hidden`}
+      >
         <button
+          type="button"
           onClick={() => setSidebarOpen(false)}
-          className="absolute top-4 right-4 p-2.5 rounded-xl border border-gray-100 text-gray-400 bg-white shadow-sm hover:text-rose-600 hover:border-rose-100 transition-all z-50 active:scale-95 print:hidden"
+          aria-label="Close navigation menu"
+          className="absolute top-4 right-4 p-2.5 rounded-xl border border-white/15 text-neutral-300 bg-white/10 shadow-sm hover:text-[#D4A017] hover:border-[#D4A017]/50 transition-all z-50 active:scale-95 cursor-pointer print:hidden"
         >
           <X size={18} />
         </button>
@@ -540,82 +565,92 @@ export default function HqDashboardLayout({ children }: { children: React.ReactN
       </aside>
 
       <div className="flex-1 md:ml-20 lg:ml-64 flex flex-col min-h-screen min-w-0 overflow-x-hidden print:ml-0 print:m-0 print:p-0 print:w-full print:max-w-none print:overflow-visible">
-        <header className="md:hidden sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-gray-100 px-4 py-3.5 flex items-center justify-between print:hidden">
-          <div className="flex items-center gap-2">
+        <header className="md:hidden sticky top-0 z-30 bg-[#0B0B0B] border-b border-white/10 px-3 py-3 flex items-center justify-between gap-2 text-white print:hidden">
+          <div className="flex items-center gap-1.5 min-w-0">
             <button
+              type="button"
               onClick={() => setSidebarOpen(true)}
-              className="p-2.5 rounded-xl border border-gray-100 bg-white text-gray-900 shadow-sm active:scale-95 transition-all"
+              aria-label="Open navigation menu"
+              aria-expanded={sidebarOpen}
+              aria-controls="hq-mobile-drawer"
+              className="p-2 rounded-xl border border-white/15 bg-white/10 text-white hover:border-[#D4A017] active:scale-95 transition-all cursor-pointer"
             >
-              <Menu size={20} strokeWidth={2.5} />
+              <Menu size={18} strokeWidth={2.5} />
             </button>
             <button
+              type="button"
               onClick={() => router.back()}
-              className="p-2.5 rounded-xl border border-gray-100 bg-white text-gray-600 shadow-sm active:scale-95 transition-all"
+              className="p-2 rounded-xl border border-white/15 bg-white/10 text-neutral-300 hover:text-white active:scale-95 transition-all cursor-pointer"
               title="Go back"
+              aria-label="Go back"
             >
-              <ChevronLeft size={20} strokeWidth={2.5} />
+              <ChevronLeft size={18} strokeWidth={2.5} />
             </button>
           </div>
           
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-indigo-600 flex items-center justify-center text-white rounded-xl shadow-lg shadow-indigo-600/20">
-              <Shield size={18} strokeWidth={2.5} />
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="w-8 h-8 bg-white border border-[#D4A017] p-1 flex items-center justify-center rounded-xl shadow-sm flex-shrink-0">
+              <img src="/logo.webp" alt="Khan Hub" className="w-full h-full object-contain" />
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 flex-shrink-0">
             <button
+              type="button"
               onClick={() => setSearchOpen(true)}
-              className="p-2.5 rounded-xl border border-gray-150 bg-white text-gray-900 shadow-sm active:scale-95 transition-all"
+              className="p-2 rounded-xl border border-white/15 bg-white/10 text-white hover:border-[#D4A017] active:scale-95 transition-all cursor-pointer"
               title="Search (⌘K)"
+              aria-label="Search HQ portal"
             >
               <Search size={16} />
             </button>
             {user ? <HqNotificationBell session={user} /> : null}
             {canUseVoice && <VoiceAssistantButton />}
-            <div className="w-9 h-9 rounded-xl border border-gray-100 bg-white flex items-center justify-center text-xs font-black text-indigo-600 shadow-sm">
+            <div className="w-8 h-8 rounded-xl border border-[#D4A017] bg-[#D4A017] flex items-center justify-center text-xs font-black text-[#0B0B0B] shadow-sm">
               {user?.name?.[0]?.toUpperCase()}
             </div>
           </div>
         </header>
 
-        <header className="hidden md:flex sticky top-0 z-20 bg-white/80 backdrop-blur-md border-b border-gray-100 px-8 py-4 items-center justify-between print:hidden">
+        <header className="hidden md:flex sticky top-0 z-20 bg-[#0B0B0B] border-b border-white/10 px-6 lg:px-8 py-4 items-center justify-between text-white print:hidden">
           <div className="flex items-center gap-3">
             <button
+              type="button"
               onClick={() => router.back()}
-              className="flex items-center gap-2 px-4 py-2 border border-gray-100 bg-white text-[10px] font-bold transition-all text-gray-500 hover:text-gray-900 hover:bg-gray-50 shadow-sm rounded-xl active:scale-[0.98]"
+              className="flex items-center gap-2 px-4 py-2 border border-white/15 bg-white/5 text-[10px] font-bold transition-all text-neutral-300 hover:text-white hover:border-[#D4A017]/60 shadow-sm rounded-xl active:scale-[0.98] cursor-pointer"
               title="Go back"
             >
               <ChevronLeft size={15} />
               BACK
             </button>
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4A017]">
               Khan Hub HQ Portal
             </span>
           </div>
           <div className="flex items-center gap-3">
             <button
+              type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex items-center gap-2 px-4 py-2 border border-gray-150 bg-white text-gray-500 hover:text-gray-900 hover:bg-gray-50 shadow-sm rounded-xl active:scale-[0.98]"
+              className="flex items-center gap-2 px-4 py-2 border border-white/15 bg-white/5 text-neutral-200 hover:text-white hover:border-[#D4A017]/60 shadow-sm rounded-xl active:scale-[0.98] cursor-pointer"
               title="Search HQ Portal (⌘K or /)"
             >
               <Search size={15} />
-              <span className="text-[10px] font-black uppercase tracking-wider text-gray-400 hidden xl:inline">Search</span>
+              <span className="text-[10px] font-black uppercase tracking-wider text-neutral-300 hidden xl:inline">Search</span>
             </button>
-            <div className="w-px h-6 bg-gray-100 mx-1" />
+            <div className="w-px h-6 bg-white/15 mx-1" />
             {user ? <HqNotificationBell session={user} /> : null}
             {canUseVoice && <VoiceAssistantButton />}
-            <span className={`px-3 py-1.5 rounded-xl border text-[10px] font-bold uppercase tracking-widest ${ROLE_COLORS[currentRole]} shadow-sm`}>
+            <span className={`px-3 py-1.5 rounded-xl text-[10px] uppercase tracking-widest ${ROLE_COLORS[currentRole]} shadow-sm`}>
               {ROLE_LABELS[currentRole]}
             </span>
-            <div className="w-10 h-10 rounded-xl border border-gray-100 flex items-center justify-center text-gray-900 font-bold text-sm shadow-sm bg-white">
+            <div className="w-10 h-10 rounded-xl border border-[#D4A017] flex items-center justify-center text-[#0B0B0B] font-black text-sm shadow-sm bg-[#D4A017]">
               {user?.name?.[0]?.toUpperCase() || '?'}
             </div>
-            <span className="text-gray-700 text-sm font-bold hidden xl:inline uppercase tracking-tight">{user?.name}</span>
+            <span className="text-white text-sm font-bold hidden xl:inline uppercase tracking-tight">{user?.name}</span>
           </div>
         </header>
 
-        <main className={`flex-1 overflow-x-hidden transition-opacity duration-300 print:m-0 print:p-0 print:overflow-visible ${mounted ? 'opacity-100' : 'opacity-0'}`}>
+        <main className={`flex-1 overflow-x-hidden bg-[#F7F7F5] transition-opacity duration-300 print:bg-white print:m-0 print:p-0 print:overflow-visible ${mounted ? 'opacity-100' : 'opacity-0'}`}>
           {/* Notification permission banner — only when permission not yet decided */}
           {showNotifBanner && (
             <HqNotificationPermissionBanner

@@ -175,69 +175,79 @@ export default function HqLoginPage() {
 
   if (checking) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <Spinner size="lg" />
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#0B0B0B]">
+        <Spinner size="lg" showText={false} />
+        <p className="text-[#D4A017] text-[11px] font-black uppercase tracking-[0.3em] animate-pulse">
+          Khan Hub Loading
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#fcfdfd] flex items-center justify-center p-6">
-      <div className="w-full max-w-lg bg-white p-12 rounded-[50px] shadow-2xl shadow-gray-200/50 border border-gray-100 flex flex-col gap-10 animate-in fade-in slide-in-from-bottom-8 duration-700">
+    <div className="min-h-screen bg-[#0B0B0B] flex items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(212,160,23,0.16),transparent_60%)]" aria-hidden="true" />
+      <div className="relative z-10 w-full max-w-lg bg-white p-6 sm:p-10 rounded-[2rem] sm:rounded-[2.5rem] shadow-2xl border-2 border-[#D4A017]/50 flex flex-col gap-7 sm:gap-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
         <div className="text-center">
-          <h1 className="text-5xl font-black text-gray-900 tracking-tight mb-3">Khan Hub Master Panel</h1>
-          <p className="text-[#1D9E75] font-black uppercase text-xs tracking-[0.4em] ml-1">Superadmin · Manager · Cashier</p>
+          <div className="w-16 h-16 rounded-2xl bg-white border-2 border-[#D4A017] p-1.5 mx-auto mb-4 shadow-md flex items-center justify-center">
+            <img src="/logo.webp" alt="Khan Hub" className="w-full h-full object-contain" />
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-black text-[#0B0B0B] tracking-tight mb-2">Khan Hub Master Panel</h1>
+          <p className="text-[#8A6508] font-black uppercase text-xs tracking-[0.3em]">Superadmin · Manager · Cashier</p>
         </div>
 
         {error && (
-          <div className="bg-red-50 text-red-600 px-6 py-4 rounded-3xl text-sm font-bold border border-red-100 text-center animate-shake">
+          <div className="bg-red-50 text-red-700 px-5 py-3.5 rounded-2xl text-sm font-bold border border-red-200 text-center animate-shake">
             {error}
           </div>
         )}
 
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-5">
           <div className="flex flex-col gap-2">
-            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-6">User ID</label>
+            <label htmlFor="hq-custom-id" className="text-[10px] font-black text-neutral-600 uppercase tracking-widest ml-2">User ID</label>
             <input
+              id="hq-custom-id"
               type="text"
               placeholder="e.g. M-Khan"
               required
-              className="bg-gray-50 border-none rounded-[30px] px-8 py-6 text-gray-700 font-bold focus:ring-4 focus:ring-[#1D9E75]/10 outline-none transition-all placeholder:text-gray-300"
+              className="bg-neutral-100 border border-neutral-300 focus:border-[#0B0B0B] rounded-2xl px-6 py-4 text-[#0B0B0B] font-bold focus:ring-2 focus:ring-[#D4A017]/40 outline-none transition-all placeholder:text-neutral-500"
               value={customId}
               onChange={(e) => setCustomId(e.target.value)}
             />
           </div>
 
           <div className="flex flex-col gap-2">
-            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-6">Password</label>
+            <label className="text-[10px] font-black text-neutral-600 uppercase tracking-widest ml-2">Password</label>
             <EyePasswordInput
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="bg-gray-50 border-none rounded-[30px] px-8 py-6 text-gray-700 font-bold focus:ring-4 focus:ring-[#1D9E75]/10 outline-none transition-all placeholder:text-gray-300"
+              className="bg-neutral-100 border border-neutral-300 focus:border-[#0B0B0B] rounded-2xl px-6 py-4 text-[#0B0B0B] font-bold focus:ring-2 focus:ring-[#D4A017]/40 outline-none transition-all placeholder:text-neutral-500"
             />
           </div>
 
           <button
+            type="button"
             onClick={() => handleLogin()}
             disabled={loading}
-            className="mt-4 bg-gray-900 text-white rounded-[30px] py-6 font-black text-lg shadow-2xl shadow-gray-900/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50"
+            className="mt-2 bg-[#D4A017] hover:bg-[#B88912] text-[#0B0B0B] rounded-2xl py-4 font-black text-base sm:text-lg shadow-lg shadow-[#D4A017]/20 hover:scale-[1.01] active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
           >
             {loading ? <Spinner size="sm" showText={false} /> : 'Enter Dashboard'}
           </button>
 
-          <div className="relative flex items-center py-2">
-            <div className="flex-grow border-t border-gray-200"></div>
-            <span className="flex-shrink-0 mx-4 text-gray-400 text-xs font-bold uppercase">Or</span>
-            <div className="flex-grow border-t border-gray-200"></div>
+          <div className="relative flex items-center py-1">
+            <div className="flex-grow border-t border-neutral-200"></div>
+            <span className="flex-shrink-0 mx-4 text-neutral-500 text-xs font-bold uppercase">Or</span>
+            <div className="flex-grow border-t border-neutral-200"></div>
           </div>
 
           <button
+            type="button"
             onClick={handleGoogleLogin}
             disabled={loading}
-            className="bg-white border-2 border-gray-200 text-gray-700 rounded-[30px] py-5 font-black text-base shadow-sm hover:border-gray-300 hover:bg-gray-50 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-3"
+            className="bg-white border-2 border-[#0B0B0B] text-[#0B0B0B] rounded-2xl py-4 font-black text-base shadow-sm hover:border-[#D4A017] hover:bg-[#F7F7F5] active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-3 cursor-pointer"
           >
-            <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
               <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
               <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
@@ -247,11 +257,11 @@ export default function HqLoginPage() {
           </button>
         </div>
 
-        <p className="text-center text-gray-400 text-xs font-black uppercase tracking-widest leading-relaxed">
+        <p className="text-center text-neutral-600 text-xs font-bold uppercase tracking-widest leading-relaxed">
           Authorized personnel only.<br />Contact system administrator for access.
         </p>
 
-        <a href="/" className="text-center text-[#1D9E75] text-xs font-bold uppercase tracking-widest hover:underline">
+        <a href="/" className="text-center text-[#8A6508] hover:text-[#0B0B0B] text-xs font-bold uppercase tracking-widest hover:underline transition-colors">
           ← Back to main site
         </a>
       </div>

@@ -30,10 +30,12 @@ export default function HospitalSidebar({ role, patientId }: { role: HospitalRol
   const filteredNav = navItems.filter(item => item.roles.includes(role));
 
   return (
-    <aside className="w-64 bg-white border-r border-gray-100 flex-shrink-0 flex flex-col min-h-screen">
-      <div className="p-6 border-b border-gray-50 flex items-center gap-3">
-        <img src="/logo.webp" alt="Khan Hub" className="w-8 h-8 rounded-lg" />
-        <span className="font-bold text-[#1D9E75] text-lg">Hospital Portal</span>
+    <aside className="w-64 bg-[#0B0B0B] text-white border-r border-white/10 flex-shrink-0 flex flex-col min-h-screen">
+      <div className="p-6 border-b border-white/10 flex items-center gap-3">
+        <div className="w-9 h-9 rounded-lg bg-white border border-[#D4A017] p-1 flex items-center justify-center flex-shrink-0">
+          <img src="/logo.webp" alt="Khan Hub" className="w-full h-full object-contain" />
+        </div>
+        <span className="font-bold text-[#D4A017] text-lg">Hospital Portal</span>
       </div>
       <nav className="flex-1 p-4 space-y-1">
         {filteredNav.map((item) => {
@@ -48,8 +50,8 @@ export default function HospitalSidebar({ role, patientId }: { role: HospitalRol
               href={href}
               className={`flex items-center px-4 py-3 rounded-xl transition-all duration-200 ${
                 isActive 
-                  ? 'bg-[#1D9E75]/10 text-[#1D9E75] font-semibold' 
-                  : 'text-gray-600 hover:bg-gray-50'
+                  ? 'bg-[#D4A017] text-[#0B0B0B] font-bold shadow-sm' 
+                  : 'text-neutral-300 hover:bg-white/10 hover:text-white'
               }`}
             >
               {item.label}
@@ -57,13 +59,14 @@ export default function HospitalSidebar({ role, patientId }: { role: HospitalRol
           );
         })}
       </nav>
-      <div className="p-4 mt-auto">
+      <div className="p-4 mt-auto border-t border-white/10">
         <button 
+          type="button"
           onClick={() => {
             localStorage.removeItem('hospital_session');
             window.location.href = '/departments/hospital/login';
           }}
-          className="w-full text-left px-4 py-3 text-red-500 hover:bg-red-50 rounded-xl transition-colors font-medium"
+          className="w-full text-left px-4 py-3 text-rose-400 hover:bg-rose-500/10 hover:text-rose-300 rounded-xl transition-colors font-medium cursor-pointer"
         >
           Sign Out
         </button>

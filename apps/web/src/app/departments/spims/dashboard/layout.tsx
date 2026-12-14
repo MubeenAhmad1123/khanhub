@@ -175,17 +175,26 @@ export default function SpimsDashboardLayout({ children }: { children: React.Rea
     return () => unsub();
   }, [user, handleSignOut]);
 
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const onEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSidebarOpen(false);
+    };
+    window.addEventListener('keydown', onEscape);
+    return () => window.removeEventListener('keydown', onEscape);
+  }, [sidebarOpen]);
+
   if (isChecking) {
     return (
-      <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#0A0A0A] flex items-center justify-center">
+      <div className="min-h-screen bg-[#0B0B0B] flex items-center justify-center">
         <div className="flex flex-col items-center gap-6">
           <div className="relative w-16 h-16">
-            <div className="absolute inset-0 border-4 border-teal-500/20 rounded-full" />
-            <div className="absolute inset-0 border-4 border-teal-500 border-t-transparent rounded-full animate-spin" />
+            <div className="absolute inset-0 border-4 border-[#D4A017]/20 rounded-full" />
+            <div className="absolute inset-0 border-4 border-[#D4A017] border-t-transparent rounded-full animate-spin" />
           </div>
           <div className="space-y-2 text-center">
-            <p className="text-teal-600 dark:text-teal-400 text-sm font-black uppercase tracking-[0.3em] animate-pulse">Initializing</p>
-            <p className="text-gray-400 text-[10px] font-medium uppercase tracking-widest">SPIMS Protocol v3.1</p>
+            <p className="text-[#D4A017] text-sm font-black uppercase tracking-[0.3em] animate-pulse">Initializing</p>
+            <p className="text-neutral-400 text-[10px] font-medium uppercase tracking-widest">SPIMS Protocol v3.1</p>
           </div>
         </div>
       </div>
@@ -242,30 +251,28 @@ export default function SpimsDashboardLayout({ children }: { children: React.Rea
     }, []);
 
     return (
-      <div className="flex flex-col h-full bg-white border-r border-gray-200">
+      <div className="flex flex-col h-full bg-[#0B0B0B] text-white border-r border-white/10">
         {/* Header */}
-        <div className="p-8">
+        <div className="p-6 lg:p-8">
           <Link 
             href={viewMode === 'hq' ? "/hq/dashboard/superadmin" : "/"} 
-            className="flex items-center gap-2 text-gray-400 hover:text-teal-600 text-[10px] font-bold mb-8 transition-all group uppercase tracking-widest"
+            className="flex items-center gap-2 text-neutral-300 hover:text-[#D4A017] text-[10px] font-bold mb-6 transition-all group uppercase tracking-widest"
           >
-            <div className="w-6 h-6 rounded-full border border-gray-200 flex items-center justify-center group-hover:border-teal-500/50 transition-colors">
+            <div className="w-6 h-6 rounded-full border border-white/15 flex items-center justify-center group-hover:border-[#D4A017] transition-colors">
               <ArrowLeft size={10} className="group-hover:-translate-x-0.5 transition-transform" />
             </div>
             {viewMode === 'hq' ? 'Return to Nexus' : 'Main Hub'}
           </Link>
 
           <div className="flex items-center gap-4 mb-8">
-            <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-2xl transition-all duration-500 ${
-              viewMode === 'hq' ? 'bg-gradient-to-br from-indigo-500 to-purple-600 rotate-3' : 'bg-gradient-to-br from-teal-400 to-emerald-500 -rotate-3'
-            }`}>
-              {viewMode === 'hq' ? <Shield size={24} /> : <GraduationCap size={24} />}
+            <div className="w-12 h-12 rounded-2xl bg-white border-2 border-[#D4A017] p-1 flex items-center justify-center shadow-lg shadow-[#D4A017]/15 flex-shrink-0">
+              <img src="/logo.webp" alt="Khan Hub" className="w-full h-full object-contain" />
             </div>
             <div>
-              <p className="font-black text-lg leading-tight tracking-tight text-gray-900">
+              <p className="font-black text-lg leading-tight tracking-tight text-white">
                 {viewMode === 'hq' ? 'HQ Admin' : 'SPIMS'}
               </p>
-              <p className="text-gray-400 text-[10px] font-bold uppercase tracking-widest mt-0.5">
+              <p className="text-[#D4A017] text-[10px] font-bold uppercase tracking-widest mt-0.5">
                 {viewMode === 'hq' ? 'System Core' : 'Edu Grid'}
               </p>
             </div>
@@ -275,18 +282,19 @@ export default function SpimsDashboardLayout({ children }: { children: React.Rea
           {isHqAdmin && (
             <div className="relative mb-6">
               <button
+                type="button"
                 onClick={() => setPortalOpen(!portalOpen)}
-                className="w-full flex items-center justify-between px-4 py-3 rounded-2xl border border-gray-200 bg-white hover:bg-gray-50 transition-all group"
+                className="w-full flex items-center justify-between px-4 py-3 rounded-2xl border border-white/15 hover:border-[#D4A017]/60 bg-white/5 hover:bg-white/10 transition-all group cursor-pointer"
               >
                 <div className="flex items-center gap-3">
-                  <ExternalLink size={14} className="text-teal-500 group-hover:rotate-12 transition-transform" />
-                  <span className="text-[11px] font-black uppercase tracking-tight text-gray-700">Switch Grid</span>
+                  <ExternalLink size={14} className="text-[#D4A017] group-hover:rotate-12 transition-transform" />
+                  <span className="text-[11px] font-black uppercase tracking-tight text-white">Switch Grid</span>
                 </div>
-                <ChevronLeft size={14} className={`text-gray-400 transition-transform duration-300 ${portalOpen ? '-rotate-90' : ''}`} />
+                <ChevronLeft size={14} className={`text-neutral-300 transition-transform duration-300 ${portalOpen ? '-rotate-90' : ''}`} />
               </button>
 
               {portalOpen && (
-                <div className="absolute top-full left-0 right-0 mt-3 z-50 rounded-3xl border border-gray-200 bg-white/95 backdrop-blur-2xl shadow-2xl p-3 animate-in fade-in slide-in-from-top-2 duration-300 overflow-hidden">
+                <div className="absolute top-full left-0 right-0 mt-3 z-50 rounded-3xl border border-white/15 bg-[#141414] shadow-2xl p-3 animate-in fade-in slide-in-from-top-2 duration-300 overflow-hidden">
                   <div className="space-y-1.5">
                     {Object.entries(DEPT_INFO).map(([key, info]) => (
                       <Link
@@ -295,14 +303,14 @@ export default function SpimsDashboardLayout({ children }: { children: React.Rea
                         onClick={() => setPortalOpen(false)}
                         className={`flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all group ${
                           pathname.includes(key)
-                            ? 'bg-teal-500 text-white shadow-lg shadow-teal-500/20'
-                            : 'hover:bg-gray-100 text-gray-600'
+                            ? 'bg-[#D4A017] text-[#0B0B0B] font-black shadow-sm'
+                            : 'hover:bg-white/10 text-neutral-200 hover:text-white'
                         }`}
                       >
                         <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
-                          pathname.includes(key) ? 'bg-white/20' : 'bg-gray-100 group-hover:bg-teal-500/10'
+                          pathname.includes(key) ? 'bg-[#0B0B0B]/15 text-[#0B0B0B]' : 'bg-white/5 text-[#D4A017]'
                         }`}>
-                          {React.cloneElement(info.icon as React.ReactElement, { size: 14 })}
+                          {React.cloneElement(info.icon as React.ReactElement, { size: 14, className: 'text-current' })}
                         </div>
                         <span className="text-xs font-black uppercase tracking-tight">{info.label}</span>
                       </Link>
@@ -315,19 +323,21 @@ export default function SpimsDashboardLayout({ children }: { children: React.Rea
 
           {/* Nav Switcher */}
           {isHqAdmin && (
-            <div className="flex p-1.5 bg-gray-100/50 rounded-2xl border border-gray-200 mb-8">
+            <div className="flex p-1.5 bg-white/5 rounded-2xl border border-white/10 mb-6">
               <button
+                type="button"
                 onClick={() => setViewMode('dept')}
-                className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-[10px] font-black transition-all ${
-                  viewMode === 'dept' ? 'bg-white shadow-sm text-teal-600' : 'text-gray-400 hover:text-gray-600'
+                className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-[10px] font-black transition-all cursor-pointer ${
+                  viewMode === 'dept' ? 'bg-[#D4A017] text-[#0B0B0B] shadow-sm' : 'text-neutral-300 hover:text-white'
                 }`}
               >
                 LOCAL
               </button>
               <button
+                type="button"
                 onClick={() => setViewMode('hq')}
-                className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-[10px] font-black transition-all ${
-                  viewMode === 'hq' ? 'bg-white shadow-sm text-indigo-600' : 'text-gray-400 hover:text-gray-600'
+                className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-[10px] font-black transition-all cursor-pointer ${
+                  viewMode === 'hq' ? 'bg-[#D4A017] text-[#0B0B0B] shadow-sm' : 'text-neutral-300 hover:text-white'
                 }`}
               >
                 CORE
@@ -351,45 +361,40 @@ export default function SpimsDashboardLayout({ children }: { children: React.Rea
                 key={item.href}
                 href={item.href}
                 onClick={() => setSidebarOpen(false)}
-                className={`flex items-center gap-4 px-5 py-4 rounded-[1.5rem] text-sm transition-all relative group overflow-hidden ${
+                className={`flex items-center gap-4 px-5 py-3.5 rounded-2xl text-sm transition-all relative group overflow-hidden ${
                   isActive 
-                    ? 'bg-gradient-to-r from-teal-500/10 to-transparent text-teal-600' 
-                    : 'text-gray-400 hover:text-gray-900 hover:bg-gray-50/50'
+                    ? 'bg-[#D4A017] text-[#0B0B0B] font-black shadow-lg shadow-[#D4A017]/20' 
+                    : 'text-neutral-300 hover:text-white hover:bg-white/10'
                 }`}
               >
-                {isActive && (
-                  <div className="absolute left-0 top-1/4 bottom-1/4 w-1 bg-teal-500 rounded-r-full shadow-[0_0_12px_rgba(20,184,166,0.5)]" />
-                )}
-                <div className={`transition-transform duration-500 group-hover:scale-110 ${isActive ? 'text-teal-500' : ''}`}>
+                <div className={`transition-transform duration-300 group-hover:scale-110 ${isActive ? 'text-[#0B0B0B]' : 'text-[#D4A017]'}`}>
                   {item.icon}
                 </div>
                 <span className="flex-1 font-black uppercase tracking-tight text-[11px]">{item.label}</span>
-                {isActive && (
-                  <div className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse" />
-                )}
               </Link>
             );
           })}
         </nav>
 
         {/* User & Bottom */}
-        <div className="p-8 space-y-6">
+        <div className="p-6 lg:p-8 space-y-5 border-t border-white/10">
           <div className="flex items-center gap-4 px-2">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-gray-900 to-black flex items-center justify-center text-white font-black text-sm shadow-xl">
+            <div className="w-10 h-10 rounded-2xl bg-[#D4A017] flex items-center justify-center text-[#0B0B0B] font-black text-sm shadow-md flex-shrink-0">
               {user?.displayName?.[0]?.toUpperCase()}
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-black truncate text-gray-900 uppercase tracking-tight">{user?.displayName}</p>
+              <p className="text-xs font-black truncate text-white uppercase tracking-tight">{user?.displayName}</p>
               <div className="flex items-center gap-2 mt-1">
-                 <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                 <p className="text-[9px] font-bold text-gray-400 truncate tracking-[0.1em] uppercase">{user?.customId}</p>
+                 <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                 <p className="text-[9px] font-bold text-neutral-400 truncate tracking-[0.1em] uppercase">{user?.customId}</p>
               </div>
             </div>
           </div>
 
           <button 
+            type="button"
             onClick={handleSignOut} 
-            className="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-2xl border border-gray-100 bg-gray-50/50 text-[11px] font-black text-rose-500 hover:bg-rose-50 hover:border-rose-200 transition-all group"
+            className="w-full flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl border border-rose-500/30 bg-rose-500/10 text-[11px] font-black text-rose-300 hover:bg-rose-500 hover:text-white transition-all group cursor-pointer"
           >
             <LogOut size={16} className="group-hover:-translate-x-1 transition-transform" />
             DISCONNECT
@@ -400,26 +405,36 @@ export default function SpimsDashboardLayout({ children }: { children: React.Rea
   };
 
   return (
-    <div className={`min-h-screen flex bg-[#FCFAF2] text-black transition-colors duration-500 font-sans`}>
+    <div className="min-h-screen flex bg-[#F7F7F5] text-[#0B0B0B] overflow-x-hidden transition-colors duration-300 font-sans">
       {/* Sidebar Desktop */}
-      <aside className={`hidden lg:flex flex-col w-72 fixed left-0 top-0 h-screen z-30`}>
+      <aside className="hidden lg:flex flex-col w-72 fixed left-0 top-0 h-screen z-30">
         <SidebarContent />
       </aside>
 
       {/* Mobile Sidebar */}
       {sidebarOpen && (
         <div 
-          className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 lg:hidden animate-in fade-in duration-500" 
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden animate-in fade-in duration-300" 
           onClick={() => setSidebarOpen(false)} 
         />
       )}
 
-      <aside className={`fixed left-0 top-0 h-screen w-80 z-50 lg:hidden transform transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1) ${
-        sidebarOpen ? 'translate-x-0' : '-translate-x-full shadow-none'
-      } bg-white shadow-2xl`}>
+      <aside
+        id="spims-mobile-drawer"
+        role="dialog"
+        aria-modal={sidebarOpen || undefined}
+        aria-hidden={!sidebarOpen}
+        aria-label="SPIMS navigation drawer"
+        {...(!sidebarOpen ? ({ inert: '' } as Record<string, string>) : {})}
+        className={`fixed left-0 top-0 h-screen w-72 sm:w-80 z-50 lg:hidden transform transition-transform duration-300 ease-out ${
+          sidebarOpen ? 'translate-x-0 visible shadow-2xl' : '-translate-x-full invisible pointer-events-none shadow-none'
+        } bg-[#0B0B0B] border-r border-white/10`}
+      >
         <button 
+          type="button"
           onClick={() => setSidebarOpen(false)} 
-          className="absolute top-6 right-6 w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-black z-50 hover:rotate-90 transition-all"
+          aria-label="Close navigation menu"
+          className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white hover:border-[#D4A017] hover:text-[#D4A017] z-50 transition-all cursor-pointer"
         >
           <X size={18} />
         </button>
@@ -427,56 +442,59 @@ export default function SpimsDashboardLayout({ children }: { children: React.Rea
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 lg:ml-72 flex flex-col min-h-screen relative">
-        {/* Background Decorative Elements */}
-        <div className="fixed top-0 right-0 w-[500px] h-[500px] bg-teal-500/5 rounded-full blur-[120px] -mr-64 -mt-64 pointer-events-none" />
-        <div className="fixed bottom-0 left-0 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-[120px] -ml-64 -mb-64 pointer-events-none" />
-
+      <div className="flex-1 lg:ml-72 flex flex-col min-h-screen min-w-0 relative overflow-x-hidden">
         {/* Mobile Header */}
-        <header className="lg:hidden sticky top-0 z-20 bg-white/90 backdrop-blur-xl border-b border-gray-100 px-6 py-4 flex items-center justify-between">
+        <header className="lg:hidden sticky top-0 z-20 bg-[#0B0B0B] border-b border-white/10 px-4 py-3.5 flex items-center justify-between gap-2 text-white">
           <button 
+            type="button"
             onClick={() => setSidebarOpen(true)} 
-            className="w-10 h-10 rounded-2xl bg-gray-100 flex items-center justify-center text-black"
+            aria-label="Open navigation menu"
+            aria-expanded={sidebarOpen}
+            aria-controls="spims-mobile-drawer"
+            className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:border-[#D4A017] cursor-pointer flex-shrink-0"
           >
             <Menu size={20} />
           </button>
-          <div className="flex flex-col items-center">
-            <span className="font-black text-xs uppercase tracking-[0.2em] text-gray-900">SPIMS Grid</span>
-            <span className="text-[8px] font-bold text-teal-500 uppercase tracking-widest mt-0.5">Academic Network</span>
+          <div className="flex flex-col items-center min-w-0">
+            <span className="font-black text-xs uppercase tracking-[0.2em] text-white truncate">SPIMS Grid</span>
+            <span className="text-[8px] font-bold text-[#D4A017] uppercase tracking-widest mt-0.5">Academic Network</span>
           </div>
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-400 to-emerald-500 flex items-center justify-center text-white text-xs font-black shadow-lg shadow-teal-500/20">
-            {user?.displayName?.[0]}
+          <div className="flex items-center gap-2 flex-shrink-0">
+            {user?.uid && <StaffNotifications uid={user.uid} dept="spims" />}
+            <div className="w-9 h-9 rounded-xl bg-[#D4A017] flex items-center justify-center text-[#0B0B0B] text-xs font-black shadow-sm">
+              {user?.displayName?.[0]}
+            </div>
           </div>
         </header>
 
         {/* Desktop Header */}
-        <header className="hidden lg:flex sticky top-0 z-20 bg-white/90 backdrop-blur-xl border-b border-gray-100 px-12 py-6 items-center justify-between">
+        <header className="hidden lg:flex sticky top-0 z-20 bg-[#0B0B0B] border-b border-white/10 px-10 py-5 items-center justify-between text-white">
           <div className="flex flex-col">
-            <h2 className="text-xs font-black uppercase tracking-[0.4em] text-gray-400">Khan Hub Network</h2>
-            <p className="text-[10px] font-bold text-teal-500 uppercase tracking-widest mt-1">SPIMS Department Portal</p>
+            <h2 className="text-xs font-black uppercase tracking-[0.35em] text-neutral-400">Khan Hub Network</h2>
+            <p className="text-[10px] font-bold text-[#D4A017] uppercase tracking-widest mt-1">SPIMS Department Portal</p>
           </div>
           
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-6">
              {user?.uid && <StaffNotifications uid={user.uid} dept="spims" />}
              
-             <div className="h-8 w-px bg-gray-200" />
+             <div className="h-8 w-px bg-white/15" />
 
              <div className="flex items-center gap-4 pl-2">
                 <div className="flex flex-col items-end">
-                   <p className="text-xs font-black text-gray-900 uppercase tracking-tight">{user?.displayName}</p>
-                   <span className="px-2 py-0.5 rounded-lg bg-teal-500/10 text-teal-500 text-[8px] font-black uppercase tracking-wider mt-1 border border-teal-500/20">
+                   <p className="text-xs font-black text-white uppercase tracking-tight">{user?.displayName}</p>
+                   <span className="px-2 py-0.5 rounded-lg bg-[#D4A017] text-[#0B0B0B] text-[9px] font-black uppercase tracking-wider mt-1">
                        {(role && (ROLE_LABELS as any)[role]) || displayRole || 'Staff'}
                    </span>
                 </div>
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-gray-50 to-gray-100 border border-gray-200 flex items-center justify-center text-gray-900 font-black text-sm shadow-sm">
+                <div className="w-10 h-10 rounded-xl bg-[#D4A017] border border-[#D4A017] flex items-center justify-center text-[#0B0B0B] font-black text-sm shadow-sm">
                    {user?.displayName?.[0]}
                 </div>
              </div>
           </div>
         </header>
 
-        <main className={`flex-1 p-6 lg:p-12 transition-opacity duration-700 ${mounted ? 'opacity-100' : 'opacity-0'}`}>
-          <div className="max-w-7xl mx-auto relative">{children}</div>
+        <main className={`flex-1 p-4 sm:p-6 lg:p-10 transition-opacity duration-500 ${mounted ? 'opacity-100' : 'opacity-0'}`}>
+          <div className="max-w-7xl mx-auto relative w-full">{children}</div>
           {user?.uid && <NotificationRegister userId={user.uid} userName={user.displayName} />}
         </main>
       </div>

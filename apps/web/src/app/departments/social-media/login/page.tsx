@@ -45,61 +45,59 @@ export default function SocialMediaLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070913] text-white flex items-center justify-center p-6 relative overflow-hidden">
-      
-      {/* Ambient background glows */}
-      <div className="absolute top-0 left-0 w-full h-[500px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-violet-950/30 via-[#070913]/10 to-transparent pointer-events-none z-0" />
-      <div className="absolute bottom-[-100px] left-[-100px] w-[400px] h-[400px] bg-violet-500/[0.02] rounded-full blur-[100px] pointer-events-none z-0" />
+    <div className="min-h-screen bg-[#0B0B0B] text-[#0B0B0B] flex items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(212,160,23,0.16),transparent_60%)]" aria-hidden="true" />
 
-      <div className="w-full max-w-lg bg-white/[0.02] backdrop-blur-3xl p-12 rounded-[2.5rem] border border-white/[0.06] shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col gap-10 animate-in fade-in slide-in-from-bottom-8 duration-700 relative z-10">
+      <div className="w-full max-w-lg bg-white p-6 sm:p-10 rounded-[2rem] sm:rounded-[2.5rem] border-2 border-[#D4A017]/50 shadow-2xl flex flex-col gap-7 sm:gap-8 animate-in fade-in slide-in-from-bottom-8 duration-700 relative z-10">
         
         {/* Top Logo Section */}
         <div className="text-center relative">
-          <div className="w-14 h-14 bg-white/[0.03] border border-white/[0.08] rounded-2xl flex items-center justify-center text-violet-400 mx-auto mb-4 shadow-inner">
-            <Terminal size={24} />
+          <div className="w-16 h-16 bg-white border-2 border-[#D4A017] p-1.5 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-md">
+            <img src="/logo.webp" alt="Khan Hub" className="w-full h-full object-contain" />
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight uppercase">Media Gateway</h1>
-          <p className="text-violet-400 font-black uppercase text-[10px] tracking-[0.35em] mt-2 flex items-center justify-center gap-1.5 pl-3">
-            <Sparkles size={11} className="animate-pulse" />
+          <h1 className="text-3xl sm:text-4xl font-black text-[#0B0B0B] tracking-tight uppercase">Media Gateway</h1>
+          <p className="text-[#8A6508] font-black uppercase text-[10px] tracking-[0.35em] mt-2 flex items-center justify-center gap-1.5">
+            <Sparkles size={11} className="animate-pulse" aria-hidden="true" />
             Access Authentication
           </p>
         </div>
 
         {error && (
-          <div className="bg-rose-500/10 text-rose-400 px-6 py-4 rounded-2xl text-sm font-bold border border-rose-500/20 text-center">
+          <div className="bg-red-50 text-red-700 px-5 py-3.5 rounded-2xl text-sm font-bold border border-red-200 text-center">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleLogin} className="flex flex-col gap-6">
+        <form onSubmit={handleLogin} className="flex flex-col gap-5">
           
           {/* Identity ID */}
           <div className="flex flex-col gap-2">
-            <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-5">User Credentials ID</label>
+            <label htmlFor="media-custom-id" className="text-[10px] font-black text-neutral-600 uppercase tracking-widest ml-2">User Credentials ID</label>
             <div className="relative">
               <input 
+                id="media-custom-id"
                 type="text" 
                 placeholder="e.g. MEDIA-ADM-001"
                 required
-                className="w-full bg-white/[0.02] border border-white/[0.06] rounded-2xl px-6 py-5 pl-14 text-white font-bold focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/40 outline-none transition-all placeholder:text-slate-600 text-sm"
+                className="w-full bg-neutral-100 border border-neutral-300 focus:border-[#0B0B0B] focus:ring-2 focus:ring-[#D4A017]/40 rounded-2xl px-6 py-4 pl-14 text-[#0B0B0B] font-bold outline-none transition-all placeholder:text-neutral-500 text-sm"
                 value={customId}
                 onChange={(e) => setCustomId(e.target.value)}
               />
-              <User size={16} className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-500" />
+              <User size={16} className="absolute left-5 top-1/2 -translate-y-1/2 text-neutral-500" aria-hidden="true" />
             </div>
           </div>
 
           {/* Password */}
           <div className="flex flex-col gap-2">
-            <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-5">Secret Security Key</label>
+            <label className="text-[10px] font-black text-neutral-600 uppercase tracking-widest ml-2">Secret Security Key</label>
             <div className="relative">
               <EyePasswordInput
                 value={password}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
                 required
-                className="w-full bg-white/[0.02] border border-white/[0.06] rounded-2xl px-6 py-5 pl-14 pr-16 text-white font-bold focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/40 outline-none transition-all placeholder:text-slate-600 text-sm"
+                className="w-full bg-neutral-100 border border-neutral-300 focus:border-[#0B0B0B] focus:ring-2 focus:ring-[#D4A017]/40 rounded-2xl px-6 py-4 pl-14 pr-14 text-[#0B0B0B] font-bold outline-none transition-all placeholder:text-neutral-500 text-sm"
               />
-              <Lock size={16} className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-500" />
+              <Lock size={16} className="absolute left-5 top-1/2 -translate-y-1/2 text-neutral-500" aria-hidden="true" />
             </div>
           </div>
 
@@ -107,13 +105,13 @@ export default function SocialMediaLoginPage() {
           <button 
             type="submit"
             disabled={loading}
-            className="mt-4 w-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white rounded-2xl py-5 font-black text-base shadow-xl shadow-indigo-950/20 hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-50 border border-indigo-400/20"
+            className="mt-2 w-full bg-[#D4A017] hover:bg-[#B88912] text-[#0B0B0B] rounded-2xl py-4 font-black text-base shadow-lg shadow-[#D4A017]/20 hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-50 cursor-pointer"
           >
             {loading ? 'Verifying Credentials...' : 'Authenticate & Enter'}
           </button>
         </form>
 
-        <p className="text-center text-slate-500 text-[10px] font-bold uppercase tracking-widest leading-relaxed">
+        <p className="text-center text-neutral-600 text-xs font-bold uppercase tracking-widest leading-relaxed">
           Authorized personnel only.<br />
           Contact system administrator for access.
         </p>
@@ -144,7 +142,8 @@ function EyePasswordInput({ value, onChange, placeholder = '••••••�
       <button
         type="button"
         onClick={() => setShow(!show)}
-        className="absolute right-6 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors"
+        aria-label={show ? 'Hide password' : 'Show password'}
+        className="absolute right-5 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-[#0B0B0B] transition-colors cursor-pointer"
       >
         {show ? <EyeOff size={18} /> : <Eye size={18} />}
       </button>
