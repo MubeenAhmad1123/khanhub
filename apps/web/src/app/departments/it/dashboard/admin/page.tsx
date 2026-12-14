@@ -132,29 +132,29 @@ export default function ITAdminDashboardPage() {
       {/* High-Level Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {/* Student Stat */}
-        <div className="bg-white rounded-[3rem] border border-black/5 shadow-sm p-10 flex items-center gap-8 group hover:border-[#D4A017]/50 transition-all duration-500">
+        <div className="bg-white rounded-[3rem] border border-black/5 shadow-sm p-5 sm:p-10 flex items-center gap-8 group hover:border-[#D4A017]/50 transition-all duration-500">
           <div className="w-20 h-20 rounded-[2rem] bg-[#F7F7F5] text-[#8A6608] flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:bg-black group-hover:text-white transition-all duration-500 shadow-xl shadow-black/10 group-hover:shadow-black/20">
             <GraduationCap size={32} strokeWidth={2.5} />
           </div>
           <div>
-            <div className="text-5xl font-black text-black tracking-tighter">{totalStudents}</div>
+            <div className="text-3xl sm:text-5xl font-black text-black tracking-tighter">{totalStudents}</div>
             <div className="text-[11px] text-gray-400 font-black uppercase tracking-[0.2em] mt-2">Active Interns</div>
           </div>
         </div>
 
         {/* Client Stat */}
-        <div className="bg-white rounded-[3rem] border border-black/5 shadow-sm p-10 flex items-center gap-8 group hover:border-[#D4A017]/50 transition-all duration-500">
+        <div className="bg-white rounded-[3rem] border border-black/5 shadow-sm p-5 sm:p-10 flex items-center gap-8 group hover:border-[#D4A017]/50 transition-all duration-500">
           <div className="w-20 h-20 rounded-[2rem] bg-[#F7F7F5] text-[#8A6608] flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:bg-neutral-800 group-hover:text-white transition-all duration-500 shadow-xl shadow-black/10 group-hover:shadow-black/10">
             <Building2 size={32} strokeWidth={2.5} />
           </div>
           <div>
-            <div className="text-5xl font-black text-black tracking-tighter">{totalClients}</div>
+            <div className="text-3xl sm:text-5xl font-black text-black tracking-tighter">{totalClients}</div>
             <div className="text-[11px] text-gray-400 font-black uppercase tracking-[0.2em] mt-2">Active Clients</div>
           </div>
         </div>
 
         {/* System Health */}
-        <div className="bg-black rounded-[3rem] shadow-2xl shadow-black/20 p-10 flex items-center gap-8 group transition-all duration-500 sm:col-span-2 lg:col-span-1">
+        <div className="bg-black rounded-[3rem] shadow-2xl shadow-black/20 p-5 sm:p-10 flex items-center gap-8 group transition-all duration-500 sm:col-span-2 lg:col-span-1">
           <div className="w-20 h-20 rounded-[2rem] bg-white/10 text-[#D4A017] flex items-center justify-center flex-shrink-0 group-hover:rotate-12 transition-all duration-500">
             <Monitor size={32} strokeWidth={2.5} />
           </div>
@@ -168,7 +168,7 @@ export default function ITAdminDashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
         {/* Recent Students List */}
         <div className="bg-white rounded-[3rem] border border-black/5 shadow-sm overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-700">
-          <div className="p-10 border-b border-black/5 flex items-center justify-between">
+          <div className="p-5 sm:p-10 border-b border-black/5 flex items-center justify-between">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-black flex items-center justify-center text-white">
                 <Laptop size={24} />
@@ -207,7 +207,7 @@ export default function ITAdminDashboardPage() {
 
         {/* Recent Clients List */}
         <div className="bg-white rounded-[3rem] border border-black/5 shadow-sm overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-700">
-          <div className="p-10 border-b border-black/5 flex items-center justify-between">
+          <div className="p-5 sm:p-10 border-b border-black/5 flex items-center justify-between">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-[#0B0B0B] flex items-center justify-center text-white shadow-lg shadow-black/10">
                 <Building2 size={24} />
@@ -266,7 +266,7 @@ export default function ITAdminDashboardPage() {
           </Link>
         </div>
         
-        <div className="bg-gradient-to-br from-black to-gray-900 p-10 rounded-[3rem] text-white flex flex-col justify-between group relative overflow-hidden">
+        <div className="bg-gradient-to-br from-black to-gray-900 p-5 sm:p-10 rounded-[3rem] text-white flex flex-col justify-between group relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-[#D4A017]/10 blur-[80px]" />
           <div className="relative z-10">
             <div className="flex items-center gap-3 mb-6">

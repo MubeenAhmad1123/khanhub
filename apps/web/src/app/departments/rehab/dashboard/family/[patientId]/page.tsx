@@ -531,7 +531,7 @@ export default function FamilyPatientViewPage() {
                 </div>
               </div>
               {canteenTransactions.length === 0 ? (
-                <div className="p-12 text-center text-gray-400">
+                <div className="p-5 sm:p-12 text-center text-gray-400">
                   <ShoppingCart size={48} className="mx-auto mb-4 opacity-20" />
                   <p className="text-sm font-medium text-gray-500">No canteen transactions found.</p>
                 </div>
@@ -576,7 +576,7 @@ export default function FamilyPatientViewPage() {
                 <p className="text-gray-500 text-[10px] font-bold uppercase tracking-widest mt-1">Official history of visitors</p>
               </div>
               {visits.length === 0 ? (
-                <div className="p-12 text-center text-gray-400">
+                <div className="p-5 sm:p-12 text-center text-gray-400">
                   <Users size={48} className="mx-auto mb-4 opacity-20" />
                   <p className="text-sm font-medium text-gray-500">No family visits have been logged yet.</p>
                 </div>

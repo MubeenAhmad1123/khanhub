@@ -259,12 +259,12 @@ export default function TransactionRecordsPage() {
         {/* Results Table */}
         <div className="bg-white rounded-[2.5rem] border border-slate-100 shadow-sm overflow-hidden">
           {loading ? (
-            <div className="p-20 flex flex-col items-center justify-center gap-4">
+            <div className="p-6 sm:p-12 md:p-20 flex flex-col items-center justify-center gap-4">
               <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
               <p className="text-slate-500 font-black text-xs uppercase tracking-widest italic animate-pulse">Syncing Database Records...</p>
             </div>
           ) : filteredBySearch.length === 0 ? (
-            <div className="p-20 text-center flex flex-col items-center gap-4">
+            <div className="p-6 sm:p-12 md:p-20 text-center flex flex-col items-center gap-4">
               <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center">
                 <FileText className="w-10 h-10 text-slate-200" />
               </div>

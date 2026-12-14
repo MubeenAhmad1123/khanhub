@@ -135,7 +135,7 @@ export default function ITStudentDetailPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Main Info */}
           <div className="md:col-span-2 space-y-8">
-            <div className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm space-y-10">
+            <div className="bg-white rounded-[3rem] p-5 sm:p-10 border border-black/5 shadow-sm space-y-10">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-2xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]"><User size={24} /></div>
                 <h2 className="text-xl font-black text-black uppercase tracking-tight">Academic Profile</h2>
@@ -190,7 +190,7 @@ export default function ITStudentDetailPage() {
 
           {/* Status Sidebar */}
           <div className="space-y-8">
-            <div className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm">
+            <div className="bg-white rounded-[3rem] p-5 sm:p-10 border border-black/5 shadow-sm">
               <div className="flex flex-col items-center text-center">
                 <div className="w-24 h-24 rounded-[2.5rem] bg-[#F7F7F5] text-[#8A6608] flex items-center justify-center font-black text-4xl mb-6">
                   {student.name.charAt(0).toUpperCase()}

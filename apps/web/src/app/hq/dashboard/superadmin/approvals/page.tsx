@@ -513,7 +513,7 @@ function RejectModal({
             <X className="w-5 h-5 text-black" />
           </button>
         </div>
-        <div className="mb-6 p-10 rounded-[2.5rem] bg-black dark:bg-white text-white dark:text-black shadow-2xl relative overflow-hidden group">
+        <div className="mb-6 p-5 sm:p-10 rounded-[2.5rem] bg-black dark:bg-white text-white dark:text-black shadow-2xl relative overflow-hidden group">
           <div className="text-[10px] font-black uppercase tracking-[0.2em] opacity-50 mb-4 italic">Authorization Target</div>
           <div className="text-2xl font-black uppercase tracking-tight mb-2">{entityName(tx)}</div>
           <div className="text-4xl font-black tracking-tighter">{fmtPKR(tx.amount)}</div>
@@ -595,7 +595,7 @@ function BulkConfirmModal({
             </li>
           ))}
         </ul>
-        <div className="p-10 rounded-[2.5rem] bg-black dark:bg-white text-white dark:text-black mb-8 flex items-center justify-between gap-6 shadow-2xl relative overflow-hidden group">
+        <div className="p-5 sm:p-10 rounded-[2.5rem] bg-black dark:bg-white text-white dark:text-black mb-8 flex items-center justify-between gap-6 shadow-2xl relative overflow-hidden group">
           <div>
             <span className="text-[10px] font-black uppercase tracking-[0.3em] opacity-50 block mb-2">Aggregate Value</span>
             <span className="text-4xl font-black tracking-tighter">{fmtPKR(total)}</span>
@@ -657,7 +657,7 @@ function BulkDeleteConfirmModal({
             </li>
           ))}
         </ul>
-        <div className="p-10 rounded-[2.5rem] bg-rose-50 dark:bg-rose-950/20 text-rose-750 dark:text-rose-400 mb-8 flex items-center justify-between gap-6 shadow-2xl relative overflow-hidden group">
+        <div className="p-5 sm:p-10 rounded-[2.5rem] bg-rose-50 dark:bg-rose-950/20 text-rose-750 dark:text-rose-400 mb-8 flex items-center justify-between gap-6 shadow-2xl relative overflow-hidden group">
           <div>
             <span className="text-[10px] font-black uppercase tracking-[0.3em] opacity-70 block mb-2">Aggregate Value to Delete</span>
             <span className="text-4xl font-black tracking-tighter">{fmtPKR(total)}</span>
@@ -981,7 +981,7 @@ function TxCard({
               <button
                 type="button"
                 onClick={() => setShowProof(true)}
-                className="w-full rounded-[2.5rem] bg-[#0B0B0B] border border-[#D4A017]/30 p-10 flex items-center gap-8 hover:scale-[1.02] hover:shadow-2xl transition-all group text-left relative overflow-hidden"
+                className="w-full rounded-[2.5rem] bg-[#0B0B0B] border border-[#D4A017]/30 p-5 sm:p-10 flex items-center gap-8 hover:scale-[1.02] hover:shadow-2xl transition-all group text-left relative overflow-hidden"
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-[#D4A017]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -992,7 +992,7 @@ function TxCard({
                 </div>
               </button>
             ) : (
-              <div className="rounded-[2.5rem] border border-rose-100 bg-rose-50/30 p-10 text-center relative overflow-hidden group">
+              <div className="rounded-[2.5rem] border border-rose-100 bg-rose-50/30 p-5 sm:p-10 text-center relative overflow-hidden group">
                 <div className="absolute top-0 right-0 p-8 opacity-5">
                   <ImageIcon size={80} className="text-rose-600" />
                 </div>
@@ -1778,7 +1778,7 @@ export default function HqApprovalsPage() {
               <BadgeCheck className="text-[#D4A017] relative z-10" size={36} strokeWidth={2.5} />
             </div>
             <div>
-              <h1 className="text-5xl font-black tracking-tight text-gray-900 uppercase leading-none flex items-center gap-4">
+              <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-gray-900 uppercase leading-none flex items-center gap-4">
                 Approvals
                 {pendingCount > 0 && (
                   <span className="inline-flex items-center justify-center min-w-[3rem] h-12 px-4 rounded-2xl bg-[#D4A017] text-[#0B0B0B] text-sm font-black shadow-lg">
@@ -2431,8 +2431,8 @@ function SkeletonCards() {
 function EmptyApprovals({ tab }: { tab: ApprovalsTab }) {
   const isPending = tab === 'pending';
   return (
-    <div className="rounded-3xl border border-green-100 bg-white dark:bg-[#111111] p-10 text-center shadow-sm max-w-[680px] mx-auto">
-      <div className="text-5xl mb-4" aria-hidden>
+    <div className="rounded-3xl border border-green-100 bg-white dark:bg-[#111111] p-5 sm:p-10 text-center shadow-sm max-w-[680px] mx-auto">
+      <div className="text-3xl sm:text-5xl mb-4" aria-hidden>
         {isPending ? '✅' : '📋'}
       </div>
       <div className="text-lg font-black text-[#111827] dark:text-white">{isPending ? 'No pending approvals' : 'No transactions found'}</div>

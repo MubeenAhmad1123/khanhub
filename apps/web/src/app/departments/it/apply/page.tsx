@@ -97,7 +97,7 @@ export default function ItApplyPage() {
           <span className="inline-flex px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-600 text-[10px] font-black uppercase tracking-[0.2em] animate-fade-in">
             Join the elite
           </span>
-          <h1 className="text-5xl md:text-7xl font-black text-gray-900 tracking-tight leading-[0.9] animate-fade-up">
+          <h1 className="text-3xl sm:text-5xl md:text-7xl font-black text-gray-900 tracking-tight leading-[0.9] animate-fade-up">
             Start Your <span className="text-indigo-600">Tech Journey</span>
           </h1>
           <p className="text-gray-500 max-w-xl mx-auto font-medium text-lg leading-relaxed pt-4">

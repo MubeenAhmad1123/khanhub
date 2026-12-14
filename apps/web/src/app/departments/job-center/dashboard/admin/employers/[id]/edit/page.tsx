@@ -358,7 +358,7 @@ export default function UniversalEditProfilePage() {
                <Sparkles size={16} className="text-gray-200" />
             </div>
             
-            <div className="p-10 space-y-8">
+            <div className="p-5 sm:p-10 space-y-8">
                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="space-y-2">
                     <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">{isEmployer ? 'Company Legal Name' : 'Full Name'}</label>
@@ -502,7 +502,7 @@ export default function UniversalEditProfilePage() {
                   {isEmployer ? 'Company Bio' : 'Professional Summary'}
                 </h3>
              </div>
-             <div className="p-10">
+             <div className="p-5 sm:p-10">
                 <textarea 
                   rows={6}
                   value={profile.description}
@@ -513,7 +513,7 @@ export default function UniversalEditProfilePage() {
              </div>
           </div>
 
-          <div className="flex items-center justify-between p-10 bg-gray-900 rounded-[2.5rem] shadow-2xl overflow-hidden relative group">
+          <div className="flex items-center justify-between p-5 sm:p-10 bg-gray-900 rounded-[2.5rem] shadow-2xl overflow-hidden relative group">
              <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl group-hover:bg-white/10 transition-all duration-700" />
              <div className="relative z-10">
                 <h4 className="text-white font-black text-lg mb-1 uppercase tracking-tight">Finalize Deployment</h4>

@@ -205,7 +205,7 @@ export default function JobCenterFinancePage() {
 
       {/* Transaction List */}
       <div className="bg-white rounded-[3rem] border border-black/5 shadow-sm overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-700">
-        <div className="p-10 border-b border-black/5 flex items-center justify-between">
+        <div className="p-5 sm:p-10 border-b border-black/5 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-black flex items-center justify-center text-white">
               <Banknote size={24} />

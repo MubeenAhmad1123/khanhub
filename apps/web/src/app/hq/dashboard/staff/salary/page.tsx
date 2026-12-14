@@ -239,7 +239,7 @@ export default function StaffSalaryHistoryPage() {
 
         {/* Salary Records List */}
         {salaryRecords.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-12 text-center">
+          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-12 text-center">
             <DollarSign className="mx-auto text-gray-300 mb-2" size={32} strokeWidth={1.5} />
             <h3 className="text-sm font-bold text-gray-600">No salary records released yet</h3>
             <p className="text-[10px] text-gray-400 mt-0.5">Your monthly salary records and proofs will be displayed here once finalized by the manager.</p>

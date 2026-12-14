@@ -2449,7 +2449,7 @@ export default function ManagerPayrollPage() {
 
         {/* Loading state indicator */}
         {loading && !data && (
-          <div className="bg-white rounded-2xl border border-gray-100 p-12 text-center shadow-sm space-y-3">
+          <div className="bg-white rounded-2xl border border-gray-100 p-5 sm:p-12 text-center shadow-sm space-y-3">
             <Loader2 className="w-8 h-8 animate-spin text-emerald-600 mx-auto" />
             <h3 className="font-extrabold text-base text-gray-900">Synchronizing All-Department Payroll</h3>
             <p className="text-xs text-gray-500 max-w-md mx-auto">
@@ -2460,7 +2460,7 @@ export default function ManagerPayrollPage() {
 
         {/* Empty / Error fallback state */}
         {!loading && !data && (
-          <div className="bg-white rounded-2xl border border-gray-100 p-10 text-center shadow-sm space-y-4">
+          <div className="bg-white rounded-2xl border border-gray-100 p-5 sm:p-10 text-center shadow-sm space-y-4">
             <AlertTriangle className="w-10 h-10 text-amber-500 mx-auto" />
             <h3 className="font-extrabold text-lg text-gray-900">No Payroll Data Loaded</h3>
             <p className="text-xs text-gray-500 max-w-md mx-auto">
@@ -2669,7 +2669,7 @@ export default function ManagerPayrollPage() {
 
                 {/* Filtered summary */}
                 {deptFilter !== 'all' && (
-                  <div className="grid grid-cols-5 gap-3 print:grid print:grid-cols-5 print:gap-2 print:mb-4">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 print:grid print:grid-cols-5 print:gap-2 print:mb-4">
                     <div className="bg-teal-50 border border-teal-100 p-3 rounded-xl text-center print:border-slate-300 print:bg-slate-50 print:p-2">
                       <div className="text-[10px] font-bold text-teal-600 mb-0.5 print:text-[9px]">Gross Base</div>
                       <div className="text-sm font-black text-teal-800 print:text-xs">{formatPKR(filteredTotalGross)}</div>

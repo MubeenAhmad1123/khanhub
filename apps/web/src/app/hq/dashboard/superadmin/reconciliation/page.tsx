@@ -126,22 +126,22 @@ export default function SuperadminReconciliationPage() {
           <ShieldCheck className="h-10 w-10 text-white" />
         </div>
         <div>
-          <h1 className="text-5xl font-black uppercase tracking-tight text-black">Verifications</h1>
+          <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-black">Verifications</h1>
           <p className="text-[11px] font-black text-gray-400 uppercase tracking-[0.5em] italic mt-2">Governance Ledger Audit Hub</p>
         </div>
       </div>
 
       {/* Stats Bar */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-        <div className="bg-white border border-gray-100 rounded-[2.5rem] p-10 shadow-2xl shadow-gray-200/50">
+        <div className="bg-white border border-gray-100 rounded-[2.5rem] p-5 sm:p-10 shadow-2xl shadow-gray-200/50">
            <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] mb-4">Pending Nodes</p>
-           <p className="text-5xl font-black text-black tracking-tighter">{stats.pending}</p>
+           <p className="text-3xl sm:text-5xl font-black text-black tracking-tighter">{stats.pending}</p>
         </div>
-        <div className="bg-white border border-gray-100 rounded-[2.5rem] p-10 shadow-2xl shadow-gray-200/50">
+        <div className="bg-white border border-gray-100 rounded-[2.5rem] p-5 sm:p-10 shadow-2xl shadow-gray-200/50">
            <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] mb-4">Verified Today</p>
-           <p className="text-5xl font-black text-black tracking-tighter">{stats.verifiedToday}</p>
+           <p className="text-3xl sm:text-5xl font-black text-black tracking-tighter">{stats.verifiedToday}</p>
         </div>
-        <div className="bg-black rounded-[2.5rem] p-10 shadow-2xl shadow-black/20">
+        <div className="bg-black rounded-[2.5rem] p-5 sm:p-10 shadow-2xl shadow-black/20">
            <p className="text-[10px] font-black text-white/40 uppercase tracking-[0.3em] mb-4">Total Variance</p>
            <p className="text-4xl font-black text-white tracking-tighter">{formatPKR(stats.totalVariance)}</p>
         </div>
@@ -195,7 +195,7 @@ export default function SuperadminReconciliationPage() {
                   )}
                   onClick={() => setExpandedId(expandedId === r.id ? null : r.id)}
                 >
-                  <div className="p-10">
+                  <div className="p-5 sm:p-10">
                     <div className="flex flex-col md:flex-row items-start justify-between gap-8">
                       <div className="flex gap-8">
                          <div className={cn("w-20 h-20 rounded-[2rem] flex items-center justify-center shadow-xl", theme.bg, theme.text)}>
@@ -255,7 +255,7 @@ export default function SuperadminReconciliationPage() {
                         </div>
 
                         {r.varianceNote && (
-                          <div className="bg-[#F7F7F5] border border-[#D4A017]/30 p-10 rounded-[2.5rem] mb-10 shadow-inner">
+                          <div className="bg-[#F7F7F5] border border-[#D4A017]/30 p-5 sm:p-10 rounded-[2.5rem] mb-10 shadow-inner">
                              <p className="text-[11px] font-black text-[#D4A017] uppercase mb-5 tracking-[0.4em] italic">Cashier Remark Node</p>
                              <p className="text-lg font-bold text-gray-900 leading-relaxed italic pl-8 border-l-8 border-[#D4A017]">"{r.note || r.varianceNote}"</p>
                           </div>

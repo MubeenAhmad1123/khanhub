@@ -216,7 +216,7 @@ export default function UserManagementPage() {
         {/* User List */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           {filteredUsers.length === 0 ? (
-            <div className="p-12 text-center text-gray-500">
+            <div className="p-5 sm:p-12 text-center text-gray-500">
               <Users className="w-12 h-12 text-gray-300 mx-auto mb-3" />
               <p>No users found matching the criteria.</p>
             </div>

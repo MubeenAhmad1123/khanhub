@@ -371,7 +371,7 @@ export default function SuperadminStaffPage() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-5xl font-black tracking-tight bg-gradient-to-r from-gray-900 via-slate-800 to-neutral-950 dark:from-white dark:to-slate-300 bg-clip-text text-transparent uppercase leading-none">
+                  <h1 className="text-3xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-gray-900 via-slate-800 to-neutral-950 dark:from-white dark:to-slate-300 bg-clip-text text-transparent uppercase leading-none">
                     Personnel
                   </h1>
                   <Sparkles size={20} className="text-[#8A6608] animate-pulse" />
@@ -582,7 +582,7 @@ export default function SuperadminStaffPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
                 <div 
                   onClick={() => { setDrillLevel('presence'); setDrillPresence('present'); }}
-                  className="group relative p-12 rounded-[3rem] bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-xl hover:shadow-2xl hover:border-[#D4A017]/50 transition-all cursor-pointer overflow-hidden"
+                  className="group relative p-5 sm:p-12 rounded-[3rem] bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-xl hover:shadow-2xl hover:border-[#D4A017]/50 transition-all cursor-pointer overflow-hidden"
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-[#F7F7F5] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="relative z-10 flex flex-col items-center text-center gap-6">
@@ -593,7 +593,7 @@ export default function SuperadminStaffPage() {
                       <h2 className="text-4xl font-black text-gray-900 dark:text-white uppercase tracking-tight mb-2">Total staff</h2>
                       <p className="text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Global personnel status overview</p>
                     </div>
-                    <div className="text-6xl font-black text-[#8A6608] dark:text-[#D4A017] leading-none">
+                    <div className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#8A6608] dark:text-[#D4A017] leading-none">
                       {filtered.length}
                     </div>
                     <button className="px-8 py-4 bg-gray-900 dark:bg-slate-800 text-white rounded-2xl text-[10px] font-bold uppercase tracking-[0.2em] group-hover:bg-neutral-800 transition-colors shadow-md shadow-black/10">
@@ -602,7 +602,7 @@ export default function SuperadminStaffPage() {
                   </div>
                 </div>
 
-                <div className="p-12 rounded-[3rem] bg-gray-50/50 dark:bg-slate-900/30 border border-dashed border-gray-200 dark:border-slate-800 flex flex-col items-center justify-center text-center gap-6">
+                <div className="p-5 sm:p-12 rounded-[3rem] bg-gray-50/50 dark:bg-slate-900/30 border border-dashed border-gray-200 dark:border-slate-800 flex flex-col items-center justify-center text-center gap-6">
                   <div className="w-16 h-16 rounded-2xl bg-gray-100 dark:bg-slate-800 text-gray-400 flex items-center justify-center">
                     <TrendingUp size={32} />
                   </div>

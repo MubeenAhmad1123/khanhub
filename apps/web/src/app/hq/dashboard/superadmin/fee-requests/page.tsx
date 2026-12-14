@@ -133,13 +133,13 @@ export default function SuperadminFeeRequestsPage() {
     <div className="min-h-screen bg-[#FCFBF8] transition-colors duration-500 py-16 px-4 md:px-8">
       <div className="max-w-6xl mx-auto space-y-12">
         <div className="flex flex-col gap-4">
-          <h1 className="text-5xl font-black text-gray-900 uppercase tracking-tighter leading-none">Protocol Requests</h1>
+          <h1 className="text-3xl sm:text-5xl font-black text-gray-900 uppercase tracking-tighter leading-none">Protocol Requests</h1>
           <p className="text-[10px] font-black uppercase tracking-[0.5em] text-gray-400 italic">
             Manual Authorization Cascade • Global Ledger Injection
           </p>
         </div>
 
-        <div className="bg-white border border-gray-100 rounded-[2.5rem] p-12 shadow-2xl shadow-gray-200/50 overflow-hidden">
+        <div className="bg-white border border-gray-100 rounded-[2.5rem] p-5 sm:p-12 shadow-2xl shadow-gray-200/50 overflow-hidden">
           <form onSubmit={createFeeRequest} className="space-y-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
               <div className="min-w-0">

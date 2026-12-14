@@ -275,7 +275,7 @@ export default function JobCenterAdminPasswordsPage() {
         </div>
 
         {filtered.length === 0 && (
-          <div className="p-10 text-center text-gray-500 text-sm font-semibold">No seeker credential records found.</div>
+          <div className="p-5 sm:p-10 text-center text-gray-500 text-sm font-semibold">No seeker credential records found.</div>
         )}
       </div>
     </div>

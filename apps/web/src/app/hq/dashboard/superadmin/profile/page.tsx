@@ -138,7 +138,7 @@ export default function HqProfilePage() {
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-16">
-          <h1 className="text-5xl font-black text-gray-900 flex items-center gap-6 uppercase tracking-tighter leading-none">
+          <h1 className="text-3xl sm:text-5xl font-black text-gray-900 flex items-center gap-6 uppercase tracking-tighter leading-none">
             <div className="p-5 rounded-[2rem] bg-white text-[#8A6608] shadow-2xl shadow-gray-200/50 border border-gray-100">
               <User size={40} strokeWidth={2.5} />
             </div>
@@ -164,8 +164,8 @@ export default function HqProfilePage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left Column: Info & Session */}
           <div className="lg:col-span-1 space-y-10">
-            <div className="bg-white border border-gray-100 p-12 rounded-[3rem] text-center shadow-2xl shadow-gray-200/50 relative overflow-hidden group">
-              <div className="w-28 h-28 rounded-[2.5rem] bg-[#F7F7F5] border border-[#D4A017]/30 flex items-center justify-center text-[#8A6608] text-5xl font-black mx-auto mb-10 shadow-inner transition-all duration-700 group-hover:scale-110 group-hover:rotate-6">
+            <div className="bg-white border border-gray-100 p-5 sm:p-12 rounded-[3rem] text-center shadow-2xl shadow-gray-200/50 relative overflow-hidden group">
+              <div className="w-28 h-28 rounded-[2.5rem] bg-[#F7F7F5] border border-[#D4A017]/30 flex items-center justify-center text-[#8A6608] text-3xl sm:text-5xl font-black mx-auto mb-10 shadow-inner transition-all duration-700 group-hover:scale-110 group-hover:rotate-6">
                 {userData?.name?.charAt(0)}
               </div>
               <h2 className="text-3xl font-black text-gray-900 uppercase tracking-tight leading-none">{userData?.name}</h2>
@@ -193,7 +193,7 @@ export default function HqProfilePage() {
               </div>
             </div>
 
-            <div className="bg-white border border-gray-100 p-10 rounded-[2.5rem] shadow-2xl shadow-gray-200/50">
+            <div className="bg-white border border-gray-100 p-5 sm:p-10 rounded-[2.5rem] shadow-2xl shadow-gray-200/50">
               <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] mb-8 flex items-center gap-4 italic">
                 <Clock size={16} className="text-[#8A6608]" />
                 Connectivity Status
@@ -218,7 +218,7 @@ export default function HqProfilePage() {
           {/* Right Column: Settings */}
           <div className="lg:col-span-2 space-y-10">
             {/* Identity Modulation */}
-            <div className="bg-white border border-gray-100 p-12 rounded-[3rem] shadow-2xl shadow-gray-200/50">
+            <div className="bg-white border border-gray-100 p-5 sm:p-12 rounded-[3rem] shadow-2xl shadow-gray-200/50">
               <h3 className="text-2xl font-black text-gray-900 mb-10 flex items-center gap-5 uppercase tracking-tighter">
                 <div className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400">
                   <Edit2 size={24} strokeWidth={2.5} />
@@ -267,7 +267,7 @@ export default function HqProfilePage() {
             </div>
 
             {/* Change Password Section */}
-            <div className="bg-white border border-gray-100 p-12 rounded-[3rem] shadow-2xl shadow-gray-200/50">
+            <div className="bg-white border border-gray-100 p-5 sm:p-12 rounded-[3rem] shadow-2xl shadow-gray-200/50">
               <h3 className="text-2xl font-black text-gray-900 mb-10 flex items-center gap-5 uppercase tracking-tighter">
                 <div className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400">
                   <Key size={24} strokeWidth={2.5} />
@@ -315,7 +315,7 @@ export default function HqProfilePage() {
             </div>
 
             {/* Danger Zone */}
-            <div className="bg-rose-50 border border-rose-100 p-12 rounded-[3rem] shadow-2xl shadow-rose-200/20">
+            <div className="bg-rose-50 border border-rose-100 p-5 sm:p-12 rounded-[3rem] shadow-2xl shadow-rose-200/20">
               <div className="flex items-center gap-6 mb-8 text-rose-600">
                 <AlertTriangle size={40} strokeWidth={2.5} />
                 <h3 className="text-2xl font-black uppercase tracking-[0.2em]">Sovereign Terminal</h3>

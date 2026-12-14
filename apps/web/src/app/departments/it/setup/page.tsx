@@ -112,8 +112,8 @@ export default function ItSetupPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-[#f8fafc]">
-      <div className="bg-white rounded-[4rem] shadow-2xl w-full max-w-xl p-12 border border-indigo-50">
-        <h1 className="text-5xl font-black text-center text-gray-900 mb-2 tracking-tight font-display">IT Setup</h1>
+      <div className="bg-white rounded-[4rem] shadow-2xl w-full max-w-xl p-5 sm:p-12 border border-indigo-50">
+        <h1 className="text-3xl sm:text-5xl font-black text-center text-gray-900 mb-2 tracking-tight font-display">IT Setup</h1>
         <p className="text-[10px] text-center tracking-[0.4em] text-indigo-600 font-black uppercase mb-12">
           Initialize Department Portal
         </p>

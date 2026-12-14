@@ -2773,7 +2773,7 @@ export default function StaffProfilePage() {
                   />
                 )}
 
-                <div className={`rounded-[2.5rem] p-10 border transition-all bg-white border-gray-100 shadow-sm relative overflow-hidden`}>
+                <div className={`rounded-[2.5rem] p-5 sm:p-10 border transition-all bg-white border-gray-100 shadow-sm relative overflow-hidden`}>
                   <div className={`absolute top-0 right-0 w-64 h-64 bg-gradient-to-br ${theme.bg} blur-3xl opacity-20 -mr-32 -mt-32`} />
                   
                   <div className="flex items-center justify-between mb-10 relative z-10">
@@ -3208,7 +3208,7 @@ export default function StaffProfilePage() {
                 </div>
 
                 {/* Professional Meeting Scheduler */}
-                <div className={`rounded-[2.5rem] p-10 border transition-all bg-white border-gray-100 shadow-xl shadow-black/5 animate-in slide-in-from-bottom-4 duration-700`}>
+                <div className={`rounded-[2.5rem] p-5 sm:p-10 border transition-all bg-white border-gray-100 shadow-xl shadow-black/5 animate-in slide-in-from-bottom-4 duration-700`}>
                   <div className="flex items-center gap-4 mb-8">
                     <div className="w-14 h-14 rounded-3xl bg-black text-white flex items-center justify-center shadow-2xl">
                       <Calendar size={24} />
@@ -3276,7 +3276,7 @@ export default function StaffProfilePage() {
                 </div>
 
                 {/* Duty Logs (Audit) moved to Action tab */}
-                {dutyLogs.length === 0 ? <div className="p-20 text-center text-black font-bold uppercase tracking-widest text-[10px]">No history found</div> : (
+                {dutyLogs.length === 0 ? <div className="p-6 sm:p-12 md:p-20 text-center text-black font-bold uppercase tracking-widest text-[10px]">No history found</div> : (
                   dutyLogs.map(log => (
                     <div key={log.id} className={`p-6 rounded-[2.5rem] shadow-sm border flex items-start gap-4 transition-all hover:scale-[1.01] ${'bg-white border-gray-100 hover:border-[#D4A017]/50'
                       }`}>
@@ -3708,7 +3708,7 @@ export default function StaffProfilePage() {
             {activeTab === 'edit' && (
               <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
                 {/* Header Section */}
-                <div className={`rounded-[2.5rem] p-10 border transition-all bg-white border-gray-100 shadow-xl shadow-blue-900/5`}>
+                <div className={`rounded-[2.5rem] p-5 sm:p-10 border transition-all bg-white border-gray-100 shadow-xl shadow-blue-900/5`}>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                     <div>
                       <h3 className="text-2xl font-black uppercase tracking-tight italic flex items-center gap-3">
@@ -3729,7 +3729,7 @@ export default function StaffProfilePage() {
                 </div>
 
                 {/* Section 1: Work Identity */}
-                <div className={`rounded-[2.5rem] p-10 border transition-all bg-white border-gray-100 shadow-sm`}>
+                <div className={`rounded-[2.5rem] p-5 sm:p-10 border transition-all bg-white border-gray-100 shadow-sm`}>
                   <div className="flex items-center gap-4 mb-8">
                     <div className="w-12 h-12 rounded-2xl bg-[#D4A017]/10 flex items-center justify-center text-[#8A6608]">
                       <Lock size={20} />
@@ -3913,7 +3913,7 @@ export default function StaffProfilePage() {
                 </div>
 
                 {/* Section 2: Personal Information */}
-                <div className={`rounded-[2.5rem] p-10 border transition-all bg-white border-gray-100 shadow-sm`}>
+                <div className={`rounded-[2.5rem] p-5 sm:p-10 border transition-all bg-white border-gray-100 shadow-sm`}>
                   <div className="flex items-center gap-4 mb-8">
                     <div className="w-12 h-12 rounded-2xl bg-rose-500/10 flex items-center justify-center text-rose-500">
                       <User size={20} />
@@ -4039,7 +4039,7 @@ export default function StaffProfilePage() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                   {/* Custom Basic Info */}
-                  <div className={`rounded-[2.5rem] p-10 border transition-all bg-white border-gray-100 shadow-sm`}>
+                  <div className={`rounded-[2.5rem] p-5 sm:p-10 border transition-all bg-white border-gray-100 shadow-sm`}>
                     <div className="flex items-center gap-4 mb-8">
                       <div className="w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-500">
                         <Plus size={20} />
@@ -4109,7 +4109,7 @@ export default function StaffProfilePage() {
 
 
                   {/* Shift Timing */}
-                  <div className={`rounded-[2.5rem] p-10 border transition-all bg-white border-gray-100 shadow-sm`}>
+                  <div className={`rounded-[2.5rem] p-5 sm:p-10 border transition-all bg-white border-gray-100 shadow-sm`}>
                     <div className="flex items-center gap-4 mb-8">
                       <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-500">
                         <Clock size={20} />
@@ -4151,7 +4151,7 @@ export default function StaffProfilePage() {
                 {/* Section 4: Advanced Configuration */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                   {/* Dress Code Config */}
-                  <div className={`p-10 rounded-[2.5rem] border transition-all bg-gray-100/50 border-gray-200`}>
+                  <div className={`p-5 sm:p-10 rounded-[2.5rem] border transition-all bg-gray-100/50 border-gray-200`}>
                     <div className="flex items-center justify-between mb-8">
                       <div className="flex items-center gap-4">
                         <div className="w-12 h-12 rounded-2xl bg-[#0B0B0B] text-white flex items-center justify-center">
@@ -4230,7 +4230,7 @@ export default function StaffProfilePage() {
                   </div>
 
                   {/* Duty Config */}
-                  <div className={`p-10 rounded-[2.5rem] border transition-all bg-gray-100/50 border-gray-200`}>
+                  <div className={`p-5 sm:p-10 rounded-[2.5rem] border transition-all bg-gray-100/50 border-gray-200`}>
                     <div className="flex items-center justify-between mb-8">
                       <div className="flex items-center gap-4">
                         <div className="w-12 h-12 rounded-2xl bg-teal-500 text-white flex items-center justify-center">
@@ -4324,7 +4324,7 @@ export default function StaffProfilePage() {
                 </div>
 
                 {/* Section 5: Education, Experience & Skills */}
-                <div className="mt-8 rounded-[2.5rem] p-10 border transition-all bg-white border-gray-100 shadow-sm">
+                <div className="mt-8 rounded-[2.5rem] p-5 sm:p-10 border transition-all bg-white border-gray-100 shadow-sm">
                   <div className="flex items-center gap-4 mb-8">
                     <div className="w-12 h-12 rounded-2xl bg-[#D4A017]/10 flex items-center justify-center text-[#8A6608]">
                       <BookOpen size={20} />
@@ -4591,7 +4591,7 @@ export default function StaffProfilePage() {
             {showDeleteConfirm && (
               <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
                 <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={() => !isDeleting && setShowDeleteConfirm(false)} />
-                <div className={`relative w-full max-w-lg rounded-[2.5rem] p-10 shadow-2xl border bg-white border-gray-100`}>
+                <div className={`relative w-full max-w-lg rounded-[2.5rem] p-5 sm:p-10 shadow-2xl border bg-white border-gray-100`}>
                   <div className="flex flex-col items-center text-center">
                     <div className="w-20 h-20 rounded-[2rem] bg-rose-500/10 flex items-center justify-center text-rose-500 mb-6">
                       <Trash2 size={40} />
@@ -4643,7 +4643,7 @@ export default function StaffProfilePage() {
             {showVacateConfirm && (
               <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
                 <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={() => !isVacating && setShowVacateConfirm(false)} />
-                <div className={`relative w-full max-w-lg rounded-[2.5rem] p-10 shadow-2xl border bg-white border-gray-100`}>
+                <div className={`relative w-full max-w-lg rounded-[2.5rem] p-5 sm:p-10 shadow-2xl border bg-white border-gray-100`}>
                   <div className="flex flex-col items-center text-center">
                     <div className="w-20 h-20 rounded-[2rem] bg-amber-500/10 flex items-center justify-center text-amber-500 mb-6">
                       <UserMinus size={40} />
@@ -5266,7 +5266,7 @@ export default function StaffProfilePage() {
 
         {/* Full-width Uploaded Documents (View Profile Tab) */}
         {activeTab === 'profile' && (
-          <div className="mt-8 p-10 rounded-[2.5rem] border bg-white border-gray-100 shadow-sm w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <div className="mt-8 p-5 sm:p-10 rounded-[2.5rem] border bg-white border-gray-100 shadow-sm w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
             <h4 className="text-[10px] font-black uppercase tracking-widest text-black mb-8 flex items-center gap-2">
               <FileText size={14} className="text-teal-500" /> Uploaded Documents
             </h4>
@@ -5352,7 +5352,7 @@ export default function StaffProfilePage() {
 
         {/* Full-width Documents & Verification (Edit Profile Tab) */}
         {activeTab === 'edit' && (
-          <div className="mt-8 p-10 rounded-[2.5rem] border bg-white border-gray-100 shadow-sm w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <div className="mt-8 p-5 sm:p-10 rounded-[2.5rem] border bg-white border-gray-100 shadow-sm w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="flex items-center gap-4 mb-8">
               <div className="w-12 h-12 rounded-2xl bg-teal-500/10 flex items-center justify-center text-teal-500">
                 <FileText size={20} />

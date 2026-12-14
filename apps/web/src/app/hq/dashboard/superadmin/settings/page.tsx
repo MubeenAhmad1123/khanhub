@@ -89,12 +89,12 @@ export default function SuperadminSettingsPage() {
             <div className="w-10 h-10 border-4 border-white/30 rounded-full border-t-white animate-[spin_3s_linear_infinite]" />
           </div>
           <div>
-            <h1 className="text-6xl font-black tracking-tighter text-gray-900 uppercase leading-none">Settings</h1>
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tighter text-gray-900 uppercase leading-none">Settings</h1>
             <p className="mt-3 text-[10px] font-black uppercase tracking-[0.5em] text-gray-400 italic pl-1">Global Architecture Control Matrix</p>
           </div>
         </div>
 
-        <div className="rounded-[3rem] border border-gray-100 bg-white p-12 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] transition-all hover:shadow-[0_50px_100px_-20px_rgba(0,0,0,0.12)]">
+        <div className="rounded-[3rem] border border-gray-100 bg-white p-5 sm:p-12 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] transition-all hover:shadow-[0_50px_100px_-20px_rgba(0,0,0,0.12)]">
           <h2 className="text-[12px] font-black text-gray-900 uppercase tracking-[0.3em] mb-10 flex items-center gap-4">
             <span className="w-2 h-2 rounded-full bg-[#0B0B0B]" />
             Department Access Matrix
@@ -122,7 +122,7 @@ export default function SuperadminSettingsPage() {
           </div>
         </div>
 
-        <div className="rounded-[3rem] border border-gray-100 bg-white p-12 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] transition-all hover:shadow-[0_50px_100px_-20px_rgba(0,0,0,0.12)]">
+        <div className="rounded-[3rem] border border-gray-100 bg-white p-5 sm:p-12 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] transition-all hover:shadow-[0_50px_100px_-20px_rgba(0,0,0,0.12)]">
           <h2 className="text-[12px] font-black text-gray-900 uppercase tracking-[0.3em] mb-10 flex items-center gap-4">
             <span className="w-2 h-2 rounded-full bg-[#0B0B0B]" />
             Governance Thresholds
@@ -148,7 +148,7 @@ export default function SuperadminSettingsPage() {
           </div>
         </div>
 
-        <div className="rounded-[3rem] border border-gray-100 bg-white p-12 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] transition-all hover:shadow-[0_50px_100px_-20px_rgba(0,0,0,0.12)]">
+        <div className="rounded-[3rem] border border-gray-100 bg-white p-5 sm:p-12 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] transition-all hover:shadow-[0_50px_100px_-20px_rgba(0,0,0,0.12)]">
           <h2 className="text-[12px] font-black text-gray-900 uppercase tracking-[0.3em] mb-10 flex items-center gap-4">
             <span className="w-2 h-2 rounded-full bg-[#0B0B0B]" />
             Surveillance & Intel Alerts

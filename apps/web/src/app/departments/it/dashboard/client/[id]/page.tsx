@@ -99,7 +99,7 @@ export default function ITClientPortalDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
            <div className="lg:col-span-2 space-y-10">
               {/* Project Tracker */}
-              <div className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm space-y-10">
+              <div className="bg-white rounded-[3rem] p-5 sm:p-10 border border-black/5 shadow-sm space-y-10">
                  <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-2xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]">
                        <Layout size={24} />
@@ -127,7 +127,7 @@ export default function ITClientPortalDetailPage() {
               </div>
 
               {/* Financial Records */}
-              <div className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm space-y-10">
+              <div className="bg-white rounded-[3rem] p-5 sm:p-10 border border-black/5 shadow-sm space-y-10">
                  <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-2xl bg-black flex items-center justify-center text-white">
                        <DollarSign size={24} />
@@ -160,7 +160,7 @@ export default function ITClientPortalDetailPage() {
 
            {/* Sidebar Actions */}
            <div className="space-y-10">
-              <div className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm space-y-10">
+              <div className="bg-white rounded-[3rem] p-5 sm:p-10 border border-black/5 shadow-sm space-y-10">
                  <h3 className="text-sm font-black uppercase tracking-[0.2em] text-gray-400">Quick Actions</h3>
                  <div className="space-y-4">
                     <button className="w-full flex items-center justify-between p-6 bg-gray-50 rounded-2xl group hover:bg-black hover:text-white transition-all">
@@ -178,7 +178,7 @@ export default function ITClientPortalDetailPage() {
                  </div>
               </div>
 
-              <div className="p-10 bg-[#F7F7F5] rounded-[3rem] border border-[#D4A017]/30 flex flex-col items-center text-center">
+              <div className="p-5 sm:p-10 bg-[#F7F7F5] rounded-[3rem] border border-[#D4A017]/30 flex flex-col items-center text-center">
                  <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-[#8A6608] mb-6 shadow-sm">
                     <ShieldCheck size={32} />
                  </div>

@@ -155,7 +155,7 @@ export default function HqRehabPatientProfilePage() {
                 <Heart size={44} strokeWidth={2.5} />
               </div>
               <div className="min-w-0">
-                <h1 className="text-5xl md:text-6xl font-black text-gray-900 uppercase tracking-tighter leading-none mb-4">
+                <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-gray-900 uppercase tracking-tighter leading-none mb-4">
                   {patient?.name || 'SUBJECT NODE'}
                 </h1>
                 <p className="text-[10px] font-black uppercase tracking-[0.5em] text-gray-400 italic">
@@ -169,15 +169,15 @@ export default function HqRehabPatientProfilePage() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-16">
-            <div className="rounded-[2.5rem] border border-gray-100 bg-gray-50/30 p-10 shadow-sm transition-all hover:scale-[1.02]">
+            <div className="rounded-[2.5rem] border border-gray-100 bg-gray-50/30 p-5 sm:p-10 shadow-sm transition-all hover:scale-[1.02]">
               <div className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 mb-4">Financial Clearance</div>
               <div className="text-2xl font-black text-[#8A6608] tracking-tighter">{formatPKR(totals.totalApproved)}</div>
             </div>
-            <div className="rounded-[2.5rem] border border-gray-100 bg-gray-50/30 p-10 shadow-sm transition-all hover:scale-[1.02]">
+            <div className="rounded-[2.5rem] border border-gray-100 bg-gray-50/30 p-5 sm:p-10 shadow-sm transition-all hover:scale-[1.02]">
               <div className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 mb-4">Pending Tasks</div>
               <div className="text-2xl font-black text-amber-500 tracking-tighter">{totals.pendingCount}</div>
             </div>
-            <div className="rounded-[2.5rem] border border-gray-100 bg-gray-50/30 p-10 shadow-sm transition-all hover:scale-[1.02] sm:col-span-2">
+            <div className="rounded-[2.5rem] border border-gray-100 bg-gray-50/30 p-5 sm:p-10 shadow-sm transition-all hover:scale-[1.02] sm:col-span-2">
               <div className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 mb-4">Registry Hash (ID)</div>
               <div className="text-[11px] font-black font-mono text-gray-600 break-all bg-white/50 px-4 py-2 rounded-xl border border-gray-50">{patientId}</div>
             </div>
@@ -187,7 +187,7 @@ export default function HqRehabPatientProfilePage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               
               {/* Identity Info */}
-              <div className="bg-white border border-gray-100 rounded-[2.5rem] p-10 shadow-2xl shadow-gray-200/40">
+              <div className="bg-white border border-gray-100 rounded-[2.5rem] p-5 sm:p-10 shadow-2xl shadow-gray-200/40">
                 <div className="flex items-center gap-4 mb-10">
                   <div className="w-10 h-10 rounded-xl bg-[#0B0B0B] text-white flex items-center justify-center shadow-lg shadow-black/10">
                     <Info size={18} />
@@ -222,7 +222,7 @@ export default function HqRehabPatientProfilePage() {
               </div>
 
               {/* Admission & Contact Info */}
-              <div className="bg-white border border-gray-100 rounded-[2.5rem] p-10 shadow-2xl shadow-gray-200/40">
+              <div className="bg-white border border-gray-100 rounded-[2.5rem] p-5 sm:p-10 shadow-2xl shadow-gray-200/40">
                 <div className="flex items-center gap-4 mb-10">
                   <div className="w-10 h-10 rounded-xl bg-[#0B0B0B] text-white flex items-center justify-center shadow-lg shadow-black/10">
                     <User size={18} />
@@ -345,7 +345,7 @@ export default function HqRehabPatientProfilePage() {
                   const isApproved = String(t.status) === 'approved';
                   const isRejected = String(t.status) === 'rejected';
                   return (
-                    <div key={t.id} className="group rounded-[2.5rem] border border-gray-100 bg-white p-10 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-8 hover:scale-[1.01] hover:border-[#D4A017]/50">
+                    <div key={t.id} className="group rounded-[2.5rem] border border-gray-100 bg-white p-5 sm:p-10 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-8 hover:scale-[1.01] hover:border-[#D4A017]/50">
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-6 mb-4">
                           <p className="truncate text-2xl font-black text-gray-900 uppercase tracking-tight group-hover:translate-x-1 transition-transform">

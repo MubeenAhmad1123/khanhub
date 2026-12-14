@@ -1890,7 +1890,7 @@ export default function ManagerReportsPage() {
           </div>
 
           {filteredStaff.length === 0 && (
-            <div className="flex flex-col items-center justify-center p-16 text-center border-t border-slate-100">
+            <div className="flex flex-col items-center justify-center p-6 sm:p-16 text-center border-t border-slate-100">
               <AlertTriangle className="text-slate-300 w-12 h-12 mb-3" />
               <p className="text-slate-500 text-xs font-bold uppercase tracking-wider">No staff members found</p>
               <p className="text-slate-400 text-xs mt-1">Try a different search or filter.</p>

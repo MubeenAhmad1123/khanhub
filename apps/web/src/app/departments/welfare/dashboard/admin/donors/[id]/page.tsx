@@ -467,7 +467,7 @@ export default function DonorProfilePage({ params }: { params: { id: string } })
             </div>
 
             {transactions.length === 0 ? (
-              <div className="p-12 text-center">
+              <div className="p-5 sm:p-12 text-center">
                 <div className="w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4">
                   <FileText className="w-6 h-6 text-gray-300" />
                 </div>

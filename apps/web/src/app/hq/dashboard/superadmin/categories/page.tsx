@@ -92,7 +92,7 @@ export default function CategoryManagementPage() {
         </div>
 
         {showForm && (
-          <div className="animate-in slide-in-from-top-4 duration-500 bg-gray-50 dark:bg-white/5 border border-black dark:border-white p-10 rounded-[2.5rem] space-y-8 shadow-2xl">
+          <div className="animate-in slide-in-from-top-4 duration-500 bg-gray-50 dark:bg-white/5 border border-black dark:border-white p-5 sm:p-10 rounded-[2.5rem] space-y-8 shadow-2xl">
             <h3 className="text-black dark:text-white font-black text-xs uppercase tracking-[0.2em] italic underline decoration-2 underline-offset-8">New Classification Sequence</h3>
             <div className="space-y-6">
               <label className="text-[10px] font-black text-black dark:text-black uppercase tracking-widest ml-1">Identity Label</label>

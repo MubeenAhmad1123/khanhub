@@ -143,7 +143,7 @@ export default function AuditLogPage() {
             <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
           </div>
         ) : entries.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-16 text-center">
+          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-16 text-center">
             <Activity className="w-12 h-12 text-gray-300 mx-auto mb-4" />
             <p className="text-gray-500 font-medium">No audit entries yet.</p>
             <p className="text-sm text-gray-400 mt-1">Activity will appear here as actions are performed.</p>

@@ -12,7 +12,7 @@ export default function EducationTab({ childId, session }: any) {
         </div>
         <h2 className="text-xl font-black text-gray-900">Education & Academics</h2>
       </div>
-      <div className="bg-gray-50 border border-dashed border-gray-200 rounded-2xl p-12 text-center">
+      <div className="bg-gray-50 border border-dashed border-gray-200 rounded-2xl p-5 sm:p-12 text-center">
         <p className="text-gray-500 font-medium">Education details coming soon...</p>
       </div>
     </div>

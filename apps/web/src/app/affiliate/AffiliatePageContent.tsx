@@ -527,7 +527,7 @@ export default function AffiliatePageContent() {
                     <div className="max-w-5xl mx-auto">
                         <FadeInSection>
                             <div className="bg-white p-8 sm:p-16 rounded-[3rem] shadow-2xl border border-emerald-100 relative">
-                                <div className="absolute -top-10 left-10 w-20 h-20 bg-emerald-500 rounded-3xl flex items-center justify-center text-white text-5xl shadow-xl rotate-6">
+                                <div className="absolute -top-10 left-10 w-20 h-20 bg-emerald-500 rounded-3xl flex items-center justify-center text-white text-3xl sm:text-5xl shadow-xl rotate-6">
                                     "
                                 </div>
 

@@ -116,7 +116,7 @@ export default function DonorDashboardPage() {
 
   if (!donor) {
     return (
-      <div className="max-w-4xl mx-auto mt-10 p-10 bg-white rounded-[2rem] shadow-sm border border-gray-100 text-center">
+      <div className="max-w-4xl mx-auto mt-10 p-5 sm:p-10 bg-white rounded-[2rem] shadow-sm border border-gray-100 text-center">
         <div className="w-20 h-20 bg-rose-50 rounded-full flex items-center justify-center mx-auto mb-6">
           <User className="text-rose-500" size={40} />
         </div>
@@ -251,7 +251,7 @@ export default function DonorDashboardPage() {
             </div>
 
             {transactions.length === 0 ? (
-              <div className="p-12 text-center">
+              <div className="p-5 sm:p-12 text-center">
                 <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4">
                   <FileText className="w-8 h-8 text-gray-300" />
                 </div>
@@ -311,7 +311,7 @@ export default function DonorDashboardPage() {
         </div>
 
         {residents.length === 0 ? (
-          <div className="p-12 text-center">
+          <div className="p-5 sm:p-12 text-center">
             <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4">
               <Users className="w-8 h-8 text-gray-300" />
             </div>

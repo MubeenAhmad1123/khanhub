@@ -425,7 +425,7 @@ export default function SuperadminFinancePage() {
             </div>
             Oversight Protocol
           </div>
-          <h1 className="text-5xl font-black text-gray-900 tracking-tighter uppercase leading-none">
+          <h1 className="text-3xl sm:text-5xl font-black text-gray-900 tracking-tighter uppercase leading-none">
             Financial <span className="text-[#8A6608] italic font-[1000]">Overview</span>
           </h1>
         </div>
@@ -465,7 +465,7 @@ export default function SuperadminFinancePage() {
       {/* ── Today's Summary Cards ────────────────────────────────────────────── */}
       <div className="px-2 lg:px-4 mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
         {/* 1. Today's Collection */}
-        <div className="p-10 rounded-[3rem] bg-white border border-gray-100 relative overflow-hidden cursor-pointer hover:scale-[1.02] transition-all duration-500 shadow-2xl shadow-gray-200/50" onClick={() => setBreakdownOpen(true)}>
+        <div className="p-5 sm:p-10 rounded-[3rem] bg-white border border-gray-100 relative overflow-hidden cursor-pointer hover:scale-[1.02] transition-all duration-500 shadow-2xl shadow-gray-200/50" onClick={() => setBreakdownOpen(true)}>
           <div className="absolute -top-10 -right-10 w-40 h-40 bg-emerald-500/5 rounded-full blur-3xl" />
           <div className="flex items-center justify-between mb-8">
              <div className="p-4 rounded-2xl bg-emerald-500 text-white shadow-xl shadow-emerald-500/20">
@@ -485,7 +485,7 @@ export default function SuperadminFinancePage() {
         </div>
 
         {/* 2. Today's Pending */}
-        <div className="p-10 rounded-[3rem] bg-white border border-gray-100 relative overflow-hidden group hover:scale-[1.02] transition-all duration-500 shadow-2xl shadow-gray-200/50">
+        <div className="p-5 sm:p-10 rounded-[3rem] bg-white border border-gray-100 relative overflow-hidden group hover:scale-[1.02] transition-all duration-500 shadow-2xl shadow-gray-200/50">
           <div className="absolute -top-10 -right-10 w-40 h-40 bg-amber-500/5 rounded-full blur-3xl" />
           <div className="flex items-center justify-between mb-8">
              <div className="p-4 rounded-2xl bg-amber-500 text-white shadow-xl shadow-amber-500/20">
@@ -504,7 +504,7 @@ export default function SuperadminFinancePage() {
         {/* 3. Remaining Balance */}
         <div 
           onClick={() => setRemainingsOpen(true)}
-          className="p-10 rounded-[3rem] bg-white border border-gray-100 relative overflow-hidden group hover:scale-[1.02] transition-all duration-500 shadow-2xl shadow-gray-200/50 cursor-pointer active:scale-[0.98]"
+          className="p-5 sm:p-10 rounded-[3rem] bg-white border border-gray-100 relative overflow-hidden group hover:scale-[1.02] transition-all duration-500 shadow-2xl shadow-gray-200/50 cursor-pointer active:scale-[0.98]"
         >
           <div className="absolute -top-10 -right-10 w-40 h-40 bg-rose-500/5 rounded-full blur-3xl" />
           <div className="flex items-center justify-between mb-8">
@@ -522,7 +522,7 @@ export default function SuperadminFinancePage() {
         </div>
 
         {/* 4. Need Approval */}
-        <div className="p-10 rounded-[3rem] bg-white border border-gray-100 relative overflow-hidden group hover:scale-[1.02] transition-all duration-500 shadow-2xl shadow-gray-200/50">
+        <div className="p-5 sm:p-10 rounded-[3rem] bg-white border border-gray-100 relative overflow-hidden group hover:scale-[1.02] transition-all duration-500 shadow-2xl shadow-gray-200/50">
           <div className="absolute -top-10 -right-10 w-40 h-40 bg-[#D4A017]/10 rounded-full blur-3xl" />
           <div className="flex items-center justify-between mb-8">
              <div className="p-4 rounded-2xl bg-[#0B0B0B] text-[#D4A017] shadow-xl">
@@ -539,7 +539,7 @@ export default function SuperadminFinancePage() {
         </div>
 
         {/* 5. Monthly Total */}
-        <div className="p-10 rounded-[3rem] bg-[#0B0B0B] border border-[#D4A017]/30 text-white relative overflow-hidden group hover:scale-[1.02] transition-all duration-500 shadow-2xl">
+        <div className="p-5 sm:p-10 rounded-[3rem] bg-[#0B0B0B] border border-[#D4A017]/30 text-white relative overflow-hidden group hover:scale-[1.02] transition-all duration-500 shadow-2xl">
           <div className="absolute -top-10 -right-10 w-40 h-40 bg-[#D4A017]/15 rounded-full blur-3xl" />
           <div className="flex items-center justify-between mb-8">
              <div className="p-4 rounded-2xl bg-[#D4A017]/15 text-[#D4A017]">
@@ -555,7 +555,7 @@ export default function SuperadminFinancePage() {
 
       {/* ── Date Filter Panel ────────────────────────────────────────────────── */}
       <div className="px-2 lg:px-4 mt-6">
-        <div className="bg-white border border-gray-100 rounded-[3rem] p-10 shadow-2xl shadow-gray-200/50">
+        <div className="bg-white border border-gray-100 rounded-[3rem] p-5 sm:p-10 shadow-2xl shadow-gray-200/50">
           <div className="flex flex-col lg:flex-row lg:items-center gap-10">
             {/* Label */}
             <div className="flex items-center gap-6 flex-shrink-0">
@@ -654,13 +654,13 @@ export default function SuperadminFinancePage() {
             className="px-2 lg:px-4 mt-6"
           >
             {/* Grand Summary Bar */}
-            <div className="rounded-[4rem] bg-gray-900 p-12 mb-8 flex flex-wrap items-center gap-16 shadow-2xl">
+            <div className="rounded-[4rem] bg-gray-900 p-5 sm:p-12 mb-8 flex flex-wrap items-center gap-16 shadow-2xl">
               <div>
                 <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40 mb-3 flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-[#D4A017] animate-pulse" />
                   {isFilteringToday ? "OPERATIONAL PERIOD: TODAY" : `ARCHIVE: ${formatDateDisplay(dailyResult.date)}`}
                 </p>
-                <button className="text-6xl font-black text-white tracking-tighter leading-none mb-3 hover:underline" onClick={() => setBreakdownOpen(true)}>
+                <button className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tighter leading-none mb-3 hover:underline" onClick={() => setBreakdownOpen(true)}>
                   Rs. {dailyResult.grandIncome.toLocaleString()}
                 </button>
                 <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/30">
@@ -791,7 +791,7 @@ export default function SuperadminFinancePage() {
                   </div>
                 </div>
 
-                <div className="rounded-[4rem] bg-gray-50 border border-gray-100 p-16 flex flex-col justify-center items-center text-center group overflow-hidden relative">
+                <div className="rounded-[4rem] bg-gray-50 border border-gray-100 p-6 sm:p-16 flex flex-col justify-center items-center text-center group overflow-hidden relative">
                   <div className="absolute inset-0 bg-gradient-to-br from-[#D4A017]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                   <div className="w-24 h-24 rounded-[2.5rem] bg-gray-900 text-white flex items-center justify-center shadow-2xl mb-10 group-hover:scale-110 transition-transform duration-700 relative z-10">
                     <CheckCircle2 size={48} strokeWidth={2.5} />
@@ -805,7 +805,7 @@ export default function SuperadminFinancePage() {
               </div>
 
               {/* Drill Down CTA */}
-              <div className="relative p-20 border-2 border-dashed border-gray-200 rounded-[4rem] group hover:border-[#D4A017] transition-all duration-1000 bg-gray-50 flex flex-col items-center justify-center overflow-hidden">
+              <div className="relative p-6 sm:p-12 md:p-20 border-2 border-dashed border-gray-200 rounded-[4rem] group hover:border-[#D4A017] transition-all duration-1000 bg-gray-50 flex flex-col items-center justify-center overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-full bg-[#D4A017]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                 <Sparkles className="w-32 h-32 text-gray-200 group-hover:text-[#D4A017] transition-all duration-1000 mb-10 scale-90 group-hover:scale-110 relative z-10" />
                 <h3 className="text-4xl font-black text-gray-900 uppercase tracking-tighter mb-4 relative z-10">Low-Level Overview Access</h3>

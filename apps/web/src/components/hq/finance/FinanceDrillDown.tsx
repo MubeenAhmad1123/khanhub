@@ -314,7 +314,7 @@ export const FinanceDrillDown: React.FC<DrillDownProps> = ({ dept, selectedDate,
           className="relative w-full max-w-5xl max-h-[85vh] overflow-hidden rounded-[3rem] border border-gray-100 bg-white shadow-2xl flex flex-col"
         >
           {/* Header */}
-          <div className="p-10 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center relative overflow-hidden">
+          <div className="p-5 sm:p-10 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#D4A017]/10 blur-3xl rounded-full translate-x-1/2 -translate-y-1/2" />
             
             <div className="relative z-10">
@@ -338,7 +338,7 @@ export const FinanceDrillDown: React.FC<DrillDownProps> = ({ dept, selectedDate,
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-10 custom-scrollbar bg-[#FCFBF8]">
+          <div className="flex-1 overflow-y-auto p-5 sm:p-10 custom-scrollbar bg-[#FCFBF8]">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}

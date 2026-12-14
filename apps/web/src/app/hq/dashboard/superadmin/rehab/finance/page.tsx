@@ -141,7 +141,7 @@ export default function HqRehabFinancePage() {
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-12 mb-20">
           <div className="space-y-6">
-            <h1 className="text-6xl font-black text-gray-900 uppercase tracking-tighter leading-none flex items-center gap-8">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-gray-900 uppercase tracking-tighter leading-none flex items-center gap-8">
               <div className="p-5 rounded-[2.5rem] bg-white shadow-2xl shadow-gray-200/50 border border-gray-100 text-[#8A6608]">
                 <BarChart3 size={48} strokeWidth={2.5} />
               </div>
@@ -190,7 +190,7 @@ export default function HqRehabFinancePage() {
 
         {/* Chart Section */}
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-12 mb-20">
-          <div className="xl:col-span-2 bg-white border border-gray-100 p-12 rounded-[3rem] shadow-2xl shadow-gray-200/50">
+          <div className="xl:col-span-2 bg-white border border-gray-100 p-5 sm:p-12 rounded-[3rem] shadow-2xl shadow-gray-200/50">
             <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.5em] mb-16 flex items-center gap-4">
               <div className="p-2 bg-[#F7F7F5] rounded-lg text-[#8A6608]">
                 <PieChart size={18} />
@@ -238,7 +238,7 @@ export default function HqRehabFinancePage() {
             </div>
           </div>
 
-          <div className="bg-white border border-gray-100 p-12 rounded-[3rem] shadow-2xl shadow-gray-200/50 flex flex-col justify-between">
+          <div className="bg-white border border-gray-100 p-5 sm:p-12 rounded-[3rem] shadow-2xl shadow-gray-200/50 flex flex-col justify-between">
             <div className="space-y-10">
               <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.5em]">Operational Filters</h3>
               <div className="space-y-8">
@@ -383,7 +383,7 @@ function FinanceCard({ label, value, icon, trend, highlight, color }: {
   };
 
   return (
-    <div className={`bg-white border ${highlight ? 'border-gray-900 shadow-2xl scale-[1.05]' : 'border-gray-100 shadow-2xl shadow-gray-200/50'} p-10 rounded-[3rem] relative overflow-hidden group transition-all hover:scale-[1.02]`}>
+    <div className={`bg-white border ${highlight ? 'border-gray-900 shadow-2xl scale-[1.05]' : 'border-gray-100 shadow-2xl shadow-gray-200/50'} p-5 sm:p-10 rounded-[3rem] relative overflow-hidden group transition-all hover:scale-[1.02]`}>
       <div className="flex justify-between items-start mb-8">
         <div className={`w-14 h-14 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-700 shadow-lg ${colorMap[color]}`}>
           {icon}

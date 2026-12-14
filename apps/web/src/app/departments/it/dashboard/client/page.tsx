@@ -35,7 +35,7 @@ export default function ITClientDashboardIndex() {
 
   return (
     <div className="min-h-[70vh] flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-white rounded-[3rem] shadow-sm border border-black/5 p-12 text-center relative overflow-hidden">
+      <div className="max-w-md w-full bg-white rounded-[3rem] shadow-sm border border-black/5 p-5 sm:p-12 text-center relative overflow-hidden">
         <div className="w-24 h-24 bg-[#F7F7F5] rounded-[2rem] flex items-center justify-center text-[#8A6608] mx-auto mb-8">
           {session?.role === 'client' ? (
             <AlertCircle size={48} strokeWidth={1.5} />

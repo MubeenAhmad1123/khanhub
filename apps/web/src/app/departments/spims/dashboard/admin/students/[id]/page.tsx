@@ -1324,8 +1324,8 @@ const ReportModal = ({ student, allPayments, onClose }: { student: any, allPayme
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto overflow-x-auto p-4 bg-slate-100 dark:bg-black/20 w-full flex justify-center">
-          <div ref={reportRef} className="bg-white shadow-2xl rounded-[1.5rem] p-10 w-[794px] min-w-[794px] text-gray-900 font-sans min-h-[1123px] flex flex-col justify-between border border-gray-100">
+        <div className="flex-1 overflow-y-auto overflow-x-auto p-4 bg-slate-100 dark:bg-black/20 w-full md:flex md:justify-center">
+          <div ref={reportRef} className="bg-white shadow-2xl rounded-[1.5rem] p-10 w-[794px] min-w-[794px] mx-auto text-gray-900 font-sans min-h-[1123px] flex flex-col justify-between border border-gray-100">
             <div>
               {/* Report Header */}
               <div className="flex flex-row justify-between items-start border-b-4 border-gray-900 pb-5 mb-6 w-full">

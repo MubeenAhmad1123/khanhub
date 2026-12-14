@@ -765,7 +765,7 @@ export default function MediaLibraryDashboardPage() {
           <p className="text-sm text-gray-500">Loading Media Library...</p>
         </div>
       ) : items.length === 0 ? (
-        <div className="bg-white rounded-3xl p-12 text-center border border-gray-200/80 shadow-sm max-w-lg mx-auto">
+        <div className="bg-white rounded-3xl p-5 sm:p-12 text-center border border-gray-200/80 shadow-sm max-w-lg mx-auto">
           <div className="w-16 h-16 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center mx-auto mb-4">
             <Camera size={32} />
           </div>

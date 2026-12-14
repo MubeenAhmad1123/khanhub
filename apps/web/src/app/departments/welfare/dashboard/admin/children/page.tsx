@@ -278,7 +278,7 @@ export default function ChildrenListPage() {
         </div>
 
         {filteredChildren.length === 0 ? (
-          <div className="bg-white rounded-2xl p-12 text-center shadow-sm border border-gray-100">
+          <div className="bg-white rounded-2xl p-5 sm:p-12 text-center shadow-sm border border-gray-100">
             <Heart className="w-12 h-12 text-gray-300 mx-auto mb-4" />
             <h3 className="text-lg font-black text-gray-900 mb-1">No children found</h3>
             <p className="text-gray-500 text-sm">{searchQuery ? "Try adjusting your search." : "Add your first child to get started."}</p>

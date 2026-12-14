@@ -519,7 +519,7 @@ export default function ApprovalsPage() {
            </h2>
           <div className="space-y-4">
             {pendingTransactions.length === 0 ? (
-              <div className="bg-white border text-center border-gray-200 border-dashed rounded-xl p-12 text-gray-500">
+              <div className="bg-white border text-center border-gray-200 border-dashed rounded-xl p-5 sm:p-12 text-gray-500">
                 <p className="text-lg font-medium text-gray-600 mb-1">No pending transactions 🎉</p>
                 <p className="text-sm">You are all caught up!</p>
               </div>

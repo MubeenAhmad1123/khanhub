@@ -341,7 +341,7 @@ export default function SpimsCleanupPage() {
         {activeTab === 'duplicates' && (
           <div className="space-y-4">
             {duplicates.length === 0 ? (
-              <div className="bg-white border-4 border-black p-12 text-center">
+              <div className="bg-white border-4 border-black p-5 sm:p-12 text-center">
                 <CheckCircle className="w-12 h-12 text-teal-500 mx-auto mb-4" />
                 <p className="text-xl font-black uppercase">No duplicates found</p>
               </div>
@@ -388,7 +388,7 @@ export default function SpimsCleanupPage() {
         {activeTab === 'orphans' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {orphans.length === 0 ? (
-              <div className="md:col-span-2 bg-white border-4 border-black p-12 text-center">
+              <div className="md:col-span-2 bg-white border-4 border-black p-5 sm:p-12 text-center">
                 <CheckCircle className="w-12 h-12 text-teal-500 mx-auto mb-4" />
                 <p className="text-xl font-black uppercase">No orphan records found</p>
               </div>
@@ -415,7 +415,7 @@ export default function SpimsCleanupPage() {
         {activeTab === 'doubles' && (
           <div className="space-y-4">
              {doubles.length === 0 ? (
-              <div className="bg-white border-4 border-black p-12 text-center">
+              <div className="bg-white border-4 border-black p-5 sm:p-12 text-center">
                 <CheckCircle className="w-12 h-12 text-teal-500 mx-auto mb-4" />
                 <p className="text-xl font-black uppercase">No double transactions found</p>
               </div>

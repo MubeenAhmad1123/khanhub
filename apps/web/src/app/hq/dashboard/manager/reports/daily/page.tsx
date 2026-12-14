@@ -2788,7 +2788,7 @@ export default function DailyReportPage() {
             </div>
 
             {/* Summary Cards */}
-            <div className="grid grid-cols-3 gap-6 mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-8">
               <div className="p-6 rounded-3xl border border-gray-100 bg-white shadow-sm">
                 <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Total Points Earned</p>
                 <div className="flex items-center gap-3">

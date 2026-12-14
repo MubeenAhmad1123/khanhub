@@ -270,7 +270,7 @@ export default function ITAdminPasswordsPage() {
         </div>
 
         {filtered.length === 0 && (
-          <div className="p-20 text-center">
+          <div className="p-6 sm:p-12 md:p-20 text-center">
             <Shield className="w-16 h-16 text-gray-100 mx-auto mb-6" />
             <h3 className="text-xl font-black text-black">No credentials found</h3>
             <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-2">Check your search query</p>

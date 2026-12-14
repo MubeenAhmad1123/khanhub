@@ -3515,7 +3515,7 @@ export default function CashierStationPage() {
                           <div className="space-y-6 pt-4 border-t border-zinc-200/60 animate-in fade-in duration-300">
                             <div className="space-y-4">
                               <label className="text-[10px] font-black uppercase tracking-[0.4em] text-zinc-400">Income Classification</label>
-                              <div className="grid grid-cols-3 gap-3">
+                              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <button
                                   type="button"
                                   onClick={() => {
@@ -3797,7 +3797,7 @@ export default function CashierStationPage() {
                               <label className="text-[10px] font-black uppercase tracking-[0.4em] text-zinc-400">Shift</label>
                               <span className="text-[9px] font-black text-[#8A6608] bg-[#F7F7F5] px-3 py-1 rounded-full uppercase tracking-widest">Required</span>
                             </div>
-                            <div className="grid grid-cols-3 gap-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                               {([
                                 { id: 'morning_shift', label: 'Morning Shift' },
                                 { id: 'night_shift', label: 'Night Shift' },
@@ -4523,7 +4523,7 @@ export default function CashierStationPage() {
       {settleModalTx && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center p-6 bg-[#FCFBF8]/85 backdrop-blur-3xl animate-in fade-in duration-500">
           <div className="w-full max-w-xl bg-white border border-zinc-100 rounded-[4rem] overflow-hidden shadow-2xl shadow-amber-500/10">
-            <div className="relative p-12">
+            <div className="relative p-5 sm:p-12">
               <button 
                 type="button"
                 onClick={() => setSettleModalTx(null)}
@@ -4671,7 +4671,7 @@ export default function CashierStationPage() {
               </button>
             </div>
 
-            <div className="p-10 space-y-8">
+            <div className="p-5 sm:p-10 space-y-8">
               <div className="p-6 bg-[#F7F7F5] border border-[#D4A017]/30 rounded-[2rem] flex justify-between items-center group">
                 <span className="text-[10px] font-black uppercase text-[#8A6608] tracking-[0.3em] ml-2">Quantum Magnitude</span>
                 <span className="text-2xl font-[1000] text-[#8A6608]">Rs {Number(forwardModalTx.amount || 0).toLocaleString()}</span>
@@ -4761,7 +4761,7 @@ export default function CashierStationPage() {
               </button>
             </div>
 
-            <div className="p-10 space-y-8">
+            <div className="p-5 sm:p-10 space-y-8">
               <div className="p-6 bg-rose-50 border border-rose-100 rounded-[2rem] flex justify-between items-center">
                 <span className="text-[10px] font-black uppercase text-rose-500 tracking-[0.3em]">Denied Magnitude</span>
                 <span className="text-2xl font-[1000] text-rose-600">Rs {Number(rejectModalTx.amount || 0).toLocaleString()}</span>
@@ -4810,7 +4810,7 @@ export default function CashierStationPage() {
         return (
           <div className="fixed inset-0 z-[110] flex items-center justify-center p-6 bg-[#FCFBF8]/80 backdrop-blur-3xl animate-in fade-in duration-500">
             <div className="w-full max-w-xl bg-white border border-zinc-100 rounded-[4rem] overflow-hidden shadow-2xl shadow-black/10">
-              <div className="relative p-12">
+              <div className="relative p-5 sm:p-12">
                 <button 
                   onClick={() => { setDetailModalTx(null); setIsEditingDetail(false); }}
                   className="absolute top-10 right-10 w-14 h-14 rounded-2xl bg-zinc-50 border border-zinc-100 flex items-center justify-center text-zinc-900 hover:bg-zinc-900 hover:text-white transition-all group"
@@ -5007,7 +5007,7 @@ export default function CashierStationPage() {
                     {detailModalTx.hospitalDayCloseShift && (
                       <div className="space-y-4">
                         <label className="text-[10px] font-black uppercase tracking-[0.4em] text-zinc-400 ml-4">Hospital Day Close Shift</label>
-                        <div className="grid grid-cols-3 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                           {([
                             { id: 'morning_shift', label: 'Morning' },
                             { id: 'night_shift', label: 'Night' },
@@ -5031,7 +5031,7 @@ export default function CashierStationPage() {
                   </div>
                 ) : (
                   <div className="space-y-8">
-                    <div className={cn("grid gap-6", detailModalTx.hospitalDayCloseShift ? "grid-cols-3" : "grid-cols-2")}>
+                    <div className={cn("grid gap-4 sm:gap-6", detailModalTx.hospitalDayCloseShift ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2")}>
                       <div className="p-6 rounded-[2rem] bg-zinc-50 border border-zinc-100">
                         <p className="text-[9px] font-black text-zinc-400 uppercase tracking-[0.3em] mb-2">Date</p>
                         <p className="text-sm font-[1000] text-zinc-900">{formatDateDMY(detailModalTx.createdAt || detailModalTx.date)}</p>

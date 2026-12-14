@@ -57,7 +57,7 @@ export default function HireHistoryTab({ employerId }: HireHistoryTabProps) {
       </div>
 
       {hiredSeekers.length === 0 ? (
-        <div className="bg-white rounded-3xl p-16 text-center border border-dashed border-gray-200">
+        <div className="bg-white rounded-3xl p-6 sm:p-16 text-center border border-dashed border-gray-200">
           <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4">
             <Building2 className="w-8 h-8 text-gray-300" />
           </div>

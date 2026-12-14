@@ -282,7 +282,7 @@ export default function DayClosePage() {
         ) : (
           <div className="space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
              <div className="bg-white p-4 sm:p-8 md:p-12 rounded-[2rem] sm:rounded-[3rem] border border-zinc-100 shadow-xl shadow-zinc-200/40 relative overflow-hidden group">
-                <div className="absolute top-0 right-0 p-12 opacity-[0.03] transition-transform group-hover:rotate-12 duration-1000 pointer-events-none">
+                <div className="absolute top-0 right-0 p-5 sm:p-12 opacity-[0.03] transition-transform group-hover:rotate-12 duration-1000 pointer-events-none">
                   <ShieldCheck className="w-64 h-64 text-zinc-900" />
                 </div>
                 

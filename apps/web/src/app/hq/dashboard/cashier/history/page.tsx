@@ -301,7 +301,7 @@ export default function CashierHistoryPage() {
            </div>
 
            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-4 border-t border-zinc-50">
-              <div className="grid grid-cols-4 sm:flex sm:flex-wrap gap-2 w-full sm:w-auto">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full sm:w-auto">
                   {(['all', 'pending', 'approved', 'rejected'] as StatusFilter[]).map(s => {
                     const labels: Record<StatusFilter, string> = {
                       all: 'All',
@@ -450,7 +450,7 @@ export default function CashierHistoryPage() {
 
         <div className="block md:hidden space-y-4 print:hidden">
           {filtered.length === 0 ? (
-            <div className="bg-white rounded-[2rem] border border-zinc-100 p-10 text-center shadow-sm">
+            <div className="bg-white rounded-[2rem] border border-zinc-100 p-5 sm:p-10 text-center shadow-sm">
               <div className="w-16 h-16 bg-zinc-50 rounded-full flex items-center justify-center mx-auto mb-4 border border-zinc-100">
                  <History className="w-8 h-8 text-zinc-300" />
               </div>

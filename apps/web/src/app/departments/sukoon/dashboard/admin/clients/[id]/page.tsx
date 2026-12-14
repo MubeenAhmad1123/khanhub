@@ -1051,7 +1051,7 @@ export default function ClientDetailPage() {
               </div>
               
               {!feeRecord ? (
-                <div className="bg-gray-50 border-2 border-dashed border-gray-200 p-12 rounded-3xl text-center">
+                <div className="bg-gray-50 border-2 border-dashed border-gray-200 p-5 sm:p-12 rounded-3xl text-center">
                   <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
                     <DollarSign className="w-8 h-8 text-gray-300" />
                   </div>
@@ -1182,7 +1182,7 @@ export default function ClientDetailPage() {
               </div>
 
               {!canteenRecord ? (
-                <div className="bg-gray-50 border-2 border-dashed border-gray-200 p-12 rounded-3xl text-center">
+                <div className="bg-gray-50 border-2 border-dashed border-gray-200 p-5 sm:p-12 rounded-3xl text-center">
                   <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
                     <ShoppingCart className="w-8 h-8 text-gray-300" />
                   </div>
@@ -1196,7 +1196,7 @@ export default function ClientDetailPage() {
                   {/* Balance Card */}
                   <div className="text-center p-8 bg-gradient-to-br from-teal-50 to-teal-100 rounded-[2rem] border border-teal-200/50 shadow-sm">
                     <p className="text-[10px] font-black text-teal-500 uppercase tracking-widest mb-1">Available Balance</p>
-                    <p className={`text-5xl font-black ${canteenRecord.balance >= 0 ? 'text-[#0B0B0B]' : 'text-red-600'}`}>
+                    <p className={`text-3xl sm:text-5xl font-black ${canteenRecord.balance >= 0 ? 'text-[#0B0B0B]' : 'text-red-600'}`}>
                       PKR {Number(canteenRecord.balance).toLocaleString('en-PK')}
                     </p>
                     <div className="flex justify-center gap-8 mt-6">

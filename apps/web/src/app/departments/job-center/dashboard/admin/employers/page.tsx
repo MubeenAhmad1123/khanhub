@@ -233,7 +233,7 @@ export default function EmployersListPage() {
 
         {/* Results Grid */}
         {filteredEmployers.length === 0 ? (
-          <div className="bg-white rounded-[2.5rem] p-16 text-center shadow-sm border border-gray-100">
+          <div className="bg-white rounded-[2.5rem] p-6 sm:p-16 text-center shadow-sm border border-gray-100">
             <div className="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-6">
               <Search className="w-10 h-10 text-gray-300" />
             </div>

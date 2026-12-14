@@ -611,7 +611,7 @@ export default function MediaStaffManagement() {
               </div>
             </div>
           ) : (
-            <div className={`p-16 rounded-[2.5rem] ${glassStyle} text-center flex flex-col items-center justify-center min-h-[500px]`}>
+            <div className={`p-6 sm:p-16 rounded-[2.5rem] ${glassStyle} text-center flex flex-col items-center justify-center min-h-[500px]`}>
               <Users className="w-16 h-16 text-[#8A6608] bg-[#F7F7F5] dark:bg-[#D4A017]/10 p-4 rounded-full mb-6 animate-pulse" />
               <h3 className="text-lg font-black text-gray-900 dark:text-white uppercase tracking-tight">Select a Creator Profile</h3>
               <p className="text-xs text-slate-400 mt-1 max-w-[280px] leading-relaxed">

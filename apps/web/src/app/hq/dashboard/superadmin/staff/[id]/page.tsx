@@ -499,7 +499,7 @@ export default function SuperadminStaffProfilePage({ params }: { params: { id: s
              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <button 
                   onClick={() => setShowReset(true)}
-                  className={`flex flex-col items-center justify-center gap-4 rounded-[2.5rem] border ${theme.border} bg-white p-10 text-center transition-all hover:border-black hover:shadow-2xl group overflow-hidden relative shadow-xl`}
+                  className={`flex flex-col items-center justify-center gap-4 rounded-[2.5rem] border ${theme.border} bg-white p-5 sm:p-10 text-center transition-all hover:border-black hover:shadow-2xl group overflow-hidden relative shadow-xl`}
                 >
                   <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-50 text-black group-hover:scale-110 transition-all shadow-md`}>
                     <History className={`h-7 w-7 ${theme.text}`} />
@@ -512,7 +512,7 @@ export default function SuperadminStaffProfilePage({ params }: { params: { id: s
 
                 <button 
                   onClick={handleImpersonate}
-                  className={`flex flex-col items-center justify-center gap-4 rounded-[2.5rem] border ${theme.border} bg-white p-10 text-center transition-all hover:border-black hover:shadow-2xl group overflow-hidden relative shadow-xl`}
+                  className={`flex flex-col items-center justify-center gap-4 rounded-[2.5rem] border ${theme.border} bg-white p-5 sm:p-10 text-center transition-all hover:border-black hover:shadow-2xl group overflow-hidden relative shadow-xl`}
                 >
                   <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-50 text-black group-hover:scale-110 transition-all shadow-md`}>
                     <LogIn className={`h-7 w-7 ${theme.text}`} />

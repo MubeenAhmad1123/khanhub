@@ -38,7 +38,7 @@ export default function SuperadminDepartmentsPage() {
       <div className="mx-auto max-w-6xl px-4 sm:px-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-12 mb-20">
           <div className="space-y-6">
-            <h1 className="text-6xl font-black tracking-tighter text-gray-900 uppercase leading-none">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tighter text-gray-900 uppercase leading-none">
               Operational <span className="text-[#8A6608]">Hubs</span>
             </h1>
             <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.4em] leading-relaxed max-w-xl italic">
@@ -71,7 +71,7 @@ export default function SuperadminDepartmentsPage() {
             <button
               key={d.id}
               onClick={() => router.push(d.href)}
-              className="text-left rounded-[3.5rem] border border-gray-100 bg-white p-12 shadow-2xl shadow-gray-200/50 hover:shadow-black/10 hover:scale-[1.02] transition-all duration-700 group relative overflow-hidden"
+              className="text-left rounded-[3.5rem] border border-gray-100 bg-white p-5 sm:p-12 shadow-2xl shadow-gray-200/50 hover:shadow-black/10 hover:scale-[1.02] transition-all duration-700 group relative overflow-hidden"
             >
               <div className="flex flex-col gap-12 relative z-10">
                 <div className="flex h-24 w-24 items-center justify-center rounded-[2rem] bg-gray-50 text-[#8A6608] border border-gray-100 shadow-inner transition-all duration-700 group-hover:bg-neutral-800 group-hover:text-white group-hover:rotate-6">

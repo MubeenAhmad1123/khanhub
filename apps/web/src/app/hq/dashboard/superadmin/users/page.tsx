@@ -111,7 +111,7 @@ export default function SuperadminUsersPage() {
               <Fingerprint className="text-white" size={44} strokeWidth={2.5} />
             </div>
             <div>
-              <h1 className="text-6xl font-black tracking-tighter text-black uppercase leading-none">Identity</h1>
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tighter text-black uppercase leading-none">Identity</h1>
               <p className="mt-3 text-[11px] font-black uppercase tracking-[0.6em] text-gray-400 pl-1">
                 Central Authentication Control
               </p>
@@ -252,7 +252,7 @@ export default function SuperadminUsersPage() {
 
       <ProfileDrawer open={!!resetTarget} onClose={() => setResetTarget(null)} title="Credential Override">
         <div className="space-y-12 p-6">
-          <div className="p-10 bg-amber-400 rounded-[3rem] shadow-2xl shadow-amber-200">
+          <div className="p-5 sm:p-10 bg-amber-400 rounded-[3rem] shadow-2xl shadow-amber-200">
             <p className="text-[12px] font-black text-black uppercase tracking-widest leading-relaxed">
               <ShieldAlert className="w-8 h-8 mb-4" strokeWidth={3} />
               Caution: Overriding credentials will immediately revoke all existing sessions in the matrix. Security protocol requires minimum 6 characters.

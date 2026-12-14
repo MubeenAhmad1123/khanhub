@@ -263,7 +263,7 @@ export default function SuperadminGrowthIdeasPage() {
         {/* Suggestions List */}
         <div className="space-y-8">
           {sortedDates.length === 0 ? (
-            <div className="bg-white p-12 rounded-2xl border border-gray-100 shadow-sm text-center">
+            <div className="bg-white p-5 sm:p-12 rounded-2xl border border-gray-100 shadow-sm text-center">
               <Lightbulb size={48} className="mx-auto text-gray-300 mb-3" />
               <p className="text-gray-400 font-bold uppercase tracking-wider text-xs">No ideas or suggestions found</p>
               <p className="text-gray-500 text-xs mt-1">Try resetting the filters or check back later.</p>

@@ -112,7 +112,7 @@ export default function ITStaffTeamPage() {
         </div>
 
         {filteredStaff.length === 0 ? (
-          <div className="bg-white rounded-[3rem] p-20 text-center border border-black/5 shadow-sm">
+          <div className="bg-white rounded-[3rem] p-6 sm:p-12 md:p-20 text-center border border-black/5 shadow-sm">
             <div className="w-24 h-24 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-8 text-gray-200">
               <Users size={40} />
             </div>

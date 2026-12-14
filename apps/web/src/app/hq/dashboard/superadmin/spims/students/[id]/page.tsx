@@ -411,14 +411,15 @@ export default function SuperadminSpimsStudentProfilePage({ params }: { params: 
             </div>
 
             {mergedPayments.length === 0 ? (
-              <div className="bg-gray-50 border border-dashed border-gray-200 rounded-[2rem] p-16 text-center">
+              <div className="bg-gray-50 border border-dashed border-gray-200 rounded-[2rem] p-6 sm:p-16 text-center">
                 <Banknote size={40} className="text-gray-200 mx-auto mb-4" />
                 <p className="text-[11px] font-black uppercase tracking-[0.3em] text-gray-400">
                   No fee payments recorded yet
                 </p>
               </div>
             ) : (
-              <div className="overflow-x-auto w-full rounded-[2rem] border border-gray-100 shadow-sm">
+              <div tabIndex={0} role="region" aria-label="Student fee payment ledger" className="table-responsive w-full rounded-[2rem] border border-gray-100 shadow-sm">
+                <div className="min-w-[680px]">
                 {/* Header Row */}
                 <div className="grid grid-cols-12 gap-2 px-6 py-3 bg-gray-50 border-b border-gray-100 text-[8px] font-black uppercase tracking-widest text-gray-400">
                   <div className="col-span-1 text-center">#</div>
@@ -530,6 +531,7 @@ export default function SuperadminSpimsStudentProfilePage({ params }: { params: 
                     </span>
                   </div>
                   <div className="col-span-2" />
+                </div>
                 </div>
               </div>
             )}

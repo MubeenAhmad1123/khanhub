@@ -97,12 +97,12 @@ export default function SuperAdminUserManagement() {
     setActionLoading(false);
   };
 
-  if (sessionLoading || loading) return <div className="p-20 text-center animate-pulse font-black text-gray-300 tracking-widest uppercase">Initializing Interface...</div>;
+  if (sessionLoading || loading) return <div className="p-6 sm:p-12 md:p-20 text-center animate-pulse font-black text-gray-300 tracking-widest uppercase">Initializing Interface...</div>;
 
   return (
     <div className="space-y-12 pb-20 max-w-6xl mx-auto">
       <div>
-        <h1 className="text-5xl font-black text-gray-900 tracking-tight mb-2">Authority Center</h1>
+        <h1 className="text-3xl sm:text-5xl font-black text-gray-900 tracking-tight mb-2">Authority Center</h1>
         <p className="text-gray-400 font-bold uppercase text-xs tracking-[0.3em]">Master User & Role Distribution</p>
       </div>
 
@@ -117,7 +117,7 @@ export default function SuperAdminUserManagement() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
         {/* SECTION A: Admin Creation */}
-        <section className="bg-white p-10 rounded-[3rem] border border-gray-100 shadow-sm space-y-8">
+        <section className="bg-white p-5 sm:p-10 rounded-[3rem] border border-gray-100 shadow-sm space-y-8">
           <div className="flex items-center gap-4 border-b border-gray-50 pb-6">
             <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-xl shadow-sm">🛡️</div>
             <div>
@@ -150,7 +150,7 @@ export default function SuperAdminUserManagement() {
         </section>
 
         {/* SECTION B: Cashier Management */}
-        <section className="bg-white p-10 rounded-[3rem] border border-gray-100 shadow-sm space-y-8">
+        <section className="bg-white p-5 sm:p-10 rounded-[3rem] border border-gray-100 shadow-sm space-y-8">
           <div className="flex items-center gap-4 border-b border-gray-50 pb-6">
             <div className="w-12 h-12 bg-[#F7F7F5] text-[#8A6608] rounded-2xl flex items-center justify-center text-xl shadow-sm">💰</div>
             <div>

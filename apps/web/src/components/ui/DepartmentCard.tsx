@@ -96,7 +96,7 @@ const DepartmentCard = memo(function DepartmentCard({
                                 />
                             </>
                         ) : (
-                            <div className="absolute inset-0 flex items-center justify-center text-6xl sm:text-7xl grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-70 transition-all duration-300">
+                            <div className="absolute inset-0 flex items-center justify-center text-3xl sm:text-5xl lg:text-6xl sm:text-7xl grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-70 transition-all duration-300">
                                 {department.icon}
                             </div>
                         )}

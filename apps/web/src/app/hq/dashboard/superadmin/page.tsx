@@ -246,7 +246,7 @@ export default function HqSuperadminPage() {
                 <Building2 className="text-[#8A6608] relative z-10" size={36} strokeWidth={2.5} />
               </div>
               <div>
-                <h1 className="text-5xl font-black tracking-tight text-gray-900 uppercase leading-none">Governance</h1>
+                <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-gray-900 uppercase leading-none">Governance</h1>
                 <p className="mt-3 text-[10px] font-black text-gray-400 uppercase tracking-[0.5em]">
                   Daily Operations • Head Office
                 </p>
@@ -298,7 +298,7 @@ export default function HqSuperadminPage() {
 
         {/* ── Governance Terminal ─────────────────────────────────────────────── */}
         <div className="space-y-12">
-          <div className="relative rounded-[4rem] bg-white p-12 shadow-2xl shadow-gray-200/60 border border-gray-100 overflow-hidden group transition-all duration-700">
+          <div className="relative rounded-[4rem] bg-white p-5 sm:p-12 shadow-2xl shadow-gray-200/60 border border-gray-100 overflow-hidden group transition-all duration-700">
             <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-[#F7F7F5] to-transparent rounded-full -mr-48 -mt-48 blur-3xl opacity-50" />
             
             <div className="relative flex flex-col md:flex-row items-center justify-between mb-16 gap-6">
@@ -339,7 +339,7 @@ export default function HqSuperadminPage() {
                 return (
                   <Link
                     key={btn.label}
-                    className="group relative flex flex-col items-center text-center gap-8 rounded-[3.5rem] bg-gray-50/50 p-10 transition-all duration-700 hover:bg-white hover:shadow-2xl hover:shadow-gray-200/60 hover:-translate-y-3 border border-transparent hover:border-gray-100"
+                    className="group relative flex flex-col items-center text-center gap-8 rounded-[3.5rem] bg-gray-50/50 p-5 sm:p-10 transition-all duration-700 hover:bg-white hover:shadow-2xl hover:shadow-gray-200/60 hover:-translate-y-3 border border-transparent hover:border-gray-100"
                     href={btn.href}
                   >
                     <div className={cn("w-24 h-24 rounded-[2.5rem] bg-gradient-to-br flex items-center justify-center shadow-2xl group-hover:scale-110 group-hover:rotate-6 transition-all duration-700", colors[btn.tone as keyof typeof colors])}>

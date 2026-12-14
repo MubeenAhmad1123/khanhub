@@ -355,12 +355,12 @@ export default function SuperAdminDuesPage() {
       {/* Patient Listing */}
       <div className="bg-white rounded-3xl shadow-xl shadow-zinc-100 border border-zinc-100 overflow-hidden">
         {loading ? (
-          <div className="p-20 flex flex-col items-center justify-center gap-3">
+          <div className="p-6 sm:p-12 md:p-20 flex flex-col items-center justify-center gap-3">
             <Loader2 className="w-8 h-8 animate-spin text-[#8A6608]" />
             <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest">Loading Profiles...</p>
           </div>
         ) : filteredPatients.length === 0 ? (
-          <div className="p-20 text-center flex flex-col items-center justify-center gap-4">
+          <div className="p-6 sm:p-12 md:p-20 text-center flex flex-col items-center justify-center gap-4">
             <User size={48} className="text-zinc-200" />
             <p className="text-sm font-bold text-zinc-400 uppercase tracking-widest">No Patients Found</p>
           </div>

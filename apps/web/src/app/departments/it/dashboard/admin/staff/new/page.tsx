@@ -72,7 +72,7 @@ export default function NewITStaffPage() {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm space-y-10">
+        <form onSubmit={handleSubmit} className="bg-white rounded-[3rem] p-5 sm:p-10 border border-black/5 shadow-sm space-y-10">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]">
               <UserPlus size={24} />

@@ -157,7 +157,7 @@ export default function ReconciliationAuditPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
            {filtered.map((record) => (
-             <div key={record.id} className="group bg-white border border-zinc-100 rounded-[3rem] p-10 space-y-8 hover:shadow-2xl hover:shadow-zinc-200/50 transition-all duration-500 hover:translate-y-[-8px] relative overflow-hidden flex flex-col">
+             <div key={record.id} className="group bg-white border border-zinc-100 rounded-[3rem] p-5 sm:p-10 space-y-8 hover:shadow-2xl hover:shadow-zinc-200/50 transition-all duration-500 hover:translate-y-[-8px] relative overflow-hidden flex flex-col">
                 <div className="absolute top-0 right-0 w-48 h-48 bg-[#D4A017]/5 rounded-full -mr-24 -mt-24 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                 
                 <div className="flex items-center justify-between relative z-10">

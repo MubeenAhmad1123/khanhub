@@ -252,7 +252,7 @@ export default function ItOverviewPage() {
 
       {/* Staff Self-Service (New Section) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div className="bg-black text-white p-10 rounded-[3rem] shadow-2xl relative overflow-hidden group border-4 border-black">
+        <div className="bg-black text-white p-5 sm:p-10 rounded-[3rem] shadow-2xl relative overflow-hidden group border-4 border-black">
           <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
             <Activity size={120} />
           </div>
@@ -265,7 +265,7 @@ export default function ItOverviewPage() {
               <span className="text-xs font-bold uppercase tracking-widest text-gray-500">Syncing telemetry...</span>
             </div>
           ) : (
-            <div className="grid grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8">
               <div className="hover:translate-y-[-4px] transition-transform">
                 <p className="text-[9px] font-black text-gray-500 uppercase tracking-widest mb-1">Attendance</p>
                 <p className="text-3xl font-black text-emerald-400">{userStats.attendance}</p>
@@ -284,7 +284,7 @@ export default function ItOverviewPage() {
 
         <button 
           onClick={() => setShowContributionModal(true)}
-          className="bg-white border-4 border-black p-10 rounded-[3rem] text-left hover:bg-gray-50 transition-all group relative overflow-hidden"
+          className="bg-white border-4 border-black p-5 sm:p-10 rounded-[3rem] text-left hover:bg-gray-50 transition-all group relative overflow-hidden"
         >
           <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
             <Sparkles size={120} />
@@ -306,7 +306,7 @@ export default function ItOverviewPage() {
       {showContributionModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-md" onClick={() => setShowContributionModal(false)} />
-          <div className="relative bg-white w-full max-w-lg rounded-[3rem] p-10 shadow-2xl border-4 border-black animate-in zoom-in duration-300">
+          <div className="relative bg-white w-full max-w-lg rounded-[3rem] p-5 sm:p-10 shadow-2xl border-4 border-black animate-in zoom-in duration-300">
             <button 
               onClick={() => setShowContributionModal(false)}
               className="absolute top-8 right-8 text-gray-400 hover:text-black transition-colors"

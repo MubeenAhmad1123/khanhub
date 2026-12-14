@@ -378,7 +378,7 @@ export default function EmployerDetailPage() {
                    </div>
                    
                    {meetings.length === 0 ? (
-                     <div className="bg-white rounded-[2.5rem] p-12 text-center border border-gray-100 shadow-sm">
+                     <div className="bg-white rounded-[2.5rem] p-5 sm:p-12 text-center border border-gray-100 shadow-sm">
                         <div className="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-6 text-gray-300">
                            <Users size={32} />
                         </div>
@@ -439,7 +439,7 @@ export default function EmployerDetailPage() {
               </div>
             )}
             {activeTab === 'billing' && (
-              <div className="bg-white rounded-[2.5rem] p-20 text-center shadow-sm border border-gray-100">
+              <div className="bg-white rounded-[2.5rem] p-6 sm:p-12 md:p-20 text-center shadow-sm border border-gray-100">
                 <DollarSign className="w-20 h-20 text-gray-100 mx-auto mb-8" />
                 <h2 className="text-2xl font-black text-gray-900 mb-4 uppercase">Financial Ledger</h2>
                 <p className="text-gray-500 text-base max-w-sm mx-auto font-medium">Invoices, commission tracking (30% first salary), and payment history for {employer.companyName} will be available here.</p>

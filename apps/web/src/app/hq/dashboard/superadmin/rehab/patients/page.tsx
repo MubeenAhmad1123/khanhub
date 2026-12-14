@@ -137,7 +137,7 @@ export default function HqRehabPatientsPage() {
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-12 mb-20">
           <div className="space-y-6">
-            <h1 className="text-6xl font-black text-gray-900 uppercase tracking-tighter leading-none flex items-center gap-8">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-gray-900 uppercase tracking-tighter leading-none flex items-center gap-8">
               <div className="p-5 rounded-[2.5rem] bg-white shadow-2xl shadow-gray-200/50 border border-gray-100 text-[#8A6608]">
                 <Activity size={48} strokeWidth={2.5} />
               </div>
@@ -316,7 +316,7 @@ export default function HqRehabPatientsPage() {
                                   </div>
                                   Clinical Summary
                                 </h4>
-                                <div className="bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-2xl shadow-gray-200/50 space-y-8 transition-all hover:scale-[1.02]">
+                                <div className="bg-white p-5 sm:p-10 rounded-[2.5rem] border border-gray-100 shadow-2xl shadow-gray-200/50 space-y-8 transition-all hover:scale-[1.02]">
                                   <div>
                                     <p className="text-[9px] text-gray-400 font-black uppercase tracking-[0.3em] mb-4">Diagnosis Vector</p>
                                     <p className="text-sm font-black text-gray-900 uppercase leading-relaxed italic tracking-tight">{patient.diagnosis || 'No clinical records documented'}</p>
@@ -336,7 +336,7 @@ export default function HqRehabPatientsPage() {
                                   </div>
                                   Financial Ledger
                                 </h4>
-                                <div className="bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-2xl shadow-gray-200/50 transition-all hover:scale-[1.02]">
+                                <div className="bg-white p-5 sm:p-10 rounded-[2.5rem] border border-gray-100 shadow-2xl shadow-gray-200/50 transition-all hover:scale-[1.02]">
                                   <div className="pb-8 mb-8 border-b border-gray-50 flex flex-col gap-6">
                                     <div className="flex justify-between items-center">
                                       <p className="text-[9px] text-gray-400 font-black uppercase tracking-[0.3em]">Outstanding Dues</p>

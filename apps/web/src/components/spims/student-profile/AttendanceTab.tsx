@@ -37,7 +37,7 @@ export default function AttendanceTab({ studentId }: { studentId: string }): any
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="rounded-2xl border border-gray-100 bg-white p-4 text-center">
           <div className="text-xl font-black text-gray-900">{summary.total}</div>
           <div className="text-[10px] font-black uppercase tracking-widest text-gray-500 mt-1">Records</div>

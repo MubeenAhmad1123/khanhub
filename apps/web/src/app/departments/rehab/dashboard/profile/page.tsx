@@ -1816,7 +1816,7 @@ export default function ProfilePage() {
                     ))}
                   </div>
                 ) : (
-                  <div className="p-12 text-center border-2 border-dashed border-gray-150 rounded-2xl bg-gray-50/50">
+                  <div className="p-5 sm:p-12 text-center border-2 border-dashed border-gray-150 rounded-2xl bg-gray-50/50">
                     <FileText className="mx-auto text-gray-300 mb-3" size={36} strokeWidth={1.5} />
                     <h4 className="text-sm font-bold text-gray-700">No Documents Uploaded</h4>
                     <p className="text-xs text-gray-400 mt-1 max-w-xs mx-auto">Documents and pictures uploaded by management will be displayed here.</p>

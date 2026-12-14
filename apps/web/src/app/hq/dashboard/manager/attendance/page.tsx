@@ -219,7 +219,7 @@ export default function ManagerAttendancePage() {
           </div>
 
           {/* Quick Stats */}
-          <div className="grid grid-cols-3 gap-4 md:gap-6 mt-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 md:gap-6 mt-6">
             <div className="bg-white border border-gray-100 rounded-3xl p-5 flex flex-col items-center shadow-sm hover:shadow-md transition-all duration-300">
               <span className="text-2xl md:text-3xl font-bold text-emerald-600 leading-none mb-1">{stats.present}</span>
               <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Present</span>

@@ -165,7 +165,7 @@ export default function ITFinancePage() {
 
         {/* Stats Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm group hover:border-[#D4A017]/50 transition-all">
+          <div className="bg-white rounded-[3rem] p-5 sm:p-10 border border-black/5 shadow-sm group hover:border-[#D4A017]/50 transition-all">
             <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Current Balance</p>
             <p className="text-3xl font-black text-black tracking-tight">PKR {stats.balance.toLocaleString()}</p>
             <div className="mt-4 flex items-center gap-2 text-[10px] font-bold text-[#8A6608] bg-[#F7F7F5] px-3 py-1 rounded-full w-fit">
@@ -173,19 +173,19 @@ export default function ITFinancePage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm">
+          <div className="bg-white rounded-[3rem] p-5 sm:p-10 border border-black/5 shadow-sm">
             <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Internship Fees</p>
             <p className="text-3xl font-black text-teal-600 tracking-tight">PKR {stats.tuitionFees.toLocaleString()}</p>
             <p className="mt-4 text-[10px] text-gray-400 font-black uppercase tracking-tight">Course Revenue</p>
           </div>
 
-          <div className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm">
+          <div className="bg-white rounded-[3rem] p-5 sm:p-10 border border-black/5 shadow-sm">
             <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Project Income</p>
             <p className="text-3xl font-black text-blue-600 tracking-tight">PKR {stats.projectPayments.toLocaleString()}</p>
             <p className="mt-4 text-[10px] text-gray-400 font-black uppercase tracking-tight">Development Services</p>
           </div>
 
-          <div className="bg-red-50 rounded-[3rem] p-10 border border-red-100 shadow-sm">
+          <div className="bg-red-50 rounded-[3rem] p-5 sm:p-10 border border-red-100 shadow-sm">
             <p className="text-[10px] font-black text-red-400 uppercase tracking-widest mb-4">Total Expenses</p>
             <p className="text-3xl font-black text-red-600 tracking-tight">PKR {stats.totalExpenses.toLocaleString()}</p>
             <div className="mt-4 flex items-center gap-2 text-[10px] font-bold text-red-600">
@@ -196,7 +196,7 @@ export default function ITFinancePage() {
 
         {/* Transaction List */}
         <div className="bg-white rounded-[3rem] border border-black/5 shadow-sm overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-700">
-          <div className="p-10 border-b border-black/5 flex items-center justify-between">
+          <div className="p-5 sm:p-10 border-b border-black/5 flex items-center justify-between">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-[#0B0B0B] flex items-center justify-center text-white shadow-lg shadow-black/10">
                 <Banknote size={24} />
@@ -261,12 +261,12 @@ export default function ITFinancePage() {
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-in fade-in duration-300">
             <div className="bg-white rounded-[3rem] w-full max-w-lg overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300">
               <form onSubmit={handleAddTransaction}>
-                <div className="p-10 border-b border-gray-100">
+                <div className="p-5 sm:p-10 border-b border-gray-100">
                   <h3 className="text-3xl font-black text-black uppercase tracking-tighter">New Entry</h3>
                   <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-2">Record tech revenue or overheads</p>
                 </div>
                 
-                <div className="p-10 space-y-8">
+                <div className="p-5 sm:p-10 space-y-8">
                   <div className="grid grid-cols-2 gap-6">
                     <div className="space-y-3">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Type</label>
@@ -343,7 +343,7 @@ export default function ITFinancePage() {
                   </div>
                 </div>
 
-                <div className="p-10 bg-gray-50/50 border-t border-gray-100 flex items-center justify-end gap-6">
+                <div className="p-5 sm:p-10 bg-gray-50/50 border-t border-gray-100 flex items-center justify-end gap-6">
                   <button 
                     type="button" 
                     onClick={() => setShowAddModal(false)}

@@ -173,7 +173,7 @@ export default function DonorsRegistryPage() {
 
       {/* Grid */}
       {filteredDonors.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-gray-100 p-12 text-center">
+        <div className="bg-white rounded-3xl border border-gray-100 p-5 sm:p-12 text-center">
           <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4">
             <Heart className="w-8 h-8 text-gray-400" />
           </div>
