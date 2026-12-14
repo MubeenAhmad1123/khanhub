@@ -1,7 +1,8 @@
 // apps/web/src/middleware.ts
 import { NextResponse, type NextRequest } from 'next/server';
+import { verifyHqSessionCookie } from '@/lib/hq/auth/sessionToken';
 
-export function middleware(req: NextRequest) {
+export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   // Set x-pathname header so layout and server components can read the current route
@@ -20,15 +21,8 @@ export function middleware(req: NextRequest) {
     }
 
     const cookie = req.cookies.get('hq_session')?.value;
-    if (!cookie) {
-      const url = req.nextUrl.clone();
-      url.pathname = '/hq/login';
-      return NextResponse.redirect(url);
-    }
-    // Basic parse check; fine-grained role checks still happen per page and server actions.
-    try {
-      JSON.parse(cookie);
-    } catch {
+    const verifiedSession = await verifyHqSessionCookie(cookie);
+    if (!verifiedSession) {
       const url = req.nextUrl.clone();
       url.pathname = '/hq/login';
       return NextResponse.redirect(url);

@@ -8,6 +8,7 @@ import { provisionSuperadminAndSetSession, loginHqUser, setHqSessionCookieFromId
 import EyePasswordInput from '@/components/spims/EyePasswordInput';
 import type { HqSession, HqRole } from '@/types/hq';
 import { loginUniversal } from '@/lib/hq/auth/universalAuth';
+import { isSuperadminEmail } from '@/lib/hq/auth/superadminWhitelist';
 import { Spinner } from '@/components/ui';
 
 const SESSION_KEY = 'hq_session';
@@ -120,14 +121,6 @@ export default function HqLoginPage() {
     }
   };
 
-  const SUPERADMIN_EMAILS = [
-    'mk.rana.0301@gmail.com',
-    'mubeenahma1123@gmail.com',
-    'mubeenahmad1123@gmail.com',
-    'khanhubnetwork@gmail.com',
-    'dilshad4408@gmail.com',
-  ];
-
   const handleGoogleLogin = async () => {
     setLoading(true);
     setError('');
@@ -140,7 +133,7 @@ export default function HqLoginPage() {
       const result = await signInWithPopup(auth, provider);
       const user = result.user;
 
-      if (!user.email || !SUPERADMIN_EMAILS.includes(user.email.toLowerCase())) {
+      if (!user.email || !isSuperadminEmail(user.email)) {
         await signOut(auth);
         setError('Unauthorized email. Superadmin access denied.');
         setLoading(false);

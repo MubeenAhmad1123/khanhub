@@ -3,23 +3,94 @@
 
 import { cookies } from 'next/headers';
 import { getAdminAuth, getAdminDb, adminAuth, adminDb } from '@/lib/firebaseAdmin';
+import { isSuperadminEmail } from '@/lib/hq/auth/superadminWhitelist';
+import {
+  signHqSessionCookie,
+  verifyHqSessionCookie,
+  type HqSessionCookiePayload,
+  type HqSessionRole,
+} from '@/lib/hq/auth/sessionToken';
 import type { HqRole } from '@/types/hq';
 
 const COOKIE_NAME = 'hq_session';
+const COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
-// Using unified adminAuth/adminDb from @/lib/firebaseAdmin
+type HqSessionCookie = HqSessionCookiePayload;
 
-type HqSessionCookie = {
-  uid: string;
-  customId: string;
-  name: string;
-  role: HqRole;
-  loginTime: number;
+const ALLOWED_USER_COLLECTIONS: Record<string, string> = {
+  hq_users: 'hq',
+  rehab_users: 'rehab',
+  spims_users: 'spims',
+  hospital_users: 'hospital',
+  sukoon_users: 'sukoon',
+  welfare_users: 'welfare',
+  jobcenter_users: 'job-center',
+  media_users: 'social-media',
+  it_users: 'it',
 };
+
+function normalizeHqRole(role: unknown): HqSessionRole {
+  const r = String(role || '').trim().toLowerCase();
+  if (r === 'superadmin' || r === 'manager' || r === 'cashier') return r;
+  return 'staff';
+}
+
+function normalizeClaimRole(role: string): string {
+  const r = role.toLowerCase();
+  if (
+    r === 'worker' ||
+    r === 'receptionist' ||
+    r.includes('internee') ||
+    r.includes('contract') ||
+    r.includes('staff')
+  ) {
+    return 'staff';
+  }
+  return r;
+}
+
+function computeServerDashboardPath(deptId: string, role: string, entityId?: string | null): string {
+  const normalizedRole = normalizeClaimRole(role || '');
+  if (deptId === 'hq') {
+    if (normalizedRole === 'superadmin') return '/hq/dashboard/superadmin';
+    if (normalizedRole === 'manager') return '/hq/dashboard/manager';
+    if (normalizedRole === 'cashier') return '/hq/dashboard/cashier';
+    return '/hq/dashboard/staff';
+  }
+
+  const base = `/departments/${deptId}/dashboard`;
+  if ((deptId === 'social-media' || deptId === 'it') && ['admin', 'superadmin', 'manager'].includes(normalizedRole)) {
+    return `${base}/admin`;
+  }
+  if (normalizedRole === 'staff') return `${base}/staff`;
+  if (['admin', 'cashier', 'superadmin', 'manager'].includes(normalizedRole)) {
+    return `${base}/${normalizedRole}`;
+  }
+  if (normalizedRole === 'family' && entityId) {
+    const familyPath = deptId === 'hospital' ? 'patient' : 'family';
+    return `${base}/${familyPath}/${entityId}`;
+  }
+  if (['student', 'seeker', 'patient', 'resident', 'child'].includes(normalizedRole) && entityId) {
+    return `${base}/${normalizedRole}/${entityId}`;
+  }
+  return `${base}/${normalizedRole || 'staff'}`;
+}
+
+async function setSignedHqSessionCookie(payload: Omit<HqSessionCookiePayload, 'exp'>): Promise<void> {
+  const signed = await signHqSessionCookie(payload);
+  const cookieStore = await cookies();
+  cookieStore.set(COOKIE_NAME, signed, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+    maxAge: COOKIE_MAX_AGE_SECONDS,
+  });
+}
 
 /**
  * Provision an HQ superadmin user in Firestore (using Admin SDK, bypasses rules)
- * then set the session cookie — all in one server action.
+ * then set the signed session cookie — gated strictly by verified whitelist check.
  */
 export async function provisionSuperadminAndSetSession(idToken: string): Promise<{
   success: boolean;
@@ -27,14 +98,21 @@ export async function provisionSuperadminAndSetSession(idToken: string): Promise
   session?: HqSessionCookie;
 }> {
   try {
+    if (!idToken || typeof idToken !== 'string') {
+      return { success: false, error: 'Missing authentication token.' };
+    }
+
     const decoded = await adminAuth.verifyIdToken(idToken);
+    if (!decoded.email_verified || !isSuperadminEmail(decoded.email)) {
+      return { success: false, error: 'Unauthorized email. Superadmin access denied.' };
+    }
+
     const userRef = adminDb.collection('hq_users').doc(decoded.uid);
     const userSnap = await userRef.get();
 
     let finalData: Record<string, any>;
 
     if (!userSnap.exists) {
-      // First-time superadmin — create the document
       finalData = {
         name: decoded.name || 'Super Admin',
         email: decoded.email || '',
@@ -47,62 +125,97 @@ export async function provisionSuperadminAndSetSession(idToken: string): Promise
       await userRef.set(finalData);
     } else {
       finalData = userSnap.data() as Record<string, any>;
-      // Ensure the role is superadmin
       if (finalData.role !== 'superadmin') {
         await userRef.update({ role: 'superadmin' });
         finalData.role = 'superadmin';
       }
-      if (finalData.role !== 'superadmin' && finalData.isActive === false) {
+      if (finalData.isActive === false) {
         return { success: false, error: 'Account is disabled.' };
       }
     }
 
-    const payload: HqSessionCookie = {
+    const now = Date.now();
+    const basePayload: Omit<HqSessionCookie, 'exp'> = {
       uid: decoded.uid,
       customId: String(finalData.customId || 'SUPER-ADMIN').toUpperCase(),
       name: String(finalData.name || ''),
       role: 'superadmin',
-      loginTime: Date.now(),
+      loginTime: now,
     };
 
-    // Set Custom Claims for zero-cost routing and security rules
     await adminAuth.setCustomUserClaims(decoded.uid, {
       role: 'superadmin',
-      customId: 'SUPER-ADMIN',
-      dashboardPath: '/hq/dashboard/superadmin'
+      customId: basePayload.customId,
+      dashboardPath: '/hq/dashboard/superadmin',
     });
 
-    cookies().set(COOKIE_NAME, JSON.stringify(payload), {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: true,
-      path: '/',
-      maxAge: 60 * 60 * 24 * 7, // 7 days
-    });
+    await setSignedHqSessionCookie(basePayload);
 
-    return { success: true, session: payload };
+    return {
+      success: true,
+      session: {
+        ...basePayload,
+        exp: now + COOKIE_MAX_AGE_SECONDS * 1000,
+      },
+    };
   } catch (err: any) {
-    console.error('[provisionSuperadmin]', err);
+    console.error('[provisionSuperadmin]', err?.message || err);
     return { success: false, error: err?.message || 'Failed to provision superadmin.' };
   }
 }
 
 export async function setHqSessionCookieFromIdToken(idToken: string) {
   try {
+    if (!idToken || typeof idToken !== 'string') {
+      return { success: false, error: 'Missing authentication token.' };
+    }
     const auth = getAdminAuth();
+    const db = getAdminDb();
     const decoded = await auth.verifyIdToken(idToken);
-    
-    const { cookies } = await import('next/headers');
+
     const cookieStore = await cookies();
-    
     cookieStore.set('hq_firebase_uid', decoded.uid, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      maxAge: 60 * 60 * 24 * 7,
+      maxAge: COOKIE_MAX_AGE_SECONDS,
       path: '/',
       sameSite: 'lax',
     });
-    
+
+    // Derive HQ session strictly from authoritative server records
+    let hqDocSnap = await db.collection('hq_users').doc(decoded.uid).get();
+    if (!hqDocSnap.exists && decoded.email && decoded.email_verified) {
+      const emailSnap = await db.collection('hq_users').where('email', '==', decoded.email).limit(1).get();
+      if (!emailSnap.empty) {
+        hqDocSnap = emailSnap.docs[0];
+      }
+    }
+
+    if (hqDocSnap.exists) {
+      const data = hqDocSnap.data() || {};
+      const role = normalizeHqRole(data.role);
+      if (role !== 'superadmin' && data.isActive === false) {
+        return { success: false, error: 'Account is inactive.' };
+      }
+      await setSignedHqSessionCookie({
+        uid: decoded.uid,
+        customId: String(data.customId || '').toUpperCase(),
+        name: String(data.name || data.displayName || decoded.name || ''),
+        role,
+        loginTime: Date.now(),
+      });
+    } else if (decoded.email_verified && isSuperadminEmail(decoded.email)) {
+      await setSignedHqSessionCookie({
+        uid: decoded.uid,
+        customId: 'SUPER-ADMIN',
+        name: String(decoded.name || 'Super Admin'),
+        role: 'superadmin',
+        loginTime: Date.now(),
+      });
+    } else {
+      return { success: false, error: 'Unauthorized HQ user profile.' };
+    }
+
     return { success: true };
   } catch (err: any) {
     console.error('[setHqSessionCookieFromIdToken]', err?.message);
@@ -111,33 +224,108 @@ export async function setHqSessionCookieFromIdToken(idToken: string) {
 }
 
 /**
- * Sets custom claims for any department user to enable zero-cost routing.
+ * Verifies the caller's Firebase ID token and sets Firebase Custom Claims
+ * strictly from the caller's authoritative Firestore user document.
  */
-export async function setUserDashboardClaims(uid: string, path: string, extraClaims?: Record<string, any>) {
+export async function syncCallerDashboardClaims(
+  idToken: string,
+  collectionHint?: string
+): Promise<{ success: boolean; error?: string }> {
   try {
-    await adminAuth.setCustomUserClaims(uid, { 
-      dashboardPath: path,
-      ...extraClaims
+    if (!idToken || typeof idToken !== 'string') {
+      return { success: false, error: 'Missing authentication token.' };
+    }
+    const auth = getAdminAuth();
+    const db = getAdminDb();
+    const decoded = await auth.verifyIdToken(idToken);
+    const uid = decoded.uid;
+
+    // 1. Whitelisted verified Google Superadmin
+    if (decoded.email_verified && isSuperadminEmail(decoded.email)) {
+      await auth.setCustomUserClaims(uid, {
+        role: 'superadmin',
+        deptId: 'hq',
+        customId: 'SUPER-ADMIN',
+        dashboardPath: '/hq/dashboard/superadmin',
+      });
+      return { success: true };
+    }
+
+    // 2. Resolve user document from allowlisted collections only
+    const orderedCollections =
+      collectionHint && ALLOWED_USER_COLLECTIONS[collectionHint]
+        ? [collectionHint, ...Object.keys(ALLOWED_USER_COLLECTIONS).filter((c) => c !== collectionHint)]
+        : Object.keys(ALLOWED_USER_COLLECTIONS);
+
+    let matchedDeptId = '';
+    let matchedData: Record<string, any> | null = null;
+
+    for (const col of orderedCollections) {
+      const snap = await db.collection(col).doc(uid).get();
+      if (snap.exists) {
+        matchedDeptId = ALLOWED_USER_COLLECTIONS[col];
+        matchedData = snap.data() || {};
+        break;
+      }
+      if (decoded.email && decoded.email_verified) {
+        const emailSnap = await db.collection(col).where('email', '==', decoded.email).limit(1).get();
+        if (!emailSnap.empty) {
+          matchedDeptId = ALLOWED_USER_COLLECTIONS[col];
+          matchedData = emailSnap.docs[0].data() || {};
+          break;
+        }
+      }
+    }
+
+    if (!matchedData || !matchedDeptId) {
+      return { success: false, error: 'User profile not found.' };
+    }
+    if (matchedData.role !== 'superadmin' && matchedData.isActive === false) {
+      return { success: false, error: 'Account is inactive.' };
+    }
+
+    const role = String(matchedData.role || 'staff');
+    const entityId =
+      matchedData.patientId ||
+      matchedData.studentId ||
+      matchedData.seekerId ||
+      matchedData.childId ||
+      null;
+    const dashboardPath = computeServerDashboardPath(matchedDeptId, role, entityId);
+
+    await auth.setCustomUserClaims(uid, {
+      dashboardPath,
+      role,
+      patientId: matchedData.patientId || null,
+      studentId: matchedData.studentId || null,
+      seekerId: matchedData.seekerId || null,
+      childId: matchedData.childId || null,
+      customId: matchedData.customId || null,
+      deptId: matchedDeptId,
     });
+
     return { success: true };
-  } catch (err) {
-    console.error('[SetClaims] Error:', err);
-    return { success: false };
+  } catch (err: any) {
+    console.error('[syncCallerDashboardClaims] Error:', err?.message || err);
+    return { success: false, error: 'Failed to sync dashboard claims.' };
   }
 }
 
 export async function clearHqSessionCookie(): Promise<void> {
-  cookies().set(COOKIE_NAME, '', { httpOnly: true, path: '/', maxAge: 0 });
+  const cookieStore = await cookies();
+  cookieStore.set(COOKIE_NAME, '', {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+    maxAge: 0,
+  });
 }
 
 export async function readHqSessionCookie(): Promise<HqSessionCookie | null> {
-  const raw = cookies().get(COOKIE_NAME)?.value;
-  if (!raw) return null;
-  try {
-    return JSON.parse(raw) as HqSessionCookie;
-  } catch {
-    return null;
-  }
+  const cookieStore = await cookies();
+  const raw = cookieStore.get(COOKIE_NAME)?.value;
+  return verifyHqSessionCookie(raw);
 }
 
 export async function requireHqSuperadmin(): Promise<HqSessionCookie> {
@@ -147,12 +335,67 @@ export async function requireHqSuperadmin(): Promise<HqSessionCookie> {
   return session;
 }
 
-export async function loginHqUser({ 
-  customId, 
-  password 
-}: { 
-  customId: string; 
-  password: string; 
+/**
+ * Server-verified credential fallback for department custom-ID users.
+ * Replaces arbitrary client-callable UID custom-token minting by verifying
+ * password/pin on the server inside the allowlisted department collection first.
+ */
+export async function authenticateDeptUserServer({
+  collection,
+  uid,
+  password,
+}: {
+  collection: string;
+  uid: string;
+  password: string;
+}): Promise<{ success: boolean; customToken?: string; error?: string }> {
+  try {
+    const deptId = ALLOWED_USER_COLLECTIONS[collection];
+    if (!deptId || !uid?.trim() || !password?.trim()) {
+      return { success: false, error: 'Invalid credentials.' };
+    }
+
+    const db = getAdminDb();
+    const auth = getAdminAuth();
+    const userSnap = await db.collection(collection).doc(uid.trim()).get();
+    if (!userSnap.exists) {
+      return { success: false, error: 'Invalid credentials.' };
+    }
+
+    const data = userSnap.data() || {};
+    if (data.role !== 'superadmin' && data.isActive === false) {
+      return { success: false, error: 'Your account is currently inactive.' };
+    }
+    if (deptId === 'hq' && data.role === 'superadmin') {
+      return { success: false, error: 'HQ Superadmin access requires Google Sign-in.' };
+    }
+    if (data.role === 'superadmin' && (!data.email || !isSuperadminEmail(data.email))) {
+      return { success: false, error: 'Unauthorized superadmin access attempt.' };
+    }
+
+    const supplied = password.trim();
+    const candidates = [data.password, data.defaultPassword, data.pin]
+      .filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+      .map((v) => v.trim());
+
+    if (candidates.length === 0 || !candidates.includes(supplied)) {
+      return { success: false, error: 'Invalid credentials.' };
+    }
+
+    const token = await auth.createCustomToken(userSnap.id);
+    return { success: true, customToken: token };
+  } catch (err: any) {
+    console.error('[authenticateDeptUserServer] Error:', err?.message || err);
+    return { success: false, error: 'Authentication failed.' };
+  }
+}
+
+export async function loginHqUser({
+  customId,
+  password,
+}: {
+  customId: string;
+  password: string;
 }) {
   try {
     // Validate inputs first — before touching Firebase
@@ -160,9 +403,8 @@ export async function loginHqUser({
       return { success: false, error: 'User ID and password are required.' };
     }
 
-    // Get adminDb lazily — will throw descriptive error if env vars missing
     const db = getAdminDb();
-    
+
     const snap = await db
       .collection('hq_users')
       .where('customId', '==', customId.trim())
@@ -183,7 +425,7 @@ export async function loginHqUser({
 
     const uid = userDoc.id;
     const auth = getAdminAuth();
-    
+
     // Auto-create Firebase Auth account if user exists in Firestore but missing from Firebase Auth
     try {
       await auth.getUser(uid);
@@ -198,36 +440,25 @@ export async function loginHqUser({
         console.warn('[loginHqUser] Could not auto-create auth user:', createErr);
       }
     }
-    
+
+    const normalizedRole: HqRole = normalizeHqRole(userData.role);
     await auth.setCustomUserClaims(uid, {
-      role: userData.role,
+      role: normalizedRole,
       customId: userData.customId,
-      dashboardPath: userData.role === 'superadmin' ? '/hq/dashboard/superadmin' : 
-                     userData.role === 'manager' ? '/hq/dashboard/manager' :
-                     userData.role === 'cashier' ? '/hq/dashboard/cashier' : '/hq/dashboard/staff'
+      dashboardPath: computeServerDashboardPath('hq', normalizedRole),
     });
 
     const customToken = await auth.createCustomToken(uid, {
-      role: userData.role,
+      role: normalizedRole,
       customId: userData.customId,
     });
 
-    const sessionCookie: HqSessionCookie = {
+    await setSignedHqSessionCookie({
       uid,
-      customId: userData.customId,
-      name: userData.name || userData.displayName || '',
-      role: userData.role,
+      customId: String(userData.customId || ''),
+      name: String(userData.name || userData.displayName || ''),
+      role: normalizedRole,
       loginTime: Date.now(),
-    };
-
-    const { cookies } = await import('next/headers');
-    const cookieStore = await cookies();
-    cookieStore.set(COOKIE_NAME, JSON.stringify(sessionCookie), {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: true,
-      path: '/',
-      maxAge: 60 * 60 * 24 * 7, // 7 days
     });
 
     return {
@@ -238,7 +469,7 @@ export async function loginHqUser({
         uid,
         customId: userData.customId,
         name: userData.name || userData.displayName || '',
-        role: userData.role,
+        role: normalizedRole,
         photoUrl: userData.photoUrl || null,
         phone: userData.phone || null,
         isActive: userData.isActive !== false,
@@ -246,54 +477,9 @@ export async function loginHqUser({
     };
   } catch (err: any) {
     console.error('[loginHqUser] Server error:', err?.message || err);
-    
-    // Return safe error — never expose internal details to client
-    return { 
-      success: false, 
-      error: `Login failed: ${err?.message || 'Unknown server error'}`
+    return {
+      success: false,
+      error: `Login failed: ${err?.message || 'Unknown server error'}`,
     };
-  }
-}
-
-export async function createHqFirebaseAuthAccount({
-  uid,        // The Firestore doc ID (hq_users document ID)
-  email,      // A generated email: customId@khanhub.internal
-  displayName,
-}: {
-  uid: string;
-  email: string;
-  displayName: string;
-}) {
-  try {
-    // Check if user already exists
-    try {
-      await adminAuth.getUser(uid);
-      return { success: true, message: 'User already exists' };
-    } catch {
-      // User doesn't exist, create them
-    }
-    
-    await adminAuth.createUser({
-      uid,
-      email,
-      displayName,
-      emailVerified: true,
-      password: Math.random().toString(36), // Random password — login via customToken only
-    });
-    
-    return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err.message };
-  }
-}
-
-export async function createAuthCustomToken(uid: string) {
-  try {
-    const auth = getAdminAuth();
-    const token = await auth.createCustomToken(uid);
-    return { success: true, customToken: token };
-  } catch (err: any) {
-    console.error('[createAuthCustomToken] Error:', err);
-    return { success: false, error: err.message };
   }
 }

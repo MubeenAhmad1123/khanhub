@@ -9,7 +9,12 @@ import {
 } from 'firebase/firestore';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { db, auth } from '@/lib/firebase';
-import { setHqSessionCookieFromIdToken, setUserDashboardClaims, createAuthCustomToken } from '@/app/hq/actions/auth';
+import {
+  setHqSessionCookieFromIdToken,
+  syncCallerDashboardClaims,
+  authenticateDeptUserServer,
+  provisionSuperadminAndSetSession,
+} from '@/app/hq/actions/auth';
 import { isSuperadminEmail } from './superadminWhitelist';
 
 export interface DepartmentAuthInfo {
@@ -301,8 +306,7 @@ export async function loginUniversal(customId: string, password: string, deptHin
       let lastError: any;
       console.log('[UniversalAuth] Attempting robust auth for discovered user');
 
-      // If the password matches the plaintext password stored in Firestore,
-      // create a Custom Token to log them in directly.
+      // Verify password/pin server-side before minting Custom Token fallback
       if (finalData && (
         finalData.password === password || 
         finalData.password?.trim() === password.trim() ||
@@ -311,9 +315,13 @@ export async function loginUniversal(customId: string, password: string, deptHin
         finalData.pin === password ||
         finalData.pin?.trim() === password.trim()
       )) {
-        console.log('[UniversalAuth] Plaintext password/pin matches. Creating Custom Token fallback.');
+        console.log('[UniversalAuth] Attempting server-verified Custom Token fallback.');
         try {
-          const res = await createAuthCustomToken(uid);
+          const res = await authenticateDeptUserServer({
+            collection: dept.collection,
+            uid,
+            password,
+          });
           if (res.success && res.customToken) {
             const { signInWithCustomToken } = await import('firebase/auth');
             cred = await signInWithCustomToken(auth, res.customToken);
@@ -413,19 +421,11 @@ export async function loginUniversal(customId: string, password: string, deptHin
        }
     }
 
-    // Set Custom Claims for ALL users to enable zero-cost routing (Free Firestore Reads)
+    // Set Custom Claims on server using verified ID token (never trusting client claims)
     const redirectPath = getDashboardPath(dept.id, finalData.role, finalData.patientId || finalData.studentId || finalData.seekerId || finalData.childId);
     try {
-      const extraClaims = {
-        role: finalData.role,
-        patientId: finalData.patientId || null,
-        studentId: finalData.studentId || null,
-        seekerId: finalData.seekerId || null,
-        childId: finalData.childId || null,
-        customId: finalData.customId || null,
-        deptId: dept.id
-      };
-      await setUserDashboardClaims(uid, redirectPath, extraClaims);
+      const idToken = await cred.user.getIdToken();
+      await syncCallerDashboardClaims(idToken, dept.collection);
     } catch (err) {
       console.warn('[UniversalAuth] Failed to set custom claims:', err);
     }
@@ -553,7 +553,16 @@ export async function loginGoogleUniversal(firebaseUser: any): Promise<{ success
     // 1. Is superadmin?
     if (isSuperadminEmail(email)) {
       const redirectPath = '/hq/dashboard/superadmin';
-      const session = {
+      const idToken = await firebaseUser.getIdToken();
+      const provRes = await provisionSuperadminAndSetSession(idToken);
+      if (!provRes.success) {
+        return {
+          success: false,
+          error: provRes.error || 'Failed to initialize superadmin session.',
+        };
+      }
+
+      const session = provRes.session || {
         uid,
         customId: 'SUPER-ADMIN',
         name: firebaseUser.displayName || 'Super Admin',
@@ -562,16 +571,10 @@ export async function loginGoogleUniversal(firebaseUser: any): Promise<{ success
         email: email,
         photoUrl: firebaseUser.photoURL,
       };
-      
+
       if (typeof window !== 'undefined') {
         localStorage.setItem('hq_session', JSON.stringify(session));
         localStorage.setItem('hq_login_time', Date.now().toString());
-      }
-
-      try {
-        await setUserDashboardClaims(uid, redirectPath);
-      } catch (err) {
-        console.warn('[UniversalAuth] Failed to set superadmin claims:', err);
       }
 
       return { success: true, redirectUrl: redirectPath };
@@ -619,19 +622,11 @@ export async function loginGoogleUniversal(firebaseUser: any): Promise<{ success
       }
     }
 
-    // 5. Update custom claims
+    // 5. Update custom claims on server from verified ID token
     const redirectPath = getDashboardPath(dept.id, finalData.role, finalData.patientId || finalData.studentId || finalData.seekerId || finalData.childId);
     try {
-      const extraClaims = {
-        role: finalData.role,
-        patientId: finalData.patientId || null,
-        studentId: finalData.studentId || null,
-        seekerId: finalData.seekerId || null,
-        childId: finalData.childId || null,
-        customId: finalData.customId || null,
-        deptId: dept.id
-      };
-      await setUserDashboardClaims(uid, redirectPath, extraClaims);
+      const idToken = await firebaseUser.getIdToken();
+      await syncCallerDashboardClaims(idToken, dept.collection);
     } catch (err) {
       console.warn('[UniversalAuth] Failed to update claims:', err);
     }
