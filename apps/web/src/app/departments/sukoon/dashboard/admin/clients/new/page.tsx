@@ -201,21 +201,21 @@ export default function RegisterClientPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FCFAF2]">
-        <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#8A6608]" />
       </div>
     );
   }
 
   const SectionHeader = ({ icon: Icon, title }: { icon: any, title: string }) => (
     <div className="flex items-center gap-2 mb-4 pb-2 border-b border-gray-100">
-      <Icon size={16} className="text-purple-500" />
+      <Icon size={16} className="text-[#8A6608]" />
       <h3 className="font-black text-gray-700 text-sm uppercase tracking-widest">
         {title}
       </h3>
     </div>
   );
 
-  const inputStyle = "w-full border border-gray-200 rounded-xl px-4 py-3 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-purple-400 text-sm transition-all font-bold text-black";
+  const inputStyle = "w-full border border-gray-200 rounded-xl px-4 py-3 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-sm transition-all font-bold text-black";
 
   return (
     <div className="min-h-screen bg-[#FCFAF2] p-4 md:p-8 text-black">
@@ -223,13 +223,13 @@ export default function RegisterClientPage() {
         
         {/* Header */}
         <div className="flex flex-col gap-4">
-          <Link href="/departments/sukoon/dashboard/admin/clients" className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-purple-600 transition-colors w-fit font-bold">
+          <Link href="/departments/sukoon/dashboard/admin/clients" className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#8A6608] transition-colors w-fit font-bold">
             <ArrowLeft className="w-4 h-4" />
             Back to Clients
           </Link>
           <div>
             <h1 className="text-2xl font-black text-black flex items-center gap-2">
-              <Plus className="w-6 h-6 text-purple-600" />
+              <Plus className="w-6 h-6 text-[#8A6608]" />
               Register New Client
             </h1>
             <p className="text-sm text-gray-500 mt-1">Register a new client and set up family access.</p>
@@ -339,7 +339,7 @@ export default function RegisterClientPage() {
               <div className="flex items-center gap-4 py-2">
                 <div 
                   onClick={() => fileRef.current?.click()}
-                  className="w-24 h-24 rounded-2xl bg-gray-100 border-2 border-dashed border-gray-300 flex flex-col items-center justify-center cursor-pointer hover:border-purple-400 hover:bg-purple-50 transition-all overflow-hidden flex-shrink-0"
+                  className="w-24 h-24 rounded-2xl bg-gray-100 border-2 border-dashed border-gray-300 flex flex-col items-center justify-center cursor-pointer hover:border-[#D4A017]/50 hover:bg-[#EFECE4] transition-all overflow-hidden flex-shrink-0"
                 >
                   {photoPreview ? (
                     <img src={photoPreview} className="w-full h-full object-cover" alt="Preview" />
@@ -457,8 +457,8 @@ export default function RegisterClientPage() {
                       onClick={() => toggleReason(r)}
                       className={`px-4 py-2 rounded-full text-xs font-bold border transition-all ${
                         reasonsForAdmission.includes(r)
-                          ? 'bg-purple-600 text-white border-purple-600 shadow-md shadow-purple-100'
-                          : 'bg-white text-gray-500 border-gray-200 hover:border-purple-200'
+                          ? 'bg-[#0B0B0B] text-white border-[#D4A017] shadow-md shadow-black/10'
+                          : 'bg-white text-gray-500 border-gray-200 hover:border-[#D4A017]/50'
                       }`}
                     >
                       {r}
@@ -493,7 +493,7 @@ export default function RegisterClientPage() {
                 className={`w-full py-5 rounded-[2rem] font-black text-lg transition-all active:scale-95 shadow-2xl disabled:opacity-50 flex items-center justify-center gap-3 ${
                   submitStatus === 'success' ? 'bg-emerald-600 text-white shadow-emerald-500/20' :
                   submitStatus === 'error' ? 'bg-rose-600 text-white shadow-rose-500/20' :
-                  'bg-purple-600 hover:bg-purple-700 text-white shadow-purple-900/20'
+                  'bg-[#0B0B0B] hover:bg-neutral-800 text-white shadow-black/10'
                 }`}
               >
                 {submitting ? (

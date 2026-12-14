@@ -242,8 +242,8 @@ export default function HqSuperadminPage() {
           <div className="space-y-4">
             <div className="flex items-center gap-6">
               <div className="w-20 h-20 bg-white rounded-[2.5rem] flex items-center justify-center shadow-2xl shadow-gray-200 border border-gray-100 group overflow-hidden relative transition-all duration-700 hover:scale-105 hover:rotate-3">
-                <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                <Building2 className="text-indigo-600 relative z-10" size={36} strokeWidth={2.5} />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#F7F7F5] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                <Building2 className="text-[#8A6608] relative z-10" size={36} strokeWidth={2.5} />
               </div>
               <div>
                 <h1 className="text-5xl font-black tracking-tight text-gray-900 uppercase leading-none">Governance</h1>
@@ -258,12 +258,12 @@ export default function HqSuperadminPage() {
               href="/hq/dashboard/cashier/daily-report"
               className="px-8 py-5 bg-white border border-gray-200 text-gray-900 text-[10px] font-black uppercase tracking-[0.2em] rounded-3xl shadow-md hover:scale-105 hover:bg-gray-50 active:scale-95 transition-all flex items-center gap-3"
             >
-              <FileText size={18} className="text-indigo-600" />
+              <FileText size={18} className="text-[#8A6608]" />
               Daily Report
             </Link>
             <Link
               href="/hq/dashboard/superadmin/approvals"
-              className="px-10 py-5 bg-indigo-600 text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-3xl shadow-xl shadow-indigo-600/30 hover:scale-105 hover:shadow-indigo-600/40 active:scale-95 transition-all flex items-center gap-3"
+              className="px-10 py-5 bg-[#0B0B0B] text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-3xl shadow-xl shadow-black/10 hover:scale-105 hover:shadow-black/10 active:scale-95 transition-all flex items-center gap-3"
             >
               <BadgeCheck size={18} />
               Review Approvals
@@ -299,11 +299,11 @@ export default function HqSuperadminPage() {
         {/* ── Governance Terminal ─────────────────────────────────────────────── */}
         <div className="space-y-12">
           <div className="relative rounded-[4rem] bg-white p-12 shadow-2xl shadow-gray-200/60 border border-gray-100 overflow-hidden group transition-all duration-700">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-indigo-500/5 to-transparent rounded-full -mr-48 -mt-48 blur-3xl opacity-50" />
+            <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-[#F7F7F5] to-transparent rounded-full -mr-48 -mt-48 blur-3xl opacity-50" />
             
             <div className="relative flex flex-col md:flex-row items-center justify-between mb-16 gap-6">
               <div className="flex items-center gap-8">
-                <div className="w-20 h-20 rounded-[2.5rem] bg-indigo-50 flex items-center justify-center text-indigo-600 shadow-inner">
+                <div className="w-20 h-20 rounded-[2.5rem] bg-[#F7F7F5] flex items-center justify-center text-[#8A6608] shadow-inner">
                   <ShieldCheck size={40} strokeWidth={2} />
                 </div>
                 <div>
@@ -330,11 +330,11 @@ export default function HqSuperadminPage() {
                 const colors = {
                   rehab: 'from-emerald-400 to-teal-500 text-white shadow-emerald-500/30',
                   spims: 'from-sky-400 to-blue-500 text-white shadow-sky-500/30',
-                  hq: 'from-violet-400 to-purple-500 text-white shadow-violet-500/30',
+                  hq: 'from-[#0B0B0B] to-neutral-950 text-white shadow-black/10',
                   primary: 'from-rose-400 to-pink-500 text-white shadow-rose-500/30',
                   welfare: 'from-teal-400 to-emerald-500 text-white shadow-teal-500/30',
                   manager: 'from-emerald-500 to-green-600 text-white shadow-emerald-600/30',
-                  cashier: 'from-blue-500 to-indigo-600 text-white shadow-blue-600/30'
+                  cashier: 'from-blue-500 to-neutral-950 text-white shadow-blue-600/30'
                 };
                 return (
                   <Link

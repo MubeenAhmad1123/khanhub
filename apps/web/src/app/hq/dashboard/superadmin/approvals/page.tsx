@@ -341,8 +341,8 @@ function EditTransactionModal({
           </button>
         </div>
 
-        <div className="mb-6 p-6 rounded-[2rem] bg-indigo-600 text-white shadow-lg relative overflow-hidden group">
-          <div className="text-[10px] font-black uppercase tracking-[0.2em] opacity-80 mb-2 italic">Target Subject</div>
+        <div className="mb-6 p-6 rounded-[2rem] bg-[#0B0B0B] text-white border border-[#D4A017]/30 shadow-lg relative overflow-hidden group">
+          <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#D4A017] mb-2 italic">Target Subject</div>
           <div className="text-lg font-black uppercase tracking-tight">{entityName(tx)}</div>
           <div className="text-sm font-semibold tracking-wide opacity-90">{tx.dept?.toUpperCase()} Center</div>
         </div>
@@ -354,7 +354,7 @@ function EditTransactionModal({
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full rounded-2xl border border-gray-200 p-4 text-sm font-bold bg-gray-50 text-black outline-none focus:border-indigo-500 transition-colors"
+              className="w-full rounded-2xl border border-gray-200 p-4 text-sm font-bold bg-gray-50 text-black outline-none focus:border-[#D4A017] transition-colors"
             />
           </div>
 
@@ -363,7 +363,7 @@ function EditTransactionModal({
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full rounded-2xl border border-gray-200 p-4 text-sm font-bold bg-gray-50 text-black outline-none focus:border-indigo-500 transition-colors"
+              className="w-full rounded-2xl border border-gray-200 p-4 text-sm font-bold bg-gray-50 text-black outline-none focus:border-[#D4A017] transition-colors"
             >
               {listOptions.map((opt) => (
                 <option key={opt.id} value={opt.id}>
@@ -379,7 +379,7 @@ function EditTransactionModal({
               <select
                 value={spimsFeeSubtype}
                 onChange={(e) => setSpimsFeeSubtype(e.target.value)}
-                className="w-full rounded-2xl border border-gray-200 p-4 text-sm font-bold bg-gray-50 text-black outline-none focus:border-indigo-500 transition-colors"
+                className="w-full rounded-2xl border border-gray-200 p-4 text-sm font-bold bg-gray-50 text-black outline-none focus:border-[#D4A017] transition-colors"
               >
                 <option value="monthly">Monthly Fee</option>
                 <option value="admission">Admission Fee</option>
@@ -396,7 +396,7 @@ function EditTransactionModal({
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="Enter amount..."
-              className="w-full rounded-2xl border border-gray-200 p-4 text-sm font-bold bg-gray-50 text-black outline-none focus:border-indigo-500 transition-colors"
+              className="w-full rounded-2xl border border-gray-200 p-4 text-sm font-bold bg-gray-50 text-black outline-none focus:border-[#D4A017] transition-colors"
             />
           </div>
 
@@ -407,7 +407,7 @@ function EditTransactionModal({
               value={discount}
               onChange={(e) => setDiscount(e.target.value)}
               placeholder="Enter discount..."
-              className="w-full rounded-2xl border border-gray-200 p-4 text-sm font-bold bg-gray-50 text-black outline-none focus:border-indigo-500 transition-colors"
+              className="w-full rounded-2xl border border-gray-200 p-4 text-sm font-bold bg-gray-50 text-black outline-none focus:border-[#D4A017] transition-colors"
             />
           </div>
 
@@ -418,7 +418,7 @@ function EditTransactionModal({
               value={returnAmount}
               onChange={(e) => setReturnAmount(e.target.value)}
               placeholder="Enter return amount..."
-              className="w-full rounded-2xl border border-gray-200 p-4 text-sm font-bold bg-gray-50 text-black outline-none focus:border-indigo-500 transition-colors"
+              className="w-full rounded-2xl border border-gray-200 p-4 text-sm font-bold bg-gray-50 text-black outline-none focus:border-[#D4A017] transition-colors"
             />
           </div>
 
@@ -428,7 +428,7 @@ function EditTransactionModal({
               <select
                 value={stayDurationIndex}
                 onChange={(e) => setStayDurationIndex(e.target.value)}
-                className="w-full rounded-2xl border border-gray-200 p-4 text-sm font-bold bg-gray-50 text-black outline-none focus:border-indigo-500 transition-colors"
+                className="w-full rounded-2xl border border-gray-200 p-4 text-sm font-bold bg-gray-50 text-black outline-none focus:border-[#D4A017] transition-colors"
               >
                 <option value="">Select Stay...</option>
                 {stayOptions.map((opt) => (
@@ -447,7 +447,7 @@ function EditTransactionModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe this transaction adjustment..."
-              className="w-full rounded-2xl border border-gray-200 p-4 text-sm font-bold bg-gray-50 text-black outline-none focus:border-indigo-500 transition-colors resize-none"
+              className="w-full rounded-2xl border border-gray-200 p-4 text-sm font-bold bg-gray-50 text-black outline-none focus:border-[#D4A017] transition-colors resize-none"
             />
           </div>
         </div>
@@ -875,7 +875,7 @@ function TxCard({
             </div>
             <div className="flex flex-wrap items-center gap-1.5 mt-1">
               {tx.stayDurationIndex !== undefined && tx.stayDurationIndex !== null && (
-                <span className="px-2 py-0.5 bg-indigo-50 text-indigo-600 rounded text-[9px] font-black uppercase tracking-wider">
+                <span className="px-2 py-0.5 bg-[#F7F7F5] border border-[#D4A017]/40 text-[#0B0B0B] rounded text-[9px] font-black uppercase tracking-wider">
                   Stay #{Number(tx.stayDurationIndex) + 1}
                 </span>
               )}
@@ -946,18 +946,18 @@ function TxCard({
 
           {/* Progress Ledger if applicable */}
           {pkg != null && (
-            <section className="rounded-[2rem] bg-indigo-600 p-8 text-white shadow-2xl shadow-indigo-600/20 relative overflow-hidden group/progress">
+            <section className="rounded-[2rem] bg-[#0B0B0B] border border-[#D4A017]/30 p-8 text-white shadow-2xl relative overflow-hidden group/progress">
               <div className="absolute top-0 right-0 p-8 opacity-10 group-hover/progress:scale-110 transition-transform">
-                <TrendingUp size={80} />
+                <TrendingUp size={80} className="text-[#D4A017]" />
               </div>
               <div className="relative z-10">
-                <p className="text-[10px] font-black uppercase tracking-[0.3em] opacity-60 mb-4 italic">Ledger Synchronization</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#D4A017] mb-4 italic">Ledger Synchronization</p>
                 <div className="flex justify-between items-baseline mb-3">
                   <div className="text-3xl font-black tracking-tighter">{fmtPKR(runningPaid || 0)}</div>
                   <div className="text-[10px] font-black uppercase tracking-widest opacity-60">of {fmtPKR(pkg)}</div>
                 </div>
                 <div className="h-2 rounded-full bg-white/20 overflow-hidden mb-4">
-                  <div className="h-full bg-white rounded-full transition-all duration-1000" style={{ width: `${Math.min(100, ((runningPaid || 0) / pkg) * 100)}%` }} />
+                  <div className="h-full bg-[#D4A017] rounded-full transition-all duration-1000" style={{ width: `${Math.min(100, ((runningPaid || 0) / pkg) * 100)}%` }} />
                 </div>
                 {remAfter != null && (
                   <p className="text-[10px] font-black uppercase tracking-widest">
@@ -970,8 +970,8 @@ function TxCard({
 
           {/* Note Section */}
           {tx.description && (
-            <section className="rounded-2xl border-l-4 border-indigo-600 bg-indigo-50/50 p-6 italic">
-              <p className="text-xs font-bold text-indigo-900 leading-relaxed">&quot;{tx.description}&quot;</p>
+            <section className="rounded-2xl border-l-4 border-[#D4A017] bg-[#F7F7F5] p-6 italic">
+              <p className="text-xs font-bold text-[#0B0B0B] leading-relaxed">&quot;{tx.description}&quot;</p>
             </section>
           )}
 
@@ -981,13 +981,13 @@ function TxCard({
               <button
                 type="button"
                 onClick={() => setShowProof(true)}
-                className="w-full rounded-[2.5rem] bg-gray-900 p-10 flex items-center gap-8 hover:scale-[1.02] hover:shadow-2xl transition-all group text-left relative overflow-hidden"
+                className="w-full rounded-[2.5rem] bg-[#0B0B0B] border border-[#D4A017]/30 p-10 flex items-center gap-8 hover:scale-[1.02] hover:shadow-2xl transition-all group text-left relative overflow-hidden"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#D4A017]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={tx.proofUrl} alt="" className="w-20 h-20 rounded-2xl object-cover shrink-0 border border-white/10 shadow-2xl group-hover:rotate-3 transition-transform" />
                 <div className="relative z-10">
-                  <div className="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-400 mb-2 italic">Secured Evidence ✓</div>
+                  <div className="text-[10px] font-black uppercase tracking-[0.3em] text-[#D4A017] mb-2 italic">Secured Evidence ✓</div>
                   <div className="text-xl font-black text-white uppercase tracking-tight">Expand Credential</div>
                 </div>
               </button>
@@ -1017,7 +1017,7 @@ function TxCard({
               type="button"
               onClick={() => onApprove?.(tx)}
               disabled={isDisabled}
-              className="w-full h-20 rounded-[2rem] bg-indigo-600 text-white font-black text-[12px] uppercase tracking-[0.4em] hover:scale-105 hover:shadow-2xl hover:shadow-indigo-600/30 transition-all disabled:opacity-40 inline-flex items-center justify-center gap-4 active:scale-95"
+              className="w-full h-20 rounded-[2rem] bg-[#D4A017] hover:bg-[#c29114] text-[#0B0B0B] font-black text-[12px] uppercase tracking-[0.4em] hover:scale-[1.01] shadow-xl transition-all disabled:opacity-40 inline-flex items-center justify-center gap-4 active:scale-95 cursor-pointer"
             >
               {isBusy ? <Loader2 className="w-6 h-6 animate-spin" /> : <CheckCircle2 className="w-6 h-6" strokeWidth={3} />}
               Authorize Flow
@@ -1773,15 +1773,15 @@ export default function HqApprovalsPage() {
         {/* 1 Header Section */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-12">
           <div className="flex items-center gap-6">
-            <div className="w-20 h-20 bg-white rounded-[2.5rem] flex items-center justify-center shadow-2xl shadow-gray-200 border border-gray-100 group overflow-hidden relative transition-all duration-700 hover:scale-105 hover:rotate-3">
-              <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-              <BadgeCheck className="text-indigo-600 relative z-10" size={36} strokeWidth={2.5} />
+            <div className="w-20 h-20 bg-[#0B0B0B] rounded-[2.5rem] flex items-center justify-center shadow-2xl border border-[#D4A017]/40 group overflow-hidden relative transition-all duration-700 hover:scale-105 hover:rotate-3">
+              <div className="absolute inset-0 bg-gradient-to-br from-[#D4A017]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <BadgeCheck className="text-[#D4A017] relative z-10" size={36} strokeWidth={2.5} />
             </div>
             <div>
               <h1 className="text-5xl font-black tracking-tight text-gray-900 uppercase leading-none flex items-center gap-4">
                 Approvals
                 {pendingCount > 0 && (
-                  <span className="inline-flex items-center justify-center min-w-[3rem] h-12 px-4 rounded-2xl bg-indigo-600 text-white text-sm font-black shadow-xl shadow-indigo-600/30">
+                  <span className="inline-flex items-center justify-center min-w-[3rem] h-12 px-4 rounded-2xl bg-[#D4A017] text-[#0B0B0B] text-sm font-black shadow-lg">
                     {pendingCount > 99 ? '99+' : pendingCount}
                   </span>
                 )}
@@ -1928,14 +1928,14 @@ export default function HqApprovalsPage() {
                   </div>
                   <div className="h-3 rounded-full bg-gray-200 overflow-hidden">
                     <div
-                      className="h-full bg-indigo-600 rounded-full transition-all"
+                      className="h-full bg-[#D4A017] rounded-full transition-all"
                       style={{
                         width: `${Math.min(100, ((summary.totalReceived || 0) / Math.max(1, summary.totalPackage)) * 100)}%`,
                       }}
                     />
                   </div>
                   <p className="text-sm font-semibold text-gray-900 mt-2">
-                    Remaining balance: <span className="font-black text-indigo-700">{fmtPKR(summary.remaining ?? 0)}</span>
+                    Remaining balance: <span className="font-black text-[#8A6608]">{fmtPKR(summary.remaining ?? 0)}</span>
                   </p>
                 </div>
               ) : (
@@ -1991,7 +1991,7 @@ export default function HqApprovalsPage() {
                           ) : tx.status === 'approved' ? (
                             <button
                               type="button"
-                              className="text-xs font-black text-indigo-600 hover:text-indigo-800 transition"
+                              className="text-xs font-black text-[#8A6608] hover:text-[#0B0B0B] transition"
                               onClick={() => setEditTx(tx)}
                             >
                               Edit
@@ -2107,7 +2107,7 @@ export default function HqApprovalsPage() {
                           }}
                           onFocus={() => setSearchOpen(true)}
                           placeholder="Search name or ID (Roll No / Inpatient No)..."
-                          className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#D1D5DB] dark:border-gray-700 text-sm outline-none focus:border-purple-400 dark:bg-gray-900 text-[#111827] dark:text-gray-100 font-bold"
+                          className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#D1D5DB] dark:border-gray-700 text-sm outline-none focus:border-[#D4A017] dark:bg-gray-900 text-[#111827] dark:text-gray-100 font-bold"
                         />
                       </div>
                       {searchOpen && searchHits.length > 0 ? (
@@ -2145,7 +2145,7 @@ export default function HqApprovalsPage() {
                   <div className="lg:grid lg:grid-cols-2 lg:gap-4 space-y-3 lg:space-y-0">
                     <button
                       type="button"
-                      className="lg:hidden flex items-center gap-2 text-xs font-black text-purple-700"
+                      className="lg:hidden flex items-center gap-2 text-xs font-black text-[#0B0B0B]"
                       onClick={() => setMoreFiltersOpen((v) => !v)}
                     >
                       More Filters
@@ -2205,10 +2205,10 @@ export default function HqApprovalsPage() {
                       {activeFilterChips.map((c) => (
                         <span
                           key={c.key}
-                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-bold border border-purple-200"
+                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F7F5] text-[#0B0B0B] text-xs font-bold border border-[#D4A017]/50"
                         >
                           {c.label}
-                          <button type="button" onClick={() => removeChip(c.key)} className="text-purple-700 hover:text-purple-950" aria-label={`Remove ${c.label}`}>
+                          <button type="button" onClick={() => removeChip(c.key)} className="text-[#8A6608] hover:text-[#0B0B0B]" aria-label={`Remove ${c.label}`}>
                             <X className="w-3 h-3" />
                           </button>
                         </span>
@@ -2229,7 +2229,7 @@ export default function HqApprovalsPage() {
 
             {/* 4 Summary */}
             {!loading && !error ? (
-              <div className="rounded-3xl bg-indigo-600 text-white px-8 py-4 text-[10px] font-black uppercase tracking-[0.2em] flex flex-wrap gap-x-6 gap-y-2 items-center shadow-xl shadow-indigo-600/20">
+              <div className="rounded-3xl bg-[#0B0B0B] border border-[#D4A017]/30 text-white px-8 py-4 text-[10px] font-black uppercase tracking-[0.2em] flex flex-wrap gap-x-6 gap-y-2 items-center shadow-xl">
                 <span>
                   {filteredRows.length > visibleRows.length
                     ? `Displaying ${visibleRows.length} / ${filteredRows.length} nodes`

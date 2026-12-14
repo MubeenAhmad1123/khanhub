@@ -30,7 +30,7 @@ function getActionIcon(action: string) {
     case 'transaction_approved': return <CheckCircle className={`${cls} text-green-500`} />;
     case 'transaction_rejected': return <XCircle className={`${cls} text-red-500`} />;
     case 'attendance_overridden': return <Calendar className={`${cls} text-amber-500`} />;
-    case 'password_reset': return <Shield className={`${cls} text-purple-500`} />;
+    case 'password_reset': return <Shield className={`${cls} text-[#8A6608]`} />;
     case 'user_deactivated': return <UserCog className={`${cls} text-gray-400`} />;
     default: return <Activity className={`${cls} text-gray-400`} />;
   }
@@ -44,7 +44,7 @@ function getActionColor(action: string) {
     case 'transaction_approved': return 'bg-green-50 border-green-200';
     case 'transaction_rejected': return 'bg-red-50 border-red-200';
     case 'attendance_overridden': return 'bg-amber-50 border-amber-200';
-    case 'password_reset': return 'bg-purple-50 border-purple-200';
+    case 'password_reset': return 'bg-[#F7F7F5] border-[#D4A017]/30';
     case 'user_deactivated': return 'bg-gray-50 border-gray-200';
     default: return 'bg-gray-50 border-gray-200';
   }

@@ -147,7 +147,7 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {/* Seeker Stat */}
         <div className="bg-white rounded-[3rem] border border-black/5 shadow-sm p-10 flex items-center gap-8 group hover:border-black/20 transition-all duration-500">
-          <div className="w-20 h-20 rounded-[2rem] bg-indigo-50 text-indigo-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:bg-black group-hover:text-white transition-all duration-500 shadow-xl shadow-indigo-100 group-hover:shadow-black/20">
+          <div className="w-20 h-20 rounded-[2rem] bg-[#F7F7F5] text-[#8A6608] flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:bg-black group-hover:text-white transition-all duration-500 shadow-xl shadow-black/10 group-hover:shadow-black/20">
             <Users size={32} strokeWidth={2.5} />
           </div>
           <div>

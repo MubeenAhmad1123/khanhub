@@ -136,7 +136,7 @@ export default function ITStaffDetailPage() {
           <div className="md:col-span-2 space-y-8">
             <div className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm space-y-10">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600"><Briefcase size={24} /></div>
+                <div className="w-12 h-12 rounded-2xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]"><Briefcase size={24} /></div>
                 <h2 className="text-xl font-black text-black uppercase tracking-tight">Engineering Profile</h2>
               </div>
 
@@ -167,7 +167,7 @@ export default function ITStaffDetailPage() {
                     </select>
                   ) : (
                     <span className={`inline-block px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${
-                      member.role === 'admin' ? 'bg-indigo-100 text-indigo-700' : 'bg-gray-100 text-gray-600'
+                      member.role === 'admin' ? 'bg-[#F7F7F5] text-[#0B0B0B]' : 'bg-gray-100 text-gray-600'
                     }`}>
                       {member.role || 'Staff'}
                     </span>
@@ -197,7 +197,7 @@ export default function ITStaffDetailPage() {
                    </div>
                   <button 
                     onClick={handleUpdate}
-                    className="bg-indigo-600 text-white px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-black transition-all shadow-xl shadow-indigo-100"
+                    className="bg-[#0B0B0B] text-white px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-black transition-all shadow-xl shadow-black/10"
                   >
                     Save Changes
                   </button>
@@ -221,9 +221,9 @@ export default function ITStaffDetailPage() {
               </div>
 
               <div className="mt-10 pt-10 border-t border-black/5 space-y-6">
-                 <div className="bg-indigo-50 rounded-2xl p-6 border border-indigo-100">
-                    <p className="text-[9px] font-black text-indigo-400 uppercase tracking-widest mb-1">Last Logged In</p>
-                    <p className="text-sm font-black text-indigo-700">{formatDateDMY(member.createdAt)}</p>
+                 <div className="bg-[#F7F7F5] rounded-2xl p-6 border border-[#D4A017]/30">
+                    <p className="text-[9px] font-black text-[#D4A017] uppercase tracking-widest mb-1">Last Logged In</p>
+                    <p className="text-sm font-black text-[#0B0B0B]">{formatDateDMY(member.createdAt)}</p>
                  </div>
                  <div className="bg-gray-50 rounded-2xl p-6 border border-black/5">
                     <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Growth Index</p>

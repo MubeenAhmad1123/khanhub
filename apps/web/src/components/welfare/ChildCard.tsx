@@ -26,7 +26,7 @@ export default function ChildCard({ child }: { child: Child }) {
           </div>
           <div className="flex flex-col">
             <span className="text-gray-400">Package</span>
-            <span className="text-[#1D9E75]">{child.packageAmount.toLocaleString()} PKR</span>
+            <span className="text-[#8A6608]">{child.packageAmount.toLocaleString()} PKR</span>
           </div>
         </div>
       </div>

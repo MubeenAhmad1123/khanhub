@@ -57,7 +57,7 @@ export const FinanceHub: React.FC<FinanceHubProps> = ({ departments, selectedDat
               scale: [1, 1.02, 1]
             }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-purple-500/10" 
+            className="absolute inset-0 bg-gradient-to-br from-[#F7F7F5] via-transparent to-neutral-950" 
           />
           
           <div className="absolute inset-0 opacity-5 bg-[linear-gradient(rgba(0,0,0,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.02)_1px,transparent_1px)] bg-[size:40px_40px]" />
@@ -67,7 +67,7 @@ export const FinanceHub: React.FC<FinanceHubProps> = ({ departments, selectedDat
               initial={{ letterSpacing: "0.2em", opacity: 0 }}
               animate={{ letterSpacing: "0.4em", opacity: 0.7 }}
               transition={{ delay: 0.3, duration: 1 }}
-              className="text-[12px] font-black uppercase text-indigo-600 mb-4"
+              className="text-[12px] font-black uppercase text-[#8A6608] mb-4"
             >
               Real-Time Revenue Command
             </motion.p>
@@ -83,7 +83,7 @@ export const FinanceHub: React.FC<FinanceHubProps> = ({ departments, selectedDat
                     animate={{ rotate: 360, scale: [1, 1.1, 1] }}
                     transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
                   >
-                    <Sparkles className="w-10 h-10 text-indigo-500 opacity-20" />
+                    <Sparkles className="w-10 h-10 text-[#8A6608] opacity-20" />
                   </motion.div>
                 </div>
               </div>

@@ -16,7 +16,7 @@ export default function CanteenWallet({ canteenRecord }: { canteenRecord: Cantee
       <div className="flex justify-between items-end mb-6">
         <div>
           <h3 className="text-xs font-bold text-gray-400 mb-1">Canteen Balance</h3>
-          <p className={`text-4xl font-black ${canteenRecord.balance < 500 ? 'text-red-500' : 'text-[#1D9E75]'}`}>
+          <p className={`text-4xl font-black ${canteenRecord.balance < 500 ? 'text-red-500' : 'text-emerald-600'}`}>
             {canteenRecord.balance.toLocaleString()} <span className="text-sm font-normal text-gray-500">PKR</span>
           </p>
         </div>

@@ -310,25 +310,24 @@ export default function StaffSelfPage() {
     return (
       <div className="min-h-screen bg-[#FDFDFD] flex items-center justify-center p-8">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-10 h-10 text-[#1D9E75] animate-spin" />
+          <Loader2 className="w-10 h-10 text-[#8A6608] animate-spin" />
           <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest">Loading Gateway...</p>
         </div>
       </div>
     );
   }
 
-  // --- Dynamic Color Accents (Hospital Theme: Gorgeous Teal/Emerald) ---
-  const accentColor = "#1D9E75";
+  // --- Dynamic Color Accents (Khan Hub Option B1: Black & Gold) ---
   const cardStyle = "bg-white border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] rounded-3xl p-6 transition-all hover:shadow-[0_8px_30px_-6px_rgba(0,0,0,0.06)] hover:scale-[1.005] duration-300";
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] text-gray-900 pb-24 font-sans selection:bg-[#1D9E75]/10">
+    <div className="min-h-screen bg-[#F9FAFB] text-gray-900 pb-24 font-sans selection:bg-[#F7F7F5]">
       
       {/* Top Premium Navbar */}
       <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-gray-100/60">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#1D9E75]/10 flex items-center justify-center text-[#1D9E75]">
+            <div className="w-10 h-10 rounded-2xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]">
               <Activity size={20} strokeWidth={2.5} />
             </div>
             <div>
@@ -352,7 +351,7 @@ export default function StaffSelfPage() {
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight flex items-center gap-2">
               Good {new Date().getHours() < 12 ? 'Morning' : new Date().getHours() < 17 ? 'Afternoon' : 'Evening'}, 
-              <span className="text-[#1D9E75]">{staffProfile?.name?.split(' ')[0] || user?.displayName?.split(' ')[0]}</span>
+              <span className="text-[#8A6608]">{staffProfile?.name?.split(' ')[0] || user?.displayName?.split(' ')[0]}</span>
             </h1>
             <p className="text-gray-400 text-xs font-bold uppercase tracking-wider mt-1.5 flex items-center gap-1.5">
               <Calendar size={13} className="text-gray-400" />
@@ -360,7 +359,7 @@ export default function StaffSelfPage() {
             </p>
           </div>
           {sections.designation !== false && (
-            <span className="self-start sm:self-center px-4 py-1.5 rounded-full bg-[#1D9E75]/10 border border-[#1D9E75]/10 text-[#1D9E75] text-[10px] font-bold uppercase tracking-wider">
+            <span className="self-start sm:self-center px-4 py-1.5 rounded-full bg-[#F7F7F5] border border-[#D4A017]/40 text-[#8A6608] text-[10px] font-bold uppercase tracking-wider">
               {staffProfile?.designation || staffProfile?.role || 'Healthcare Staff'}
             </span>
           )}
@@ -457,7 +456,7 @@ export default function StaffSelfPage() {
         {/* Redesigned Premium Pretty Contribution Card */}
         {sections.reports !== false && (
           <div className="bg-white border border-gray-100 rounded-3xl p-6 sm:p-8 shadow-[0_4px_25px_-5px_rgba(0,0,0,0.03)] space-y-6 relative overflow-hidden group">
-            <div className="absolute top-0 right-0 p-6 opacity-[0.02] pointer-events-none group-hover:scale-110 group-hover:rotate-12 transition-transform duration-700 text-[#1D9E75]">
+            <div className="absolute top-0 right-0 p-6 opacity-[0.02] pointer-events-none group-hover:scale-110 group-hover:rotate-12 transition-transform duration-700 text-[#8A6608]">
               <Sparkles size={120} />
             </div>
             
@@ -472,7 +471,7 @@ export default function StaffSelfPage() {
             </div>
 
             <div className="space-y-4">
-              <div className="relative rounded-2xl border border-gray-100 bg-gray-50/30 transition-all focus-within:border-[#1D9E75]/30 focus-within:ring-4 focus-within:ring-[#1D9E75]/5 focus-within:bg-white p-3">
+              <div className="relative rounded-2xl border border-gray-100 bg-gray-50/30 transition-all focus-within:border-[#D4A017]/50 focus-within:ring-4 focus-within:ring-[#D4A017]/20 focus-within:bg-white p-3">
                 <textarea
                   value={contributionText}
                   onChange={(e) => setContributionText(e.target.value)}
@@ -489,7 +488,7 @@ export default function StaffSelfPage() {
               <button
                 onClick={handleContribution}
                 disabled={contribLoading || hasContributedToday || !contributionText.trim()}
-                className="w-full py-4 rounded-2xl bg-[#1D9E75] hover:bg-[#188864] disabled:bg-gray-100 disabled:text-gray-400 font-extrabold text-xs uppercase tracking-widest text-white transition-all shadow-[0_4px_15px_-3px_rgba(29,158,117,0.3)] hover:shadow-[0_6px_20px_-3px_rgba(29,158,117,0.4)] hover:scale-[1.005] active:scale-[0.99] flex items-center justify-center gap-2"
+                className="w-full py-4 rounded-2xl bg-[#0B0B0B] hover:bg-neutral-800 disabled:bg-gray-100 disabled:text-gray-400 font-extrabold text-xs uppercase tracking-widest text-white transition-all shadow-sm hover:scale-[1.005] active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer"
               >
                 {contribLoading ? (
                   <Loader2 size={16} className="animate-spin" />

@@ -127,7 +127,7 @@ export default function AdminDashboardPage() {
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center bg-[#FCFAF2]">
-        <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#8A6608]" />
       </div>
     );
   }
@@ -154,7 +154,7 @@ export default function AdminDashboardPage() {
           </Link>
           <button 
             onClick={() => setShowStatsModal(true)}
-            className="flex items-center gap-2 px-5 py-3 bg-purple-600 text-white rounded-xl text-sm font-black hover:bg-purple-700 transition-all shadow-lg shadow-purple-100 whitespace-nowrap"
+            className="flex items-center gap-2 px-5 py-3 bg-[#0B0B0B] text-white rounded-xl text-sm font-black hover:bg-neutral-800 transition-all shadow-lg shadow-black/10 whitespace-nowrap"
           >
             <Plus size={16} /> Submit Day-Close
           </button>
@@ -164,12 +164,12 @@ export default function AdminDashboardPage() {
       {/* Day-Close Operational Stats Banner */}
       <div className="bg-white rounded-[2rem] border border-gray-200 p-6 md:p-8 shadow-sm relative overflow-hidden group">
         <div className="absolute top-0 right-0 p-8 opacity-5 pointer-events-none group-hover:scale-110 transition-transform">
-          <Activity size={180} className="text-purple-600" />
+          <Activity size={180} className="text-[#8A6608]" />
         </div>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 ${dailyStats ? 'bg-purple-100 text-purple-700 border border-purple-200' : 'bg-amber-100 text-amber-700 border border-amber-200 animate-pulse'}`}>
+              <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 ${dailyStats ? 'bg-[#F7F7F5] text-[#0B0B0B] border border-[#D4A017]/30' : 'bg-amber-100 text-amber-700 border border-amber-200 animate-pulse'}`}>
                 {dailyStats ? 'Day-Close Active ✓' : 'Day-Close Pending'}
               </span>
               <span className="text-xs text-gray-500 font-bold">Official Operational Stats</span>
@@ -185,7 +185,7 @@ export default function AdminDashboardPage() {
           </div>
           <button
             onClick={() => setShowStatsModal(true)}
-            className="flex items-center justify-center gap-2 px-6 py-3.5 bg-purple-600 hover:bg-purple-700 text-white rounded-2xl text-xs font-black transition-all shadow-lg shadow-purple-100 whitespace-nowrap border border-purple-500/20"
+            className="flex items-center justify-center gap-2 px-6 py-3.5 bg-[#0B0B0B] hover:bg-neutral-800 text-white rounded-2xl text-xs font-black transition-all shadow-lg shadow-black/10 whitespace-nowrap border border-[#D4A017]/20"
           >
             <Plus size={16} />
             {dailyStats ? 'Update Day-Close Stats' : 'Submit Day-Close Stats'}
@@ -204,8 +204,8 @@ export default function AdminDashboardPage() {
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
-        <div className="bg-white rounded-2xl md:rounded-[2.5rem] border border-gray-200 shadow-sm p-4 md:p-8 flex items-center gap-4 md:gap-6 group hover:border-purple-100 transition-colors">
-          <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl md:rounded-3xl bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+        <div className="bg-white rounded-2xl md:rounded-[2.5rem] border border-gray-200 shadow-sm p-4 md:p-8 flex items-center gap-4 md:gap-6 group hover:border-[#D4A017]/50 transition-colors">
+          <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl md:rounded-3xl bg-[#F7F7F5] text-[#8A6608] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
             <Calendar className="w-6 h-6 md:w-8 md:h-8" />
           </div>
           <div>
@@ -224,8 +224,8 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl md:rounded-[2.5rem] border border-gray-200 shadow-sm p-4 md:p-8 flex items-center gap-4 md:gap-6 group hover:border-indigo-100 transition-colors sm:col-span-2 lg:col-span-1">
-          <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl md:rounded-3xl bg-indigo-50 text-indigo-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+        <div className="bg-white rounded-2xl md:rounded-[2.5rem] border border-gray-200 shadow-sm p-4 md:p-8 flex items-center gap-4 md:gap-6 group hover:border-[#D4A017]/50 transition-colors sm:col-span-2 lg:col-span-1">
+          <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl md:rounded-3xl bg-[#F7F7F5] text-[#8A6608] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
             <Activity className="w-6 h-6 md:w-8 md:h-8" />
           </div>
           <div>
@@ -240,9 +240,9 @@ export default function AdminDashboardPage() {
         <div className="lg:col-span-2 bg-white rounded-2xl md:rounded-[2.5rem] border border-gray-200 shadow-sm overflow-hidden">
           <div className="p-4 md:p-8 border-b border-gray-100 flex items-center justify-between">
             <h2 className="font-black text-black flex items-center gap-3 text-sm md:text-base">
-              <Activity className="w-5 h-5 text-purple-500" /> Daily Operational History
+              <Activity className="w-5 h-5 text-[#8A6608]" /> Daily Operational History
             </h2>
-            <span className="text-[9px] md:text-xs font-black text-purple-600 uppercase tracking-widest whitespace-nowrap">
+            <span className="text-[9px] md:text-xs font-black text-[#8A6608] uppercase tracking-widest whitespace-nowrap">
               Last 7 Days
             </span>
           </div>
@@ -250,7 +250,7 @@ export default function AdminDashboardPage() {
             {recentStats.length === 0 ? (
               <div className="text-center py-10">
                 <p className="text-gray-400 text-sm font-medium">No day-close records found.</p>
-                <button onClick={() => setShowStatsModal(true)} className="text-purple-600 text-sm font-bold mt-2 inline-block">File today's day-close</button>
+                <button onClick={() => setShowStatsModal(true)} className="text-[#8A6608] text-sm font-bold mt-2 inline-block">File today's day-close</button>
               </div>
             ) : (
                 <div className="grid grid-cols-1 gap-2">
@@ -260,7 +260,7 @@ export default function AdminDashboardPage() {
                       className="flex items-center justify-between p-3 md:p-4 rounded-2xl hover:bg-gray-50 transition-colors group"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600 font-black text-sm flex-shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608] font-black text-sm flex-shrink-0">
                           <Calendar size={18} />
                         </div>
                         <div>
@@ -269,7 +269,7 @@ export default function AdminDashboardPage() {
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="px-3 py-1 bg-purple-100 text-purple-700 font-black text-xs rounded-full">
+                        <span className="px-3 py-1 bg-[#F7F7F5] text-[#0B0B0B] font-black text-xs rounded-full">
                           {stat.clientsCount} Clients
                         </span>
                       </div>
@@ -283,12 +283,12 @@ export default function AdminDashboardPage() {
         {/* Shortcuts */}
         <div className="bg-white rounded-2xl md:rounded-[2.5rem] border border-gray-200 shadow-sm p-4 md:p-8">
           <h2 className="font-black text-black mb-4 md:mb-6 flex items-center gap-3 text-sm md:text-base">
-            <TrendingUp className="w-5 h-5 text-purple-500" /> Quick Tasks
+            <TrendingUp className="w-5 h-5 text-[#8A6608]" /> Quick Tasks
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
             <button 
               onClick={() => setShowStatsModal(true)}
-              className="flex items-center gap-3 p-4 rounded-2xl bg-purple-50 text-purple-700 hover:bg-purple-100 transition-colors group active:scale-95 text-left w-full"
+              className="flex items-center gap-3 p-4 rounded-2xl bg-[#F7F7F5] text-[#0B0B0B] hover:bg-[#EFECE4] transition-colors group active:scale-95 text-left w-full"
             >
               <div className="w-9 h-9 rounded-xl bg-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform flex-shrink-0">
                 <Plus size={18} />
@@ -328,7 +328,7 @@ export default function AdminDashboardPage() {
             </button>
 
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[#F7F7F5] text-[#8A6608] flex items-center justify-center">
                 <Calendar size={20} />
               </div>
               <div>
@@ -347,7 +347,7 @@ export default function AdminDashboardPage() {
                   placeholder="Enter total clients visited today"
                   value={statsForm.clientsCount}
                   onChange={(e) => setStatsForm({ ...statsForm, clientsCount: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white text-black font-bold"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30 bg-white text-black font-bold"
                 />
               </div>
 
@@ -362,7 +362,7 @@ export default function AdminDashboardPage() {
                 <button
                   type="submit"
                   disabled={submittingStats}
-                  className="flex-1 py-3.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg shadow-purple-100"
+                  className="flex-1 py-3.5 bg-[#0B0B0B] hover:bg-neutral-800 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg shadow-black/10"
                 >
                   {submittingStats ? (
                     <>

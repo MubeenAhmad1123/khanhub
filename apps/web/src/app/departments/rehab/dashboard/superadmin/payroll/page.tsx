@@ -623,7 +623,7 @@ export default function RehabPayrollPage() {
   if (loading && !data) return (
     <div className="flex items-center justify-center min-h-screen bg-gray-50">
       <div className="text-center space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-purple-600 mx-auto" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#8A6608] mx-auto" />
         <p className="text-sm font-bold text-gray-600">Loading Rehab Payroll...</p>
       </div>
     </div>
@@ -650,16 +650,16 @@ export default function RehabPayrollPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
           <div>
             <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-              <UserCog className="w-6 h-6 text-purple-600" /> Staff Payroll & Fines
+              <UserCog className="w-6 h-6 text-[#D4A017]" /> Staff Payroll &amp; Fines
             </h1>
             <p className="text-sm text-gray-500 mt-1">Monthly salary calculation, advance deductions, fines, and net payout (Unmarked attendance = Absent)</p>
           </div>
           {data && (
             <div className="flex gap-2 flex-wrap">
-              <button onClick={handleDownload} className="flex items-center gap-2 bg-purple-600 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-purple-700 transition-colors">
+              <button onClick={handleDownload} className="flex items-center gap-2 bg-[#D4A017] text-[#0B0B0B] px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-[#c29114] transition-colors cursor-pointer">
                 <Download className="w-4 h-4" /> Download
               </button>
-              <button onClick={handlePrint} className="flex items-center gap-2 bg-gray-800 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-gray-900 transition-colors">
+              <button onClick={handlePrint} className="flex items-center gap-2 bg-[#0B0B0B] text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-neutral-800 transition-colors cursor-pointer">
                 <Printer className="w-4 h-4" /> Print / PDF
               </button>
             </div>
@@ -668,14 +668,14 @@ export default function RehabPayrollPage() {
 
         {/* Controls */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-4 no-print">
-          <h2 className="font-bold text-gray-800 flex items-center gap-2"><Calendar className="w-5 h-5 text-purple-500" /> Select Month</h2>
+          <h2 className="font-bold text-gray-800 flex items-center gap-2"><Calendar className="w-5 h-5 text-[#D4A017]" /> Select Month</h2>
           <div className="flex flex-col sm:flex-row gap-4 items-end">
             <div className="flex-1 w-full">
               <label className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1.5">Month</label>
               <select
                 value={selectedMonth}
                 onChange={e => setSelectedMonth(Number(e.target.value))}
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017] text-black font-bold"
               >
                 {MONTHS.map((m, i) => <option key={i} value={i}>{m}</option>)}
               </select>
@@ -686,12 +686,12 @@ export default function RehabPayrollPage() {
                 type="number" value={selectedYear}
                 onChange={e => setSelectedYear(Number(e.target.value))}
                 min={2020} max={2100}
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017] text-black font-bold"
               />
             </div>
             <button
               onClick={handleLoad} disabled={loading}
-              className="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 text-white px-8 py-2.5 rounded-xl font-medium text-sm transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+              className="w-full sm:w-auto bg-[#D4A017] hover:bg-[#c29114] text-[#0B0B0B] px-8 py-2.5 rounded-xl font-bold text-sm transition-colors disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <DollarSign className="w-4 h-4" />}
               Refresh Payroll
@@ -706,7 +706,7 @@ export default function RehabPayrollPage() {
             {/* Print Header */}
             <div className="bg-white rounded-2xl border border-gray-100 p-6 text-center">
               <h2 className="text-xl font-black text-gray-900">Khan Hub Rehab Center — Staff Payroll Report</h2>
-              <p className="text-base font-bold text-purple-700 mt-1">{data.monthLabel}</p>
+              <p className="text-base font-bold text-[#8A6608] mt-1">{data.monthLabel}</p>
               <p className="text-xs text-gray-400 mt-1">Generated: {new Date().toLocaleString()}</p>
             </div>
 
@@ -724,18 +724,18 @@ export default function RehabPayrollPage() {
                 <div className="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Total Deductions</div>
                 <div className="text-xl font-black text-red-700">{formatPKR(data.totalDeductions)}</div>
               </div>
-              <div className="bg-purple-50 border border-purple-200 p-4 rounded-2xl text-center shadow-sm">
-                <div className="text-[10px] font-bold text-purple-700 uppercase tracking-wider mb-1">Total Net To Pay</div>
-                <div className="text-xl font-black text-purple-900">{formatPKR(data.totalNet)}</div>
+              <div className="bg-[#F7F7F5] border border-[#D4A017]/50 p-4 rounded-2xl text-center shadow-sm">
+                <div className="text-[10px] font-bold text-[#8A6608] uppercase tracking-wider mb-1">Total Net To Pay</div>
+                <div className="text-xl font-black text-[#0B0B0B]">{formatPKR(data.totalNet)}</div>
               </div>
             </div>
 
             {/* Tabs */}
-            <div className="flex bg-white rounded-2xl border border-gray-100 p-1 w-full no-print">
-              <button onClick={() => setTab('salary')} className={`flex-1 py-2.5 rounded-xl text-sm font-bold transition-all ${tab === 'salary' ? 'bg-purple-600 text-white shadow' : 'text-gray-500 hover:text-gray-800'}`}>
+            <div className="flex flex-wrap sm:flex-nowrap gap-1 bg-white rounded-2xl border border-gray-100 p-1 w-full no-print">
+              <button onClick={() => setTab('salary')} className={`flex-1 py-2.5 px-3 rounded-xl text-sm font-bold transition-all cursor-pointer ${tab === 'salary' ? 'bg-[#0B0B0B] text-white shadow' : 'text-gray-500 hover:text-gray-800'}`}>
                 Salary Sheet ({data.salaryRows.length} staff)
               </button>
-              <button onClick={() => setTab('fines')} className={`flex-1 py-2.5 rounded-xl text-sm font-bold transition-all ${tab === 'fines' ? 'bg-purple-600 text-white shadow' : 'text-gray-500 hover:text-gray-800'}`}>
+              <button onClick={() => setTab('fines')} className={`flex-1 py-2.5 px-3 rounded-xl text-sm font-bold transition-all cursor-pointer ${tab === 'fines' ? 'bg-[#0B0B0B] text-white shadow' : 'text-gray-500 hover:text-gray-800'}`}>
                 Fines Ledger ({data.allFines.length})
               </button>
             </div>
@@ -745,7 +745,7 @@ export default function RehabPayrollPage() {
               <div className="bg-white rounded-2xl border border-gray-100 p-6 space-y-4">
                 
                 <div className="flex justify-end no-print">
-                  <div className="text-xs text-purple-700 bg-purple-50 px-3 py-1.5 rounded-lg font-medium flex items-center gap-1.5">
+                  <div className="text-xs text-[#0B0B0B] bg-[#F7F7F5] border border-[#D4A017]/30 px-3 py-1.5 rounded-lg font-medium flex items-center gap-1.5">
                     <Info className="w-3.5 h-3.5" /> Click any staff member to view date-wise deduction breakdown
                   </div>
                 </div>
@@ -753,19 +753,19 @@ export default function RehabPayrollPage() {
                 {/* Salary Table */}
                 <div className="overflow-x-auto rounded-xl border border-gray-200">
                   <table className="w-full text-sm border-collapse min-w-[950px]">
-                    <thead className="bg-purple-50">
+                    <thead className="bg-[#F7F7F5]">
                       <tr>
-                        <th className="px-3.5 py-3 text-left font-bold text-purple-800 border-b border-gray-200">#</th>
-                        <th className="px-3.5 py-3 text-left font-bold text-purple-800 border-b border-gray-200">Staff Member</th>
-                        <th className="px-3.5 py-3 text-left font-bold text-purple-800 border-b border-gray-200">Designation</th>
-                        <th className="px-3.5 py-3 text-right font-bold text-purple-800 border-b border-gray-200">Gross Salary</th>
-                        <th className="px-3.5 py-3 text-center font-bold text-purple-800 border-b border-gray-200">Earned Days</th>
-                        <th className="px-3.5 py-3 text-right font-bold text-purple-800 border-b border-gray-200">Absent Ded.</th>
-                        <th className="px-3.5 py-3 text-right font-bold text-purple-800 border-b border-gray-200">Fine Ded.</th>
+                        <th className="px-3.5 py-3 text-left font-bold text-[#0B0B0B] border-b border-gray-200">#</th>
+                        <th className="px-3.5 py-3 text-left font-bold text-[#0B0B0B] border-b border-gray-200">Staff Member</th>
+                        <th className="px-3.5 py-3 text-left font-bold text-[#0B0B0B] border-b border-gray-200">Designation</th>
+                        <th className="px-3.5 py-3 text-right font-bold text-[#0B0B0B] border-b border-gray-200">Gross Salary</th>
+                        <th className="px-3.5 py-3 text-center font-bold text-[#0B0B0B] border-b border-gray-200">Earned Days</th>
+                        <th className="px-3.5 py-3 text-right font-bold text-[#0B0B0B] border-b border-gray-200">Absent Ded.</th>
+                        <th className="px-3.5 py-3 text-right font-bold text-[#0B0B0B] border-b border-gray-200">Fine Ded.</th>
                         <th className="px-3.5 py-3 text-right font-bold text-amber-800 border-b border-gray-200 bg-amber-50/70">Advance Ded.</th>
-                        <th className="px-3.5 py-3 text-right font-bold text-purple-800 border-b border-gray-200">Total Ded.</th>
-                        <th className="px-3.5 py-3 text-right font-bold text-purple-800 border-b border-gray-200 bg-purple-100/70">Net Salary To Pay</th>
-                        <th className="px-2.5 py-3 text-center font-bold text-purple-800 border-b border-gray-200 no-print">Breakdown</th>
+                        <th className="px-3.5 py-3 text-right font-bold text-[#0B0B0B] border-b border-gray-200">Total Ded.</th>
+                        <th className="px-3.5 py-3 text-right font-bold text-[#0B0B0B] border-b border-gray-200 bg-[#F7F7F5]">Net Salary To Pay</th>
+                        <th className="px-2.5 py-3 text-center font-bold text-[#0B0B0B] border-b border-gray-200 no-print">Breakdown</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -773,14 +773,14 @@ export default function RehabPayrollPage() {
                         <tr
                           key={r.id}
                           onClick={() => setSelectedStaffModal(r)}
-                          className="hover:bg-purple-50/60 transition-colors border-b border-gray-100 cursor-pointer group"
+                          className="hover:bg-[#EFECE4] transition-colors border-b border-gray-100 cursor-pointer group"
                         >
                           <td className="px-3.5 py-3.5 text-gray-400 font-mono text-xs">{i + 1}</td>
-                          <td className="px-3.5 py-3.5 font-bold text-gray-900 group-hover:text-purple-700 transition-colors">{r.name}</td>
+                          <td className="px-3.5 py-3.5 font-bold text-gray-900 group-hover:text-[#8A6608] transition-colors">{r.name}</td>
                           <td className="px-3.5 py-3.5 text-gray-500 text-xs">{r.designation}</td>
                           <td className="px-3.5 py-3.5 text-right font-medium text-gray-700">{formatPKR(r.gross)}</td>
                           <td className="px-3.5 py-3.5 text-center">
-                            <span className="font-bold text-xs px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-100">
+                            <span className="font-bold text-xs px-2 py-0.5 rounded-md bg-[#F7F7F5] text-[#0B0B0B] border border-[#D4A017]/30">
                               {r.payableDays} Days ({formatPKR(r.earnings)})
                             </span>
                           </td>
@@ -796,15 +796,15 @@ export default function RehabPayrollPage() {
                           <td className="px-3.5 py-3.5 text-right text-red-700 font-bold text-xs">
                             {r.deductions > 0 ? formatPKR(r.deductions) : '—'}
                           </td>
-                          <td className="px-3.5 py-3.5 text-right font-black text-purple-900 bg-purple-50 group-hover:bg-purple-100/80 transition-colors">
-                            <span className="inline-block bg-purple-100 text-purple-800 px-2.5 py-1 rounded-lg border border-purple-200">
+                          <td className="px-3.5 py-3.5 text-right font-black text-[#0B0B0B] bg-[#F7F7F5] group-hover:bg-[#EFECE4] transition-colors">
+                            <span className="inline-block bg-[#F7F7F5] text-[#0B0B0B] px-2.5 py-1 rounded-lg border border-[#D4A017]/30">
                               {formatPKR(r.netPayable)}
                             </span>
                           </td>
                           <td className="px-2.5 py-3.5 text-center no-print">
                             <button
                               onClick={(e) => { e.stopPropagation(); setSelectedStaffModal(r); }}
-                              className="p-1.5 bg-gray-100 hover:bg-purple-600 hover:text-white rounded-lg text-gray-500 transition-colors"
+                              className="p-1.5 bg-gray-100 hover:bg-neutral-800 hover:text-white rounded-lg text-gray-500 transition-colors"
                               title="Click to view date-wise deduction breakdown"
                             >
                               <Eye className="w-4 h-4" />
@@ -812,14 +812,14 @@ export default function RehabPayrollPage() {
                           </td>
                         </tr>
                       ))}
-                      <tr className="bg-purple-50 font-black text-xs">
-                        <td colSpan={3} className="px-3.5 py-3.5 text-purple-800 uppercase tracking-wider">TOTAL</td>
-                        <td className="px-3.5 py-3.5 text-right text-purple-800">{formatPKR(data.totalGross)}</td>
+                      <tr className="bg-[#F7F7F5] font-black text-xs">
+                        <td colSpan={3} className="px-3.5 py-3.5 text-[#0B0B0B] uppercase tracking-wider">TOTAL</td>
+                        <td className="px-3.5 py-3.5 text-right text-[#0B0B0B]">{formatPKR(data.totalGross)}</td>
                         <td />
                         <td colSpan={2} />
                         <td className="px-3.5 py-3.5 text-right text-amber-800 bg-amber-100/60">{formatPKR(data.totalAdvancesAmount)}</td>
                         <td className="px-3.5 py-3.5 text-right text-red-700">{formatPKR(data.totalDeductions)}</td>
-                        <td className="px-3.5 py-3.5 text-right text-purple-950 font-black text-sm bg-purple-100/90">{formatPKR(data.totalNet)}</td>
+                        <td className="px-3.5 py-3.5 text-right text-[#0B0B0B] font-black text-sm bg-[#F7F7F5]">{formatPKR(data.totalNet)}</td>
                         <td className="no-print" />
                       </tr>
                     </tbody>
@@ -838,7 +838,7 @@ export default function RehabPayrollPage() {
                     <select
                       value={fineStaffFilter}
                       onChange={e => setFineStaffFilter(e.target.value)}
-                      className="bg-gray-50 border border-gray-200 rounded-xl px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                      className="bg-gray-50 border border-gray-200 rounded-xl px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                     >
                       <option value="all">All Staff</option>
                       {data.allStaff.map((s: any) => (
@@ -851,7 +851,7 @@ export default function RehabPayrollPage() {
                   </div>
                   <button
                     onClick={() => setShowFineForm(v => !v)}
-                    className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl text-sm font-bold transition-colors"
+                    className="flex items-center gap-2 bg-[#0B0B0B] hover:bg-neutral-800 text-white px-4 py-2 rounded-xl text-sm font-bold transition-colors"
                   >
                     <Plus className="w-4 h-4" /> Add Fine
                   </button>
@@ -859,9 +859,9 @@ export default function RehabPayrollPage() {
 
                 {/* Add Fine Form */}
                 {showFineForm && (
-                  <div className="bg-purple-50 border border-purple-100 rounded-2xl p-5 space-y-4 no-print">
+                  <div className="bg-[#F7F7F5] border border-[#D4A017]/30 rounded-2xl p-5 space-y-4 no-print">
                     <div className="flex items-center justify-between">
-                      <h3 className="font-bold text-purple-800 flex items-center gap-2"><Receipt className="w-4 h-4" /> Add New Fine</h3>
+                      <h3 className="font-bold text-[#0B0B0B] flex items-center gap-2"><Receipt className="w-4 h-4" /> Add New Fine</h3>
                       <button onClick={() => setShowFineForm(false)} className="text-gray-400 hover:text-gray-700"><X className="w-4 h-4" /></button>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -870,7 +870,7 @@ export default function RehabPayrollPage() {
                         <select
                           value={fineForm.staffId}
                           onChange={e => setFineForm(p => ({ ...p, staffId: e.target.value }))}
-                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                         >
                           <option value="">Select staff...</option>
                           {data.allStaff.map((s: any) => (
@@ -884,7 +884,7 @@ export default function RehabPayrollPage() {
                           type="number" value={fineForm.amount}
                           onChange={e => setFineForm(p => ({ ...p, amount: e.target.value }))}
                           placeholder="e.g. 500"
-                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                         />
                       </div>
                       <div>
@@ -892,7 +892,7 @@ export default function RehabPayrollPage() {
                         <input
                           type="date" value={fineForm.date}
                           onChange={e => setFineForm(p => ({ ...p, date: e.target.value }))}
-                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                         />
                       </div>
                       <div>
@@ -901,13 +901,13 @@ export default function RehabPayrollPage() {
                           type="text" value={fineForm.reason}
                           onChange={e => setFineForm(p => ({ ...p, reason: e.target.value }))}
                           placeholder="e.g. Late arrival, misconduct..."
-                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                         />
                       </div>
                     </div>
                     <button
                       onClick={handleAddFine} disabled={savingFine}
-                      className="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2.5 rounded-xl text-sm font-bold transition-colors disabled:opacity-60 flex items-center gap-2"
+                      className="bg-[#0B0B0B] hover:bg-neutral-800 text-white px-6 py-2.5 rounded-xl text-sm font-bold transition-colors disabled:opacity-60 flex items-center gap-2"
                     >
                       {savingFine ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
                       Save Fine
@@ -976,18 +976,18 @@ export default function RehabPayrollPage() {
           <div className="bg-white rounded-3xl shadow-2xl max-w-2xl w-full border border-gray-100 overflow-hidden my-8 transform transition-all">
             
             {/* Modal Header */}
-            <div className="bg-purple-900 text-white p-6 relative">
+            <div className="bg-[#0B0B0B] text-white p-6 relative">
               <button
                 onClick={() => setSelectedStaffModal(null)}
-                className="absolute top-5 right-5 text-purple-200 hover:text-white bg-purple-950/50 p-2 rounded-full transition-colors"
+                className="absolute top-5 right-5 text-[#D4A017] hover:text-white bg-[#0B0B0B] p-2 rounded-full transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
               <div className="flex items-center gap-3 mb-1">
-                <span className="text-xs text-purple-200">{data?.monthLabel}</span>
+                <span className="text-xs text-[#D4A017]">{data?.monthLabel}</span>
               </div>
               <h2 className="text-2xl font-black tracking-tight">{selectedStaffModal.name}</h2>
-              <p className="text-xs text-purple-200 mt-0.5">{selectedStaffModal.designation}</p>
+              <p className="text-xs text-[#D4A017] mt-0.5">{selectedStaffModal.designation}</p>
             </div>
 
             <div className="p-6 space-y-6">
@@ -1018,10 +1018,10 @@ export default function RehabPayrollPage() {
                   <div className="text-[9px] text-amber-600 mt-0.5">Salary Advance</div>
                 </div>
 
-                <div className="bg-purple-50 border border-purple-200 p-3 rounded-2xl text-center col-span-2 sm:col-span-1">
-                  <div className="text-[10px] font-bold text-purple-700 uppercase tracking-wider mb-0.5">Net To Pay</div>
-                  <div className="text-xs font-black text-purple-900">{formatPKR(selectedStaffModal.netPayable)}</div>
-                  <div className="text-[9px] text-purple-600 font-bold mt-0.5">Final Payout</div>
+                <div className="bg-[#F7F7F5] border border-[#D4A017]/30 p-3 rounded-2xl text-center col-span-2 sm:col-span-1">
+                  <div className="text-[10px] font-bold text-[#0B0B0B] uppercase tracking-wider mb-0.5">Net To Pay</div>
+                  <div className="text-xs font-black text-[#0B0B0B]">{formatPKR(selectedStaffModal.netPayable)}</div>
+                  <div className="text-[9px] text-[#8A6608] font-bold mt-0.5">Final Payout</div>
                 </div>
               </div>
 
@@ -1029,8 +1029,8 @@ export default function RehabPayrollPage() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="font-bold text-gray-900 flex items-center gap-2 text-sm">
-                    <Calendar className="w-4 h-4 text-purple-600" />
-                    Date-Wise Deduction & Advance History
+                    <Calendar className="w-4 h-4 text-[#D4A017]" />
+                    Date-Wise Deduction &amp; Advance History
                   </h3>
                   <span className="text-xs font-bold text-gray-400">
                     {selectedStaffModal.deductionItems.length} total items
@@ -1046,7 +1046,7 @@ export default function RehabPayrollPage() {
                     </p>
                   </div>
                 ) : (
-                  <div className="border border-gray-200 rounded-2xl overflow-hidden">
+                  <div tabIndex={0} role="region" aria-label="Rehab payroll deduction history table" className="border border-gray-200 rounded-2xl table-responsive">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead className="bg-gray-50 border-b border-gray-200">
                         <tr>
@@ -1120,12 +1120,12 @@ export default function RehabPayrollPage() {
               </div>
 
               {/* Net Payout Summary Banner in Modal */}
-              <div className="bg-purple-900 text-white rounded-2xl p-4 flex items-center justify-between">
+              <div className="bg-[#0B0B0B] border border-[#D4A017]/40 text-white rounded-2xl p-4 flex flex-wrap gap-3 items-center justify-between">
                 <div>
-                  <div className="text-[11px] text-purple-200 font-medium">Final Money To Pay Staff</div>
-                  <div className="text-xs text-purple-300">Base Salary - Total Deductions (Absents + Fines + Advances)</div>
+                  <div className="text-[11px] text-[#D4A017] font-bold">Final Money To Pay Staff</div>
+                  <div className="text-xs text-gray-300">Base Salary - Total Deductions (Absents + Fines + Advances)</div>
                 </div>
-                <div className="text-2xl font-black text-purple-300">
+                <div className="text-2xl font-black text-[#D4A017]">
                   {formatPKR(selectedStaffModal.netPayable)}
                 </div>
               </div>
@@ -1142,7 +1142,7 @@ export default function RehabPayrollPage() {
               </button>
               <button
                 onClick={() => window.print()}
-                className="flex items-center gap-1.5 px-5 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl text-xs transition-colors"
+                className="flex items-center gap-1.5 px-5 py-2 bg-[#D4A017] hover:bg-[#c29114] text-[#0B0B0B] font-bold rounded-xl text-xs transition-colors cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" /> Print Statement
               </button>

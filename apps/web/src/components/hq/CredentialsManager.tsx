@@ -403,7 +403,7 @@ export default function CredentialsManager({ mode, backPath }: CredentialsManage
         </div>
 
         {/* Desktop Table View */}
-        <div className="hidden md:block bg-white rounded-3xl border border-neutral-200/60 shadow-sm overflow-hidden">
+        <div tabIndex={0} role="region" aria-label="Department credentials directory" className="hidden md:block bg-white rounded-3xl border border-neutral-200/60 shadow-sm table-responsive">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-neutral-50/50 border-b border-neutral-100">

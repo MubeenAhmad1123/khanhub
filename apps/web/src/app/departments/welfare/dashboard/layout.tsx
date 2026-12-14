@@ -55,8 +55,8 @@ const ROLE_COLORS: Record<WelfareRole, string> = {
   admin:      'bg-blue-50 text-blue-700 border border-blue-100',
   staff:      'bg-teal-50 text-teal-700 border border-teal-100',
   family:     'bg-green-50 text-green-700 border border-green-100',
-  donor:      'bg-indigo-50 text-indigo-700 border border-indigo-100',
-  superadmin: 'bg-purple-50 text-purple-700 border border-purple-100',
+  donor:      'bg-[#F7F7F5] text-[#0B0B0B] border border-[#D4A017]/30',
+  superadmin: 'bg-[#F7F7F5] text-[#0B0B0B] border border-[#D4A017]/30',
 };
 
 const ROLE_LABELS: Record<WelfareRole, string> = {
@@ -71,7 +71,7 @@ const DEPT_INFO: Record<string, { label: string; adminUrl: string; color: string
   welfare:      { label: 'Welfare',      adminUrl: '/departments/welfare/dashboard/admin',       color: 'text-rose-500',   icon: <Heart size={16} /> },
   hospital:     { label: 'Hospital',   adminUrl: '/departments/hospital/dashboard/admin',    color: 'text-blue-500',   icon: <Building2 size={16} /> },
   spims:        { label: 'SPIMS',      adminUrl: '/departments/spims/dashboard/admin',       color: 'text-teal-500',   icon: <GraduationCap size={16} /> },
-  sukoon:       { label: 'Sukoon',     adminUrl: '/departments/sukoon/dashboard/admin',      color: 'text-purple-500', icon: <Heart size={16} /> },
+  sukoon:       { label: 'Sukoon',     adminUrl: '/departments/sukoon/dashboard/admin',      color: 'text-[#8A6608]', icon: <Heart size={16} /> },
   'job-center': { label: 'Job Center', adminUrl: '/departments/job-center/dashboard/admin',  color: 'text-orange-500', icon: <User size={16} /> },
 };
 
@@ -294,7 +294,7 @@ export default function WelfareDashboardLayout({ children }: { children: React.R
                         }`}
                       >
                         <div className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
-                          pathname.includes(key) ? 'bg-[#0B0B0B]/15 text-[#0B0B0B]' : 'bg-white/5 text-[#D4A017]'
+                          pathname.includes(key) ? 'bg-[#0B0B0B]/15 text-white' : 'bg-white/5 text-[#D4A017]'
                         }`}>
                           {React.cloneElement(info.icon as React.ReactElement, { size: 12, className: 'text-current' })}
                         </div>

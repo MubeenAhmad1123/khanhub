@@ -96,8 +96,8 @@ const CONFIG = {
       textColor: 'text-white',
     },
     unpaid_leave: {
-      bg: 'bg-purple-500',
-      border: 'border-purple-500',
+      bg: 'bg-[#0B0B0B]',
+      border: 'border-[#D4A017]',
       icon: 'UL',
       textColor: 'text-white',
     },

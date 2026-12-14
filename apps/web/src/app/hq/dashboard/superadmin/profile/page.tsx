@@ -128,7 +128,7 @@ export default function HqProfilePage() {
   if (sessionLoading || loading) {
     return (
       <div className="min-h-screen bg-[#FCFBF8] flex items-center justify-center">
-        <Loader2 className="animate-spin text-indigo-600" size={40} />
+        <Loader2 className="animate-spin text-[#8A6608]" size={40} />
       </div>
     );
   }
@@ -139,7 +139,7 @@ export default function HqProfilePage() {
         {/* Header */}
         <div className="mb-16">
           <h1 className="text-5xl font-black text-gray-900 flex items-center gap-6 uppercase tracking-tighter leading-none">
-            <div className="p-5 rounded-[2rem] bg-white text-indigo-600 shadow-2xl shadow-gray-200/50 border border-gray-100">
+            <div className="p-5 rounded-[2rem] bg-white text-[#8A6608] shadow-2xl shadow-gray-200/50 border border-gray-100">
               <User size={40} strokeWidth={2.5} />
             </div>
             Command Profile
@@ -149,9 +149,9 @@ export default function HqProfilePage() {
 
         {message.text && (
           <div className={`mb-12 p-8 rounded-[2.5rem] flex items-center gap-6 border shadow-2xl shadow-gray-200/50 animate-in fade-in slide-in-from-top-6 duration-700 ${
-            message.type === 'success' ? 'bg-white text-indigo-600 border-indigo-100' : 'bg-white text-rose-600 border-rose-100'
+            message.type === 'success' ? 'bg-white text-[#8A6608] border-[#D4A017]/30' : 'bg-white text-rose-600 border-rose-100'
           }`}>
-            <div className={cn("p-4 rounded-2xl", message.type === 'success' ? 'bg-indigo-50' : 'bg-rose-50')}>
+            <div className={cn("p-4 rounded-2xl", message.type === 'success' ? 'bg-[#F7F7F5]' : 'bg-rose-50')}>
               <Info size={28} />
             </div>
             <p className="font-black text-xs uppercase tracking-widest leading-relaxed">{message.text}</p>
@@ -165,7 +165,7 @@ export default function HqProfilePage() {
           {/* Left Column: Info & Session */}
           <div className="lg:col-span-1 space-y-10">
             <div className="bg-white border border-gray-100 p-12 rounded-[3rem] text-center shadow-2xl shadow-gray-200/50 relative overflow-hidden group">
-              <div className="w-28 h-28 rounded-[2.5rem] bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 text-5xl font-black mx-auto mb-10 shadow-inner transition-all duration-700 group-hover:scale-110 group-hover:rotate-6">
+              <div className="w-28 h-28 rounded-[2.5rem] bg-[#F7F7F5] border border-[#D4A017]/30 flex items-center justify-center text-[#8A6608] text-5xl font-black mx-auto mb-10 shadow-inner transition-all duration-700 group-hover:scale-110 group-hover:rotate-6">
                 {userData?.name?.charAt(0)}
               </div>
               <h2 className="text-3xl font-black text-gray-900 uppercase tracking-tight leading-none">{userData?.name}</h2>
@@ -195,7 +195,7 @@ export default function HqProfilePage() {
 
             <div className="bg-white border border-gray-100 p-10 rounded-[2.5rem] shadow-2xl shadow-gray-200/50">
               <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] mb-8 flex items-center gap-4 italic">
-                <Clock size={16} className="text-indigo-600" />
+                <Clock size={16} className="text-[#8A6608]" />
                 Connectivity Status
               </h3>
               <div className="space-y-6">
@@ -207,7 +207,7 @@ export default function HqProfilePage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Security Clearance</span>
-                  <span className="text-[9px] font-black text-indigo-600 uppercase tracking-[0.2em] bg-indigo-50 px-4 py-2 rounded-xl border border-indigo-100">
+                  <span className="text-[9px] font-black text-[#8A6608] uppercase tracking-[0.2em] bg-[#F7F7F5] px-4 py-2 rounded-xl border border-[#D4A017]/30">
                     Level Alpha
                   </span>
                 </div>
@@ -231,14 +231,14 @@ export default function HqProfilePage() {
                   <div className="flex flex-col sm:flex-row gap-4">
                     <input 
                       disabled={!editingName || actionLoading}
-                      className="flex-1 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 font-black text-sm text-gray-900 outline-none focus:border-indigo-600 transition-all disabled:opacity-30 uppercase tracking-widest placeholder:text-gray-300 shadow-inner"
+                      className="flex-1 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 font-black text-sm text-gray-900 outline-none focus:border-[#D4A017] transition-all disabled:opacity-30 uppercase tracking-widest placeholder:text-gray-300 shadow-inner"
                       value={newName}
                       onChange={(e) => setNewName(e.target.value)}
                     />
                     {!editingName ? (
                       <button 
                         onClick={() => setEditingName(true)}
-                        className="bg-indigo-600 text-white px-12 py-5 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] transition-all hover:scale-105 shadow-xl shadow-indigo-600/30 active:scale-95"
+                        className="bg-[#0B0B0B] text-white px-12 py-5 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] transition-all hover:scale-105 shadow-xl shadow-black/10 active:scale-95"
                       >
                         Modify
                       </button>
@@ -247,7 +247,7 @@ export default function HqProfilePage() {
                         <button 
                           disabled={actionLoading}
                           onClick={handleUpdateName}
-                          className="flex-1 sm:flex-none bg-indigo-600 text-white px-10 py-5 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] transition-all flex items-center justify-center gap-3 shadow-xl shadow-indigo-600/30 active:scale-95"
+                          className="flex-1 sm:flex-none bg-[#0B0B0B] text-white px-10 py-5 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] transition-all flex items-center justify-center gap-3 shadow-xl shadow-black/10 active:scale-95"
                         >
                           {actionLoading ? <Loader2 className="animate-spin" size={18} /> : <Save size={18} />}
                           Commit
@@ -279,7 +279,7 @@ export default function HqProfilePage() {
                   <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] ml-2 block mb-4 italic">Active Authorization Key</label>
                   <EyePasswordInput 
                     required
-                    className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 font-black text-gray-900 outline-none focus:border-indigo-600 shadow-inner uppercase tracking-widest text-sm"
+                    className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 font-black text-gray-900 outline-none focus:border-[#D4A017] shadow-inner uppercase tracking-widest text-sm"
                     value={passwordForm.current}
                     onChange={(e) => setPasswordForm({...passwordForm, current: e.target.value})}
                   />
@@ -289,7 +289,7 @@ export default function HqProfilePage() {
                     <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] ml-2 block mb-4 italic">Target Key</label>
                     <EyePasswordInput 
                       required
-                      className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 font-black text-gray-900 outline-none focus:border-indigo-600 shadow-inner uppercase tracking-widest text-sm"
+                      className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 font-black text-gray-900 outline-none focus:border-[#D4A017] shadow-inner uppercase tracking-widest text-sm"
                       value={passwordForm.new}
                       onChange={(e) => setPasswordForm({...passwordForm, new: e.target.value})}
                     />
@@ -298,7 +298,7 @@ export default function HqProfilePage() {
                     <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] ml-2 block mb-4 italic">Verify Target Key</label>
                     <EyePasswordInput 
                       required
-                      className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 font-black text-gray-900 outline-none focus:border-indigo-600 shadow-inner uppercase tracking-widest text-sm"
+                      className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 font-black text-gray-900 outline-none focus:border-[#D4A017] shadow-inner uppercase tracking-widest text-sm"
                       value={passwordForm.confirm}
                       onChange={(e) => setPasswordForm({...passwordForm, confirm: e.target.value})}
                     />

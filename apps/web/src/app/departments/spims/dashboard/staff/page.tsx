@@ -244,7 +244,7 @@ export default function StaffSelfPage() {
     return (
       <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-8">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-8 h-8 text-indigo-600 animate-spin" />
+          <Loader2 className="w-8 h-8 text-[#8A6608] animate-spin" />
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-450 animate-pulse">Loading Portal...</p>
         </div>
       </div>
@@ -260,13 +260,13 @@ export default function StaffSelfPage() {
           <div>
             <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
               {new Date().getHours() < 12 ? 'Good Morning' : new Date().getHours() < 17 ? 'Good Afternoon' : 'Good Evening'},
-              <span className="block text-indigo-600 font-black">{user?.displayName?.split?.(' ')?.[0] || 'User'}</span>
+              <span className="block text-[#8A6608] font-black">{user?.displayName?.split?.(' ')?.[0] || 'User'}</span>
             </h1>
             <p className="text-slate-400 text-xs font-semibold uppercase tracking-[0.2em] mt-2">
               {formatDateDMY(new Date())}
             </p>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100/50 flex items-center justify-center text-indigo-600 shadow-sm">
+          <div className="w-12 h-12 rounded-2xl bg-[#F7F7F5] border border-[#D4A017]/30 flex items-center justify-center text-[#8A6608] shadow-sm">
             <UserIcon size={20} strokeWidth={2} />
           </div>
         </div>
@@ -279,7 +279,7 @@ export default function StaffSelfPage() {
             {sections.growthPoints !== false && (
               <div className="p-6 bg-white border border-slate-100 shadow-sm rounded-3xl hover:shadow-md transition-all duration-300">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="p-2 bg-indigo-50/50 rounded-xl text-indigo-600">
+                  <div className="p-2 bg-[#F7F7F5] rounded-xl text-[#8A6608]">
                     <Trophy size={16} />
                   </div>
                   <p className="text-[10px] font-bold uppercase tracking-widest text-slate-455">Growth Points</p>
@@ -318,13 +318,13 @@ export default function StaffSelfPage() {
                 onChange={(e) => setContributionText(e.target.value)}
                 placeholder="What did you achieve or contribute today?"
                 rows={4}
-                className="w-full bg-slate-50/50 border border-slate-200 rounded-2xl p-5 text-sm font-medium text-slate-800 outline-none resize-none placeholder:text-slate-400 focus:border-indigo-500/30 focus:ring-1 focus:ring-indigo-500/30 transition-all"
+                className="w-full bg-slate-50/50 border border-slate-200 rounded-2xl p-5 text-sm font-medium text-slate-800 outline-none resize-none placeholder:text-slate-400 focus:border-[#D4A017] focus:ring-1 focus:ring-[#D4A017]/30 transition-all"
               />
               
               <button
                 onClick={handleContribution}
                 disabled={contribLoading || hasContributedToday || !contributionText.trim()}
-                className="w-full py-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-2xl font-bold text-xs uppercase tracking-[0.2em] transition-all active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-3 shadow-md shadow-indigo-600/10 hover:shadow-lg"
+                className="w-full py-4 bg-[#0B0B0B] hover:bg-neutral-800 text-white rounded-2xl font-bold text-xs uppercase tracking-[0.2em] transition-all active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-3 shadow-md shadow-black/10 hover:shadow-lg"
               >
                 {contribLoading ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
                 {hasContributedToday ? 'Submitted for Today' : 'Submit for Approval'}
@@ -365,7 +365,7 @@ export default function StaffSelfPage() {
         {sections.duties !== false && staffProfile?.duties?.length > 0 && (
           <div className="p-8 bg-white border border-slate-100 shadow-sm rounded-3xl hover:shadow-md transition-all duration-300">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600">
+              <div className="w-10 h-10 rounded-2xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]">
                 <List size={20} />
               </div>
               <h2 className="text-xl font-bold text-slate-900">Daily Duties</h2>
@@ -377,7 +377,7 @@ export default function StaffSelfPage() {
                 return (
                   <div key={idx} className={`flex items-center justify-between p-4 rounded-2xl border transition-all ${isDone ? 'bg-emerald-50/50 border-emerald-100/30' : 'bg-slate-50/30 border-slate-100'}`}>
                     <div className="flex items-center gap-4">
-                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-bold ${isDone ? 'bg-emerald-100 text-emerald-600' : 'bg-indigo-50 text-indigo-600'}`}>
+                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-bold ${isDone ? 'bg-emerald-100 text-emerald-600' : 'bg-[#F7F7F5] text-[#8A6608]'}`}>
                         {idx + 1}
                       </div>
                       <p className={`text-sm font-medium ${isDone ? 'text-emerald-955' : 'text-slate-700'}`}>{label}</p>

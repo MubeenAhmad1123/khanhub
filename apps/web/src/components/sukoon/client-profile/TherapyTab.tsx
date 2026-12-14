@@ -85,7 +85,7 @@ export default function TherapyTab({ clientId, session }: { clientId: string, se
   };
 
   if (loading) {
-    return <div className="py-12 flex justify-center"><Loader2 className="animate-spin text-purple-600" /></div>;
+    return <div className="py-12 flex justify-center"><Loader2 className="animate-spin text-[#8A6608]" /></div>;
   }
 
   return (
@@ -94,7 +94,7 @@ export default function TherapyTab({ clientId, session }: { clientId: string, se
         <h2 className="text-xl font-black text-gray-900">Individual Therapy Sessions</h2>
         <button
           onClick={() => setShowAddModal(true)}
-          className="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 text-white px-5 py-2.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-purple-900/10 active:scale-95 transition-all"
+          className="w-full sm:w-auto bg-[#0B0B0B] hover:bg-neutral-800 text-white px-5 py-2.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-black/10 active:scale-95 transition-all"
         >
           <Plus size={16} /> Add Session
         </button>
@@ -111,12 +111,12 @@ export default function TherapyTab({ clientId, session }: { clientId: string, se
             <div key={s.id} className="bg-white border border-gray-100 p-6 rounded-[2rem] shadow-sm hover:shadow-md transition-all">
               <div className="flex justify-between items-start mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="bg-purple-50 text-purple-700 font-black text-lg w-12 h-12 rounded-xl flex items-center justify-center border border-purple-100 shadow-inner">
+                  <div className="bg-[#F7F7F5] text-[#0B0B0B] font-black text-lg w-12 h-12 rounded-xl flex items-center justify-center border border-[#D4A017]/30 shadow-inner">
                     #{s.sessionNumber}
                   </div>
                   <div>
                     <div className="flex items-center gap-2 text-gray-500 text-sm font-bold mb-1">
-                      <Calendar size={14} className="text-purple-500" />
+                      <Calendar size={14} className="text-[#8A6608]" />
                       {formatDateDMY(s.date)}
                     </div>
                     <div className="flex items-center gap-1">
@@ -163,12 +163,12 @@ export default function TherapyTab({ clientId, session }: { clientId: string, se
                       const parsed = parseDateDMY(e.target.value);
                       if (parsed) setDate(parsed.toISOString().split('T')[0]);
                     }}
-                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none"
                   />
                 </div>
                 <div>
                    <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Progress Rating</label>
-                   <select value={progressRating} onChange={e => setProgressRating(Number(e.target.value) as 1|2|3|4)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none appearance-none">
+                   <select value={progressRating} onChange={e => setProgressRating(Number(e.target.value) as 1|2|3|4)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none appearance-none">
                      <option value={1}>★ Static (1/4)</option>
                      <option value={2}>★★ Slow Progress (2/4)</option>
                      <option value={3}>★★★ Good Progress (3/4)</option>
@@ -179,15 +179,15 @@ export default function TherapyTab({ clientId, session }: { clientId: string, se
               
               <div>
                 <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Client Mood (Optional)</label>
-                <input value={clientMood} onChange={e => setClientMood(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="e.g. Anxious, Calm, Defensive" />
+                <input value={clientMood} onChange={e => setClientMood(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="e.g. Anxious, Calm, Defensive" />
               </div>
 
               <div>
                 <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Session Notes *</label>
-                <textarea required rows={4} value={sessionNotes} onChange={e => setSessionNotes(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none resize-none" placeholder="Detailed notes about the therapy session..."></textarea>
+                <textarea required rows={4} value={sessionNotes} onChange={e => setSessionNotes(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none resize-none" placeholder="Detailed notes about the therapy session..."></textarea>
               </div>
 
-              <button type="submit" disabled={saving} className="w-full bg-purple-600 hover:bg-purple-700 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-2 transition shadow-lg shadow-purple-100 disabled:opacity-70 mt-4">
+              <button type="submit" disabled={saving} className="w-full bg-[#0B0B0B] hover:bg-neutral-800 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-2 transition shadow-lg shadow-black/10 disabled:opacity-70 mt-4">
                 {saving ? <Loader2 className="w-5 h-5 animate-spin" /> : <Plus size={18} />}
                 {saving ? 'Saving...' : 'Save Session'}
               </button>

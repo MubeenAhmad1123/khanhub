@@ -27,7 +27,7 @@ export default function TestsTab({ student }: { student: SpimsStudent }): any {
   if (loading) {
     return (
       <div className="min-h-[200px] flex items-center justify-center">
-        <Loader2 className="w-6 h-6 animate-spin text-[#1D9E75]" />
+        <Loader2 className="w-6 h-6 animate-spin text-[#8A6608]" />
       </div>
     );
   }

@@ -193,13 +193,13 @@ export default function SpimsStudentsListPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl md:text-3xl font-black text-gray-900 tracking-tight flex items-center gap-2">
-            <GraduationCap className="text-[#1D9E75]" size={32} /> Students
+            <GraduationCap className="text-[#8A6608]" size={32} /> Students
           </h1>
           <p className="text-gray-500 font-medium mt-1 text-sm">SPIMS college register</p>
         </div>
         <Link
           href="/departments/spims/dashboard/admin/students/new"
-          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1D9E75] text-white px-5 py-3 text-sm font-black shadow-lg shadow-[#1D9E75]/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
+          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0B0B0B] text-white px-5 py-3 text-sm font-black shadow-lg shadow-black/10 hover:scale-[1.02] active:scale-[0.98] transition-all"
         >
           <Plus size={18} /> New admission
         </Link>
@@ -207,11 +207,11 @@ export default function SpimsStudentsListPage() {
 
       <div className="space-y-4">
         <div className="relative group">
-          <div className="absolute inset-0 bg-[#1D9E75]/5 rounded-3xl blur-2xl group-focus-within:bg-[#1D9E75]/10 transition-all opacity-0 group-focus-within:opacity-100" />
+          <div className="absolute inset-0 bg-[#F7F7F5] rounded-3xl blur-2xl group-focus-within:bg-[#F7F7F5] transition-all opacity-0 group-focus-within:opacity-100" />
           <div className="relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5 transition-colors group-focus-within:text-[#1D9E75]" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5 transition-colors group-focus-within:text-[#8A6608]" />
             <input
-              className="w-full rounded-2xl border border-gray-100 bg-white/80 backdrop-blur-xl pl-12 pr-4 py-4 text-sm font-semibold text-gray-900 shadow-sm focus:ring-2 focus:ring-[#1D9E75]/20 focus:border-[#1D9E75] outline-none transition-all"
+              className="w-full rounded-2xl border border-gray-100 bg-white/80 backdrop-blur-xl pl-12 pr-4 py-4 text-sm font-semibold text-gray-900 shadow-sm focus:ring-2 focus:ring-[#D4A017]/30 focus:border-[#D4A017] outline-none transition-all"
               placeholder="Search name, roll, ID, CNIC, course…"
               value={q}
               onChange={(e) => setQ(e.target.value)}
@@ -222,7 +222,7 @@ export default function SpimsStudentsListPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
            <div className="relative">
               <select
-                className="w-full appearance-none bg-white border border-gray-100 rounded-2xl px-4 py-3 text-[10px] font-black uppercase tracking-widest text-gray-900 outline-none focus:border-[#1D9E75] focus:ring-1 focus:ring-[#1D9E75] transition-all"
+                className="w-full appearance-none bg-white border border-gray-100 rounded-2xl px-4 py-3 text-[10px] font-black uppercase tracking-widest text-gray-900 outline-none focus:border-[#D4A017] focus:ring-1 focus:ring-[#D4A017]/30 transition-all"
                 value={selectedCourse}
                 onChange={(e) => setSelectedCourse(e.target.value)}
               >
@@ -234,7 +234,7 @@ export default function SpimsStudentsListPage() {
 
            <div className="relative">
               <select
-                className="w-full appearance-none bg-white border border-gray-100 rounded-2xl px-4 py-3 text-[10px] font-black uppercase tracking-widest text-gray-900 outline-none focus:border-[#1D9E75] focus:ring-1 focus:ring-[#1D9E75] transition-all"
+                className="w-full appearance-none bg-white border border-gray-100 rounded-2xl px-4 py-3 text-[10px] font-black uppercase tracking-widest text-gray-900 outline-none focus:border-[#D4A017] focus:ring-1 focus:ring-[#D4A017]/30 transition-all"
                 value={selectedSession}
                 onChange={(e) => setSelectedSession(e.target.value)}
               >
@@ -246,7 +246,7 @@ export default function SpimsStudentsListPage() {
 
            <div className="relative">
               <select
-                className="w-full appearance-none bg-white border border-gray-100 rounded-2xl px-4 py-3 text-[10px] font-black uppercase tracking-widest text-gray-900 outline-none focus:border-[#1D9E75] focus:ring-1 focus:ring-[#1D9E75] transition-all"
+                className="w-full appearance-none bg-white border border-gray-100 rounded-2xl px-4 py-3 text-[10px] font-black uppercase tracking-widest text-gray-900 outline-none focus:border-[#D4A017] focus:ring-1 focus:ring-[#D4A017]/30 transition-all"
                 value={selectedActivity}
                 onChange={(e) => setSelectedActivity(e.target.value)}
               >
@@ -258,7 +258,7 @@ export default function SpimsStudentsListPage() {
 
            <div className="relative">
               <select
-                className="w-full appearance-none bg-white border border-gray-100 rounded-2xl px-4 py-3 text-[10px] font-black uppercase tracking-widest text-gray-900 outline-none focus:border-[#1D9E75] focus:ring-1 focus:ring-[#1D9E75] transition-all"
+                className="w-full appearance-none bg-white border border-gray-100 rounded-2xl px-4 py-3 text-[10px] font-black uppercase tracking-widest text-gray-900 outline-none focus:border-[#D4A017] focus:ring-1 focus:ring-[#D4A017]/30 transition-all"
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
               >
@@ -295,7 +295,7 @@ export default function SpimsStudentsListPage() {
                 filtered.map((st) => (
                   <tr key={st.id} className="bg-white hover:bg-gray-50/80 transition-all group">
                     <td className="px-6 py-5">
-                      <span className="text-[10px] font-black bg-[#1D9E75]/10 text-[#1D9E75] px-3 py-1 rounded-lg">
+                      <span className="text-[10px] font-black bg-[#F7F7F5] text-[#8A6608] px-3 py-1 rounded-lg">
                         {st.rollNo || '—'} / {st.studentId || '—'}
                       </span>
                     </td>
@@ -329,7 +329,7 @@ export default function SpimsStudentsListPage() {
                     <td className="px-6 py-5 text-right">
                       <Link
                         href={`/departments/spims/dashboard/admin/students/${st.id}`}
-                        className="inline-flex items-center gap-2 bg-[#1D9E75] text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-[#1D9E75]/20 transition-all duration-300 hover:scale-105 active:scale-95"
+                        className="inline-flex items-center gap-2 bg-[#0B0B0B] text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-black/10 transition-all duration-300 hover:scale-105 active:scale-95"
                       >
                         Profile
                       </Link>
@@ -352,11 +352,11 @@ export default function SpimsStudentsListPage() {
               <Link 
                 href={`/departments/spims/dashboard/admin/students/${st.id}`}
                 key={st.id} 
-                className="bg-white p-5 rounded-[2rem] border border-gray-100 shadow-sm active:scale-[0.97] transition-all flex items-center justify-between gap-4 group hover:border-[#1D9E75]/30"
+                className="bg-white p-5 rounded-[2rem] border border-gray-100 shadow-sm active:scale-[0.97] transition-all flex items-center justify-between gap-4 group hover:border-[#D4A017]/50"
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[9px] font-black bg-[#1D9E75]/10 text-[#1D9E75] px-2 py-0.5 rounded-md">
+                    <span className="text-[9px] font-black bg-[#F7F7F5] text-[#8A6608] px-2 py-0.5 rounded-md">
                       {st.rollNo || '—'} / {st.studentId || '—'}
                     </span>
                     <span className="text-[8px] font-black uppercase text-gray-400 tracking-tighter">{st.course}</span>
@@ -378,7 +378,7 @@ export default function SpimsStudentsListPage() {
                     <span className="text-[8px] font-black text-gray-400 font-mono">{st.contact || (st as any).phone || 'N/A'}</span>
                   </div>
                 </div>
-                <div className="shrink-0 w-10 h-10 flex items-center justify-center rounded-2xl bg-gray-50 text-gray-400 group-active:bg-[#1D9E75] group-active:text-white transition-all transform group-hover:translate-x-1">
+                <div className="shrink-0 w-10 h-10 flex items-center justify-center rounded-2xl bg-gray-50 text-gray-400 group-active:bg-[#0B0B0B] group-active:text-white transition-all transform group-hover:translate-x-1">
                   <ArrowRight size={18} />
                 </div>
               </Link>

@@ -119,15 +119,15 @@ export default function ITAdminPasswordsPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FDFCFB]">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#8A6608]" />
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-[#FDFCFB] p-4 md:p-8 space-y-8">
-      <Link href="/departments/it/dashboard/admin" className="inline-flex items-center gap-3 text-[10px] font-black text-gray-400 hover:text-indigo-600 uppercase tracking-widest transition-colors group">
-        <div className="w-8 h-8 rounded-full bg-white border border-black/5 flex items-center justify-center group-hover:bg-indigo-50 transition-colors shadow-sm">
+      <Link href="/departments/it/dashboard/admin" className="inline-flex items-center gap-3 text-[10px] font-black text-gray-400 hover:text-[#8A6608] uppercase tracking-widest transition-colors group">
+        <div className="w-8 h-8 rounded-full bg-white border border-black/5 flex items-center justify-center group-hover:bg-[#EFECE4] transition-colors shadow-sm">
           <ArrowLeft size={14} />
         </div>
         Back to admin
@@ -135,7 +135,7 @@ export default function ITAdminPasswordsPage() {
 
       <div className="bg-white rounded-[2.5rem] border border-black/5 p-8 shadow-sm">
         <div className="flex items-center gap-6">
-          <div className="w-16 h-16 rounded-[1.5rem] bg-indigo-50 text-indigo-600 flex items-center justify-center shadow-xl shadow-indigo-100">
+          <div className="w-16 h-16 rounded-[1.5rem] bg-[#F7F7F5] text-[#8A6608] flex items-center justify-center shadow-xl shadow-black/10">
             <Shield size={28} />
           </div>
           <div>
@@ -154,7 +154,7 @@ export default function ITAdminPasswordsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, login ID, or student doc ID..."
-            className="w-full pl-14 pr-6 py-5 rounded-[1.5rem] bg-gray-50 border border-black/5 text-sm font-bold outline-none focus:border-indigo-500/50 focus:ring-4 focus:ring-indigo-500/5 transition-all"
+            className="w-full pl-14 pr-6 py-5 rounded-[1.5rem] bg-gray-50 border border-black/5 text-sm font-bold outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
           />
         </div>
       </div>
@@ -166,7 +166,7 @@ export default function ITAdminPasswordsPage() {
               <div>
                 <p className="text-base font-black text-black">{u.displayName || '-'}</p>
                 <div className="flex items-center gap-2 mt-2">
-                  <span className="px-2 py-1 bg-indigo-50 text-indigo-600 rounded text-[8px] font-black uppercase tracking-widest">Student</span>
+                  <span className="px-2 py-1 bg-[#F7F7F5] text-[#8A6608] rounded text-[8px] font-black uppercase tracking-widest">Student</span>
                   <span className="text-[9px] text-gray-400 font-black uppercase tracking-widest">{u.id}</span>
                 </div>
               </div>
@@ -204,7 +204,7 @@ export default function ITAdminPasswordsPage() {
                 <button
                   onClick={() => handleResetPassword(u)}
                   disabled={resettingId === u.id}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest border bg-indigo-50 border-indigo-100 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-all disabled:opacity-60 active:scale-95 shadow-sm"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest border bg-[#F7F7F5] border-[#D4A017]/30 text-[#8A6608] hover:bg-neutral-800 hover:text-white transition-all disabled:opacity-60 active:scale-95 shadow-sm"
                 >
                   {resettingId === u.id ? <Loader2 size={14} className="animate-spin" /> : null}
                   {resettingId === u.id ? 'Resetting...' : 'Reset'}
@@ -232,7 +232,7 @@ export default function ITAdminPasswordsPage() {
                     <p className="text-sm font-black text-black uppercase leading-tight">{u.displayName || '-'}</p>
                     <p className="text-[9px] text-gray-300 font-black uppercase tracking-widest mt-1">it.khanhub.com.pk</p>
                   </td>
-                  <td className="px-8 py-6 text-xs font-mono font-black text-indigo-600">{u.customId || '-'}</td>
+                  <td className="px-8 py-6 text-xs font-mono font-black text-[#8A6608]">{u.customId || '-'}</td>
                   <td className="px-8 py-6 text-[10px] font-mono font-black text-gray-300 uppercase tracking-tight">{u.studentId || '-'}</td>
                   <td className="px-8 py-6">
                     <div className="inline-flex items-center gap-3">
@@ -257,7 +257,7 @@ export default function ITAdminPasswordsPage() {
                     <button
                       onClick={() => handleResetPassword(u)}
                       disabled={resettingId === u.id}
-                      className="ml-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest border bg-indigo-50 border-indigo-100 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-all disabled:opacity-60 active:scale-95 shadow-sm"
+                      className="ml-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest border bg-[#F7F7F5] border-[#D4A017]/30 text-[#8A6608] hover:bg-neutral-800 hover:text-white transition-all disabled:opacity-60 active:scale-95 shadow-sm"
                     >
                       {resettingId === u.id ? <Loader2 size={12} className="animate-spin" /> : null}
                       {resettingId === u.id ? 'Reset' : 'Reset'}

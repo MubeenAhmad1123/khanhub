@@ -315,15 +315,15 @@ export const FinanceDrillDown: React.FC<DrillDownProps> = ({ dept, selectedDate,
         >
           {/* Header */}
           <div className="p-10 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-50/50 blur-3xl rounded-full translate-x-1/2 -translate-y-1/2" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[#D4A017]/10 blur-3xl rounded-full translate-x-1/2 -translate-y-1/2" />
             
             <div className="relative z-10">
-              <div className="flex items-center gap-3 mb-2 text-indigo-600 font-black uppercase tracking-widest text-[10px]">
-                <Sparkles className="w-5 h-5 fill-indigo-100" />
+              <div className="flex items-center gap-3 mb-2 text-[#8A6608] font-black uppercase tracking-widest text-[10px]">
+                <Sparkles className="w-5 h-5 fill-[#D4A017]/20 text-[#D4A017]" />
                 HQ Finance Hub
               </div>
               <h2 className="text-4xl font-black text-gray-900 uppercase tracking-tight">
-                {dept.deptName} <span className="text-indigo-600 tracking-normal font-black">Audit</span>
+                {dept.deptName} <span className="text-[#D4A017] tracking-normal font-black">Audit</span>
               </h2>
               <p className="text-gray-500 mt-2 text-xs font-bold uppercase tracking-widest">
                 Deep departmental flow analysis and authorization portal.
@@ -380,8 +380,8 @@ export const FinanceDrillDown: React.FC<DrillDownProps> = ({ dept, selectedDate,
                 <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Queue Depth</span>
                 <div className="mt-6">
                    <div className="text-4xl font-black tracking-tight text-gray-800">{dept.pendingCount} <span className="text-sm font-bold opacity-30">ITEMS</span></div>
-                   <div className="flex items-center gap-2 text-[10px] text-indigo-500 mt-2 font-bold uppercase tracking-wider">
-                     <Hash className="w-4 h-4" /> Registry Count
+                   <div className="flex items-center gap-2 text-[10px] text-[#8A6608] mt-2 font-bold uppercase tracking-wider">
+                     <Hash className="w-4 h-4 text-[#D4A017]" /> Registry Count
                    </div>
                 </div>
               </motion.div>
@@ -395,8 +395,8 @@ export const FinanceDrillDown: React.FC<DrillDownProps> = ({ dept, selectedDate,
                 <span className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Volume Share</span>
                 <div className="mt-6">
                    <div className="text-4xl font-black tracking-tight text-gray-800">{Math.round(dept.percentOfTotal)}% <span className="text-sm font-bold opacity-30">GLOBAL</span></div>
-                   <div className="flex items-center gap-2 text-[10px] text-indigo-600 mt-2 font-bold uppercase tracking-wider opacity-70 group-hover:opacity-100 transition-opacity">
-                     <ArrowUpRight className="w-4 h-4" /> Dynamic Growth
+                   <div className="flex items-center gap-2 text-[10px] text-[#8A6608] mt-2 font-bold uppercase tracking-wider opacity-80 group-hover:opacity-100 transition-opacity">
+                     <ArrowUpRight className="w-4 h-4 text-[#D4A017]" /> Dynamic Growth
                    </div>
                 </div>
               </motion.div>
@@ -404,14 +404,14 @@ export const FinanceDrillDown: React.FC<DrillDownProps> = ({ dept, selectedDate,
 
             {/* Ways of Income */}
             <div className="mb-14">
-              <h3 className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-6 border-l-4 border-indigo-600 pl-4 font-black">Revenue Stream Distribution</h3>
+              <h3 className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-6 border-l-4 border-[#D4A017] pl-4 font-black">Revenue Stream Distribution</h3>
               <div className="flex flex-wrap gap-4">
                 {Object.entries(dept.ways).map(([key, val]) => (
                   <div 
                     key={key} 
                     className="px-6 py-4 rounded-2xl bg-white border border-gray-100 flex items-center gap-4 text-xs font-bold uppercase tracking-wider hover:bg-gray-50 transition-all shadow-sm"
                   >
-                    <div className="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#D4A017]" />
                     <span className="opacity-60">{key}:</span>
                     <span className="font-black text-gray-900">Rs. {val.toLocaleString()}</span>
                   </div>
@@ -421,12 +421,12 @@ export const FinanceDrillDown: React.FC<DrillDownProps> = ({ dept, selectedDate,
 
             {/* job.khanhub.com.pk Live Platform Monitor Subsystem */}
             {dept.deptId === 'job-center' && (
-              <div className="mb-14 p-8 rounded-[3rem] border border-indigo-100 bg-gradient-to-br from-indigo-500/5 via-transparent to-indigo-500/5 backdrop-blur-md relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-200/20 blur-2xl rounded-full" />
+              <div className="mb-14 p-8 rounded-[3rem] border border-[#D4A017]/30 bg-[#F7F7F5]/60 backdrop-blur-md relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-[#D4A017]/15 blur-2xl rounded-full" />
                 
                 <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
                   <div>
-                    <div className="flex items-center gap-2 text-indigo-700">
+                    <div className="flex items-center gap-2 text-[#0B0B0B]">
                       <span className="relative flex h-3 w-3">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                         <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
@@ -444,9 +444,9 @@ export const FinanceDrillDown: React.FC<DrillDownProps> = ({ dept, selectedDate,
                     href="https://job.khanhub.com.pk" 
                     target="_blank" 
                     rel="noreferrer"
-                    className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-md hover:scale-105 active:scale-95 transition-all"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-[#0B0B0B] hover:bg-neutral-800 text-white rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-md hover:scale-105 active:scale-95 transition-all"
                   >
-                    Launch Portal <ExternalLink className="w-3.5 h-3.5" />
+                    Launch Portal <ExternalLink className="w-3.5 h-3.5 text-[#D4A017]" />
                   </a>
                 </div>
 
@@ -459,8 +459,8 @@ export const FinanceDrillDown: React.FC<DrillDownProps> = ({ dept, selectedDate,
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-5 mb-8">
                     <div className="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm flex flex-col justify-between">
-                      <span className="text-[9px] font-bold text-gray-400 uppercase tracking-widest flex items-center gap-1.5">
-                        <Globe className="w-3.5 h-3.5 text-indigo-500" /> Database Pool
+                      <span className="text-[9px] font-bold text-gray-500 uppercase tracking-widest flex items-center gap-1.5">
+                        <Globe className="w-3.5 h-3.5 text-[#D4A017]" /> Database Pool
                       </span>
                       <div className="mt-4">
                         <span className="text-3xl font-black text-gray-900">
@@ -495,11 +495,11 @@ export const FinanceDrillDown: React.FC<DrillDownProps> = ({ dept, selectedDate,
                     </div>
 
                     <div className="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm flex flex-col justify-between">
-                      <span className="text-[9px] font-bold text-indigo-600 uppercase tracking-widest flex items-center gap-1.5">
-                        <TrendingUp className="w-3.5 h-3.5 text-indigo-500" /> Placement Rate
+                      <span className="text-[9px] font-bold text-[#8A6608] uppercase tracking-widest flex items-center gap-1.5">
+                        <TrendingUp className="w-3.5 h-3.5 text-[#D4A017]" /> Placement Rate
                       </span>
                       <div className="mt-4">
-                        <span className="text-3xl font-black text-indigo-700">
+                        <span className="text-3xl font-black text-[#0B0B0B]">
                           {seekerStats?.placementRate || 0}%
                         </span>
                         <span className="text-[9px] block text-gray-500 font-bold uppercase mt-1">Platform Success Rate</span>
@@ -511,13 +511,13 @@ export const FinanceDrillDown: React.FC<DrillDownProps> = ({ dept, selectedDate,
                 {/* Real-time Seeker Registry Feed */}
                 <div className="bg-white/80 border border-gray-100/50 rounded-2xl p-6 shadow-sm">
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-indigo-700 flex items-center gap-1.5">
-                      <Briefcase className="w-4 h-4" /> Live Seeker Registration Feed
+                    <span className="text-[10px] font-black uppercase tracking-widest text-[#0B0B0B] flex items-center gap-1.5">
+                      <Briefcase className="w-4 h-4 text-[#D4A017]" /> Live Seeker Registration Feed
                     </span>
                     <button 
                       onClick={fetchJobCenterSyncData}
                       disabled={loadingSeekers}
-                      className="p-2 text-indigo-600 hover:text-indigo-800 transition-all rounded-lg hover:bg-indigo-50 disabled:opacity-50"
+                      className="p-2 text-[#0B0B0B] hover:text-[#8A6608] transition-all rounded-lg hover:bg-[#F7F7F5] disabled:opacity-50"
                       title="Reload Seeker Data"
                     >
                       <RefreshCw className={cn("w-4 h-4", loadingSeekers && "animate-spin")} />
@@ -535,7 +535,7 @@ export const FinanceDrillDown: React.FC<DrillDownProps> = ({ dept, selectedDate,
                       No active seeker profiles found in the registry.
                     </div>
                   ) : (
-                    <div className="overflow-x-auto w-full">
+                    <div tabIndex={0} role="region" aria-label="Live seeker registration feed" className="table-responsive w-full">
                       <table className="w-full text-left border-collapse">
                         <thead>
                           <tr className="border-b border-gray-100 pb-3 text-[9px] font-black text-gray-400 uppercase tracking-widest">
@@ -560,7 +560,7 @@ export const FinanceDrillDown: React.FC<DrillDownProps> = ({ dept, selectedDate,
                                 <div className="flex flex-wrap gap-1">
                                   {Array.isArray(seeker.skills) && seeker.skills.length > 0 ? (
                                     seeker.skills.slice(0, 3).map((skill: string, idx: number) => (
-                                      <span key={idx} className="px-2 py-0.5 bg-indigo-50 border border-indigo-100 text-indigo-700 rounded text-[9px] font-bold uppercase tracking-wider">
+                                      <span key={idx} className="px-2 py-0.5 bg-[#F7F7F5] border border-[#D4A017]/30 text-[#0B0B0B] rounded text-[9px] font-bold uppercase tracking-wider">
                                         {skill}
                                       </span>
                                     ))
@@ -636,7 +636,7 @@ export const FinanceDrillDown: React.FC<DrillDownProps> = ({ dept, selectedDate,
                                 </div>
                               </div>
                               <div className="text-[10px] font-bold text-gray-500 flex flex-wrap items-center gap-x-5 gap-y-2 mt-2 uppercase tracking-wider">
-                                 <span className="flex items-center gap-2 text-indigo-600 font-black"><User className="w-4 h-4" /> {tx.patientName || tx.studentName || tx.seekerName || tx.name || tx.description || 'General Ledger'} {tx.patientId || tx.fileNumber || tx.studentId ? `(#${tx.patientId || tx.fileNumber || tx.studentId})` : ''}</span>
+                                 <span className="flex items-center gap-2 text-[#0B0B0B] font-black"><User className="w-4 h-4 text-[#D4A017]" /> {tx.patientName || tx.studentName || tx.seekerName || tx.name || tx.description || 'General Ledger'} {tx.patientId || tx.fileNumber || tx.studentId ? `(#${tx.patientId || tx.fileNumber || tx.studentId})` : ''}</span>
                                  <span className="flex items-center gap-2"><User className="w-4 h-4 text-gray-400" /> Cashier: {tx.collectedBy || tx.staffName || 'Automated System'}</span>
                                  <span className="flex items-center gap-2"><CreditCard className="w-4 h-4 text-gray-400" /> {tx.paymentMethod || 'Direct Ledger'}</span>
                                  <span className="flex items-center gap-2 font-mono opacity-50">#{tx.id.slice(-8).toUpperCase()}</span>
@@ -648,13 +648,13 @@ export const FinanceDrillDown: React.FC<DrillDownProps> = ({ dept, selectedDate,
                           <button 
                             onClick={() => handleApprove(tx.id)}
                             disabled={approving === tx.id}
-                            className="rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black uppercase tracking-widest text-[10px] h-12 px-8 shadow-lg hover:scale-105 active:scale-95 transition-all disabled:opacity-50 flex items-center gap-3"
+                            className="rounded-2xl bg-[#D4A017] hover:bg-[#c29114] text-[#0B0B0B] font-black uppercase tracking-widest text-[10px] h-12 px-8 shadow-sm hover:scale-105 active:scale-95 transition-all disabled:opacity-50 flex items-center gap-3 cursor-pointer"
                           >
                             {approving === tx.id ? (
                               <Clock className="w-4 h-4 animate-spin" />
                             ) : (
                               <>
-                                <CheckCircle2 className="w-4 h-4 text-white" />
+                                <CheckCircle2 className="w-4 h-4 text-[#0B0B0B]" />
                                 Authorize
                               </>
                             )}
@@ -672,7 +672,7 @@ export const FinanceDrillDown: React.FC<DrillDownProps> = ({ dept, selectedDate,
               <div className="flex items-center justify-between mb-8">
                 <div className="flex flex-col gap-1">
                   <h3 className="text-[10px] font-bold uppercase tracking-widest text-gray-400 border-l-4 border-emerald-500 pl-4 font-black">Verified Ledger Details</h3>
-                  <div className="text-[9px] text-indigo-500 font-bold uppercase tracking-wider pl-4">Target Date: {targetDateStr}</div>
+                  <div className="text-[9px] text-[#8A6608] font-bold uppercase tracking-wider pl-4">Target Date: {targetDateStr}</div>
                 </div>
                 <div className="bg-emerald-50 text-emerald-700 px-4 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-wider">{approved.length} Items Found</div>
               </div>
@@ -718,7 +718,7 @@ export const FinanceDrillDown: React.FC<DrillDownProps> = ({ dept, selectedDate,
                                 </div>
                               </div>
                               <div className="text-[10px] font-bold text-gray-500 flex flex-wrap items-center gap-x-5 gap-y-2 mt-2 uppercase tracking-wider">
-                                 <span className="flex items-center gap-2 text-indigo-600 font-black"><User className="w-4 h-4" /> {tx.patientName || tx.studentName || tx.seekerName || tx.name || tx.description || 'General Ledger'} {tx.patientId || tx.fileNumber || tx.studentId ? `(#${tx.patientId || tx.fileNumber || tx.studentId})` : ''}</span>
+                                 <span className="flex items-center gap-2 text-[#0B0B0B] font-black"><User className="w-4 h-4 text-[#D4A017]" /> {tx.patientName || tx.studentName || tx.seekerName || tx.name || tx.description || 'General Ledger'} {tx.patientId || tx.fileNumber || tx.studentId ? `(#${tx.patientId || tx.fileNumber || tx.studentId})` : ''}</span>
                                  <span className="flex items-center gap-2"><User className="w-4 h-4 text-gray-400" /> Cashier: {tx.collectedBy || tx.staffName || 'Automated System'}</span>
                                  <span className="flex items-center gap-2"><CreditCard className="w-4 h-4 text-gray-400" /> {tx.paymentMethod || 'Direct Ledger'}</span>
                                  <span className="flex items-center gap-2 font-mono opacity-50">#{tx.id.slice(-8).toUpperCase()}</span>

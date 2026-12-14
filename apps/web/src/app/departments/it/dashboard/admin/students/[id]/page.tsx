@@ -137,7 +137,7 @@ export default function ITStudentDetailPage() {
           <div className="md:col-span-2 space-y-8">
             <div className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm space-y-10">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600"><User size={24} /></div>
+                <div className="w-12 h-12 rounded-2xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]"><User size={24} /></div>
                 <h2 className="text-xl font-black text-black uppercase tracking-tight">Academic Profile</h2>
               </div>
 
@@ -153,7 +153,7 @@ export default function ITStudentDetailPage() {
                     />
                   ) : (
                     <div className="flex items-center gap-3">
-                       <Laptop size={16} className="text-indigo-500" />
+                       <Laptop size={16} className="text-[#8A6608]" />
                        <p className="text-lg font-black text-black">{student.course || 'Core IT'}</p>
                     </div>
                   )}
@@ -161,7 +161,7 @@ export default function ITStudentDetailPage() {
                 <div className="space-y-2">
                   <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Joining Date</p>
                   <div className="flex items-center gap-3">
-                     <Calendar size={16} className="text-indigo-500" />
+                     <Calendar size={16} className="text-[#8A6608]" />
                      <p className="text-lg font-black text-black">{formatDateDMY(student.joiningDate)}</p>
                   </div>
                 </div>
@@ -179,7 +179,7 @@ export default function ITStudentDetailPage() {
                 <div className="pt-6">
                   <button 
                     onClick={handleUpdate}
-                    className="bg-indigo-600 text-white px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-black transition-all shadow-xl shadow-indigo-100"
+                    className="bg-[#0B0B0B] text-white px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-black transition-all shadow-xl shadow-black/10"
                   >
                     Save Changes
                   </button>
@@ -192,7 +192,7 @@ export default function ITStudentDetailPage() {
           <div className="space-y-8">
             <div className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm">
               <div className="flex flex-col items-center text-center">
-                <div className="w-24 h-24 rounded-[2.5rem] bg-indigo-50 text-indigo-600 flex items-center justify-center font-black text-4xl mb-6">
+                <div className="w-24 h-24 rounded-[2.5rem] bg-[#F7F7F5] text-[#8A6608] flex items-center justify-center font-black text-4xl mb-6">
                   {student.name.charAt(0).toUpperCase()}
                 </div>
                 <span className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-2 ${
@@ -212,7 +212,7 @@ export default function ITStudentDetailPage() {
                 </div>
                 <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
                   <div 
-                    className="h-full bg-indigo-600 transition-all duration-1000" 
+                    className="h-full bg-[#0B0B0B] transition-all duration-1000" 
                     style={{ width: `${((student.feePaid || 0) / (student.totalFee || 1) * 100)}%` }}
                   />
                 </div>

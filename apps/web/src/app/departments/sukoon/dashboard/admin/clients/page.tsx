@@ -145,7 +145,7 @@ export default function ClientsListPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FCFAF2]">
-        <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#8A6608]" />
       </div>
     );
   }
@@ -178,14 +178,14 @@ export default function ClientsListPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1 className="text-xl md:text-2xl font-black text-black flex items-center gap-2">
-              <Heart className="w-6 h-6 text-purple-600" />
+              <Heart className="w-6 h-6 text-[#8A6608]" />
               Clients
             </h1>
             <p className="text-sm text-gray-500 font-medium mt-0.5">Manage all clients and their recovery journey</p>
           </div>
           <Link 
             href="/departments/sukoon/dashboard/admin/clients/new"
-            className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-3 rounded-xl font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-purple-100 active:scale-95 transition-all whitespace-nowrap"
+            className="bg-[#0B0B0B] hover:bg-neutral-800 text-white px-4 py-3 rounded-xl font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-black/10 active:scale-95 transition-all whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             Add Client
@@ -195,7 +195,7 @@ export default function ClientsListPage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600 flex-shrink-0"><User className="w-4 h-4" /></div>
+              <div className="w-9 h-9 rounded-xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608] flex-shrink-0"><User className="w-4 h-4" /></div>
               <div><p className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Active</p><p className="text-xl font-black text-gray-900">{totalActive}</p></div>
             </div>
           </div>
@@ -229,7 +229,7 @@ export default function ClientsListPage() {
                 onChange={e => setSearchQuery(e.target.value)}
                 onFocus={() => searchQuery && setSearchOpen(true)}
                 placeholder="Search by name or ID..."
-                className="w-full bg-white border border-gray-200 rounded-2xl pl-10 pr-10 py-3 text-black text-sm font-medium outline-none focus:ring-2 focus:ring-purple-500 transition-all duration-200 placeholder-gray-400"
+                className="w-full bg-white border border-gray-200 rounded-2xl pl-10 pr-10 py-3 text-black text-sm font-medium outline-none focus:ring-2 focus:ring-[#D4A017]/30 transition-all duration-200 placeholder-gray-400"
               />
               {searchQuery && (
                 <button
@@ -253,7 +253,7 @@ export default function ClientsListPage() {
                     }}
                     className="w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-50 transition-colors text-left border-b border-gray-100 last:border-0"
                   >
-                    <div className="w-8 h-8 rounded-full bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600 font-black text-xs flex-shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#F7F7F5] border border-[#D4A017]/30 flex items-center justify-center text-[#8A6608] font-black text-xs flex-shrink-0">
                       {String(p.name || '?')[0]?.toUpperCase()}
                     </div>
                     <div>
@@ -276,7 +276,7 @@ export default function ClientsListPage() {
                 key={f}
                 onClick={() => setStatusFilter(f)}
                 className={`px-4 py-3 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${
-                  statusFilter === f ? 'bg-purple-600 text-white shadow-lg shadow-purple-100' : 'bg-white text-gray-500 border border-gray-100 hover:bg-gray-50'
+                  statusFilter === f ? 'bg-[#0B0B0B] text-white shadow-lg shadow-black/10' : 'bg-white text-gray-500 border border-gray-100 hover:bg-gray-50'
                 }`}
               >
                 {f.charAt(0).toUpperCase() + f.slice(1)}
@@ -297,10 +297,10 @@ export default function ClientsListPage() {
               <Link 
                 href={`/departments/sukoon/dashboard/admin/clients/${client.id}`} 
                 key={client.id}
-                className="bg-white rounded-[2rem] p-5 shadow-sm border border-gray-100 hover:shadow-xl hover:shadow-purple-900/5 hover:border-purple-200 transition-all active:scale-[0.98] group flex flex-col h-full relative overflow-hidden text-black"
+                className="bg-white rounded-[2rem] p-5 shadow-sm border border-gray-100 hover:shadow-xl hover:shadow-black/10 hover:border-[#D4A017]/50 transition-all active:scale-[0.98] group flex flex-col h-full relative overflow-hidden text-black"
               >
                 <div className="absolute top-0 right-0 p-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div className="w-8 h-8 rounded-full bg-purple-50 flex items-center justify-center text-purple-500">
+                    <div className="w-8 h-8 rounded-full bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]">
                         <ChevronRight size={16} />
                     </div>
                 </div>
@@ -310,7 +310,7 @@ export default function ClientsListPage() {
                         {client.photoUrl ? (
                             <img src={client.photoUrl} alt={client.name} className="w-14 h-14 rounded-2xl object-cover border-2 border-white shadow-md" />
                         ) : (
-                            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-50 to-purple-100 text-purple-700 flex items-center justify-center font-black text-xl border border-purple-200/50">
+                            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F7F7F5] to-white text-[#0B0B0B] flex items-center justify-center font-black text-xl border border-[#D4A017]/30">
                                 {client.name.charAt(0).toUpperCase()}
                             </div>
                         )}
@@ -318,7 +318,7 @@ export default function ClientsListPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                         <h3 className="text-sm font-black text-gray-900 truncate leading-tight">{client.name}</h3>
-                        <p className="text-[10px] font-mono text-purple-600 font-bold">{client.inpatientNumber || `#${client.serialNumber}`}</p>
+                        <p className="text-[10px] font-mono text-[#8A6608] font-bold">{client.inpatientNumber || `#${client.serialNumber}`}</p>
                         {client.substanceOfAddiction && (
                           <span className="inline-block mt-1 px-2 py-0.5 rounded-md bg-gray-100 text-gray-500 text-[9px] font-black uppercase tracking-wider">
                             {client.substanceOfAddiction}
@@ -334,14 +334,14 @@ export default function ClientsListPage() {
                         <span>{client.progressPct}%</span>
                       </div>
                       <div className="w-full bg-gray-100 rounded-full h-1.5">
-                        <div className={`h-1.5 rounded-full transition-all ${client.progressPct >= 80 ? 'bg-green-500' : client.progressPct >= 50 ? 'bg-amber-500' : 'bg-purple-500'}`} style={{ width: `${client.progressPct}%` }} />
+                        <div className={`h-1.5 rounded-full transition-all ${client.progressPct >= 80 ? 'bg-green-500' : client.progressPct >= 50 ? 'bg-amber-500' : 'bg-[#0B0B0B]'}`} style={{ width: `${client.progressPct}%` }} />
                       </div>
                       <p className="text-[9px] text-gray-400 mt-1">{client.daysSinceAdmission}d / {client.totalDays}d ({client.durationMonths} month{client.durationMonths > 1 ? 's' : ''})</p>
                     </div>
 
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-1.5 text-[10px] font-bold text-gray-400">
-                            <Calendar size={11} className="text-purple-400" />
+                            <Calendar size={11} className="text-[#D4A017]" />
                             {client.admissionDate instanceof Date 
                                 ? formatDateDMY(client.admissionDate)
                                 : 'No date'

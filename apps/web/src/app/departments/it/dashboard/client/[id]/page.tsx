@@ -48,10 +48,10 @@ export default function ITClientPortalDetailPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/5 pb-10">
           <div>
             <h1 className="text-4xl md:text-6xl font-black text-black tracking-tighter leading-tight uppercase">
-              Partner <span className="text-purple-600">Console</span> 🏢
+              Partner <span className="text-[#8A6608]">Console</span> 🏢
             </h1>
             <p className="text-xs text-gray-400 font-black uppercase tracking-[0.3em] mt-4 flex items-center gap-2">
-              <Building2 size={14} className="text-purple-500" />
+              <Building2 size={14} className="text-[#8A6608]" />
               {client.companyName} • Technology Management
             </p>
           </div>
@@ -68,7 +68,7 @@ export default function ITClientPortalDetailPage() {
            <div className="bg-white rounded-[3rem] p-8 border border-black/5 shadow-sm">
               <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-4">Active Projects</p>
               <p className="text-4xl font-black text-black">{client.activeProjects || 0}</p>
-              <div className="mt-4 flex items-center gap-2 text-[10px] font-bold text-purple-600">
+              <div className="mt-4 flex items-center gap-2 text-[10px] font-bold text-[#8A6608]">
                 <Activity size={12} /> Live Ops
               </div>
            </div>
@@ -86,8 +86,8 @@ export default function ITClientPortalDetailPage() {
                 <Clock size={12} /> Regular
               </div>
            </div>
-           <div className="bg-purple-600 rounded-[3rem] p-8 text-white shadow-2xl shadow-purple-200">
-              <p className="text-[9px] font-black text-purple-200 uppercase tracking-widest mb-4">Account Manager</p>
+           <div className="bg-[#0B0B0B] rounded-[3rem] p-8 text-white shadow-2xl shadow-black/10">
+              <p className="text-[9px] font-black text-[#D4A017] uppercase tracking-widest mb-4">Account Manager</p>
               <p className="text-xl font-black">{client.contactPerson.split(' ')[0]}</p>
               <div className="mt-4 flex items-center gap-2 text-[10px] font-bold text-purple-100">
                 <ShieldCheck size={12} /> Verified Partner
@@ -101,7 +101,7 @@ export default function ITClientPortalDetailPage() {
               {/* Project Tracker */}
               <div className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm space-y-10">
                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-purple-50 flex items-center justify-center text-purple-600">
+                    <div className="w-12 h-12 rounded-2xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]">
                        <Layout size={24} />
                     </div>
                     <h2 className="text-xl font-black text-black uppercase tracking-tight">Active Deliverables</h2>
@@ -119,7 +119,7 @@ export default function ITClientPortalDetailPage() {
                              <p className="text-sm font-black text-black">75%</p>
                           </div>
                           <div className="w-20 h-2 bg-gray-100 rounded-full overflow-hidden">
-                             <div className="h-full bg-purple-600 w-3/4" />
+                             <div className="h-full bg-[#0B0B0B] w-3/4" />
                           </div>
                        </div>
                     </div>
@@ -135,7 +135,7 @@ export default function ITClientPortalDetailPage() {
                     <h2 className="text-xl font-black text-black uppercase tracking-tight">Financial Ledger</h2>
                  </div>
                  
-                 <div className="overflow-hidden rounded-2xl border border-black/5">
+                 <div tabIndex={0} role="region" aria-label="Financial ledger table" className="table-responsive rounded-2xl border border-black/5">
                     <table className="w-full text-left">
                        <thead className="bg-gray-50">
                           <tr>
@@ -165,25 +165,25 @@ export default function ITClientPortalDetailPage() {
                  <div className="space-y-4">
                     <button className="w-full flex items-center justify-between p-6 bg-gray-50 rounded-2xl group hover:bg-black hover:text-white transition-all">
                        <span className="text-xs font-black uppercase tracking-widest">Open Ticket</span>
-                       <MessageSquare size={18} className="text-purple-600 group-hover:text-white" />
+                       <MessageSquare size={18} className="text-[#D4A017] group-hover:text-white" />
                     </button>
                     <button className="w-full flex items-center justify-between p-6 bg-gray-50 rounded-2xl group hover:bg-black hover:text-white transition-all">
                        <span className="text-xs font-black uppercase tracking-widest">Download Repo</span>
-                       <FileText size={18} className="text-purple-600 group-hover:text-white" />
+                       <FileText size={18} className="text-[#8A6608] group-hover:text-white" />
                     </button>
                     <button className="w-full flex items-center justify-between p-6 bg-gray-50 rounded-2xl group hover:bg-black hover:text-white transition-all">
                        <span className="text-xs font-black uppercase tracking-widest">View Analytics</span>
-                       <Globe size={18} className="text-purple-600 group-hover:text-white" />
+                       <Globe size={18} className="text-[#8A6608] group-hover:text-white" />
                     </button>
                  </div>
               </div>
 
-              <div className="p-10 bg-indigo-50 rounded-[3rem] border border-indigo-100 flex flex-col items-center text-center">
-                 <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-indigo-600 mb-6 shadow-sm">
+              <div className="p-10 bg-[#F7F7F5] rounded-[3rem] border border-[#D4A017]/30 flex flex-col items-center text-center">
+                 <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-[#8A6608] mb-6 shadow-sm">
                     <ShieldCheck size={32} />
                  </div>
-                 <h4 className="text-lg font-black text-indigo-900 uppercase tracking-tighter mb-2">Secure Portal</h4>
-                 <p className="text-[10px] text-indigo-400 font-bold uppercase tracking-widest leading-relaxed">Your data is encrypted and managed under Khan Hub IT Protocols.</p>
+                 <h4 className="text-lg font-black text-[#0B0B0B] uppercase tracking-tighter mb-2">Secure Portal</h4>
+                 <p className="text-[10px] text-[#D4A017] font-bold uppercase tracking-widest leading-relaxed">Your data is encrypted and managed under Khan Hub IT Protocols.</p>
               </div>
            </div>
         </div>

@@ -147,17 +147,17 @@ export function RemainingFlowModal({ open, onClose }: Props) {
             )}
             <div>
               <div className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-gray-400 mb-0.5">
-                <Wallet className="w-3 h-3 text-indigo-600 animate-pulse" />
+                <Wallet className="w-3 h-3 text-[#D4A017]" />
                 {level === 'breakdown' ? 'Institution Debt Matrix' : activeDept === 'rehab' ? 'Rehab Center Debtors' : activeDept === 'spims' ? 'SPIMS Academy Debtors' : 'Khan Hospital Debtors'}
               </div>
               <p className="text-lg font-black text-gray-900 leading-tight">
                 {level === 'breakdown' ? (
                   <>
-                    <span className="text-indigo-600">{loading ? '—' : fmtPKR(data?.total ?? 0)}</span> outstanding
+                    <span className="text-[#8A6608]">{loading ? '—' : fmtPKR(data?.total ?? 0)}</span> outstanding
                   </>
                 ) : (
                   <>
-                    <span className="text-indigo-600 mr-1">{filteredList.length}</span> active outstanding
+                    <span className="text-[#8A6608] mr-1">{filteredList.length}</span> active outstanding
                   </>
                 )}
               </p>
@@ -181,7 +181,7 @@ export function RemainingFlowModal({ open, onClose }: Props) {
                 variants={slideVariants}
                 className="py-24 flex flex-col items-center gap-4"
               >
-                <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+                <Loader2 className="w-8 h-8 animate-spin text-[#D4A017]" />
                 <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">
                   Aggregating outstanding ledgers…
                 </p>
@@ -223,23 +223,23 @@ export function RemainingFlowModal({ open, onClose }: Props) {
                 <motion.button
                   whileHover={{ x: 4 }}
                   onClick={() => drillIntoDept('spims')}
-                  className="w-full flex items-center justify-between p-5 rounded-3xl border border-purple-100 bg-purple-50/50 hover:bg-purple-50 transition-all group active:scale-[0.98]"
+                  className="w-full flex items-center justify-between p-5 rounded-3xl border border-[#D4A017]/30 bg-[#F7F7F5] hover:bg-[#EFECE4] transition-all group active:scale-[0.98]"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="w-3.5 h-3.5 rounded-full bg-purple-500 flex-shrink-0 animate-pulse" />
+                    <span className="w-3.5 h-3.5 rounded-full bg-[#0B0B0B] flex-shrink-0 animate-pulse" />
                     <div className="text-left">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-purple-600 mb-0.5">
+                      <p className="text-[10px] font-black uppercase tracking-widest text-[#8A6608] mb-0.5">
                         SPIMS Academy
                       </p>
-                      <p className="text-2xl font-black text-purple-800 tabular-nums">
+                      <p className="text-2xl font-black text-[#0B0B0B] tabular-nums">
                         {fmtPKR(data?.spimsTotal ?? 0)}
                       </p>
-                      <p className="text-[9px] font-bold text-purple-500 uppercase tracking-widest mt-0.5">
+                      <p className="text-[9px] font-bold text-[#8A6608] uppercase tracking-widest mt-0.5">
                         {data?.spimsList.length ?? 0} outstanding accounts
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="w-5 h-5 text-purple-600 transition-transform group-hover:translate-x-1" />
+                  <ChevronRight className="w-5 h-5 text-[#8A6608] transition-transform group-hover:translate-x-1" />
                 </motion.button>
 
                 {/* Hospital Dept Card */}
@@ -283,7 +283,7 @@ export function RemainingFlowModal({ open, onClose }: Props) {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search name, roll no, or inpatient ID..."
-                    className="w-full pl-10 pr-4 py-3 rounded-2xl border border-gray-200 bg-gray-50/50 text-sm focus:ring-2 focus:ring-indigo-500 outline-none text-gray-900 font-bold transition-all"
+                    className="w-full pl-10 pr-4 py-3 rounded-2xl border border-gray-200 bg-gray-50/50 text-sm focus:ring-2 focus:ring-[#D4A017] outline-none text-gray-900 font-bold transition-all"
                   />
                 </div>
 
@@ -313,7 +313,7 @@ export function RemainingFlowModal({ open, onClose }: Props) {
                           className="flex items-center justify-between p-4 rounded-2xl border border-gray-100 bg-white hover:bg-gray-50 transition-all group"
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-black flex-shrink-0">
+                            <div className="w-10 h-10 rounded-xl bg-[#F7F7F5] border border-[#D4A017]/30 text-[#0B0B0B] flex items-center justify-center text-xs font-black flex-shrink-0">
                               {initials || <User className="w-4 h-4" />}
                             </div>
                             <div className="min-w-0">
@@ -341,7 +341,7 @@ export function RemainingFlowModal({ open, onClose }: Props) {
                             </div>
                             <button
                               onClick={() => openProfile(item, activeDept!)}
-                              className="flex items-center justify-center p-2 rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition-all active:scale-95"
+                              className="flex items-center justify-center p-2 rounded-xl bg-[#0B0B0B] text-white hover:bg-neutral-800 transition-all active:scale-95"
                               title="Go to Master Profile"
                             >
                               <ArrowUpRight className="w-4 h-4" />
@@ -362,7 +362,7 @@ export function RemainingFlowModal({ open, onClose }: Props) {
           <div className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-gray-400">
             <span
               className={cn(
-                'cursor-pointer transition-colors hover:text-indigo-600',
+                'cursor-pointer transition-colors hover:text-[#8A6608]',
                 level === 'breakdown' && 'text-gray-900 font-extrabold'
               )}
               onClick={level === 'personList' ? goBack : undefined}
@@ -372,7 +372,7 @@ export function RemainingFlowModal({ open, onClose }: Props) {
             {level === 'personList' && activeDept && (
               <>
                 <ChevronRight className="w-3 h-3 text-gray-300" />
-                <span className={cn('font-extrabold', activeDept === 'rehab' ? 'text-teal-600' : activeDept === 'spims' ? 'text-purple-600' : 'text-blue-600')}>
+                <span className={cn('font-extrabold', activeDept === 'rehab' ? 'text-teal-600' : activeDept === 'spims' ? 'text-[#8A6608]' : 'text-blue-600')}>
                   {activeDept === 'rehab' ? 'Rehab Center' : activeDept === 'spims' ? 'SPIMS Academy' : 'Khan Hospital'}
                 </span>
               </>

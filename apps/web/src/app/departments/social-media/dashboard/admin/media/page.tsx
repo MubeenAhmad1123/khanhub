@@ -920,7 +920,7 @@ export default function MediaLibraryDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleToggleVisibility(item)}
-                            className="p-1.5 rounded-lg text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 transition-colors"
+                            className="p-1.5 rounded-lg text-gray-500 hover:text-[#8A6608] hover:bg-[#EFECE4] transition-colors"
                             title={item.visible ? 'Hide from Website' : 'Make Live on Website'}
                           >
                             {item.visible ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -1536,7 +1536,7 @@ export default function MediaLibraryDashboardPage() {
                             </span>
                           )}
                           {photo.status === 'publishing' && (
-                            <span className="px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 text-[11px] font-semibold flex items-center gap-1">
+                            <span className="px-2 py-0.5 rounded-md bg-[#F7F7F5] text-[#0B0B0B] text-[11px] font-semibold flex items-center gap-1">
                               <Loader2 size={12} className="animate-spin" />
                               Publishing...
                             </span>

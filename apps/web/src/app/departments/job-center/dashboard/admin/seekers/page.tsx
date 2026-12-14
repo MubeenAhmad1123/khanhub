@@ -190,7 +190,7 @@ export default function SeekersListPage() {
           </div>
           <div className="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-purple-50 flex items-center justify-center text-purple-600 flex-shrink-0"><Award className="w-5 h-5" /></div>
+              <div className="w-10 h-10 rounded-2xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608] flex-shrink-0"><Award className="w-5 h-5" /></div>
               <div><p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Total Registry</p><p className="text-xl font-black text-gray-900">{seekers.length}</p></div>
             </div>
           </div>

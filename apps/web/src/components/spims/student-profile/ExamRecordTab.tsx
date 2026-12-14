@@ -126,7 +126,7 @@ export default function ExamRecordTab({
     <div className="space-y-6 animate-in fade-in duration-300">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-4">
         <div className="flex items-center gap-2">
-          <ClipboardList className="text-[#1D9E75]" size={22} />
+          <ClipboardList className="text-[#8A6608]" size={22} />
           <h2 className="text-xl font-black text-gray-900">Exam record</h2>
         </div>
         {canEdit && (
@@ -134,7 +134,7 @@ export default function ExamRecordTab({
             type="button"
             onClick={save}
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#1D9E75] text-white px-5 py-2.5 text-sm font-bold disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#0B0B0B] text-white px-5 py-2.5 text-sm font-bold disabled:opacity-50"
           >
             {saving ? <Loader2 className="animate-spin w-[18px] h-[18px]" /> : <Save size={18} />}
             Save

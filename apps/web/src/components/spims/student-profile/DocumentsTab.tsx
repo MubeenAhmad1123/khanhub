@@ -107,7 +107,7 @@ export default function DocumentsTab({
   if (loading) {
     return (
       <div className="flex justify-center py-16">
-        <Loader2 className="animate-spin text-[#1D9E75] w-8 h-8" />
+        <Loader2 className="animate-spin text-[#8A6608] w-8 h-8" />
       </div>
     );
   }
@@ -116,7 +116,7 @@ export default function DocumentsTab({
     <div className="space-y-6 animate-in fade-in duration-300">
       <div className="border-b border-gray-100 pb-4">
         <h2 className="text-xl font-black text-gray-900 flex items-center gap-2">
-          <FileText className="text-[#1D9E75]" size={22} /> Documents
+          <FileText className="text-[#8A6608]" size={22} /> Documents
         </h2>
         <p className="text-sm text-gray-500 font-medium mt-1">CNIC copy, photos, certificates</p>
       </div>
@@ -139,7 +139,7 @@ export default function DocumentsTab({
                 type="button"
                 disabled={uploading}
                 onClick={() => fileRef.current?.click()}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1D9E75] text-white px-4 py-2.5 text-sm font-bold disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B0B0B] text-white px-4 py-2.5 text-sm font-bold disabled:opacity-50"
               >
                 {uploading ? <Loader2 className="animate-spin w-4 h-4" /> : <Upload size={18} />}
                 Upload file
@@ -169,7 +169,7 @@ export default function DocumentsTab({
                   href={d.fileUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-sm font-bold text-[#1D9E75] hover:underline"
+                  className="text-sm font-bold text-[#8A6608] hover:underline"
                 >
                   Open
                 </a>

@@ -15,7 +15,7 @@ import {
   CartesianGrid, Tooltip, BarChart, Bar, Legend, PieChart, Pie, Cell
 } from 'recharts';
 
-const COLORS = ['#FF8042', '#0088FE', '#00C49F', '#FFBB28', '#8884d8', '#82ca9d', '#ff7300'];
+const COLORS = ['#0B0B0B', '#D4A017', '#10b981', '#0284c7', '#e11d48', '#525252', '#a16207'];
 
 export default function JobCenterAnalyticsPage() {
   const router = useRouter();
@@ -208,7 +208,7 @@ export default function JobCenterAnalyticsPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-black text-gray-900 flex items-center gap-2 tracking-tight uppercase">
-            <Briefcase className="w-8 h-8 text-orange-500 animate-pulse" /> Job Center Analytics
+            <Briefcase className="w-8 h-8 text-[#D4A017]" /> Job Center Analytics
           </h1>
           <p className="text-sm font-bold text-gray-500 mt-1 uppercase tracking-wider">Detailed seeker insights, placement distributions & MoM enrollment ratios</p>
         </div>
@@ -216,11 +216,11 @@ export default function JobCenterAnalyticsPage() {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-        <div className="bg-gradient-to-br from-orange-50 to-amber-50 border border-orange-100 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
-          <div className="absolute right-2 -top-2 opacity-10 text-orange-500 text-7xl font-bold select-none group-hover:scale-110 transition-transform">#</div>
-          <Users className="w-8 h-8 text-orange-505 mx-auto mb-2" />
-          <div className="text-3xl font-black text-orange-900 tracking-tight">{totalSeekers}</div>
-          <div className="text-xs font-bold text-orange-600 uppercase tracking-widest mt-1">Total Seekers</div>
+        <div className="bg-white border border-[#D4A017]/30 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
+          <div className="absolute right-2 -top-2 opacity-10 text-[#D4A017] text-7xl font-bold select-none group-hover:scale-110 transition-transform">#</div>
+          <Users className="w-8 h-8 text-[#D4A017] mx-auto mb-2" />
+          <div className="text-3xl font-black text-[#0B0B0B] tracking-tight">{totalSeekers}</div>
+          <div className="text-xs font-bold text-gray-600 uppercase tracking-widest mt-1">Total Seekers</div>
         </div>
 
         <div className="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
@@ -230,18 +230,18 @@ export default function JobCenterAnalyticsPage() {
           <div className="text-xs font-bold text-emerald-600 uppercase tracking-widest mt-1">Placed Seekers</div>
         </div>
 
-        <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
-          <div className="absolute right-2 -top-2 opacity-10 text-blue-500 text-7xl font-bold select-none group-hover:scale-110 transition-transform">⏳</div>
-          <Activity className="w-8 h-8 text-blue-500 mx-auto mb-2" />
-          <div className="text-3xl font-black text-blue-900 tracking-tight">{totalInProcess}</div>
-          <div className="text-xs font-bold text-blue-600 uppercase tracking-widest mt-1">In Process</div>
+        <div className="bg-gradient-to-br from-sky-50 to-blue-50 border border-sky-100 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
+          <div className="absolute right-2 -top-2 opacity-10 text-sky-500 text-7xl font-bold select-none group-hover:scale-110 transition-transform">⏳</div>
+          <Activity className="w-8 h-8 text-sky-600 mx-auto mb-2" />
+          <div className="text-3xl font-black text-sky-900 tracking-tight">{totalInProcess}</div>
+          <div className="text-xs font-bold text-sky-700 uppercase tracking-widest mt-1">In Process</div>
         </div>
 
-        <div className="bg-gradient-to-br from-purple-50 to-fuchsia-50 border border-purple-100 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
-          <div className="absolute right-2 -top-2 opacity-10 text-purple-500 text-7xl font-bold select-none group-hover:scale-110 transition-transform">🏢</div>
-          <Briefcase className="w-8 h-8 text-purple-600 mx-auto mb-2" />
-          <div className="text-3xl font-black text-purple-900 tracking-tight">{activeEmployers}</div>
-          <div className="text-xs font-bold text-purple-600 uppercase tracking-widest mt-1">Active Employers</div>
+        <div className="bg-[#F7F7F5] border border-gray-200 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
+          <div className="absolute right-2 -top-2 opacity-10 text-[#0B0B0B] text-7xl font-bold select-none group-hover:scale-110 transition-transform">🏢</div>
+          <Briefcase className="w-8 h-8 text-[#0B0B0B] mx-auto mb-2" />
+          <div className="text-3xl font-black text-[#0B0B0B] tracking-tight">{activeEmployers}</div>
+          <div className="text-xs font-bold text-gray-600 uppercase tracking-widest mt-1">Active Employers</div>
         </div>
 
         <div className="bg-gradient-to-br from-red-50 to-pink-50 border border-red-100 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
@@ -257,29 +257,29 @@ export default function JobCenterAnalyticsPage() {
         {/* Trend Area Chart */}
         <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm lg:col-span-2 space-y-4">
           <div>
-            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><TrendingUp className="w-5 h-5 text-orange-500" /> Seekers & Employers Registration Trends</h2>
-            <p className="text-xs text-gray-400">Monthly registration volume over the last 12 months</p>
+            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><TrendingUp className="w-5 h-5 text-[#D4A017]" /> Seekers &amp; Employers Registration Trends</h2>
+            <p className="text-xs text-gray-500">Monthly registration volume over the last 12 months</p>
           </div>
           <div className="h-80 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={timelineData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorSeekers" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#ff7300" stopOpacity={0.8}/>
-                    <stop offset="95%" stopColor="#ff7300" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#D4A017" stopOpacity={0.6}/>
+                    <stop offset="95%" stopColor="#D4A017" stopOpacity={0}/>
                   </linearGradient>
                   <linearGradient id="colorEmployers" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#8884d8" stopOpacity={0.8}/>
-                    <stop offset="95%" stopColor="#8884d8" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#0B0B0B" stopOpacity={0.35}/>
+                    <stop offset="95%" stopColor="#0B0B0B" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
-                <XAxis dataKey="monthLabel" tickLine={false} axisLine={false} style={{ fontSize: '11px', fontWeight: 'bold', fill: '#6B7280' }} />
-                <YAxis tickLine={false} axisLine={false} style={{ fontSize: '11px', fontWeight: 'bold', fill: '#6B7280' }} />
-                <Tooltip contentStyle={{ borderRadius: '12px', border: '1px solid #F3F4F6', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)' }} />
+                <XAxis dataKey="monthLabel" tickLine={false} axisLine={false} style={{ fontSize: '11px', fontWeight: 'bold', fill: '#4B5563' }} />
+                <YAxis tickLine={false} axisLine={false} style={{ fontSize: '11px', fontWeight: 'bold', fill: '#4B5563' }} />
+                <Tooltip contentStyle={{ borderRadius: '12px', border: '1px solid #D4A017', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)' }} />
                 <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', fontWeight: 'bold' }} />
-                <Area type="monotone" dataKey="seekers" stroke="#ff7300" fillOpacity={1} fill="url(#colorSeekers)" name="New Seekers" strokeWidth={3} />
-                <Area type="monotone" dataKey="employers" stroke="#8884d8" fillOpacity={1} fill="url(#colorEmployers)" name="New Employers" strokeWidth={2} />
+                <Area type="monotone" dataKey="seekers" stroke="#D4A017" fillOpacity={1} fill="url(#colorSeekers)" name="New Seekers" strokeWidth={3} />
+                <Area type="monotone" dataKey="employers" stroke="#0B0B0B" fillOpacity={1} fill="url(#colorEmployers)" name="New Employers" strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -288,7 +288,7 @@ export default function JobCenterAnalyticsPage() {
         {/* Profession Pie Chart */}
         <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
           <div>
-            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><BarChart2 className="w-5 h-5 text-orange-500" /> Top Professions</h2>
+            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><BarChart2 className="w-5 h-5 text-[#D4A017]" /> Top Professions</h2>
             <p className="text-xs text-gray-400">Distribution of registered seeker occupations</p>
           </div>
           {professionData.length > 0 ? (
@@ -315,7 +315,7 @@ export default function JobCenterAnalyticsPage() {
               </div>
               <div className="grid grid-cols-2 gap-2 max-h-24 overflow-y-auto pr-1">
                 {professionData.map((item, index) => (
-                  <div key={item.name} className="flex items-center gap-1.5 text-[10px] font-bold text-gray-650 truncate">
+                  <div key={item.name} className="flex items-center gap-1.5 text-[10px] font-bold text-gray-600 truncate">
                     <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: COLORS[index % COLORS.length] }} />
                     <span className="truncate">{item.name} ({item.value})</span>
                   </div>
@@ -332,15 +332,15 @@ export default function JobCenterAnalyticsPage() {
       <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><Filter className="w-5 h-5 text-orange-500" /> MoM Seeker Enrollment Comparison</h2>
-            <p className="text-xs text-gray-400">Compare daily registered seekers side-by-side between two months</p>
+            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><Filter className="w-5 h-5 text-[#D4A017]" /> MoM Seeker Enrollment Comparison</h2>
+            <p className="text-xs text-gray-500">Compare daily registered seekers side-by-side between two months</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <select
               value={compareYear}
               onChange={e => setCompareYear(Number(e.target.value))}
-              className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-orange-500 font-bold text-black"
+              className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-[#D4A017] font-bold text-black"
             >
               {[2025, 2026, 2027, 2028].map(y => <option key={y} value={y}>{y}</option>)}
             </select>
@@ -348,7 +348,7 @@ export default function JobCenterAnalyticsPage() {
               <select
                 value={monthA}
                 onChange={e => setMonthA(Number(e.target.value))}
-                className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-orange-500 font-bold text-black"
+                className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-[#D4A017] font-bold text-black"
               >
                 {Array.from({ length: 12 }).map((_, i) => (
                   <option key={i} value={i}>{new Date(2000, i).toLocaleDateString('en-US', { month: 'long' })}</option>
@@ -358,7 +358,7 @@ export default function JobCenterAnalyticsPage() {
               <select
                 value={monthB}
                 onChange={e => setMonthB(Number(e.target.value))}
-                className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-orange-500 font-bold text-black"
+                className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-[#D4A017] font-bold text-black"
               >
                 {Array.from({ length: 12 }).map((_, i) => (
                   <option key={i} value={i}>{new Date(2000, i).toLocaleDateString('en-US', { month: 'long' })}</option>
@@ -376,8 +376,8 @@ export default function JobCenterAnalyticsPage() {
               <YAxis allowDecimals={false} tickLine={false} axisLine={false} style={{ fontSize: '10px', fontWeight: 'bold', fill: '#6B7280' }} />
               <Tooltip />
               <Legend wrapperStyle={{ fontSize: '11px', fontWeight: 'bold' }} />
-              <Bar dataKey={compareNameA} fill="#ff7300" radius={[4, 4, 0, 0]} />
-              <Bar dataKey={compareNameB} fill="#8884d8" radius={[4, 4, 0, 0]} />
+              <Bar dataKey={compareNameA} fill="#0B0B0B" radius={[4, 4, 0, 0]} />
+              <Bar dataKey={compareNameB} fill="#D4A017" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

@@ -23,12 +23,12 @@ export default function ReportGenerator() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4">
-        <div className="flex-1 grid grid-cols-2 gap-4">
+      <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 no-print print:hidden">
+        <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <select 
             value={month} 
             onChange={(e) => setMonth(parseInt(e.target.value))}
-            className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 font-bold text-gray-700 focus:ring-2 focus:ring-[#1D9E75]/20"
+            className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 font-bold text-gray-700 focus:ring-2 focus:ring-[#D4A017]/30 outline-none"
           >
             {Array.from({ length: 12 }, (_, i) => (
               <option key={i + 1} value={i + 1}>{new Date(0, i).toLocaleString('default', { month: 'long' })}</option>
@@ -37,7 +37,7 @@ export default function ReportGenerator() {
           <select 
             value={year} 
             onChange={(e) => setYear(parseInt(e.target.value))}
-            className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 font-bold text-gray-700 focus:ring-2 focus:ring-[#1D9E75]/20"
+            className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 font-bold text-gray-700 focus:ring-2 focus:ring-[#D4A017]/30 outline-none"
           >
             {[2024, 2025, 2026].map(y => (
               <option key={y} value={y}>{y}</option>
@@ -47,15 +47,15 @@ export default function ReportGenerator() {
         <button
           onClick={handleGenerate}
           disabled={loading}
-          className="bg-[#1D9E75] text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-[#1D9E75]/20 hover:scale-105 transition-all"
+          className="bg-[#D4A017] text-[#0B0B0B] px-8 py-3 rounded-xl font-bold shadow-sm hover:bg-[#c29114] transition-all cursor-pointer"
         >
-          {loading ? 'Generaitng...' : 'Generate Report'}
+          {loading ? 'Generating...' : 'Generate Report'}
         </button>
       </div>
 
       {reportData && (
-        <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-          <div className="flex justify-between items-center border-b border-gray-50 pb-6">
+        <div className="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-gray-100 print:border-t-2 print:border-[#D4A017] print:shadow-none print:rounded-none space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <div className="flex flex-wrap justify-between items-center gap-3 border-b-2 border-[#D4A017] pb-6">
             <div>
               <h2 className="text-2xl font-black text-gray-900 tracking-tight">Financial Report</h2>
               <p className="text-gray-500 font-bold uppercase text-xs tracking-widest">{reportData.period}</p>
@@ -63,14 +63,14 @@ export default function ReportGenerator() {
             <div className="text-right">
               <button 
                 onClick={() => window.print()}
-                className="text-sm font-bold text-[#1D9E75] bg-[#1D9E75]/10 px-4 py-2 rounded-lg hover:bg-[#1D9E75]/20 transition-all no-print"
+                className="text-xs font-bold uppercase tracking-wider text-white bg-[#0B0B0B] px-4 py-2 rounded-lg hover:bg-neutral-800 transition-all no-print print:hidden cursor-pointer"
               >
                 Print PDF
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-green-50 p-6 rounded-2xl">
               <p className="text-xs font-bold text-green-600 uppercase tracking-widest mb-1">Total Income</p>
               <p className="text-2xl font-black text-green-700">{reportData.totalIncome.toLocaleString()} PKR</p>
@@ -89,7 +89,7 @@ export default function ReportGenerator() {
 
           <div className="space-y-4">
             <h3 className="text-sm font-bold text-gray-400 uppercase tracking-widest">Category Breakdown</h3>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {Object.entries(reportData.categoryBreakdown).map(([cat, val]: [string, any]) => (
                 <div key={cat} className="flex justify-between items-center p-4 bg-gray-50 rounded-xl border border-gray-100">
                   <span className="font-bold text-gray-600 uppercase text-xs">{cat.replace('_', ' ')}</span>

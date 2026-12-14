@@ -191,9 +191,9 @@ export default function StaffProfilePage() {
 
   const getDeptColor = (dept: string) => {
     switch (dept?.toLowerCase()) {
-      case 'it': return { bg: 'from-indigo-600/20 to-indigo-600/5', border: 'border-indigo-500/30', text: 'text-indigo-600', accent: 'bg-indigo-600', light: 'bg-indigo-50', shadow: 'shadow-indigo-500/20' };
+      case 'it': return { bg: 'from-[#0B0B0B] to-neutral-950', border: 'border-[#D4A017]/30', text: 'text-[#8A6608]', accent: 'bg-[#0B0B0B]', light: 'bg-[#F7F7F5]', shadow: 'shadow-black/10' };
       case 'rehab': return { bg: 'from-rose-600/20 to-rose-600/5', border: 'border-rose-500/30', text: 'text-rose-600', accent: 'bg-rose-600', light: 'bg-rose-50', shadow: 'shadow-rose-500/20' };
-      case 'sukoon': return { bg: 'from-purple-600/20 to-purple-600/5', border: 'border-purple-500/30', text: 'text-purple-600', accent: 'bg-purple-600', light: 'bg-purple-50', shadow: 'shadow-purple-500/20' };
+      case 'sukoon': return { bg: 'from-[#0B0B0B] to-neutral-950', border: 'border-[#D4A017]/30', text: 'text-[#8A6608]', accent: 'bg-[#0B0B0B]', light: 'bg-[#F7F7F5]', shadow: 'shadow-black/10' };
       case 'hospital': return { bg: 'from-blue-600/20 to-blue-600/5', border: 'border-blue-500/30', text: 'text-blue-600', accent: 'bg-blue-600', light: 'bg-blue-50', shadow: 'shadow-blue-500/20' };
       case 'job-center': return { bg: 'from-orange-600/20 to-orange-600/5', border: 'border-orange-500/30', text: 'text-orange-600', accent: 'bg-orange-600', light: 'bg-orange-50', shadow: 'shadow-orange-500/20' };
       case 'spims': return { bg: 'from-teal-600/20 to-teal-600/5', border: 'border-teal-500/30', text: 'text-teal-600', accent: 'bg-teal-600', light: 'bg-teal-50', shadow: 'shadow-teal-500/20' };
@@ -2544,7 +2544,7 @@ export default function StaffProfilePage() {
                 </label>
               </div>
 
-              <p className="text-[11px] font-black text-indigo-600 uppercase tracking-widest mt-1.5 leading-none">{staff?.designation || 'Position N/A'}</p>
+              <p className="text-[11px] font-black text-[#8A6608] uppercase tracking-widest mt-1.5 leading-none">{staff?.designation || 'Position N/A'}</p>
               <h2 className={`text-2xl font-black text-gray-900 mt-1.5 mb-4`}>{staff?.name || 'Unknown Staff'}</h2>
 
               <div className="flex flex-wrap justify-center gap-2 mb-6">
@@ -2553,7 +2553,7 @@ export default function StaffProfilePage() {
                   ID: {staff?.employeeId || '—'}
                 </span>
                 {staff?.seniority && (
-                  <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border bg-indigo-500/10 text-indigo-500 border-indigo-500/20`}>
+                  <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border bg-[#D4A017]/10 text-[#8A6608] border-[#D4A017]/20`}>
                     {staff.seniority}
                   </span>
                 )}
@@ -2574,10 +2574,10 @@ export default function StaffProfilePage() {
                   <select 
                     className={`bg-transparent font-black text-xs uppercase outline-none border-none cursor-pointer w-full p-0 m-0 ${
                       staff?.status === 'active' ? 'text-teal-500' : 
-                      staff?.status === 'active_vacancy' ? 'text-indigo-500' : 
+                      staff?.status === 'active_vacancy' ? 'text-[#8A6608]' : 
                       staff?.status === 'resigned' ? 'text-amber-500' : 
                       staff?.status === 'terminated' ? 'text-rose-500' : 
-                      (staff?.status === 'executive' || staff?.status === 'hide') ? 'text-purple-600' :
+                      (staff?.status === 'executive' || staff?.status === 'hide') ? 'text-[#8A6608]' :
                       'text-slate-900'
                     }`}
                     value={staff?.status || (staff?.isActive !== false ? 'active' : 'inactive')}
@@ -2615,7 +2615,7 @@ export default function StaffProfilePage() {
                       type="month" 
                       value={selectedMonth} 
                       onChange={(e) => setSelectedMonth(e.target.value)} 
-                      className="text-[10px] font-bold bg-white border border-gray-200 rounded-lg px-2 py-0.5 text-gray-800 outline-none cursor-pointer hover:border-indigo-400 transition-colors"
+                      className="text-[10px] font-bold bg-white border border-gray-200 rounded-lg px-2 py-0.5 text-gray-800 outline-none cursor-pointer hover:border-[#D4A017]/50 transition-colors"
                       title="Change Calculation Month"
                     />
                     <span className={`px-2 py-0.5 rounded-md ${theme.accent} text-white text-[8px] font-black uppercase`}>
@@ -2668,12 +2668,12 @@ export default function StaffProfilePage() {
                 <div className="space-y-2">
                   <div>
                     <p className="text-[9px] font-black text-black uppercase tracking-widest mb-0.5">Login Email / ID</p>
-                    <p className={`font-mono text-xs font-bold text-indigo-600`}>{staff?.email || staff?.customId || 'No Email Registered'}</p>
+                    <p className={`font-mono text-xs font-bold text-[#8A6608]`}>{staff?.email || staff?.customId || 'No Email Registered'}</p>
                   </div>
                   <div>
                     <p className="text-[9px] font-black text-black uppercase tracking-widest mb-0.5">Password</p>
                     <div className="flex items-center gap-2">
-                      <p className={`font-mono text-xs font-bold text-indigo-600`}>
+                      <p className={`font-mono text-xs font-bold text-[#8A6608]`}>
                         {staff?.defaultPassword
                           ? (showDefaultPassword ? staff.defaultPassword : '••••••••')
                           : 'Custom (Reset Required)'}
@@ -2700,7 +2700,7 @@ export default function StaffProfilePage() {
                     <button
                       onClick={handlePromoteToAdmin}
                       disabled={saving}
-                      className="w-full mt-2 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-[10px] font-black uppercase tracking-widest text-white shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 border border-indigo-700/30 disabled:opacity-50"
+                      className="w-full mt-2 py-2 rounded-xl bg-[#0B0B0B] hover:bg-neutral-800 text-[10px] font-black uppercase tracking-widest text-white shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 border border-[#D4A017]/30 disabled:opacity-50"
                     >
                       <Shield className="w-3.5 h-3.5" />
                       Promote to Admin
@@ -2787,7 +2787,7 @@ export default function StaffProfilePage() {
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
-                      <button onClick={() => setShowReport(true)} className="px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all bg-indigo-600 text-white hover:bg-indigo-700 flex items-center gap-2">
+                      <button onClick={() => setShowReport(true)} className="px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all bg-[#0B0B0B] text-white hover:bg-neutral-800 flex items-center gap-2">
                         <FileText size={14} /> Generate Report
                       </button>
                       <button onClick={() => setActiveTab('edit')} className={`px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all bg-gray-100 text-gray-900 hover:bg-gray-200`}>
@@ -2895,7 +2895,7 @@ export default function StaffProfilePage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className={`p-8 rounded-[2.5rem] border bg-white border-gray-100 shadow-sm`}>
                     <h4 className="text-[10px] font-black uppercase tracking-widest text-black mb-6 flex items-center gap-2">
-                      <Shield size={14} className="text-indigo-500" /> Active Dress Code
+                      <Shield size={14} className="text-[#8A6608]" /> Active Dress Code
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {staff?.dressCodeConfig?.length ? staff.dressCodeConfig.map(i => (
@@ -2929,7 +2929,7 @@ export default function StaffProfilePage() {
                     {((staff?.education?.length ?? 0) > 0) && (
                       <div className="p-8 rounded-[2.5rem] border bg-white border-gray-100 shadow-sm">
                         <h4 className="text-[10px] font-black uppercase tracking-widest text-black mb-6 flex items-center gap-2">
-                          <Award size={14} className="text-indigo-500" /> Education
+                          <Award size={14} className="text-[#8A6608]" /> Education
                         </h4>
                         <div className="space-y-4">
                           {staff?.education?.map((edu: any, idx: number) => (
@@ -3056,7 +3056,7 @@ export default function StaffProfilePage() {
 
                     {/* Duties Section */}
                     <div>
-                      <h4 className="text-[10px] font-black text-indigo-500 uppercase tracking-widest mb-4">Punctuality Score</h4>
+                      <h4 className="text-[10px] font-black text-[#8A6608] uppercase tracking-widest mb-4">Punctuality Score</h4>
                       <div className="flex flex-wrap gap-2 mb-8">
                         <button
                           onClick={() => handleAttendanceCell(todayStr)}
@@ -3095,7 +3095,7 @@ export default function StaffProfilePage() {
                     <div className="flex flex-wrap gap-3">
                       <button
                         onClick={() => toggleAttendance(todayStr, 'present')}
-                        className={`px-6 py-3 rounded-2xl text-[10px] font-[1000] uppercase tracking-widest transition-all shadow-sm border border-gray-100 hover:shadow-md hover:border-indigo-200 ${attendanceMap[todayStr]?.status === 'present' ? 'bg-emerald-400 text-black' : 'bg-white text-black opacity-40 hover:opacity-100'}`}
+                        className={`px-6 py-3 rounded-2xl text-[10px] font-[1000] uppercase tracking-widest transition-all shadow-sm border border-gray-100 hover:shadow-md hover:border-[#D4A017]/50 ${attendanceMap[todayStr]?.status === 'present' ? 'bg-emerald-400 text-black' : 'bg-white text-black opacity-40 hover:opacity-100'}`}
                       >
                         Present
                       </button>
@@ -3104,19 +3104,19 @@ export default function StaffProfilePage() {
                           toggleAttendance(todayStr, 'late');
                           handleAttendanceCell(todayStr);
                         }}
-                        className={`px-6 py-3 rounded-2xl text-[10px] font-[1000] uppercase tracking-widest transition-all shadow-sm border border-gray-100 hover:shadow-md hover:border-indigo-200 ${attendanceMap[todayStr]?.status === 'late' ? 'bg-amber-400 text-black' : 'bg-white text-black opacity-40 hover:opacity-100'}`}
+                        className={`px-6 py-3 rounded-2xl text-[10px] font-[1000] uppercase tracking-widest transition-all shadow-sm border border-gray-100 hover:shadow-md hover:border-[#D4A017]/50 ${attendanceMap[todayStr]?.status === 'late' ? 'bg-amber-400 text-black' : 'bg-white text-black opacity-40 hover:opacity-100'}`}
                       >
                         Late Entry
                       </button>
                       <button
                         onClick={() => toggleAttendance(todayStr, 'absent')}
-                        className={`px-6 py-3 rounded-2xl text-[10px] font-[1000] uppercase tracking-widest transition-all shadow-sm border border-gray-100 hover:shadow-md hover:border-indigo-200 ${attendanceMap[todayStr]?.status === 'absent' ? 'bg-rose-400 text-black' : 'bg-white text-black opacity-40 hover:opacity-100'}`}
+                        className={`px-6 py-3 rounded-2xl text-[10px] font-[1000] uppercase tracking-widest transition-all shadow-sm border border-gray-100 hover:shadow-md hover:border-[#D4A017]/50 ${attendanceMap[todayStr]?.status === 'absent' ? 'bg-rose-400 text-black' : 'bg-white text-black opacity-40 hover:opacity-100'}`}
                       >
                         Absent
                       </button>
                       <button
                         onClick={() => toggleAttendance(todayStr, 'leave')}
-                        className={`px-6 py-3 rounded-2xl text-[10px] font-[1000] uppercase tracking-widest transition-all shadow-sm border border-gray-100 hover:shadow-md hover:border-indigo-200 ${attendanceMap[todayStr]?.status === 'leave' || attendanceMap[todayStr]?.status === 'paid_leave' || attendanceMap[todayStr]?.status === 'unpaid_leave' ? 'bg-blue-400 text-black' : 'bg-white text-black opacity-40 hover:opacity-100'}`}
+                        className={`px-6 py-3 rounded-2xl text-[10px] font-[1000] uppercase tracking-widest transition-all shadow-sm border border-gray-100 hover:shadow-md hover:border-[#D4A017]/50 ${attendanceMap[todayStr]?.status === 'leave' || attendanceMap[todayStr]?.status === 'paid_leave' || attendanceMap[todayStr]?.status === 'unpaid_leave' ? 'bg-blue-400 text-black' : 'bg-white text-black opacity-40 hover:opacity-100'}`}
                       >
                         Leave
                       </button>
@@ -3127,7 +3127,7 @@ export default function StaffProfilePage() {
                 <div className={`rounded-[2.5rem] p-8 shadow-sm border transition-colors ${'bg-white border-gray-100'
                   }`}>
                   <h3 className={`text-xs font-black uppercase tracking-widest mb-6 flex items-center gap-2 text-gray-900`}>
-                    <Award className="text-indigo-500" /> Assess Daily Duty
+                    <Award className="text-[#8A6608]" /> Assess Daily Duty
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-4">
@@ -3278,7 +3278,7 @@ export default function StaffProfilePage() {
                 {/* Duty Logs (Audit) moved to Action tab */}
                 {dutyLogs.length === 0 ? <div className="p-20 text-center text-black font-bold uppercase tracking-widest text-[10px]">No history found</div> : (
                   dutyLogs.map(log => (
-                    <div key={log.id} className={`p-6 rounded-[2.5rem] shadow-sm border flex items-start gap-4 transition-all hover:scale-[1.01] ${'bg-white border-gray-100 hover:border-indigo-200'
+                    <div key={log.id} className={`p-6 rounded-[2.5rem] shadow-sm border flex items-start gap-4 transition-all hover:scale-[1.01] ${'bg-white border-gray-100 hover:border-[#D4A017]/50'
                       }`}>
                       <div className={`p-3 rounded-2xl ${log.status === 'completed' ? 'bg-teal-500/10 text-teal-500' : 'bg-rose-500/10 text-rose-500'}`}>
                         <Award size={20} />
@@ -3312,7 +3312,7 @@ export default function StaffProfilePage() {
                   <div className="flex flex-col sm:flex-row justify-between mb-8">
                     <div>
                       <h3 className={`text-xs font-black uppercase tracking-widest flex items-center gap-2 text-gray-900`}>
-                        <Target className="text-purple-500" /> Administrative Task Matrix
+                        <Target className="text-[#8A6608]" /> Administrative Task Matrix
                       </h3>
                       <p className="text-[10px] font-black text-black uppercase tracking-widest mt-1">Assign one-off operational missions</p>
                     </div>
@@ -3328,7 +3328,7 @@ export default function StaffProfilePage() {
                       onChange={e => setNewTaskText(e.target.value)}
                     />
                     <select
-                      className={`px-4 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest outline-none border-none bg-gray-50 text-purple-600`}
+                      className={`px-4 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest outline-none border-none bg-gray-50 text-[#8A6608]`}
                       value={newTaskRecurrence}
                       onChange={e => setNewTaskRecurrence(e.target.value as any)}
                     >
@@ -3352,7 +3352,7 @@ export default function StaffProfilePage() {
                     <button
                       onClick={handleCreateSpecialTask}
                       disabled={creatingTask || !newTaskText.trim()}
-                      className="px-6 py-3 rounded-2xl bg-purple-600 text-white text-[10px] font-black uppercase tracking-widest hover:bg-purple-700 transition-all disabled:opacity-50"
+                      className="px-6 py-3 rounded-2xl bg-[#0B0B0B] text-white text-[10px] font-black uppercase tracking-widest hover:bg-neutral-800 transition-all disabled:opacity-50"
                     >
                       Assign Task
                     </button>
@@ -3376,7 +3376,7 @@ export default function StaffProfilePage() {
                                 </span>
                               )}
                               {task.recurrence && task.recurrence !== 'once' && (
-                                <span className="px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-500 text-[8px] font-black uppercase tracking-tighter border border-purple-500/20">
+                                <span className="px-2 py-0.5 rounded-md bg-[#D4A017]/10 text-[#8A6608] text-[8px] font-black uppercase tracking-tighter border border-[#D4A017]/20">
                                   {task.recurrence}
                                 </span>
                               )}
@@ -3462,7 +3462,7 @@ export default function StaffProfilePage() {
             {activeTab === 'attendance' && (
               <div className={`rounded-[2.5rem] p-8 shadow-sm border transition-all bg-white border-gray-100`}>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-                  <h3 className="text-sm font-black uppercase tracking-widest text-indigo-500">Monthly Attendance Grid</h3>
+                  <h3 className="text-sm font-black uppercase tracking-widest text-[#8A6608]">Monthly Attendance Grid</h3>
                   <div className="flex gap-2 w-full sm:w-auto">
                     <input
                       type="month"
@@ -3504,7 +3504,7 @@ export default function StaffProfilePage() {
                         </tr>
                         <tr className="border-t border-zinc-800/10 transition-colors hover:bg-zinc-500/5">
                           <td className="sticky left-0 z-10 bg-inherit pr-8 py-4 text-left">
-                            <span className="text-[9px] font-black uppercase tracking-widest text-indigo-500/50">Shift In</span>
+                            <span className="text-[9px] font-black uppercase tracking-widest text-[#8A6608]/50">Shift In</span>
                           </td>
                           {daysInMonth().map(d => (
                             <td
@@ -3514,7 +3514,7 @@ export default function StaffProfilePage() {
                               <button
                                 onClick={() => handleAttendanceCell(d)}
                                 className={`px-2 py-1 rounded-md text-[10px] font-black transition-all hover:scale-105 ${attendanceMap[d]?.arrivalTime
-                                  ? ('bg-indigo-50 text-indigo-600')
+                                  ? ('bg-[#F7F7F5] text-[#8A6608]')
                                   : ('bg-gray-100 text-black')
                                   }`}
                               >
@@ -3551,7 +3551,7 @@ export default function StaffProfilePage() {
                                 {attendanceMap[d]?.arrivedOnTime === false && !attendanceMap[d]?.note && (
                                   <button
                                     onClick={() => setNotePopup({ isOpen: true, date: d, note: '' })}
-                                    className="opacity-0 group-hover:opacity-100 text-[8px] text-black hover:text-indigo-500 font-black uppercase transition-all"
+                                    className="opacity-0 group-hover:opacity-100 text-[8px] text-black hover:text-[#8A6608] font-black uppercase transition-all"
                                   >
                                     +Note
                                   </button>
@@ -3610,7 +3610,7 @@ export default function StaffProfilePage() {
             {activeTab === 'dress' && (
               <div className={`rounded-[2.5rem] p-8 shadow-sm border transition-all bg-white border-gray-100`}>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8">
-                  <h3 className="text-sm font-black uppercase tracking-widest text-indigo-500">Dress Code Compliance</h3>
+                  <h3 className="text-sm font-black uppercase tracking-widest text-[#8A6608]">Dress Code Compliance</h3>
                   <p className="text-[10px] font-black text-black uppercase tracking-widest">Monthly Item Grids</p>
                 </div>
 
@@ -3659,7 +3659,7 @@ export default function StaffProfilePage() {
             {activeTab === 'duties' && (
               <div className={`rounded-[2.5rem] p-8 shadow-sm border transition-all bg-white border-gray-100`}>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8">
-                  <h3 className="text-sm font-black uppercase tracking-widest text-indigo-500">Daily Duty Logs</h3>
+                  <h3 className="text-sm font-black uppercase tracking-widest text-[#8A6608]">Daily Duty Logs</h3>
                   <p className="text-[10px] font-black text-black uppercase tracking-widest">Performance Tracking</p>
                 </div>
 
@@ -3712,7 +3712,7 @@ export default function StaffProfilePage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                     <div>
                       <h3 className="text-2xl font-black uppercase tracking-tight italic flex items-center gap-3">
-                        <User className="text-indigo-500" size={24} />
+                        <User className="text-[#8A6608]" size={24} />
                         Profile Optimization
                       </h3>
                       <p className="text-[10px] font-black text-black uppercase tracking-widest mt-1 ml-9">Surgical updates to staff credentials</p>
@@ -3720,7 +3720,7 @@ export default function StaffProfilePage() {
                     <button
                       onClick={handleSaveProfile}
                       disabled={saving}
-                      className="w-full sm:w-auto px-10 py-4 rounded-2xl bg-indigo-600 text-white text-[11px] font-black uppercase tracking-widest hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-600/30 disabled:opacity-50 flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95"
+                      className="w-full sm:w-auto px-10 py-4 rounded-2xl bg-[#0B0B0B] text-white text-[11px] font-black uppercase tracking-widest hover:bg-neutral-800 transition-all shadow-xl shadow-black/10 disabled:opacity-50 flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95"
                     >
                       {saving ? <Spinner size="sm" /> : <Save size={16} />}
                       {saving ? 'Synchronizing...' : 'Save Changes'}
@@ -3731,7 +3731,7 @@ export default function StaffProfilePage() {
                 {/* Section 1: Work Identity */}
                 <div className={`rounded-[2.5rem] p-10 border transition-all bg-white border-gray-100 shadow-sm`}>
                   <div className="flex items-center gap-4 mb-8">
-                    <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-500">
+                    <div className="w-12 h-12 rounded-2xl bg-[#D4A017]/10 flex items-center justify-center text-[#8A6608]">
                       <Lock size={20} />
                     </div>
                     <div>
@@ -3748,12 +3748,12 @@ export default function StaffProfilePage() {
                         value={editForm.employeeId}
                         placeholder="KH-STAFF-001"
                         onChange={e => setEditForm({ ...editForm, employeeId: e.target.value })}
-                        className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-indigo-500`}
+                        className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-[#D4A017]`}
                       />
                       <p className="text-[9px] text-black font-bold uppercase tracking-widest mt-2 ml-2">Visual ID for reporting</p>
                     </div>
                     <div>
-                      <label className="text-[10px] font-black text-indigo-500 uppercase tracking-[0.2em] ml-2 mb-2 block flex items-center gap-2">
+                      <label className="text-[10px] font-black text-[#8A6608] uppercase tracking-[0.2em] ml-2 mb-2 block flex items-center gap-2">
                         <Shield size={10} /> Login ID / Portal ID
                       </label>
                       <input
@@ -3761,13 +3761,13 @@ export default function StaffProfilePage() {
                         value={editForm.customId}
                         placeholder="spims-admin"
                         onChange={e => setEditForm({ ...editForm, customId: e.target.value })}
-                        className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-indigo-50 border-indigo-100 text-indigo-700 focus:border-indigo-500`}
+                        className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-[#F7F7F5] border-[#D4A017]/30 text-[#0B0B0B] focus:border-[#D4A017]`}
                       />
                       <p className="text-[9px] text-amber-500 font-bold uppercase tracking-widest mt-2 ml-2">Warning: Changes affect login</p>
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-black text-indigo-500 uppercase tracking-[0.2em] ml-2 mb-2 block flex items-center gap-2">
+                      <label className="text-[10px] font-black text-[#8A6608] uppercase tracking-[0.2em] ml-2 mb-2 block flex items-center gap-2">
                         <Lock size={10} /> Portal Password
                       </label>
                       <input
@@ -3775,7 +3775,7 @@ export default function StaffProfilePage() {
                         value={editForm.defaultPassword || ''}
                         placeholder="Set or Reset Password"
                         onChange={e => setEditForm({ ...editForm, defaultPassword: e.target.value })}
-                        className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-indigo-50 border-indigo-100 text-indigo-700 focus:border-indigo-500`}
+                        className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-[#F7F7F5] border-[#D4A017]/30 text-[#0B0B0B] focus:border-[#D4A017]`}
                       />
                       <p className="text-[9px] text-amber-500 font-bold uppercase tracking-widest mt-2 ml-2">Set/Reset login password</p>
                     </div>
@@ -3784,7 +3784,7 @@ export default function StaffProfilePage() {
                     {/* Name & Father Name */}
                     <div className="grid grid-cols-1 gap-6">
                       <div className="space-y-2">
-                        <label className={`text-[10px] font-black uppercase tracking-widest px-1 text-indigo-600`}>Legal Name</label>
+                        <label className={`text-[10px] font-black uppercase tracking-widest px-1 text-[#8A6608]`}>Legal Name</label>
                         <input
                           type="text"
                           value={editForm.name}
@@ -3793,7 +3793,7 @@ export default function StaffProfilePage() {
                         />
                       </div>
                       <div className="space-y-2">
-                        <label className={`text-[10px] font-black uppercase tracking-widest px-1 text-indigo-600`}>Father's Name</label>
+                        <label className={`text-[10px] font-black uppercase tracking-widest px-1 text-[#8A6608]`}>Father's Name</label>
                         <input
                           type="text"
                           value={editForm.fatherName}
@@ -3812,15 +3812,15 @@ export default function StaffProfilePage() {
                         value={editForm.designation}
                         placeholder="Senior Nurse / Manager"
                         onChange={e => setEditForm({ ...editForm, designation: e.target.value })}
-                        className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-indigo-500`}
+                        className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-[#D4A017]`}
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] font-black text-indigo-500 uppercase tracking-[0.2em] ml-2 mb-2 block">Category / Role</label>
+                      <label className="text-[10px] font-black text-[#8A6608] uppercase tracking-[0.2em] ml-2 mb-2 block">Category / Role</label>
                       <select
                         value={editForm.role}
                         onChange={e => setEditForm({ ...editForm, role: e.target.value })}
-                        className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-indigo-50 border-indigo-100 text-indigo-700 focus:border-indigo-500`}
+                        className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-[#F7F7F5] border-[#D4A017]/30 text-[#0B0B0B] focus:border-[#D4A017]`}
                       >
                         <option value="Worker">Worker / Junior</option>
                         <option value="Internee Staff">Internee Staff</option>
@@ -3835,11 +3835,11 @@ export default function StaffProfilePage() {
                       </select>
                     </div>
                     <div>
-                      <label className="text-[10px] font-black text-indigo-500 uppercase tracking-[0.2em] ml-2 mb-2 block">Seniority Status</label>
+                      <label className="text-[10px] font-black text-[#8A6608] uppercase tracking-[0.2em] ml-2 mb-2 block">Seniority Status</label>
                       <select
                         value={editForm.seniority}
                         onChange={e => setEditForm({ ...editForm, seniority: e.target.value })}
-                        className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-indigo-50 border-indigo-100 text-indigo-700 focus:border-indigo-500`}
+                        className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-[#F7F7F5] border-[#D4A017]/30 text-[#0B0B0B] focus:border-[#D4A017]`}
                       >
                         <option value="">Select Seniority...</option>
                         <option value="fresher">Fresher</option>
@@ -3865,7 +3865,7 @@ export default function StaffProfilePage() {
                           value={editForm.monthlySalary}
                           onChange={e => setEditForm({ ...editForm, monthlySalary: Number(e.target.value) })}
                           placeholder="50000"
-                          className={`w-full h-14 pl-14 pr-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-indigo-500`}
+                          className={`w-full h-14 pl-14 pr-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-[#D4A017]`}
                         />
                       </div>
                     </div>
@@ -3874,7 +3874,7 @@ export default function StaffProfilePage() {
                       <select
                         value={editForm.department}
                         onChange={e => setEditForm({ ...editForm, department: e.target.value as StaffDept })}
-                        className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-indigo-500`}
+                        className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-[#D4A017]`}
                       >
                         {['hq', 'rehab', 'spims', 'hospital', 'sukoon', 'welfare', 'job-center', 'social-media', 'it'].map(d => (
                           <option key={d} value={d}>{d.toUpperCase()}</option>
@@ -3883,7 +3883,7 @@ export default function StaffProfilePage() {
                     </div>
 
                     <div className={`p-4 rounded-2xl border border-dashed flex flex-col justify-center border-gray-200 bg-gray-50/50`}>
-                      <label className="text-[8px] font-black text-indigo-500 uppercase tracking-widest mb-2 block flex items-center gap-2">
+                      <label className="text-[8px] font-black text-[#8A6608] uppercase tracking-widest mb-2 block flex items-center gap-2">
                         <ArrowLeft size={10} className="rotate-180" /> Secondary Depts
                       </label>
                       <div className="flex flex-wrap gap-1">
@@ -3900,7 +3900,7 @@ export default function StaffProfilePage() {
                               }
                             }}
                             className={`px-2 py-1 rounded-lg text-[7px] font-bold uppercase tracking-wider border transition-all ${editForm.secondaryDepts?.includes(d as StaffDept)
-                              ? 'bg-indigo-600 border-indigo-600 text-white'
+                              ? 'bg-[#0B0B0B] border-[#D4A017] text-white'
                               : ('bg-white border-gray-200 text-black')
                               }`}
                           >
@@ -3933,7 +3933,7 @@ export default function StaffProfilePage() {
                           type="date"
                           value={editForm.dob}
                           onChange={e => setEditForm({ ...editForm, dob: e.target.value })}
-                          className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-indigo-500`}
+                          className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-[#D4A017]`}
                         />
                       </div>
                       <div>
@@ -3941,7 +3941,7 @@ export default function StaffProfilePage() {
                         <select
                           value={editForm.gender}
                           onChange={e => setEditForm({ ...editForm, gender: e.target.value as any })}
-                          className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-indigo-500`}
+                          className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-[#D4A017]`}
                         >
                           <option value="male">Male</option>
                           <option value="female">Female</option>
@@ -3959,7 +3959,7 @@ export default function StaffProfilePage() {
                           placeholder="00000-0000000-0"
                           value={editForm.cnic}
                           onChange={e => setEditForm({ ...editForm, cnic: e.target.value })}
-                          className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-indigo-500`}
+                          className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-[#D4A017]`}
                         />
                       </div>
                       <div>
@@ -3968,7 +3968,7 @@ export default function StaffProfilePage() {
                           type="date"
                           value={editForm.joiningDate}
                           onChange={e => setEditForm({ ...editForm, joiningDate: e.target.value })}
-                          className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-indigo-500`}
+                          className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-[#D4A017]`}
                         />
                       </div>
                     </div>
@@ -3982,7 +3982,7 @@ export default function StaffProfilePage() {
                           placeholder="B+"
                           value={editForm.bloodGroup}
                           onChange={e => setEditForm({ ...editForm, bloodGroup: e.target.value })}
-                          className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-indigo-500`}
+                          className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-[#D4A017]`}
                         />
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -4018,7 +4018,7 @@ export default function StaffProfilePage() {
                           placeholder="03xx-xxxxxxx"
                           value={editForm.phone}
                           onChange={e => setEditForm({ ...editForm, phone: e.target.value })}
-                          className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-indigo-500`}
+                          className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-[#D4A017]`}
                         />
                       </div>
                       <div>
@@ -4028,7 +4028,7 @@ export default function StaffProfilePage() {
                           placeholder="Street, City, Province"
                           value={editForm.address}
                           onChange={e => setEditForm({ ...editForm, address: e.target.value })}
-                          className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-indigo-500`}
+                          className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-[#D4A017]`}
                         />
                       </div>
                     </div>
@@ -4154,25 +4154,25 @@ export default function StaffProfilePage() {
                   <div className={`p-10 rounded-[2.5rem] border transition-all bg-gray-100/50 border-gray-200`}>
                     <div className="flex items-center justify-between mb-8">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-2xl bg-indigo-500 text-white flex items-center justify-center">
+                        <div className="w-12 h-12 rounded-2xl bg-[#0B0B0B] text-white flex items-center justify-center">
                           <Shield size={20} />
                         </div>
-                        <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-500">Dress Code</h4>
+                        <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#8A6608]">Dress Code</h4>
                       </div>
                       <button
                         onClick={() => setAddingConfig({ type: 'dress', mode: 'select' })}
-                        className="p-3 rounded-2xl bg-indigo-500 text-white hover:scale-110 active:scale-90 transition-all shadow-lg shadow-indigo-500/20"
+                        className="p-3 rounded-2xl bg-[#0B0B0B] text-white hover:scale-110 active:scale-90 transition-all shadow-lg shadow-black/10"
                       >
                         <Plus size={20} />
                       </button>
                     </div>
 
                     {addingConfig?.type === 'dress' && (
-                      <div className={`p-6 rounded-[2rem] border-2 mb-8 transition-all animate-in zoom-in-95 duration-200 bg-white border-indigo-200 shadow-xl shadow-indigo-500/10`}>
+                      <div className={`p-6 rounded-[2rem] border-2 mb-8 transition-all animate-in zoom-in-95 duration-200 bg-white border-[#D4A017]/30 shadow-xl shadow-black/10`}>
                         <div className="flex flex-col gap-4">
                           {addingConfig.mode === 'select' ? (
                             <select
-                              className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-indigo-500`}
+                              className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 transition-all bg-gray-50 border-gray-200 text-gray-900 focus:border-[#D4A017]`}
                               value={addingConfigSelection}
                               onChange={e => {
                                 if (e.target.value === '__custom__') setAddingConfig({ ...addingConfig, mode: 'custom' });
@@ -4191,7 +4191,7 @@ export default function StaffProfilePage() {
                               type="text"
                               placeholder="Type a new global dress code item (e.g. Scarf)"
                               autoFocus
-                              className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 focus:border-indigo-500 transition-all bg-gray-50 border-gray-200 text-gray-900`}
+                              className={`w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-2 focus:border-[#D4A017] transition-all bg-gray-50 border-gray-200 text-gray-900`}
                               value={addingConfigCustom}
                               onChange={e => setAddingConfigCustom(e.target.value)}
                             />
@@ -4200,7 +4200,7 @@ export default function StaffProfilePage() {
                             <button
                               onClick={handleAddConfig}
                               disabled={processingConfig || (addingConfig.mode === 'select' && !addingConfigSelection) || (addingConfig.mode === 'custom' && !addingConfigCustom.trim())}
-                              className="flex-1 h-14 text-[10px] font-black uppercase tracking-widest bg-indigo-500 hover:bg-indigo-600 text-white rounded-2xl shadow-lg shadow-indigo-500/20 transition-all disabled:opacity-50"
+                              className="flex-1 h-14 text-[10px] font-black uppercase tracking-widest bg-[#0B0B0B] hover:bg-neutral-800 text-white rounded-2xl shadow-lg shadow-black/10 transition-all disabled:opacity-50"
                             >
                               {processingConfig ? 'Processing...' : 'Add to Profile'}
                             </button>
@@ -4326,7 +4326,7 @@ export default function StaffProfilePage() {
                 {/* Section 5: Education, Experience & Skills */}
                 <div className="mt-8 rounded-[2.5rem] p-10 border transition-all bg-white border-gray-100 shadow-sm">
                   <div className="flex items-center gap-4 mb-8">
-                    <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-500">
+                    <div className="w-12 h-12 rounded-2xl bg-[#D4A017]/10 flex items-center justify-center text-[#8A6608]">
                       <BookOpen size={20} />
                     </div>
                     <div>
@@ -4345,14 +4345,14 @@ export default function StaffProfilePage() {
                           placeholder="Degree (e.g. BS IT)"
                           value={newEdu.degree}
                           onChange={(e) => setNewEdu({ ...newEdu, degree: e.target.value })}
-                          className="w-full h-12 px-5 rounded-xl text-sm font-black outline-none border bg-gray-50 border-gray-200 text-gray-900 focus:border-indigo-500 transition-all"
+                          className="w-full h-12 px-5 rounded-xl text-sm font-black outline-none border bg-gray-50 border-gray-200 text-gray-900 focus:border-[#D4A017] transition-all"
                         />
                         <input
                           type="text"
                           placeholder="Institution"
                           value={newEdu.institution}
                           onChange={(e) => setNewEdu({ ...newEdu, institution: e.target.value })}
-                          className="w-full h-12 px-5 rounded-xl text-sm font-black outline-none border bg-gray-50 border-gray-200 text-gray-900 focus:border-indigo-500 transition-all"
+                          className="w-full h-12 px-5 rounded-xl text-sm font-black outline-none border bg-gray-50 border-gray-200 text-gray-900 focus:border-[#D4A017] transition-all"
                         />
                         <div className="flex gap-2">
                           <input
@@ -4360,12 +4360,12 @@ export default function StaffProfilePage() {
                             placeholder="Year"
                             value={newEdu.year}
                             onChange={(e) => setNewEdu({ ...newEdu, year: e.target.value })}
-                            className="flex-1 min-w-0 h-12 px-5 rounded-xl text-sm font-black outline-none border bg-gray-50 border-gray-200 text-gray-900 focus:border-indigo-500 transition-all"
+                            className="flex-1 min-w-0 h-12 px-5 rounded-xl text-sm font-black outline-none border bg-gray-50 border-gray-200 text-gray-900 focus:border-[#D4A017] transition-all"
                           />
                           <button
                             type="button"
                             onClick={addEdu}
-                            className="px-6 h-12 bg-indigo-500 hover:bg-indigo-600 text-white font-black text-xs uppercase tracking-widest rounded-xl transition-all shadow-md"
+                            className="px-6 h-12 bg-[#0B0B0B] hover:bg-neutral-800 text-white font-black text-xs uppercase tracking-widest rounded-xl transition-all shadow-md"
                           >
                             Add
                           </button>
@@ -4374,7 +4374,7 @@ export default function StaffProfilePage() {
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                         {(editForm.education || []).map((edu, idx) => (
-                          <div key={idx} className="p-4 rounded-2xl bg-indigo-50/30 border border-indigo-100/50 flex items-center justify-between group transition-all">
+                          <div key={idx} className="p-4 rounded-2xl bg-[#F7F7F5] border border-[#D4A017]/30 flex items-center justify-between group transition-all">
                             <div>
                               <p className="text-xs font-black uppercase tracking-wider text-gray-800">{edu.degree}</p>
                               <p className="text-[10px] font-bold text-gray-500 uppercase">{edu.institution} • {edu.year}</p>
@@ -4492,7 +4492,7 @@ export default function StaffProfilePage() {
                   <button
                     onClick={handleSaveProfile}
                     disabled={saving}
-                    className="px-10 py-5 rounded-3xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-black uppercase tracking-[0.2em] shadow-2xl shadow-indigo-500/40 transition-all hover:scale-105 active:scale-95 disabled:opacity-50 flex items-center gap-3"
+                    className="px-10 py-5 rounded-3xl bg-[#0B0B0B] hover:bg-neutral-800 text-white text-xs font-black uppercase tracking-[0.2em] shadow-2xl shadow-black/10 transition-all hover:scale-105 active:scale-95 disabled:opacity-50 flex items-center gap-3"
                   >
                     {saving ? 'Synchronizing...' : (
                       <>
@@ -4510,11 +4510,11 @@ export default function StaffProfilePage() {
                       {/* Generate Official Letters */}
                       <div className="flex flex-col justify-between gap-4">
                         <div className="flex items-start gap-4">
-                          <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-600 shrink-0 mt-1">
+                          <div className="w-12 h-12 rounded-2xl bg-[#D4A017]/10 flex items-center justify-center text-[#8A6608] shrink-0 mt-1">
                             <FileText size={24} />
                           </div>
                           <div>
-                            <h4 className="text-sm font-black uppercase tracking-widest text-indigo-600 mb-1">Disciplinary Letters</h4>
+                            <h4 className="text-sm font-black uppercase tracking-widest text-[#8A6608] mb-1">Disciplinary Letters</h4>
                             <p className="text-xs font-bold leading-relaxed text-slate-600">
                               Generate print-ready fine warning notices or formal contract termination letters with official stamp and signatures.
                             </p>
@@ -4523,7 +4523,7 @@ export default function StaffProfilePage() {
                         <div className="flex flex-wrap gap-2 md:ml-16 mt-2">
                           <Link
                             href={`/hq/dashboard/manager/reports/fine-letter?staffId=${encodeURIComponent(staff?.id || staffId)}`}
-                            className="px-4 py-3 rounded-2xl bg-indigo-600 text-white text-[10px] font-black uppercase tracking-widest hover:bg-indigo-700 transition-all hover:scale-105 shadow-md flex items-center gap-1.5"
+                            className="px-4 py-3 rounded-2xl bg-[#0B0B0B] text-white text-[10px] font-black uppercase tracking-widest hover:bg-neutral-800 transition-all hover:scale-105 shadow-md flex items-center gap-1.5"
                           >
                             <FileText size={14} /> Fine Notice
                           </Link>
@@ -4687,7 +4687,7 @@ export default function StaffProfilePage() {
                       <ul className="text-xs font-semibold text-slate-700 space-y-1.5 list-disc pl-4 leading-normal">
                         <li>Archives <span className="font-bold text-slate-900">{staff?.name}</span>'s profile status as <span className={`font-bold ${vacateReason === 'resigned' ? 'text-amber-600' : 'text-rose-600'}`}>{vacateReason.toUpperCase()}</span>.</li>
                         <li>Historical attendance records, fines, and salary sheets remain <span className="font-bold text-emerald-600">safely archived</span> under their name.</li>
-                        <li>Auto-creates a <span className="font-bold text-indigo-600">new replacement vacant position slot</span>.</li>
+                        <li>Auto-creates a <span className="font-bold text-[#8A6608]">new replacement vacant position slot</span>.</li>
                         <li>Copies Designation, Department, Base Salary, Duty configs, and Uniform config to the replacement slot.</li>
                       </ul>
                     </div>
@@ -4943,7 +4943,7 @@ export default function StaffProfilePage() {
                                   const prefix = getDeptPrefix(staff?.dept as StaffDept);
                                   window.open(`/hq/print-salary/${prefix}/${record.id}`, '_blank');
                                 }}
-                                className="p-3 rounded-xl bg-white border border-gray-200 text-gray-600 hover:bg-indigo-50 hover:text-indigo-600 transition-all shadow-sm active:scale-90"
+                                className="p-3 rounded-xl bg-white border border-gray-200 text-gray-600 hover:bg-[#EFECE4] hover:text-[#8A6608] transition-all shadow-sm active:scale-90"
                                 title="Print Salary Slip"
                               >
                                 <Printer size={18} strokeWidth={2.5} />
@@ -5001,8 +5001,8 @@ export default function StaffProfilePage() {
                                 <p className="text-[9px] font-black text-gray-500 uppercase tracking-widest mb-1.5">Salary Slip File</p>
                                 {(record as any).slipFileUrl ? (
                                   <div className="flex items-center gap-2">
-                                    <FileText size={16} className="text-indigo-500 shrink-0" />
-                                    <a href={(record as any).slipFileUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-indigo-600 hover:underline truncate max-w-[120px]">
+                                    <FileText size={16} className="text-[#8A6608] shrink-0" />
+                                    <a href={(record as any).slipFileUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-[#8A6608] hover:underline truncate max-w-[120px]">
                                       {(record as any).slipFileName || 'View Slip File'}
                                     </a>
                                   </div>
@@ -5148,7 +5148,7 @@ export default function StaffProfilePage() {
                 <div className={`p-8 rounded-[2.5rem] border shadow-sm transition-all bg-white border-gray-100 shadow-xl shadow-blue-900/5`}>
                   <div className="flex items-center justify-between mb-8">
                     <div>
-                      <h3 className="text-sm font-black uppercase tracking-widest text-indigo-500">Performance Breakdown</h3>
+                      <h3 className="text-sm font-black uppercase tracking-widest text-[#8A6608]">Performance Breakdown</h3>
                       <p className="text-[10px] font-bold text-black uppercase tracking-widest mt-1">
                         Cycle: {growthPoints?.month ? new Date(growthPoints.month + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : 'Current Month'}
                       </p>
@@ -5157,7 +5157,7 @@ export default function StaffProfilePage() {
                       <span className={`px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-widest bg-gray-900 text-white`}>
                         Total Score: {computedScores.totalScore} / 100 (Normalized Daily: {computedScores.normalizedDaily} + Bonus: {computedScores.growthPoint})
                       </span>
-                      <button onClick={handleRecalculate} className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-500 hover:bg-indigo-50 hover:text-white transition-all shadow-sm">
+                      <button onClick={handleRecalculate} className="p-2.5 rounded-xl bg-[#D4A017]/10 text-[#8A6608] hover:bg-[#0B0B0B] hover:text-white transition-all shadow-sm">
                         <RefreshCw size={14} className={saving ? 'animate-spin' : ''} />
                       </button>
                     </div>
@@ -5166,7 +5166,7 @@ export default function StaffProfilePage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     {[
                       { label: 'Attendance', score: computedScores.attendance, max: (computedScores.workingDays || 0) * 1, icon: <Calendar size={18} />, color: 'text-blue-500', bg: 'bg-blue-500/10' },
-                      { label: 'Uniform', score: computedScores.uniform, max: (computedScores.workingDays || 0) * 1, icon: <Shield size={18} />, color: 'text-purple-500', bg: 'bg-purple-500/10' },
+                      { label: 'Uniform', score: computedScores.uniform, max: (computedScores.workingDays || 0) * 1, icon: <Shield size={18} />, color: 'text-[#8A6608]', bg: 'bg-[#D4A017]/10' },
                       { label: 'Working', score: computedScores.working, max: (computedScores.workingDays || 0) * 1, icon: <ClipboardList size={18} />, color: 'text-teal-500', bg: 'bg-teal-500/10' },
                       { label: 'Bonus Points', score: computedScores.growthPoint, max: 10, icon: <TrendingUp size={18} />, color: 'text-orange-500', bg: 'bg-orange-500/10' },
                     ].map((stat, i) => (
@@ -5189,16 +5189,16 @@ export default function StaffProfilePage() {
                     ))}
                   </div>
 
-                  <div className={`mt-8 p-6 rounded-3xl border border-dashed bg-indigo-50/50 border-indigo-100`}>
+                  <div className={`mt-8 p-6 rounded-3xl border border-dashed bg-[#F7F7F5] border-[#D4A017]/30`}>
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="w-8 h-8 rounded-xl bg-indigo-500 text-white flex items-center justify-center">
+                      <div className="w-8 h-8 rounded-xl bg-[#0B0B0B] text-white flex items-center justify-center">
                         <Sparkles size={14} />
                       </div>
-                      <h4 className="text-[10px] font-black uppercase tracking-widest text-indigo-500">Merits & Bonus Points</h4>
+                      <h4 className="text-[10px] font-black uppercase tracking-widest text-[#8A6608]">Merits & Bonus Points</h4>
                     </div>
 
                     {/* Award Bonus Points Form */}
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 p-4 bg-white rounded-2xl border border-indigo-100">
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 p-4 bg-white rounded-2xl border border-[#D4A017]/30">
                       <div className="space-y-1">
                         <p className="text-xs font-black text-gray-900 uppercase">Award Monthly Bonus Points</p>
                         <p className="text-[10px] font-bold text-slate-450 text-slate-400 uppercase tracking-wider">Manager can award 0 to 10 points at the end of the month.</p>
@@ -5210,12 +5210,12 @@ export default function StaffProfilePage() {
                           max="10"
                           value={bonusInput}
                           onChange={e => setBonusInput(Math.max(0, Math.min(10, parseInt(e.target.value, 10) || 0)))}
-                          className="w-20 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-sm outline-none focus:border-indigo-500 focus:bg-white text-center"
+                          className="w-20 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-sm outline-none focus:border-[#D4A017] focus:bg-white text-center"
                         />
                         <button
                           onClick={handleSaveBonus}
                           disabled={saving}
-                          className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-sm active:scale-95 disabled:opacity-50"
+                          className="px-4 py-2 bg-[#0B0B0B] hover:bg-neutral-800 text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-sm active:scale-95 disabled:opacity-50"
                         >
                           Save
                         </button>
@@ -5228,7 +5228,7 @@ export default function StaffProfilePage() {
                         <p className="text-[10px] font-bold text-black uppercase tracking-widest leading-relaxed">Bonus points are awarded manually by the manager at the end of the month.</p>
                       </div>
                       <div className="text-right">
-                        <p className="text-xs font-black text-indigo-500 uppercase tracking-widest">Global Ranking</p>
+                        <p className="text-xs font-black text-[#8A6608] uppercase tracking-widest">Global Ranking</p>
                         <p className={`text-sm font-bold text-black`}>T-3 Management Candidate</p>
                       </div>
                     </div>
@@ -5241,7 +5241,7 @@ export default function StaffProfilePage() {
                         growthHistory.map((item, idx) => (
                           <div key={item.id || idx} className={`p-4 rounded-2xl border flex items-center justify-between transition-all hover:bg-white bg-white/50 border-gray-100`}>
                             <div className="flex items-center gap-4">
-                              <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center font-black text-xs">
+                              <div className="w-10 h-10 rounded-xl bg-[#D4A017]/10 text-[#8A6608] flex items-center justify-center font-black text-xs">
                                 +{item.points || 1}
                               </div>
                               <div>
@@ -5249,7 +5249,7 @@ export default function StaffProfilePage() {
                                 <p className="text-[8px] font-bold text-black opacity-40 uppercase tracking-widest">{formatDateDMY(item.date)}</p>
                               </div>
                             </div>
-                            <Award size={14} className="text-indigo-400" />
+                            <Award size={14} className="text-[#D4A017]" />
                           </div>
                         ))
                       )}
@@ -5564,7 +5564,7 @@ export default function StaffProfilePage() {
                   type="time"
                   value={timePopup.arrivalTime}
                   onChange={e => setTimePopup({ ...timePopup, arrivalTime: e.target.value })}
-                  className="w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-4 border-black bg-white text-black focus:bg-indigo-50 transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+                  className="w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-4 border-black bg-white text-black focus:bg-[#F7F7F5] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                 />
               </div>
               <div>
@@ -5573,13 +5573,13 @@ export default function StaffProfilePage() {
                   type="time"
                   value={timePopup.departureTime}
                   onChange={e => setTimePopup({ ...timePopup, departureTime: e.target.value })}
-                  className="w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-4 border-black bg-white text-black focus:bg-indigo-50 transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+                  className="w-full h-14 px-6 rounded-2xl text-sm font-black outline-none border-4 border-black bg-white text-black focus:bg-[#F7F7F5] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                 />
               </div>
 
-              <div className="p-4 rounded-2xl border-2 border-black flex items-start gap-3 bg-indigo-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                <AlertCircle size={16} className="text-indigo-500 mt-0.5 shrink-0" />
-                <p className="text-[9px] font-bold leading-relaxed text-indigo-500/70 uppercase tracking-wider">
+              <div className="p-4 rounded-2xl border-2 border-black flex items-start gap-3 bg-[#F7F7F5] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <AlertCircle size={16} className="text-[#8A6608] mt-0.5 shrink-0" />
+                <p className="text-[9px] font-bold leading-relaxed text-[#8A6608]/70 uppercase tracking-wider">
                   Setting these times will mark the staff as present for this specific date only.
                 </p>
               </div>
@@ -5752,13 +5752,13 @@ export default function StaffProfilePage() {
             {/* Header */}
             <div className="p-6 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
               <div>
-                <h3 className="text-sm font-black uppercase tracking-widest text-indigo-500">Salary Breakdown</h3>
+                <h3 className="text-sm font-black uppercase tracking-widest text-[#8A6608]">Salary Breakdown</h3>
                 <div className="flex flex-wrap items-center gap-2 mt-1">
                   <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">
                     Cycle: {selectedMonth ? new Date(selectedMonth + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : 'Current Month'}
                   </p>
                   {dateRangeText && (
-                    <span className="text-[9px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-100">
+                    <span className="text-[9px] font-bold text-[#8A6608] bg-[#F7F7F5] px-2 py-0.5 rounded-full border border-[#D4A017]/30">
                       ({dateRangeText})
                     </span>
                   )}
@@ -5769,7 +5769,7 @@ export default function StaffProfilePage() {
                   type="month" 
                   value={selectedMonth} 
                   onChange={(e) => setSelectedMonth(e.target.value)} 
-                  className="text-[10px] font-bold bg-white border border-gray-200 rounded-lg px-2.5 py-1 text-gray-800 outline-none cursor-pointer hover:border-indigo-400 transition-colors"
+                  className="text-[10px] font-bold bg-white border border-gray-200 rounded-lg px-2.5 py-1 text-gray-800 outline-none cursor-pointer hover:border-[#D4A017]/50 transition-colors"
                   title="Change Calculation Month"
                 />
                 <button 
@@ -5785,8 +5785,8 @@ export default function StaffProfilePage() {
             <div className="p-8 overflow-y-auto space-y-6 flex-1 text-xs">
               {/* Top Overview Cards */}
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 bg-indigo-50/30 rounded-2xl border border-indigo-100/50">
-                  <p className="text-[9px] font-black text-indigo-500 uppercase tracking-widest mb-1">Monthly Base Salary</p>
+                <div className="p-4 bg-[#F7F7F5] rounded-2xl border border-[#D4A017]/30">
+                  <p className="text-[9px] font-black text-[#8A6608] uppercase tracking-widest mb-1">Monthly Base Salary</p>
                   <p className="text-lg font-black text-gray-900">₨{Number(staff?.monthlySalary || 0).toLocaleString()}</p>
                 </div>
                 <div className="p-4 bg-teal-50/30 rounded-2xl border border-teal-100/50">
@@ -6004,7 +6004,7 @@ export default function StaffProfilePage() {
               <div className="flex items-center gap-3">
                 <button
                   onClick={handleDownloadReport}
-                  className="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-black uppercase tracking-widest flex items-center gap-2 hover:bg-indigo-700 transition-all cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#0B0B0B] text-white text-xs font-black uppercase tracking-widest flex items-center gap-2 hover:bg-neutral-800 transition-all cursor-pointer"
                 >
                   <Download size={14} /> Download PNG
                 </button>

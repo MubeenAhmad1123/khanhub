@@ -45,7 +45,7 @@ export default function AttendanceMarker({ staffId }: { staffId: string }) {
         className={`px-8 py-4 rounded-xl font-black text-lg shadow-xl transition-all ${
           marked 
             ? 'bg-green-50 text-green-600 shadow-none cursor-default' 
-            : 'bg-[#1D9E75] text-white hover:bg-[#1D9E75]/90 shadow-[#1D9E75]/20 active:scale-95'
+            : 'bg-[#D4A017] text-[#0B0B0B] hover:bg-[#c29114] shadow-black/10 active:scale-95'
         }`}
       >
         {processing ? 'Processing...' : marked ? 'PRESENT ✓' : 'MARK PRESENCE'}

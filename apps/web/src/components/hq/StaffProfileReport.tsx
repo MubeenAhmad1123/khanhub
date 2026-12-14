@@ -102,8 +102,8 @@ export default function StaffProfileReport({ staff }: StaffProfileReportProps) {
         </div>
       </div>
 
-      {/* Banner Row */}
-      <div className="bg-indigo-600 text-white font-black text-xs uppercase tracking-widest text-center py-2.5 rounded-lg my-6 print:my-4">
+      {/* Banner Row (ink-saving white paper + gold hairlines) */}
+      <div className="bg-white border-y-2 border-[#D4A017] text-[#0B0B0B] font-black text-xs uppercase tracking-widest text-center py-2.5 my-6 print:my-4">
         STAFF PROFILE REPORT
       </div>
 
@@ -158,7 +158,7 @@ export default function StaffProfileReport({ staff }: StaffProfileReportProps) {
             {staff.seniority && (
               <div>
                 <span className="text-[9px] font-bold text-gray-400 uppercase tracking-widest block">Seniority</span>
-                <span className="font-semibold text-indigo-600 uppercase text-[11px]">{staff.seniority}</span>
+                <span className="font-semibold text-[#8A6608] uppercase text-[11px]">{staff.seniority}</span>
               </div>
             )}
             <div>
@@ -180,8 +180,8 @@ export default function StaffProfileReport({ staff }: StaffProfileReportProps) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 print:gap-6">
         {/* Left Column: Basic Information */}
         <div className="space-y-4">
-          <div className="border-l-4 border-indigo-600 pl-3">
-            <h3 className="text-[10px] font-black text-indigo-600 uppercase tracking-widest">
+          <div className="border-l-4 border-[#D4A017] pl-3">
+            <h3 className="text-[10px] font-black text-[#0B0B0B] uppercase tracking-widest">
               Basic Information
             </h3>
           </div>
@@ -217,8 +217,8 @@ export default function StaffProfileReport({ staff }: StaffProfileReportProps) {
         <div className="space-y-6 print:space-y-4">
           {/* Employment Details */}
           <div className="space-y-4">
-            <div className="border-l-4 border-indigo-600 pl-3">
-              <h3 className="text-[10px] font-black text-indigo-600 uppercase tracking-widest">
+            <div className="border-l-4 border-[#D4A017] pl-3">
+              <h3 className="text-[10px] font-black text-[#0B0B0B] uppercase tracking-widest">
                 Employment Details
               </h3>
             </div>
@@ -254,9 +254,9 @@ export default function StaffProfileReport({ staff }: StaffProfileReportProps) {
 
           {/* Duty Schedule Section */}
           <div className="space-y-4">
-            <div className="border-l-4 border-indigo-600 pl-3">
-              <h3 className="text-[10px] font-black text-indigo-600 uppercase tracking-widest">
-                Duty & Attendance Configuration
+            <div className="border-l-4 border-[#D4A017] pl-3">
+              <h3 className="text-[10px] font-black text-[#0B0B0B] uppercase tracking-widest">
+                Duty &amp; Attendance Configuration
               </h3>
             </div>
             <div className="flex flex-col">
@@ -322,8 +322,8 @@ export default function StaffProfileReport({ staff }: StaffProfileReportProps) {
             <div className="space-y-4">
               {staff.education && staff.education.length > 0 && (
                 <div>
-                  <div className="border-l-4 border-indigo-600 pl-3 mb-3">
-                    <h3 className="text-[10px] font-black text-indigo-600 uppercase tracking-widest">Education</h3>
+                  <div className="border-l-4 border-[#D4A017] pl-3 mb-3">
+                    <h3 className="text-[10px] font-black text-[#0B0B0B] uppercase tracking-widest">Education</h3>
                   </div>
                   <div className="space-y-2">
                     {staff.education.map((edu: any, idx: number) => (
@@ -337,8 +337,8 @@ export default function StaffProfileReport({ staff }: StaffProfileReportProps) {
               )}
               {staff.experience && staff.experience.length > 0 && (
                 <div className="pt-2">
-                  <div className="border-l-4 border-teal-600 pl-3 mb-3">
-                    <h3 className="text-[10px] font-black text-teal-600 uppercase tracking-widest">Work Experience</h3>
+                  <div className="border-l-4 border-[#D4A017] pl-3 mb-3">
+                    <h3 className="text-[10px] font-black text-[#0B0B0B] uppercase tracking-widest">Work Experience</h3>
                   </div>
                   <div className="space-y-2">
                     {staff.experience.map((exp: any, idx: number) => (

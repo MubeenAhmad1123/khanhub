@@ -2595,15 +2595,15 @@ export default function CashierStationPage() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 md:gap-10">
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-8 text-center sm:text-left">
               <div className="relative group">
-                <div className="absolute -inset-4 bg-indigo-600/20 rounded-[2.5rem] blur-2xl group-hover:bg-indigo-600/40 transition-all duration-700" />
-                <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-indigo-600 rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] flex items-center justify-center text-white shadow-2xl relative">
+                <div className="absolute -inset-4 bg-[#D4A017]/20 rounded-[2.5rem] blur-2xl group-hover:bg-neutral-800/40 transition-all duration-700" />
+                <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-[#0B0B0B] border border-[#D4A017]/40 rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] flex items-center justify-center text-[#D4A017] shadow-2xl relative">
                   <Terminal className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12" strokeWidth={2.5} />
                 </div>
               </div>
               <div className="space-y-2">
                 <div className="flex items-center justify-center sm:justify-start gap-2 sm:gap-3">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_12px_rgba(16,185,129,0.5)]" />
-                  <p className="text-[10px] md:text-xs font-black text-indigo-600 uppercase tracking-[0.5em]">Station: 001</p>
+                  <p className="text-[10px] md:text-xs font-black text-[#8A6608] uppercase tracking-[0.5em]">Station: 001</p>
                 </div>
                 <h1 className="text-3xl sm:text-4xl md:text-6xl font-[1000] text-zinc-900 tracking-tighter uppercase leading-none">
                   Cashier
@@ -2628,8 +2628,8 @@ export default function CashierStationPage() {
                   <p className="text-sm font-black text-amber-900 tracking-tight">Pending Queue</p>
                 </div>
               </Link>
-              <div className="hidden sm:flex px-6 py-4 bg-white border border-zinc-100 rounded-2xl shadow-xl items-center gap-4 group hover:border-indigo-200 transition-all">
-                <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+              <div className="hidden sm:flex px-6 py-4 bg-white border border-zinc-100 rounded-2xl shadow-xl items-center gap-4 group hover:border-[#D4A017]/50 transition-all">
+                <div className="w-10 h-10 bg-[#F7F7F5] rounded-xl flex items-center justify-center text-[#8A6608] group-hover:bg-neutral-800 group-hover:text-white transition-all">
                   <Activity size={18} />
                 </div>
                 <div>
@@ -2639,7 +2639,7 @@ export default function CashierStationPage() {
               </div>
               <button 
                 onClick={() => fetchHistory()}
-                className="w-16 h-16 bg-zinc-900 text-white rounded-[1.5rem] flex items-center justify-center hover:bg-indigo-600 transition-all active:scale-90 shadow-xl flex-shrink-0"
+                className="w-16 h-16 bg-zinc-900 text-white rounded-[1.5rem] flex items-center justify-center hover:bg-neutral-800 transition-all active:scale-90 shadow-xl flex-shrink-0"
               >
                 <RefreshCw size={24} className={cn(historyLoading && "animate-spin")} />
               </button>
@@ -2682,7 +2682,7 @@ export default function CashierStationPage() {
             <div className="bg-white rounded-3xl border border-zinc-100 p-6 md:p-8 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.05)] space-y-6">
               <div className="flex items-center justify-between px-4">
                 <label className="text-[10px] font-black uppercase tracking-[0.4em] text-zinc-400">Department</label>
-                <span className="text-[9px] font-black text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full uppercase tracking-widest">Required</span>
+                <span className="text-[9px] font-black text-[#8A6608] bg-[#F7F7F5] px-3 py-1 rounded-full uppercase tracking-widest">Required</span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {DEPARTMENTS.map((dept) => (
@@ -2717,8 +2717,8 @@ export default function CashierStationPage() {
                     className={cn(
                       "h-14 sm:h-16 rounded-xl flex flex-col items-center justify-center gap-1.5 transition-all border-2 group/dept",
                       departmentCode === dept.code 
-                        ? "bg-indigo-600 border-indigo-600 text-white shadow-2xl shadow-indigo-600/30 -translate-y-1" 
-                        : "bg-white border-zinc-100 text-zinc-400 hover:border-indigo-200 hover:text-zinc-600"
+                        ? "bg-[#0B0B0B] border-[#D4A017] text-white shadow-2xl shadow-black/10 -translate-y-1" 
+                        : "bg-white border-zinc-100 text-zinc-400 hover:border-[#D4A017]/50 hover:text-zinc-600"
                     )}
                   >
                     <span className="text-[10px] font-black uppercase tracking-widest group-hover/dept:scale-110 transition-transform">{dept.label}</span>
@@ -2730,7 +2730,7 @@ export default function CashierStationPage() {
 
           {((departmentCode !== 'hospital' && departmentCode !== 'job-center') || (departmentCode === 'job-center' && jobCenterMode === 'all_transactions')) ? (
           <div className="bg-white rounded-3xl border border-zinc-100 p-5 md:p-8 xl:p-10 shadow-[0_64px_96px_-32px_rgba(0,0,0,0.08)] relative overflow-hidden group/search">
-            <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-indigo-600/5 rounded-full -mr-96 -mt-96 blur-[120px] group-hover/search:bg-indigo-600/10 transition-all duration-1000" />
+            <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#D4A017]/5 rounded-full -mr-96 -mt-96 blur-[120px] group-hover/search:bg-[#D4A017]/10 transition-all duration-1000" />
             
             <div className="relative z-10 space-y-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
@@ -2752,7 +2752,7 @@ export default function CashierStationPage() {
                       className={cn(
                         "py-2 sm:py-3 px-3 sm:px-6 rounded-lg sm:rounded-xl text-[8px] sm:text-[9px] font-black uppercase tracking-[0.2em] transition-all cursor-pointer text-center",
                         searchType === t 
-                          ? "bg-white text-indigo-600 shadow-xl" 
+                          ? "bg-white text-[#8A6608] shadow-xl" 
                           : "text-zinc-400 hover:text-zinc-600 hover:bg-zinc-200/30"
                       )}
                     >
@@ -2764,18 +2764,18 @@ export default function CashierStationPage() {
 
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-4 sm:pl-6 flex items-center pointer-events-none">
-                  <User size={20} className="text-indigo-600/30" />
+                  <User size={20} className="text-[#8A6608]/30" />
                 </div>
                 <input
                   value={searchQuery}
                   onFocus={() => setSearchFocused(true)}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={`Search for a ${departmentCode === 'welfare' && searchType === 'patient' ? 'donor' : searchType} by name, ID, CNIC or phone...`}
-                  className="w-full h-12 sm:h-16 bg-zinc-50 border-2 border-transparent rounded-2xl pl-12 sm:pl-16 pr-10 text-sm sm:text-base font-bold text-zinc-900 outline-none focus:ring-8 focus:ring-indigo-600/5 focus:bg-white focus:border-indigo-600/20 transition-all shadow-inner placeholder:text-zinc-200"
+                  className="w-full h-12 sm:h-16 bg-zinc-50 border-2 border-transparent rounded-2xl pl-12 sm:pl-16 pr-10 text-sm sm:text-base font-bold text-zinc-900 outline-none focus:ring-8 focus:ring-[#D4A017]/30 focus:bg-white focus:border-[#D4A017] transition-all shadow-inner placeholder:text-zinc-200"
                 />
                 {entitiesLoading && (
                   <div className="absolute right-6 top-1/2 -translate-y-1/2">
-                    <Loader2 size={20} className="animate-spin text-indigo-600" />
+                    <Loader2 size={20} className="animate-spin text-[#8A6608]" />
                   </div>
                 )}
               </div>
@@ -2798,18 +2798,18 @@ export default function CashierStationPage() {
                          setNewItemName('');
                          setNewItemPrice('');
                       }}
-                      className="group p-8 bg-zinc-50 border-2 border-transparent rounded-[2.5rem] hover:border-indigo-500 hover:bg-white hover:shadow-[0_32px_64px_-16px_rgba(79,70,229,0.15)] transition-all flex items-center justify-between text-left relative overflow-hidden"
+                      className="group p-8 bg-zinc-50 border-2 border-transparent rounded-[2.5rem] hover:border-[#D4A017]/50 hover:bg-white hover:shadow-[0_32px_64px_-16px_rgba(79,70,229,0.15)] transition-all flex items-center justify-between text-left relative overflow-hidden"
                     >
-                      <div className="absolute top-0 right-0 w-24 h-24 bg-indigo-600/5 rounded-full -mr-12 -mt-12 group-hover:scale-150 transition-transform duration-700" />
+                      <div className="absolute top-0 right-0 w-24 h-24 bg-[#D4A017]/5 rounded-full -mr-12 -mt-12 group-hover:scale-150 transition-transform duration-700" />
                       <div className="flex items-center gap-6 relative z-10">
-                        <div className="w-16 h-16 bg-white rounded-3xl flex items-center justify-center text-zinc-300 group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-xl group-hover:rotate-6">
+                        <div className="w-16 h-16 bg-white rounded-3xl flex items-center justify-center text-zinc-300 group-hover:bg-neutral-800 group-hover:text-white transition-all shadow-xl group-hover:rotate-6">
                            <User size={28} />
                         </div>
                         <div>
                           <h4 className="text-xl font-[1000] text-zinc-900 uppercase tracking-tight truncate max-w-[180px]">{p.name || p.fullName || p.companyName || 'Unknown'}</h4>
                           <div className="flex flex-col gap-1 mt-2">
                             <div className="flex items-center gap-3">
-                              <span className="px-3 py-1 bg-indigo-600 text-white rounded-lg text-[9px] font-black uppercase tracking-widest">{p._deptLabel}</span>
+                              <span className="px-3 py-1 bg-[#0B0B0B] text-white rounded-lg text-[9px] font-black uppercase tracking-widest">{p._deptLabel}</span>
                               <span className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">
                                 ID: {p.patientId || p.studentId || p.customId || p.donorNumber || p.id.slice(0, 8)}
                                 {p.inpatientNumber && p.inpatientNumber !== p.patientId && ` / ${p.inpatientNumber}`}
@@ -2837,7 +2837,7 @@ export default function CashierStationPage() {
                           </div>
                         </div>
                       </div>
-                      <ChevronRight size={24} className="text-zinc-200 group-hover:text-indigo-600 group-hover:translate-x-2 transition-all relative z-10" />
+                      <ChevronRight size={24} className="text-zinc-200 group-hover:text-[#8A6608] group-hover:translate-x-2 transition-all relative z-10" />
                     </button>
                   ))}
                 </div>
@@ -2846,11 +2846,11 @@ export default function CashierStationPage() {
           </div>
           ) : (departmentCode === 'hospital' && hospitalMode === 'none') || (departmentCode === 'job-center' && jobCenterMode === 'none') ? (
             <div className="bg-white rounded-3xl border border-zinc-100 p-5 md:p-8 xl:p-10 shadow-[0_64px_96px_-32px_rgba(0,0,0,0.08)] relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-indigo-600/5 rounded-full -mr-96 -mt-96 blur-[120px] transition-all duration-1000" />
+              <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#D4A017]/5 rounded-full -mr-96 -mt-96 blur-[120px] transition-all duration-1000" />
               <div className="relative z-10 space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                   <div className="flex items-center gap-3 sm:gap-4">
-                    <div className="w-10 h-10 md:w-16 md:h-16 bg-indigo-600 rounded-xl md:rounded-2xl flex items-center justify-center text-white shadow-2xl">
+                    <div className="w-10 h-10 md:w-16 md:h-16 bg-[#0B0B0B] rounded-xl md:rounded-2xl flex items-center justify-center text-white shadow-2xl">
                       <Plus className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2.5} />
                     </div>
                     <div>
@@ -2870,7 +2870,7 @@ export default function CashierStationPage() {
                         setJobCenterMode('day_close');
                       }
                     }}
-                    className="p-6 rounded-2xl border-2 text-left transition-all bg-white border-zinc-100 hover:border-indigo-200"
+                    className="p-6 rounded-2xl border-2 text-left transition-all bg-white border-zinc-100 hover:border-[#D4A017]/50"
                   >
                     <h4 className="text-lg font-black uppercase tracking-tight text-zinc-900">Day Close</h4>
                     <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest mt-2">Enter final daily Income/Expense totals</p>
@@ -2885,7 +2885,7 @@ export default function CashierStationPage() {
                         setJobCenterMode('all_transactions');
                       }
                     }}
-                    className="p-6 rounded-2xl border-2 text-left transition-all bg-white border-zinc-100 hover:border-indigo-200"
+                    className="p-6 rounded-2xl border-2 text-left transition-all bg-white border-zinc-100 hover:border-[#D4A017]/50"
                   >
                     <h4 className="text-lg font-black uppercase tracking-tight text-zinc-900">
                       {departmentCode === 'hospital' ? 'Enter All Transactions' : 'Search & Record'}
@@ -2944,7 +2944,7 @@ export default function CashierStationPage() {
                 <div key={dept.code} className="bg-zinc-50 rounded-2xl p-5 border border-zinc-100 hover:shadow-md transition-all">
                   <div className="flex justify-between items-center mb-3">
                     <span className="text-[10px] font-black uppercase text-zinc-700 tracking-wider">{dept.label}</span>
-                    <span className="px-2 py-0.5 bg-indigo-50 text-indigo-600 rounded text-[9px] font-black uppercase">
+                    <span className="px-2 py-0.5 bg-[#F7F7F5] text-[#8A6608] rounded text-[9px] font-black uppercase">
                       {((stats.income - stats.expense) >= 0 ? '+' : '')}Rs {(stats.income - stats.expense).toLocaleString()}
                     </span>
                   </div>
@@ -2980,7 +2980,7 @@ export default function CashierStationPage() {
         
         <div className="min-w-0 overflow-hidden space-y-12">
           <div className="bg-white rounded-2xl md:rounded-[2.5rem] border border-zinc-100 p-4 sm:p-6 md:p-8 xl:p-10 shadow-[0_64px_96px_-32px_rgba(0,0,0,0.08)] relative overflow-hidden group/console">
-            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-zinc-50 rounded-full -mr-64 -mt-64 blur-3xl group-hover/console:bg-indigo-50 transition-all duration-1000" />
+            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-zinc-50 rounded-full -mr-64 -mt-64 blur-3xl group-hover/console:bg-[#F7F7F5] transition-all duration-1000" />
             
             <div className="relative z-10 space-y-8 md:space-y-10">
               {(selectedEntity || (departmentCode === 'hospital' && hospitalMode !== 'none') || showGeneralTxForm) ? (
@@ -2994,7 +2994,7 @@ export default function CashierStationPage() {
                           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
                             <div className="w-16 h-16 sm:w-20 sm:h-20 xl:w-24 xl:h-24 bg-white/10 backdrop-blur-2xl rounded-2xl sm:rounded-3xl flex items-center justify-center border-2 border-white/20 shadow-2xl relative group/avatar overflow-hidden flex-shrink-0">
                               <User className="w-8 h-8 sm:w-10 sm:h-10 xl:w-12 xl:h-12 text-white/40 group-hover/avatar:scale-110 transition-transform duration-700" />
-                              <div className="absolute inset-0 bg-gradient-to-tr from-indigo-600/20 to-transparent opacity-0 group-hover/avatar:opacity-100 transition-opacity" />
+                              <div className="absolute inset-0 bg-gradient-to-tr from-[#0B0B0B] to-transparent opacity-0 group-hover/avatar:opacity-100 transition-opacity" />
                               <div className="absolute -bottom-1 -right-1 w-6 h-6 sm:w-8 sm:h-8 bg-emerald-500 rounded-lg flex items-center justify-center border sm:border-2 border-zinc-900 shadow-xl">
                                 <ShieldCheck className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 text-white" />
                               </div>
@@ -3009,14 +3009,14 @@ export default function CashierStationPage() {
                               <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-[1000] tracking-tighter leading-tight uppercase break-words">{selectedEntity.name || selectedEntity.fullName || selectedEntity.companyName || 'Unknown'}</h2>
                               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 md:gap-3">
                                 <div className="px-4 py-2 bg-white/10 backdrop-blur-xl border border-white/10 rounded-xl text-[9px] font-black uppercase tracking-widest truncate max-w-full">
-                                  ID: <span className="text-indigo-400">{selectedEntity.patientId || selectedEntity.studentId || selectedEntity.employeeId || selectedEntity.rollNo || selectedEntity.donorNumber || selectedEntity.id.slice(0, 8)}</span>
+                                  ID: <span className="text-[#D4A017]">{selectedEntity.patientId || selectedEntity.studentId || selectedEntity.employeeId || selectedEntity.rollNo || selectedEntity.donorNumber || selectedEntity.id.slice(0, 8)}</span>
                                 </div>
-                                <div className="px-4 py-2 bg-indigo-600 rounded-xl text-[9px] font-black uppercase tracking-widest shadow-xl truncate">
+                                <div className="px-4 py-2 bg-[#0B0B0B] rounded-xl text-[9px] font-black uppercase tracking-widest shadow-xl truncate">
                                   {departmentCode}
                                 </div>
                                 <button 
                                   onClick={() => setShowProfileModal(true)}
-                                  className="px-4 py-2 bg-white text-zinc-900 rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-indigo-600 hover:text-white transition-all active:scale-95 shadow-2xl flex items-center gap-2 truncate cursor-pointer"
+                                  className="px-4 py-2 bg-white text-zinc-900 rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-neutral-800 hover:text-white transition-all active:scale-95 shadow-2xl flex items-center gap-2 truncate cursor-pointer"
                                 >
                                   <Eye size={14} />
                                   Full Ledger
@@ -3065,7 +3065,7 @@ export default function CashierStationPage() {
                               {hospitalMode === 'day_close' ? 'Hospital Day Close' : 'Hospital Transactions'}
                             </h2>
                             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 md:gap-3">
-                              <div className="px-4 py-2 bg-indigo-600 rounded-xl text-[9px] font-black uppercase tracking-widest shadow-xl">
+                              <div className="px-4 py-2 bg-[#0B0B0B] rounded-xl text-[9px] font-black uppercase tracking-widest shadow-xl">
                                 {hospitalMode === 'day_close' ? 'Day Close Mode' : 'All Transactions Mode'}
                               </div>
                               <button
@@ -3100,7 +3100,7 @@ export default function CashierStationPage() {
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {entityHistory.slice(0, 4).map((tx) => (
-                          <div key={tx.id} className="p-6 bg-zinc-50 rounded-[2rem] border border-zinc-100 flex items-center justify-between group/tx hover:bg-white hover:border-indigo-200 hover:shadow-xl transition-all">
+                          <div key={tx.id} className="p-6 bg-zinc-50 rounded-[2rem] border border-zinc-100 flex items-center justify-between group/tx hover:bg-white hover:border-[#D4A017]/50 hover:shadow-xl transition-all">
                             <div className="flex items-center gap-5">
                               <div className={cn(
                                 "w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg transition-transform group-hover/tx:rotate-6",
@@ -3132,10 +3132,10 @@ export default function CashierStationPage() {
                   )}
                 </div>
               ) : (
-                <div className="p-20 md:p-32 rounded-[4rem] bg-zinc-50 border-4 border-dashed border-zinc-200 flex flex-col items-center justify-center text-center group/empty hover:border-indigo-400 hover:bg-indigo-50/30 transition-all duration-1000">
+                <div className="p-20 md:p-32 rounded-[4rem] bg-zinc-50 border-4 border-dashed border-zinc-200 flex flex-col items-center justify-center text-center group/empty hover:border-[#D4A017]/50 hover:bg-[#EFECE4] transition-all duration-1000">
                   <div className="relative">
                     <div className="absolute -inset-8 bg-white rounded-full blur-2xl opacity-0 group-hover/empty:opacity-100 transition-opacity" />
-                    <div className="w-24 h-24 md:w-32 md:h-32 bg-white rounded-[3rem] flex items-center justify-center text-zinc-300 mb-10 shadow-2xl relative group-hover/empty:scale-110 group-hover/empty:text-indigo-500 group-hover/empty:rotate-12 transition-all duration-700">
+                    <div className="w-24 h-24 md:w-32 md:h-32 bg-white rounded-[3rem] flex items-center justify-center text-zinc-300 mb-10 shadow-2xl relative group-hover/empty:scale-110 group-hover/empty:text-[#8A6608] group-hover/empty:rotate-12 transition-all duration-700">
                       <Terminal size={48} className="md:w-16 md:h-16" />
                     </div>
                   </div>
@@ -3148,7 +3148,7 @@ export default function CashierStationPage() {
                   <button
                     type="button"
                     onClick={() => setShowGeneralTxForm(true)}
-                    className="mt-8 px-8 py-4 bg-zinc-900 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-indigo-600 active:scale-[0.98] transition-all shadow-lg shadow-zinc-900/10 cursor-pointer"
+                    className="mt-8 px-8 py-4 bg-[#D4A017] text-[#0B0B0B] rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-[#c29114] active:scale-[0.98] transition-all shadow-lg cursor-pointer"
                   >
                     Direct / General Entry (No User)
                   </button>
@@ -3188,7 +3188,7 @@ export default function CashierStationPage() {
                             value={customTargetName}
                             onChange={(e) => setCustomTargetName(e.target.value)}
                             placeholder="e.g., General Welfare, Walk-in Seeker, Utility Bill payment, Rent..."
-                            className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20 transition-all shadow-inner text-gray-900"
+                            className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all shadow-inner text-gray-900"
                           />
                         </div>
                       </div>
@@ -3226,7 +3226,7 @@ export default function CashierStationPage() {
                                   setNewTemplateLabel(hospitalExpenseReason || hospitalExpenseReceiver || 'New Template');
                                   setIsSaveTemplateModalOpen(true);
                                 }}
-                                className="text-[9px] font-black text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-2 py-0.5 rounded uppercase cursor-pointer"
+                                className="text-[9px] font-black text-[#8A6608] bg-[#F7F7F5] hover:bg-[#EFECE4] px-2 py-0.5 rounded uppercase cursor-pointer"
                               >
                                 + Save Template
                               </button>
@@ -3362,7 +3362,7 @@ export default function CashierStationPage() {
                             <div className="flex items-center gap-2">
                               <span className="text-base">⚡</span>
                               <label className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-600">Quick Templates</label>
-                              <span className="text-[8px] font-black uppercase tracking-wider bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full">1-Tap Fill</span>
+                              <span className="text-[8px] font-black uppercase tracking-wider bg-[#F7F7F5] text-[#8A6608] px-2 py-0.5 rounded-full">1-Tap Fill</span>
                             </div>
                             <div className="flex items-center gap-2">
                               <button
@@ -3380,7 +3380,7 @@ export default function CashierStationPage() {
                                   setNewTemplateLabel(hospitalExpenseReason || hospitalExpenseReceiver || 'New Template');
                                   setIsSaveTemplateModalOpen(true);
                                 }}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 text-[9px] font-black uppercase tracking-wider transition-all border border-indigo-200 active:scale-95 cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F7F7F5] hover:bg-[#EFECE4] text-[#8A6608] text-[9px] font-black uppercase tracking-wider transition-all border border-[#D4A017]/30 active:scale-95 cursor-pointer"
                                 title="Save current form values as a new template"
                               >
                                 <Sparkles size={11} />
@@ -3398,8 +3398,8 @@ export default function CashierStationPage() {
                                 className={cn(
                                   "flex-shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-black transition-all border-2 active:scale-95 shadow-sm group cursor-pointer",
                                   activeTemplateId === tpl.id
-                                    ? "bg-indigo-600 border-indigo-600 text-white shadow-indigo-600/20"
-                                    : "bg-white border-zinc-200/80 hover:border-indigo-300 text-zinc-700 hover:text-indigo-600 hover:bg-indigo-50/30"
+                                    ? "bg-[#0B0B0B] border-[#D4A017] text-white shadow-black/10"
+                                    : "bg-white border-zinc-200/80 hover:border-[#D4A017]/50 text-zinc-700 hover:text-[#8A6608] hover:bg-[#EFECE4]"
                                 )}
                               >
                                 <span className="text-sm group-hover:scale-110 transition-transform">{tpl.icon || '⚡'}</span>
@@ -3450,10 +3450,10 @@ export default function CashierStationPage() {
                                     setIsReceiverDropdownOpen(true);
                                   }}
                                   placeholder="e.g. Aqsa Nasreen, Dr. Khan, Staff Member, Vendor..."
-                                  className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20 transition-all text-gray-900"
+                                  className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all text-gray-900"
                                 />
                                 {isReceiverDropdownOpen && receiverSuggestions.length > 0 && (
-                                  <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border-2 border-indigo-100 rounded-2xl shadow-2xl p-2 z-50 max-h-56 overflow-y-auto no-scrollbar animate-in fade-in slide-in-from-top-2 duration-200">
+                                  <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border-2 border-[#D4A017]/30 rounded-2xl shadow-2xl p-2 z-50 max-h-56 overflow-y-auto no-scrollbar animate-in fade-in slide-in-from-top-2 duration-200">
                                     <div className="px-2 py-1 text-[8px] font-black uppercase tracking-widest text-zinc-400 border-b border-zinc-100 mb-1">
                                       Suggestions ({receiverSuggestions.length})
                                     </div>
@@ -3469,18 +3469,18 @@ export default function CashierStationPage() {
                                             if (amountInputRef.current) amountInputRef.current.focus();
                                           }, 50);
                                         }}
-                                        className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-indigo-50 transition-colors group cursor-pointer"
+                                        className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-[#EFECE4] transition-colors group cursor-pointer"
                                       >
                                         <div className="flex items-center gap-2.5">
-                                          <span className="w-6 h-6 rounded-lg bg-zinc-100 group-hover:bg-indigo-100 flex items-center justify-center text-xs text-zinc-600 group-hover:text-indigo-600 font-black">
+                                          <span className="w-6 h-6 rounded-lg bg-zinc-100 group-hover:bg-[#EFECE4] flex items-center justify-center text-xs text-zinc-600 group-hover:text-[#8A6608] font-black">
                                             {item.type === 'staff' ? '👤' : '🕒'}
                                           </span>
                                           <div>
-                                            <p className="text-xs font-black text-zinc-900 group-hover:text-indigo-600">{item.name}</p>
+                                            <p className="text-xs font-black text-zinc-900 group-hover:text-[#8A6608]">{item.name}</p>
                                             <p className="text-[9px] font-bold text-zinc-400">{item.role}</p>
                                           </div>
                                         </div>
-                                        <span className="text-[8px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-100 text-zinc-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                                        <span className="text-[8px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-100 text-zinc-600 group-hover:bg-neutral-800 group-hover:text-white transition-colors">
                                           Select ↵
                                         </span>
                                       </button>
@@ -3495,7 +3495,7 @@ export default function CashierStationPage() {
                                 value={hospitalExpenseReason}
                                 onChange={(e) => setHospitalExpenseReason(e.target.value)}
                                 placeholder="e.g. Medicine purchase, Petty cash, Equipment..."
-                                className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20 transition-all text-gray-900"
+                                className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all text-gray-900"
                               />
                             </div>
                             <div className="space-y-2">
@@ -3504,7 +3504,7 @@ export default function CashierStationPage() {
                                 type="time"
                                 value={hospitalExpenseTime}
                                 onChange={(e) => setHospitalExpenseTime(e.target.value)}
-                                className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20 transition-all text-gray-900"
+                                className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all text-gray-900"
                               />
                             </div>
                           </div>
@@ -3525,7 +3525,7 @@ export default function CashierStationPage() {
                                   }}
                                   className={cn(
                                     "py-3 rounded-xl text-[10px] font-black uppercase tracking-widest border-2 transition-all",
-                                    hospitalIncomeType === 'fee' ? "bg-indigo-600 border-indigo-600 text-white shadow-md" : "bg-white border-zinc-200 text-zinc-400 hover:border-indigo-200"
+                                    hospitalIncomeType === 'fee' ? "bg-[#0B0B0B] border-[#D4A017] text-white shadow-md" : "bg-white border-zinc-200 text-zinc-400 hover:border-[#D4A017]/50"
                                   )}
                                 >
                                   Fee
@@ -3540,7 +3540,7 @@ export default function CashierStationPage() {
                                   }}
                                   className={cn(
                                     "py-3 rounded-xl text-[10px] font-black uppercase tracking-widest border-2 transition-all",
-                                    hospitalIncomeType === 'medicine' ? "bg-indigo-600 border-indigo-600 text-white shadow-md" : "bg-white border-zinc-200 text-zinc-400 hover:border-indigo-200"
+                                    hospitalIncomeType === 'medicine' ? "bg-[#0B0B0B] border-[#D4A017] text-white shadow-md" : "bg-white border-zinc-200 text-zinc-400 hover:border-[#D4A017]/50"
                                   )}
                                 >
                                   Medicine
@@ -3554,7 +3554,7 @@ export default function CashierStationPage() {
                                   }}
                                   className={cn(
                                     "py-3 rounded-xl text-[10px] font-black uppercase tracking-widest border-2 transition-all",
-                                    hospitalIncomeType === 'oprate' ? "bg-indigo-600 border-indigo-600 text-white shadow-md" : "bg-white border-zinc-200 text-zinc-400 hover:border-indigo-200"
+                                    hospitalIncomeType === 'oprate' ? "bg-[#0B0B0B] border-[#D4A017] text-white shadow-md" : "bg-white border-zinc-200 text-zinc-400 hover:border-[#D4A017]/50"
                                   )}
                                 >
                                   Oprate
@@ -3582,7 +3582,7 @@ export default function CashierStationPage() {
                                         className={cn(
                                           "py-3 rounded-xl text-[10px] font-black uppercase tracking-widest border-2 transition-all",
                                           hospitalFeeType === t.id
-                                            ? "bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-600/10"
+                                            ? "bg-[#0B0B0B] border-[#D4A017] text-white shadow-md shadow-black/10"
                                             : "bg-white border-zinc-200 text-zinc-400 hover:border-zinc-300"
                                         )}
                                       >
@@ -3599,7 +3599,7 @@ export default function CashierStationPage() {
                                       type="text"
                                       value={hospitalCustomFeeName}
                                       onChange={(e) => setHospitalCustomFeeName(e.target.value)}
-                                      className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20 transition-all text-gray-900"
+                                      className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all text-gray-900"
                                       placeholder="e.g. Drip Fee..."
                                     />
                                   </div>
@@ -3611,7 +3611,7 @@ export default function CashierStationPage() {
                                     value={hospitalFeePatientName}
                                     onChange={(e) => setHospitalFeePatientName(e.target.value)}
                                     placeholder="e.g. Patient Name..."
-                                    className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20 transition-all text-gray-900"
+                                    className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all text-gray-900"
                                   />
                                 </div>
                                 <div className="space-y-2">
@@ -3620,7 +3620,7 @@ export default function CashierStationPage() {
                                     type="time"
                                     value={hospitalFeeTime}
                                     onChange={(e) => setHospitalFeeTime(e.target.value)}
-                                    className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20 transition-all text-gray-900"
+                                    className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all text-gray-900"
                                   />
                                 </div>
                               </div>
@@ -3635,7 +3635,7 @@ export default function CashierStationPage() {
                                     value={hospitalMedicinePatientName}
                                     onChange={(e) => setHospitalMedicinePatientName(e.target.value)}
                                     placeholder="e.g. Patient Name..."
-                                    className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20 transition-all text-gray-900"
+                                    className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all text-gray-900"
                                   />
                                 </div>
                                 <div className="space-y-2">
@@ -3644,7 +3644,7 @@ export default function CashierStationPage() {
                                     type="time"
                                     value={hospitalMedicineTime}
                                     onChange={(e) => setHospitalMedicineTime(e.target.value)}
-                                    className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20 transition-all text-gray-900"
+                                    className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all text-gray-900"
                                   />
                                 </div>
 
@@ -3684,7 +3684,7 @@ export default function CashierStationPage() {
                                           const total = updated.reduce((sum, item) => sum + item.price, 0);
                                           setAmount(String(total));
                                         }}
-                                        className="px-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-black uppercase"
+                                        className="px-3 bg-[#0B0B0B] hover:bg-neutral-800 text-white rounded-lg text-xs font-black uppercase"
                                       >
                                         Add
                                       </button>
@@ -3729,7 +3729,7 @@ export default function CashierStationPage() {
                                     value={hospitalOperateName}
                                     onChange={(e) => setHospitalOperateName(e.target.value)}
                                     placeholder="e.g. Appendix, C-Section, Eye Surgery..."
-                                    className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20 transition-all text-gray-900"
+                                    className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all text-gray-900"
                                   />
                                 </div>
                                 <div className="space-y-2">
@@ -3738,7 +3738,7 @@ export default function CashierStationPage() {
                                     value={hospitalOperatePatientName}
                                     onChange={(e) => setHospitalOperatePatientName(e.target.value)}
                                     placeholder="e.g. Patient Name..."
-                                    className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20 transition-all text-gray-900"
+                                    className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all text-gray-900"
                                   />
                                 </div>
                                 <div className="space-y-2">
@@ -3747,7 +3747,7 @@ export default function CashierStationPage() {
                                     value={hospitalOperateDoctorName}
                                     onChange={(e) => setHospitalOperateDoctorName(e.target.value)}
                                     placeholder="e.g. Dr. Ahmad..."
-                                    className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20 transition-all text-gray-900"
+                                    className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all text-gray-900"
                                   />
                                 </div>
                                 <div className="space-y-2">
@@ -3756,7 +3756,7 @@ export default function CashierStationPage() {
                                     type="time"
                                     value={hospitalOperateTime}
                                     onChange={(e) => setHospitalOperateTime(e.target.value)}
-                                    className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20 transition-all text-gray-900"
+                                    className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all text-gray-900"
                                   />
                                 </div>
                               </div>
@@ -3775,7 +3775,7 @@ export default function CashierStationPage() {
                           <button
                             type="button"
                             onClick={() => setTxDate(getLocalDateString(new Date()))}
-                            className="text-[9px] font-black text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-full uppercase tracking-wider transition-all active:scale-95 cursor-pointer"
+                            className="text-[9px] font-black text-[#8A6608] hover:text-[#8A6608] bg-[#F7F7F5] hover:bg-[#EFECE4] px-2.5 py-1 rounded-full uppercase tracking-wider transition-all active:scale-95 cursor-pointer"
                           >
                             Reset to Today
                           </button>
@@ -3795,7 +3795,7 @@ export default function CashierStationPage() {
                           <div className="space-y-6">
                             <div className="flex items-center justify-between px-4">
                               <label className="text-[10px] font-black uppercase tracking-[0.4em] text-zinc-400">Shift</label>
-                              <span className="text-[9px] font-black text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full uppercase tracking-widest">Required</span>
+                              <span className="text-[9px] font-black text-[#8A6608] bg-[#F7F7F5] px-3 py-1 rounded-full uppercase tracking-widest">Required</span>
                             </div>
                             <div className="grid grid-cols-3 gap-3">
                               {([
@@ -3894,7 +3894,7 @@ export default function CashierStationPage() {
                             <div className="flex items-center justify-between">
                               <label className="text-[10px] font-black uppercase tracking-[0.4em] text-zinc-400">Itemized Details (Optional)</label>
                               {itemizedList.length > 0 && (
-                                <span className="text-[9px] font-black text-indigo-600 uppercase tracking-widest bg-indigo-50 px-2 py-0.5 rounded">
+                                <span className="text-[9px] font-black text-[#8A6608] uppercase tracking-widest bg-[#F7F7F5] px-2 py-0.5 rounded">
                                   {itemizedList.length} Item(s) Added
                                 </span>
                               )}
@@ -3906,14 +3906,14 @@ export default function CashierStationPage() {
                                 value={newItemName}
                                 onChange={(e) => setNewItemName(e.target.value)}
                                 placeholder="Item Name (e.g. Utility Bill, Tea, Supplies)"
-                                className="flex-1 h-10 bg-white border border-zinc-200 rounded-lg px-3 text-xs font-bold outline-none focus:border-indigo-500 text-zinc-900"
+                                className="flex-1 h-10 bg-white border border-zinc-200 rounded-lg px-3 text-xs font-bold outline-none focus:border-[#D4A017] text-zinc-900"
                               />
                               <input
                                 type="number"
                                 value={newItemPrice}
                                 onChange={(e) => setNewItemPrice(e.target.value)}
                                 placeholder="Price"
-                                className="w-24 h-10 bg-white border border-zinc-200 rounded-lg px-3 text-xs font-bold outline-none focus:border-indigo-500 text-zinc-900"
+                                className="w-24 h-10 bg-white border border-zinc-200 rounded-lg px-3 text-xs font-bold outline-none focus:border-[#D4A017] text-zinc-900"
                               />
                               <button
                                 type="button"
@@ -3931,7 +3931,7 @@ export default function CashierStationPage() {
                                   const total = updated.reduce((sum, item) => sum + item.price, 0);
                                   setAmount(String(total));
                                 }}
-                                className="px-4 bg-zinc-900 hover:bg-indigo-600 text-white rounded-lg text-xs font-black uppercase tracking-wider transition-all cursor-pointer"
+                                className="px-4 bg-zinc-900 hover:bg-neutral-800 text-white rounded-lg text-xs font-black uppercase tracking-wider transition-all cursor-pointer"
                               >
                                 Add
                               </button>
@@ -3969,19 +3969,19 @@ export default function CashierStationPage() {
                             <label className="text-[10px] font-black uppercase tracking-[0.4em] text-zinc-400">Amount (PKR)</label>
                             {(((departmentCode === 'hospital' || selectedEntity?.name?.toLowerCase().includes('common')) && txnType === 'income' && hospitalIncomeType === 'medicine') || (!selectedEntity && itemizedList.length > 0)) ? (
                               <div className="flex items-center gap-3">
-                                <span className="w-2 h-2 rounded-full bg-indigo-600 animate-bounce" />
-                                <span className="text-[9px] font-black text-indigo-600 uppercase tracking-widest">Auto Summed From Items</span>
+                                <span className="w-2 h-2 rounded-full bg-[#0B0B0B] animate-bounce" />
+                                <span className="text-[9px] font-black text-[#8A6608] uppercase tracking-widest">Auto Summed From Items</span>
                               </div>
                             ) : (
                               <div className="flex items-center gap-3">
-                                <span className="w-2 h-2 rounded-full bg-indigo-600 animate-bounce" />
-                                <span className="text-[9px] font-black text-indigo-600 uppercase tracking-widest">Auto Calculated</span>
+                                <span className="w-2 h-2 rounded-full bg-[#0B0B0B] animate-bounce" />
+                                <span className="text-[9px] font-black text-[#8A6608] uppercase tracking-widest">Auto Calculated</span>
                               </div>
                             )}
                           </div>
                           <div className="relative group/amount">
                             <div className="absolute inset-y-0 left-0 pl-4 sm:pl-6 flex items-center pointer-events-none">
-                              <DollarSign size={20} className="sm:w-6 sm:h-6 text-indigo-600/20 group-focus-within/amount:text-indigo-600 transition-colors" />
+                              <DollarSign size={20} className="sm:w-6 sm:h-6 text-[#8A6608]/20 group-focus-within/amount:text-[#8A6608] transition-colors" />
                             </div>
                             <input
                               ref={amountInputRef}
@@ -3991,7 +3991,7 @@ export default function CashierStationPage() {
                               disabled={((departmentCode === 'hospital' || selectedEntity?.name?.toLowerCase().includes('common')) && txnType === 'income' && hospitalIncomeType === 'medicine') || (!selectedEntity && itemizedList.length > 0)}
                               onChange={(e) => setAmount(e.target.value)}
                               placeholder="0.00"
-                              className="w-full h-12 sm:h-14 xl:h-16 bg-zinc-50 border-2 border-transparent rounded-2xl pl-12 sm:pl-14 pr-6 text-base sm:text-lg md:text-xl xl:text-2xl font-black text-zinc-900 outline-none focus:ring-8 focus:ring-indigo-600/5 focus:bg-white focus:border-indigo-600/20 transition-all shadow-inner tracking-tighter placeholder:text-zinc-200 tabular-nums disabled:opacity-75"
+                              className="w-full h-12 sm:h-14 xl:h-16 bg-zinc-50 border-2 border-transparent rounded-2xl pl-12 sm:pl-14 pr-6 text-base sm:text-lg md:text-xl xl:text-2xl font-black text-zinc-900 outline-none focus:ring-8 focus:ring-[#D4A017]/30 focus:bg-white focus:border-[#D4A017] transition-all shadow-inner tracking-tighter placeholder:text-zinc-200 tabular-nums disabled:opacity-75"
                             />
                           </div>
                         </div>
@@ -4006,7 +4006,7 @@ export default function CashierStationPage() {
                               value={discount}
                               onChange={(e) => setDiscount(e.target.value)}
                               placeholder="0.00"
-                              className="w-full h-12 bg-zinc-50 border-2 border-transparent rounded-xl px-4 text-sm font-bold outline-none focus:ring-8 focus:ring-indigo-600/5 focus:bg-white focus:border-indigo-600/20 transition-all shadow-inner tabular-nums"
+                              className="w-full h-12 bg-zinc-50 border-2 border-transparent rounded-xl px-4 text-sm font-bold outline-none focus:ring-8 focus:ring-[#D4A017]/30 focus:bg-white focus:border-[#D4A017] transition-all shadow-inner tabular-nums"
                             />
                           </div>
                           <div className="space-y-3">
@@ -4018,7 +4018,7 @@ export default function CashierStationPage() {
                               value={returnAmount}
                               onChange={(e) => setReturnAmount(e.target.value)}
                               placeholder="0.00"
-                              className="w-full h-12 bg-zinc-50 border-2 border-transparent rounded-xl px-4 text-sm font-bold outline-none focus:ring-8 focus:ring-indigo-600/5 focus:bg-white focus:border-indigo-600/20 transition-all shadow-inner tabular-nums"
+                              className="w-full h-12 bg-zinc-50 border-2 border-transparent rounded-xl px-4 text-sm font-bold outline-none focus:ring-8 focus:ring-[#D4A017]/30 focus:bg-white focus:border-[#D4A017] transition-all shadow-inner tabular-nums"
                             />
                           </div>
                           {mainStayOptions.length > 1 && (
@@ -4029,7 +4029,7 @@ export default function CashierStationPage() {
                               <select
                                 value={stayDurationIndex}
                                 onChange={(e) => setStayDurationIndex(e.target.value)}
-                                className="w-full h-12 bg-zinc-50 border-2 border-transparent rounded-xl px-4 text-xs font-bold outline-none focus:ring-8 focus:ring-indigo-600/5 focus:bg-white focus:border-indigo-600/20 transition-all shadow-inner"
+                                className="w-full h-12 bg-zinc-50 border-2 border-transparent rounded-xl px-4 text-xs font-bold outline-none focus:ring-8 focus:ring-[#D4A017]/30 focus:bg-white focus:border-[#D4A017] transition-all shadow-inner"
                               >
                                 <option value="">Select Stay...</option>
                                 {mainStayOptions.map((opt: any) => (
@@ -4070,7 +4070,7 @@ export default function CashierStationPage() {
                           <div className="space-y-6">
                             <div className="flex items-center justify-between px-4">
                               <label className="text-[10px] font-black uppercase tracking-[0.4em] text-zinc-400">Category</label>
-                              <button type="button" onClick={() => createCategory()} className="text-[9px] font-black text-indigo-600 hover:underline uppercase tracking-widest">+ Custom</button>
+                              <button type="button" onClick={() => createCategory()} className="text-[9px] font-black text-[#8A6608] hover:underline uppercase tracking-widest">+ Custom</button>
                             </div>
                             <div className="relative">
                               <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-zinc-300" size={20} />
@@ -4078,7 +4078,7 @@ export default function CashierStationPage() {
                                 value={categorySearch} 
                                 onChange={(e) => setCategorySearch(e.target.value)} 
                                 placeholder="Search classification..." 
-                                className="w-full h-14 md:h-16 bg-zinc-50 border-2 border-transparent rounded-[1.2rem] md:rounded-[1.5rem] pl-16 pr-6 text-sm font-bold outline-none focus:bg-white focus:border-indigo-600/20 transition-all shadow-inner" 
+                                className="w-full h-14 md:h-16 bg-zinc-50 border-2 border-transparent rounded-[1.2rem] md:rounded-[1.5rem] pl-16 pr-6 text-sm font-bold outline-none focus:bg-white focus:border-[#D4A017] transition-all shadow-inner" 
                               />
                             </div>
                             <div className="flex flex-wrap gap-2 max-h-36 md:max-h-48 overflow-y-auto pr-2 no-scrollbar">
@@ -4086,7 +4086,7 @@ export default function CashierStationPage() {
                                 <button
                                   type="button"
                                   onClick={() => createCategory()}
-                                  className="px-4 md:px-6 py-2.5 md:py-3 text-[9px] md:text-[10px] font-black uppercase tracking-widest rounded-xl transition-all border-2 bg-indigo-50 border-indigo-200 text-indigo-600 hover:bg-indigo-600 hover:text-white cursor-pointer"
+                                  className="px-4 md:px-6 py-2.5 md:py-3 text-[9px] md:text-[10px] font-black uppercase tracking-widest rounded-xl transition-all border-2 bg-[#F7F7F5] border-[#D4A017]/30 text-[#8A6608] hover:bg-neutral-800 hover:text-white cursor-pointer"
                                 >
                                   + Create "{categorySearch}"
                                 </button>
@@ -4099,8 +4099,8 @@ export default function CashierStationPage() {
                                   className={cn(
                                     'px-4 md:px-6 py-2.5 md:py-3 text-[9px] md:text-[10px] font-black uppercase tracking-widest rounded-xl transition-all border-2', 
                                     selectedCategoryId === c.id 
-                                      ? 'bg-indigo-600 border-indigo-600 text-white shadow-xl shadow-indigo-600/20 -translate-y-0.5' 
-                                      : 'bg-white border-zinc-100 text-zinc-500 hover:border-indigo-200'
+                                      ? 'bg-[#0B0B0B] border-[#D4A017] text-white shadow-xl shadow-black/10 -translate-y-0.5' 
+                                      : 'bg-white border-zinc-100 text-zinc-500 hover:border-[#D4A017]/50'
                                   )}
                                 >
                                   {c.name}
@@ -4132,7 +4132,7 @@ export default function CashierStationPage() {
                               }}
                               className="w-full opacity-0 absolute inset-0 cursor-pointer z-10 h-28"
                             />
-                            <div className="w-full bg-zinc-50 border-2 border-dashed border-zinc-200 rounded-[1.5rem] px-6 py-6 text-center transition-all group-hover/proof:border-indigo-500 group-hover/proof:bg-indigo-500/5 h-28 flex flex-col justify-center items-center">
+                            <div className="w-full bg-zinc-50 border-2 border-dashed border-zinc-200 rounded-[1.5rem] px-6 py-6 text-center transition-all group-hover/proof:border-[#D4A017] group-hover/proof:bg-[#D4A017]/5 h-28 flex flex-col justify-center items-center">
                               <p className="text-xs font-[1000] text-zinc-900 truncate max-w-xs px-2">
                                 {proofFile ? proofFile.name : 'Upload Receipt/Proof'}
                               </p>
@@ -4147,7 +4147,7 @@ export default function CashierStationPage() {
                             value={proofReason}
                             onChange={(e) => setProofReason(e.target.value)}
                             placeholder="Enter reason if proof is not uploaded..."
-                            className="w-full h-28 bg-zinc-50 border border-zinc-205 rounded-[1.5rem] px-6 py-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-indigo-500/5 focus:border-indigo-500/20 resize-none transition-all placeholder:text-gray-400"
+                            className="w-full h-28 bg-zinc-50 border border-zinc-205 rounded-[1.5rem] px-6 py-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] resize-none transition-all placeholder:text-gray-400"
                           />
                         </div>
                       </div>
@@ -4158,7 +4158,7 @@ export default function CashierStationPage() {
                           value={description}
                           onChange={(e) => setDescription(e.target.value)}
                           placeholder="Add a note for this transaction..."
-                          className="w-full bg-zinc-50 border-2 border-transparent rounded-[1.5rem] md:rounded-[2rem] px-6 md:px-8 py-6 md:py-8 text-sm md:text-base font-bold text-zinc-900 outline-none focus:ring-8 focus:ring-indigo-600/5 focus:bg-white focus:border-indigo-600/20 transition-all shadow-inner min-h-[120px] md:min-h-[140px] resize-none"
+                          className="w-full bg-zinc-50 border-2 border-transparent rounded-[1.5rem] md:rounded-[2rem] px-6 md:px-8 py-6 md:py-8 text-sm md:text-base font-bold text-zinc-900 outline-none focus:ring-8 focus:ring-[#D4A017]/30 focus:bg-white focus:border-[#D4A017] transition-all shadow-inner min-h-[120px] md:min-h-[140px] resize-none"
                         />
                       </div>
 
@@ -4196,7 +4196,7 @@ export default function CashierStationPage() {
                       <button 
                         type="submit" 
                         disabled={processing || (!isHospitalDayClose && !isJobCenterDayClose && !selectedEntity && departmentCode !== 'hospital' && !showGeneralTxForm)} 
-                        className="w-full h-16 md:h-32 bg-zinc-900 hover:bg-indigo-600 text-white font-[1000] text-sm md:text-xl uppercase tracking-[0.4em] rounded-[1.5rem] md:rounded-[3.5rem] transition-all shadow-[0_32px_64px_-16px_rgba(0,0,0,0.3)] disabled:opacity-20 flex items-center justify-center gap-4 md:gap-8 group/submit active:scale-[0.98]"
+                        className="w-full h-16 md:h-32 bg-zinc-900 hover:bg-neutral-800 text-white font-[1000] text-sm md:text-xl uppercase tracking-[0.4em] rounded-[1.5rem] md:rounded-[3.5rem] transition-all shadow-[0_32px_64px_-16px_rgba(0,0,0,0.3)] disabled:opacity-20 flex items-center justify-center gap-4 md:gap-8 group/submit active:scale-[0.98]"
                       >
                         {processing ? <Loader2 size={24} className="animate-spin md:w-8 md:h-8" /> : (
                           <>
@@ -4273,12 +4273,12 @@ export default function CashierStationPage() {
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-10">
             <div className="flex items-center gap-8">
-              <div className="w-16 h-16 md:w-24 md:h-24 bg-zinc-900 rounded-[2rem] md:rounded-[3rem] flex items-center justify-center text-white shadow-2xl shadow-indigo-600/10">
+              <div className="w-16 h-16 md:w-24 md:h-24 bg-zinc-900 rounded-[2rem] md:rounded-[3rem] flex items-center justify-center text-white shadow-2xl shadow-black/10">
                 <FileText size={32} className="md:w-10 md:h-10" />
               </div>
               <div>
                 <h2 className="text-4xl md:text-6xl font-[1000] text-zinc-900 uppercase tracking-tighter leading-none">
-                  Live <span className="text-indigo-600">Transactions</span>
+                  Live <span className="text-[#8A6608]">Transactions</span>
                 </h2>
                 <p className="text-[10px] md:text-xs font-black text-zinc-400 uppercase tracking-[0.5em] mt-3">Live updates, auto refreshing</p>
               </div>
@@ -4333,7 +4333,7 @@ export default function CashierStationPage() {
               <select 
                 value={historyDepartment}
                 onChange={(e) => setHistoryDepartment(e.target.value)}
-                className="h-16 bg-white border border-zinc-100 rounded-[1.5rem] px-8 text-[10px] font-black uppercase tracking-widest outline-none focus:border-indigo-600/20 shadow-xl cursor-pointer"
+                className="h-16 bg-white border border-zinc-100 rounded-[1.5rem] px-8 text-[10px] font-black uppercase tracking-widest outline-none focus:border-[#D4A017] shadow-xl cursor-pointer"
               >
                 <option value="all">All Departments</option>
                 {DEPARTMENTS.map(d => (
@@ -4357,7 +4357,7 @@ export default function CashierStationPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search history..."
-                  className="w-full h-16 bg-white border border-zinc-100 rounded-[1.5rem] pl-16 pr-8 text-[10px] font-black uppercase tracking-widest outline-none focus:border-indigo-600/20 shadow-xl"
+                  className="w-full h-16 bg-white border border-zinc-100 rounded-[1.5rem] pl-16 pr-8 text-[10px] font-black uppercase tracking-widest outline-none focus:border-[#D4A017] shadow-xl"
                 />
               </div>
             </div>
@@ -4372,7 +4372,7 @@ export default function CashierStationPage() {
                       <div className="flex items-center gap-2">
                         <span className="text-[10px] font-black uppercase tracking-[0.4em] text-zinc-400">Date</span>
                         {sortConfig.key === 'date' && (
-                          <div className="text-indigo-600 animate-in fade-in zoom-in duration-300">
+                          <div className="text-[#8A6608] animate-in fade-in zoom-in duration-300">
                             {sortConfig.direction === 'asc' ? <ArrowUp size={12} strokeWidth={3} /> : <ArrowDown size={12} strokeWidth={3} />}
                           </div>
                         )}
@@ -4387,7 +4387,7 @@ export default function CashierStationPage() {
                     <th className="px-12 text-right cursor-pointer hover:bg-zinc-100 transition-colors group/h" onClick={() => setSortConfig({key: 'amount', direction: sortConfig.key === 'amount' && sortConfig.direction === 'desc' ? 'asc' : 'desc'})}>
                       <div className="flex items-center justify-end gap-2">
                         {sortConfig.key === 'amount' && (
-                          <div className="text-indigo-600 animate-in fade-in zoom-in duration-300">
+                          <div className="text-[#8A6608] animate-in fade-in zoom-in duration-300">
                             {sortConfig.direction === 'asc' ? <ArrowUp size={12} strokeWidth={3} /> : <ArrowDown size={12} strokeWidth={3} />}
                           </div>
                         )}
@@ -4404,7 +4404,7 @@ export default function CashierStationPage() {
                     <tr>
                       <td colSpan={5} className="px-12 py-40 text-center">
                         <div className="flex flex-col items-center gap-8">
-                          <div className="w-20 h-20 border-4 border-indigo-600/10 border-t-indigo-600 rounded-full animate-spin" />
+                          <div className="w-20 h-20 border-4 border-[#D4A017]/10 border-t-[#D4A017] rounded-full animate-spin" />
                           <p className="text-zinc-400 text-[10px] font-black uppercase tracking-[0.5em]">Loading...</p>
                         </div>
                       </td>
@@ -4422,7 +4422,7 @@ export default function CashierStationPage() {
                         <div className="text-[9px] font-black text-zinc-400 uppercase tracking-widest mt-2">UTC {new Date(tx.createdAt?.seconds * 1000).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
                       </td>
                       <td className="px-12 py-8">
-                        <div className="text-lg font-[1000] text-zinc-900 group-hover:text-indigo-600 transition-colors uppercase tracking-tight">{tx.patientName || tx.staffName || 'General'}</div>
+                        <div className="text-lg font-[1000] text-zinc-900 group-hover:text-[#8A6608] transition-colors uppercase tracking-tight">{tx.patientName || tx.staffName || 'General'}</div>
                         <div className="text-[9px] font-black text-zinc-400 tracking-[0.3em] uppercase mt-2">{tx.id?.slice(0, 12)}</div>
                       </td>
                       <td className="px-12 py-8">
@@ -4431,14 +4431,14 @@ export default function CashierStationPage() {
                         </span>
                       </td>
                       <td className="px-12 py-8 text-right">
-                        <div className={cn('text-3xl font-[1000] tracking-tighter tabular-nums', tx.type === 'income' ? 'text-indigo-600' : 'text-rose-500')}>
+                        <div className={cn('text-3xl font-[1000] tracking-tighter tabular-nums', tx.type === 'income' ? 'text-[#8A6608]' : 'text-rose-500')}>
                           {tx.type === 'income' ? '+' : '-'} {Number(tx.amount || 0).toLocaleString()}
                         </div>
                       </td>
                       <td className="px-12 py-8 text-right">
                         <div className="flex items-center justify-end gap-6">
                           <span className={cn('h-12 px-8 flex items-center rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] border-2 transition-all', 
-                            tx.status === 'approved' ? 'bg-indigo-50 text-indigo-600 border-indigo-100' : 
+                            tx.status === 'approved' ? 'bg-[#F7F7F5] text-[#8A6608] border-[#D4A017]/30' : 
                             tx.status === 'rejected' ? 'bg-rose-50 text-rose-500 border-rose-100' : 
                             'bg-zinc-50 text-zinc-400 border-zinc-100'
                           )}>
@@ -4456,7 +4456,7 @@ export default function CashierStationPage() {
           <div className="block md:hidden space-y-4">
             {historyLoading ? (
               <div className="py-20 flex flex-col items-center gap-4">
-                <Loader2 size={32} className="animate-spin text-indigo-600" />
+                <Loader2 size={32} className="animate-spin text-[#8A6608]" />
                 <p className="text-zinc-400 text-xs font-black uppercase tracking-widest">Loading...</p>
               </div>
             ) : historyFiltered.length === 0 ? (
@@ -4468,7 +4468,7 @@ export default function CashierStationPage() {
                 <div
                   key={tx.id}
                   onClick={() => setDetailModalTx(tx)}
-                  className="p-5 bg-white border border-zinc-100 rounded-2xl shadow-md hover:border-indigo-200 transition-all cursor-pointer flex flex-col gap-3"
+                  className="p-5 bg-white border border-zinc-100 rounded-2xl shadow-md hover:border-[#D4A017]/50 transition-all cursor-pointer flex flex-col gap-3"
                 >
                   <div className="flex justify-between items-start">
                     <div>
@@ -4481,7 +4481,7 @@ export default function CashierStationPage() {
                     </div>
                     <span className={cn(
                       'text-lg font-[1000] tracking-tighter tabular-nums',
-                      tx.type === 'income' ? 'text-indigo-600' : 'text-rose-500'
+                      tx.type === 'income' ? 'text-[#8A6608]' : 'text-rose-500'
                     )}>
                       {tx.type === 'income' ? '+' : '-'} {Number(tx.amount || 0).toLocaleString()}
                     </span>
@@ -4493,7 +4493,7 @@ export default function CashierStationPage() {
                     </span>
                     <span className={cn(
                       'px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest border',
-                      tx.status === 'approved' ? 'bg-indigo-50 text-indigo-600 border-indigo-100' :
+                      tx.status === 'approved' ? 'bg-[#F7F7F5] text-[#8A6608] border-[#D4A017]/30' :
                       tx.status === 'rejected' ? 'bg-rose-50 text-rose-500 border-rose-100' :
                       'bg-zinc-50 text-zinc-400 border-zinc-100'
                     )}>
@@ -4564,7 +4564,7 @@ export default function CashierStationPage() {
                     max={settleModalTx.amount}
                     value={settleSpentAmount}
                     onChange={(e) => setSettleSpentAmount(e.target.value)}
-                    className="w-full h-16 bg-zinc-50 border-2 border-transparent rounded-[1.5rem] px-6 text-sm font-bold text-zinc-900 outline-none focus:bg-white focus:border-indigo-600/20 transition-all shadow-inner"
+                    className="w-full h-16 bg-zinc-50 border-2 border-transparent rounded-[1.5rem] px-6 text-sm font-bold text-zinc-900 outline-none focus:bg-white focus:border-[#D4A017] transition-all shadow-inner"
                     placeholder="Enter actual spent amount..."
                   />
                 </div>
@@ -4572,7 +4572,7 @@ export default function CashierStationPage() {
                 {/* Returned Cash Display */}
                 <div className="flex items-center justify-between px-6 py-4 bg-zinc-50 rounded-2xl border border-zinc-100">
                   <span className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">Cash Returned to Drawer:</span>
-                  <span className="text-lg font-[1000] text-indigo-600 tabular-nums">
+                  <span className="text-lg font-[1000] text-[#8A6608] tabular-nums">
                     Rs {Math.max(0, Number(settleModalTx.amount || 0) - (Number(settleSpentAmount) || 0)).toLocaleString()}
                   </span>
                 </div>
@@ -4584,7 +4584,7 @@ export default function CashierStationPage() {
                     value={settleDescription}
                     onChange={(e) => setSettleDescription(e.target.value)}
                     placeholder="e.g. Bought office stationery, tea and snacks for meeting..."
-                    className="w-full h-24 bg-zinc-50 border-2 border-transparent rounded-[1.5rem] px-6 py-4 text-xs font-bold text-zinc-900 outline-none focus:bg-white focus:border-indigo-600/20 resize-none transition-all shadow-inner"
+                    className="w-full h-24 bg-zinc-50 border-2 border-transparent rounded-[1.5rem] px-6 py-4 text-xs font-bold text-zinc-900 outline-none focus:bg-white focus:border-[#D4A017] resize-none transition-all shadow-inner"
                   />
                 </div>
 
@@ -4607,7 +4607,7 @@ export default function CashierStationPage() {
                         }}
                         className="w-full opacity-0 absolute inset-0 cursor-pointer z-10 h-20"
                       />
-                      <div className="w-full bg-zinc-50 border border-dashed border-zinc-200 rounded-2xl px-4 py-4 text-center transition-all group-hover/settleproof:border-indigo-500 group-hover/settleproof:bg-indigo-500/5 h-20 flex flex-col justify-center items-center">
+                      <div className="w-full bg-zinc-50 border border-dashed border-zinc-200 rounded-2xl px-4 py-4 text-center transition-all group-hover/settleproof:border-[#D4A017] group-hover/settleproof:bg-[#D4A017]/5 h-20 flex flex-col justify-center items-center">
                         <p className="text-[10px] font-[1000] text-zinc-900 truncate max-w-[180px]">
                           {settleProofFile ? settleProofFile.name : 'Upload Receipt'}
                         </p>
@@ -4622,7 +4622,7 @@ export default function CashierStationPage() {
                       value={settleProofReason}
                       onChange={(e) => setSettleProofReason(e.target.value)}
                       placeholder="Why is receipt missing..."
-                      className="w-full h-20 bg-zinc-50 border border-zinc-200 rounded-2xl px-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-indigo-600/5 transition-all"
+                      className="w-full h-20 bg-zinc-50 border border-zinc-200 rounded-2xl px-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                     />
                   </div>
                 </div>
@@ -4652,8 +4652,8 @@ export default function CashierStationPage() {
 
       {forwardModalTx && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-[#FCFBF8]/80 backdrop-blur-3xl animate-in fade-in duration-500">
-          <div className="w-full max-w-xl bg-white border border-zinc-100 rounded-[3.5rem] overflow-hidden shadow-2xl shadow-indigo-600/10 transition-all">
-            <div className="bg-indigo-600 px-10 py-10 flex items-center justify-between text-white relative overflow-hidden">
+          <div className="w-full max-w-xl bg-white border border-zinc-100 rounded-[3.5rem] overflow-hidden shadow-2xl shadow-black/10 transition-all">
+            <div className="bg-[#0B0B0B] px-10 py-10 flex items-center justify-between text-white relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl" />
               <div className="relative z-10">
                 <h3 className="text-2xl font-[1000] uppercase tracking-tighter">Auth Protocol</h3>
@@ -4672,9 +4672,9 @@ export default function CashierStationPage() {
             </div>
 
             <div className="p-10 space-y-8">
-              <div className="p-6 bg-indigo-50 border border-indigo-100 rounded-[2rem] flex justify-between items-center group">
-                <span className="text-[10px] font-black uppercase text-indigo-500 tracking-[0.3em] ml-2">Quantum Magnitude</span>
-                <span className="text-2xl font-[1000] text-indigo-600">Rs {Number(forwardModalTx.amount || 0).toLocaleString()}</span>
+              <div className="p-6 bg-[#F7F7F5] border border-[#D4A017]/30 rounded-[2rem] flex justify-between items-center group">
+                <span className="text-[10px] font-black uppercase text-[#8A6608] tracking-[0.3em] ml-2">Quantum Magnitude</span>
+                <span className="text-2xl font-[1000] text-[#8A6608]">Rs {Number(forwardModalTx.amount || 0).toLocaleString()}</span>
               </div>
 
               <div className="space-y-4">
@@ -4695,8 +4695,8 @@ export default function CashierStationPage() {
                     className="w-full opacity-0 absolute inset-0 cursor-pointer z-10"
                     disabled={forwardProofUploading}
                   />
-                  <div className="w-full bg-zinc-50 border-2 border-dashed border-zinc-200 rounded-[2rem] px-8 py-10 text-center transition-all group-hover:border-indigo-500 group-hover:bg-indigo-500/5">
-                    <p className="text-sm font-[1000] text-zinc-900 transition-colors group-hover:text-indigo-600">
+                  <div className="w-full bg-zinc-50 border-2 border-dashed border-zinc-200 rounded-[2rem] px-8 py-10 text-center transition-all group-hover:border-[#D4A017]/50 group-hover:bg-neutral-800/5">
+                    <p className="text-sm font-[1000] text-zinc-900 transition-colors group-hover:text-[#8A6608]">
                       {forwardProofFile ? forwardProofFile.name : 'Inject Proof Matrix'}
                     </p>
                     <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest mt-3">Maximum Payload: 5MB</p>
@@ -4712,7 +4712,7 @@ export default function CashierStationPage() {
                   value={forwardProofReason}
                   onChange={(e) => setForwardProofReason(e.target.value)}
                   placeholder="Justify this commit for administrative audit..."
-                  className="w-full bg-zinc-50 border border-zinc-100 rounded-[2rem] px-8 py-6 text-sm font-black text-zinc-900 outline-none focus:ring-4 focus:ring-indigo-50/10 focus:border-indigo-500 min-h-[120px] resize-none transition-all placeholder:text-gray-400"
+                  className="w-full bg-zinc-50 border border-zinc-100 rounded-[2rem] px-8 py-6 text-sm font-black text-zinc-900 outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] min-h-[120px] resize-none transition-all placeholder:text-gray-400"
                   disabled={forwardProofUploading}
                 />
               </div>
@@ -4730,7 +4730,7 @@ export default function CashierStationPage() {
                   type="button"
                   onClick={() => void confirmForwardToSuperadmin()}
                   disabled={forwardProofUploading}
-                  className="flex-1 h-16 rounded-[1.5rem] bg-indigo-600 text-white font-black text-[10px] uppercase tracking-[0.3em] hover:bg-indigo-700 shadow-xl shadow-indigo-500/20 active:scale-[0.98] transition-all disabled:opacity-50"
+                  className="flex-1 h-16 rounded-[1.5rem] bg-[#D4A017] text-[#0B0B0B] font-black text-[10px] uppercase tracking-[0.3em] hover:bg-[#c29114] shadow-xl active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
                 >
                   {forwardProofUploading ? <Loader2 size={20} className="animate-spin mx-auto" /> : 'Authorize & Commit'}
                 </button>
@@ -4809,7 +4809,7 @@ export default function CashierStationPage() {
         const canEdit = !['approved', 'rejected'].includes(detailModalTx.status) || isSuperadmin || canEditHospitalTx;
         return (
           <div className="fixed inset-0 z-[110] flex items-center justify-center p-6 bg-[#FCFBF8]/80 backdrop-blur-3xl animate-in fade-in duration-500">
-            <div className="w-full max-w-xl bg-white border border-zinc-100 rounded-[4rem] overflow-hidden shadow-2xl shadow-indigo-600/10">
+            <div className="w-full max-w-xl bg-white border border-zinc-100 rounded-[4rem] overflow-hidden shadow-2xl shadow-black/10">
               <div className="relative p-12">
                 <button 
                   onClick={() => { setDetailModalTx(null); setIsEditingDetail(false); }}
@@ -4819,7 +4819,7 @@ export default function CashierStationPage() {
                 </button>
 
                 <div className="flex flex-col items-center text-center mb-12">
-                  <div className="w-20 h-20 md:w-24 md:h-24 bg-indigo-600 rounded-[1.5rem] md:rounded-[2rem] flex items-center justify-center text-white mb-6 shadow-2xl shadow-indigo-600/20">
+                  <div className="w-20 h-20 md:w-24 md:h-24 bg-[#0B0B0B] rounded-[1.5rem] md:rounded-[2rem] flex items-center justify-center text-white mb-6 shadow-2xl shadow-black/10">
                     <FileText size={32} className="md:w-10 md:h-10" strokeWidth={2.5} />
                   </div>
                   <h3 className="text-2xl md:text-3xl font-[1000] text-zinc-900 uppercase tracking-tighter">
@@ -4847,7 +4847,7 @@ export default function CashierStationPage() {
                         type="number"
                         value={editDetailForm.amount}
                         onChange={(e) => setEditDetailForm({ ...editDetailForm, amount: e.target.value })}
-                        className="w-full h-16 bg-zinc-50 border-2 border-transparent rounded-[1.5rem] px-6 text-sm font-bold text-zinc-900 outline-none focus:bg-white focus:border-indigo-600/20 transition-all shadow-inner"
+                        className="w-full h-16 bg-zinc-50 border-2 border-transparent rounded-[1.5rem] px-6 text-sm font-bold text-zinc-900 outline-none focus:bg-white focus:border-[#D4A017] transition-all shadow-inner"
                         placeholder="Enter amount..."
                       />
                     </div>
@@ -4859,7 +4859,7 @@ export default function CashierStationPage() {
                         value={editDetailForm.description}
                         onChange={(e) => setEditDetailForm({ ...editDetailForm, description: e.target.value })}
                         placeholder="Enter notes..."
-                        className="w-full h-28 bg-zinc-50 border-2 border-transparent rounded-[1.5rem] px-6 py-4 text-xs font-bold text-zinc-900 outline-none focus:bg-white focus:border-indigo-600/20 resize-none transition-all shadow-inner"
+                        className="w-full h-28 bg-zinc-50 border-2 border-transparent rounded-[1.5rem] px-6 py-4 text-xs font-bold text-zinc-900 outline-none focus:bg-white focus:border-[#D4A017] resize-none transition-all shadow-inner"
                       />
                     </div>
 
@@ -4867,7 +4867,7 @@ export default function CashierStationPage() {
                     {detailModalTx.departmentCode === 'hospital' && detailModalTx.hospitalPatientDetails && (
                       <div className="space-y-6 p-6 bg-zinc-50 border border-zinc-100 rounded-3xl">
                         <div className="flex items-center gap-2 mb-2">
-                          <Activity size={16} className="text-indigo-600" />
+                          <Activity size={16} className="text-[#8A6608]" />
                           <h4 className="text-[10px] font-black uppercase tracking-wider text-zinc-600">Hospital Patient Details</h4>
                         </div>
 
@@ -4881,7 +4881,7 @@ export default function CashierStationPage() {
                                 type="text"
                                 value={editDetailForm.hospitalPatientName}
                                 onChange={(e) => setEditDetailForm({ ...editDetailForm, hospitalPatientName: e.target.value })}
-                                className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20"
+                                className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017]"
                                 placeholder="Enter patient name..."
                               />
                             </div>
@@ -4907,7 +4907,7 @@ export default function CashierStationPage() {
                                          className={cn(
                                            "py-2.5 rounded-lg text-[9px] font-black uppercase tracking-widest border transition-all",
                                            editDetailForm.hospitalFeeType === t.id
-                                             ? "bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-600/10"
+                                             ? "bg-[#0B0B0B] border-[#D4A017] text-white shadow-md shadow-black/10"
                                              : "bg-white border-zinc-200 text-zinc-500 hover:border-zinc-300"
                                          )}
                                        >
@@ -4924,7 +4924,7 @@ export default function CashierStationPage() {
                                        type="text"
                                        value={editDetailForm.hospitalCustomFeeName}
                                        onChange={(e) => setEditDetailForm({ ...editDetailForm, hospitalCustomFeeName: e.target.value })}
-                                       className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20"
+                                       className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017]"
                                        placeholder="e.g. Drip Fee..."
                                      />
                                    </div>
@@ -4941,7 +4941,7 @@ export default function CashierStationPage() {
                                      type="text"
                                      value={editDetailForm.hospitalOperateName}
                                      onChange={(e) => setEditDetailForm({ ...editDetailForm, hospitalOperateName: e.target.value })}
-                                     className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20"
+                                     className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017]"
                                      placeholder="e.g. Appendix, C-Section, Eye Surgery..."
                                    />
                                  </div>
@@ -4951,7 +4951,7 @@ export default function CashierStationPage() {
                                      type="text"
                                      value={editDetailForm.hospitalOperateDoctorName}
                                      onChange={(e) => setEditDetailForm({ ...editDetailForm, hospitalOperateDoctorName: e.target.value })}
-                                     className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20"
+                                     className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017]"
                                      placeholder="e.g. Dr. Ahmad..."
                                    />
                                  </div>
@@ -4970,7 +4970,7 @@ export default function CashierStationPage() {
                                 type="text"
                                 value={editDetailForm.hospitalReceiverName}
                                 onChange={(e) => setEditDetailForm({ ...editDetailForm, hospitalReceiverName: e.target.value })}
-                                className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20"
+                                className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017]"
                                 placeholder="Receiver name..."
                               />
                             </div>
@@ -4982,7 +4982,7 @@ export default function CashierStationPage() {
                                 type="text"
                                 value={editDetailForm.hospitalReason}
                                 onChange={(e) => setEditDetailForm({ ...editDetailForm, hospitalReason: e.target.value })}
-                                className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20"
+                                className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017]"
                                 placeholder="Reason..."
                               />
                             </div>
@@ -4996,7 +4996,7 @@ export default function CashierStationPage() {
                             type="text"
                             value={editDetailForm.hospitalTime}
                             onChange={(e) => setEditDetailForm({ ...editDetailForm, hospitalTime: e.target.value })}
-                            className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-indigo-600/5 focus:border-indigo-600/20"
+                            className="w-full h-12 bg-white border border-zinc-200 rounded-xl px-4 text-xs font-bold text-zinc-900 outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017]"
                             placeholder="e.g., 10:00 AM"
                           />
                         </div>
@@ -5050,7 +5050,7 @@ export default function CashierStationPage() {
                       )}
                     </div>
 
-                    <div className="p-8 rounded-[2.5rem] bg-indigo-600 shadow-2xl shadow-indigo-600/30 group text-white">
+                    <div className="p-8 rounded-[2.5rem] bg-[#0B0B0B] shadow-2xl shadow-black/10 group text-white">
                       <p className="text-[9px] font-black text-white/40 uppercase tracking-[0.4em] mb-3">Name</p>
                       <p className="text-2xl font-[1000] text-white tracking-tight">{detailModalTx.patientName || detailModalTx.staffName || 'General'}</p>
                       <p className="text-xs font-black text-white/60 mt-2 font-mono uppercase tracking-widest">{detailModalTx.patientId || detailModalTx.staffId || 'N/A'}</p>
@@ -5092,7 +5092,7 @@ export default function CashierStationPage() {
                       type="button"
                       disabled={updatingDetail}
                       onClick={handleSaveDetailEdit}
-                      className="h-16 bg-indigo-600 text-white rounded-[1.5rem] font-black text-[10px] uppercase tracking-[0.3em] hover:bg-indigo-700 shadow-xl shadow-indigo-600/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                      className="h-16 bg-[#0B0B0B] text-white rounded-[1.5rem] font-black text-[10px] uppercase tracking-[0.3em] hover:bg-neutral-800 shadow-xl shadow-black/10 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                     >
                       {updatingDetail ? <Loader2 size={16} className="animate-spin" /> : 'Save Changes'}
                     </button>
@@ -5134,7 +5134,7 @@ export default function CashierStationPage() {
                               hospitalOperateDoctorName: details.doctorName || '',
                             });
                           }}
-                          className="h-16 bg-indigo-50 text-indigo-600 rounded-[1.5rem] font-black text-[10px] uppercase tracking-[0.3em] hover:bg-indigo-600 hover:text-white transition-all shadow-xl shadow-indigo-600/5"
+                          className="h-16 bg-[#F7F7F5] text-[#8A6608] rounded-[1.5rem] font-black text-[10px] uppercase tracking-[0.3em] hover:bg-neutral-800 hover:text-white transition-all shadow-xl shadow-black/10"
                         >
                           Edit Details
                         </button>
@@ -5160,14 +5160,14 @@ export default function CashierStationPage() {
                           setIsEditingDetail(false);
                           openForwardModal(detailModalTx);
                         }}
-                        className="w-full h-16 bg-indigo-600 text-white rounded-[1.5rem] font-black text-[10px] uppercase tracking-[0.3em] hover:bg-indigo-700 shadow-xl shadow-indigo-600/20 active:scale-[0.98] transition-all"
+                        className="w-full h-16 bg-[#0B0B0B] text-white rounded-[1.5rem] font-black text-[10px] uppercase tracking-[0.3em] hover:bg-neutral-800 shadow-xl shadow-black/10 active:scale-[0.98] transition-all"
                       >
                         Authorize Node
                       </button>
                     ) : (
                       <button 
                         onClick={() => { setDetailModalTx(null); setIsEditingDetail(false); }}
-                        className="w-full h-16 bg-zinc-900 text-white rounded-[1.5rem] font-black text-[10px] uppercase tracking-[0.3em] hover:bg-indigo-600 transition-all shadow-xl"
+                        className="w-full h-16 bg-zinc-900 text-white rounded-[1.5rem] font-black text-[10px] uppercase tracking-[0.3em] hover:bg-neutral-800 transition-all shadow-xl"
                       >
                         Dismiss
                       </button>
@@ -6008,7 +6008,7 @@ function EntityProfileModal({
                 }}
                 className={cn(
                   "flex-1 md:flex-none px-6 py-3 md:py-2 rounded-xl text-[10px] md:text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2",
-                  showAdjustDuesForm ? "bg-rose-100 text-rose-600" : "bg-purple-600 text-white shadow-lg shadow-purple-600/20"
+                  showAdjustDuesForm ? "bg-rose-100 text-rose-600" : "bg-[#0B0B0B] text-white shadow-lg shadow-black/10"
                 )}
               >
                 {showAdjustDuesForm ? <X size={14} /> : <Calculator size={14} />}
@@ -6036,7 +6036,7 @@ function EntityProfileModal({
               }}
               className={cn(
                 "flex-1 md:flex-none px-6 py-3 md:py-2 rounded-xl text-[10px] md:text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2",
-                showAddForm ? "bg-rose-100 text-rose-600" : "bg-indigo-600 text-white shadow-lg shadow-indigo-600/20"
+                showAddForm ? "bg-rose-100 text-rose-600" : "bg-[#0B0B0B] text-white shadow-lg shadow-black/10"
               )}
             >
               {showAddForm ? <X size={14} /> : <Plus size={14} />}
@@ -6046,28 +6046,28 @@ function EntityProfileModal({
         </div>
 
         {showAdjustDuesForm && entity._deptCode === 'rehab' && (
-          <div className="p-6 bg-purple-50 border-b border-purple-100 animate-in slide-in-from-top-4 duration-500 overflow-y-auto max-h-[300px] text-gray-900">
+          <div className="p-6 bg-[#F7F7F5] border-b border-[#D4A017]/30 animate-in slide-in-from-top-4 duration-500 overflow-y-auto max-h-[300px] text-gray-900">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
               <div className="space-y-2">
-                <label className="text-[9px] font-black uppercase text-purple-400">Current Dues</label>
-                <div className="w-full h-12 bg-white border border-purple-100 rounded-xl px-4 flex items-center text-xs font-black text-purple-700">
+                <label className="text-[9px] font-black uppercase text-[#D4A017]">Current Dues</label>
+                <div className="w-full h-12 bg-white border border-[#D4A017]/30 rounded-xl px-4 flex items-center text-xs font-black text-[#0B0B0B]">
                   Rs {remaining.toLocaleString()}
                 </div>
               </div>
               <div className="space-y-2">
-                <label className="text-[9px] font-black uppercase text-purple-400">New Dues Amount (Rs)</label>
+                <label className="text-[9px] font-black uppercase text-[#D4A017]">New Dues Amount (Rs)</label>
                 <input 
                   type="number" 
                   placeholder="0.00"
                   value={newDuesAmount}
                   onChange={(e) => setNewDuesAmount(e.target.value)}
-                  className="w-full h-12 bg-white border border-purple-100 rounded-xl px-4 text-xs font-black outline-none focus:border-purple-400 tabular-nums bg-white text-zinc-900"
+                  className="w-full h-12 bg-white border border-[#D4A017]/30 rounded-xl px-4 text-xs font-black outline-none focus:border-[#D4A017] tabular-nums bg-white text-zinc-900"
                 />
               </div>
               <button 
                 onClick={handleAdjustDues}
                 disabled={adjusting}
-                className="h-12 bg-purple-600 text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg shadow-purple-600/20 hover:bg-purple-700 transition-all flex items-center justify-center gap-2"
+                className="h-12 bg-[#0B0B0B] text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg shadow-black/10 hover:bg-neutral-800 transition-all flex items-center justify-center gap-2"
               >
                 {adjusting ? <Loader2 size={14} className="animate-spin" /> : <Calculator size={14} />}
                 Adjust Balance
@@ -6078,20 +6078,20 @@ function EntityProfileModal({
                 placeholder="Reason for manual adjustment (e.g. Package discount, manual waiver)..."
                 value={adjustReason}
                 onChange={(e) => setAdjustReason(e.target.value)}
-                className="w-full h-10 bg-white/50 border border-purple-100 rounded-xl px-4 text-[10px] font-bold outline-none focus:bg-white bg-white text-zinc-900"
+                className="w-full h-10 bg-white/50 border border-[#D4A017]/30 rounded-xl px-4 text-[10px] font-bold outline-none focus:bg-white bg-white text-zinc-900"
               />
             </div>
 
             {duesLogs.length > 0 && (
-              <div className="mt-6 border-t border-purple-100 pt-4">
-                <p className="text-[9px] font-black uppercase text-purple-400 mb-2">Adjustment Audit Logs</p>
+              <div className="mt-6 border-t border-[#D4A017]/30 pt-4">
+                <p className="text-[9px] font-black uppercase text-[#D4A017] mb-2">Adjustment Audit Logs</p>
                 <div className="space-y-2 max-h-[120px] overflow-y-auto">
                   {duesLogs.map((log) => (
-                    <div key={log.id} className="bg-white/80 p-2.5 rounded-lg border border-purple-100/50 flex flex-col sm:flex-row justify-between items-start sm:items-center text-[10px] gap-2">
+                    <div key={log.id} className="bg-white/80 p-2.5 rounded-lg border border-[#D4A017]/30 flex flex-col sm:flex-row justify-between items-start sm:items-center text-[10px] gap-2">
                       <div>
                         <span className="font-bold text-zinc-900">Rs {log.oldAmount?.toLocaleString()}</span>
                         <span className="text-zinc-400 mx-1">→</span>
-                        <span className="font-black text-purple-700">Rs {log.newAmount?.toLocaleString()}</span>
+                        <span className="font-black text-[#0B0B0B]">Rs {log.newAmount?.toLocaleString()}</span>
                         {log.reason && (
                           <span className="text-zinc-500 ml-2 font-medium">({log.reason})</span>
                         )}
@@ -6108,15 +6108,15 @@ function EntityProfileModal({
         )}
 
         {showAddForm && (
-          <div className="p-6 bg-indigo-50 border-b border-indigo-100 animate-in slide-in-from-top-4 duration-500">
+          <div className="p-6 bg-[#F7F7F5] border-b border-[#D4A017]/30 animate-in slide-in-from-top-4 duration-500">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
               <div className="space-y-2">
-                <label className="text-[9px] font-black uppercase text-indigo-400">Date</label>
+                <label className="text-[9px] font-black uppercase text-[#D4A017]">Date</label>
                 <input
                   type="date"
                   value={newTx.date}
                   onChange={(e) => setNewTx({...newTx, date: e.target.value})}
-                  className="w-full h-12 bg-white border border-indigo-100 rounded-xl px-4 text-xs font-bold outline-none focus:border-indigo-400"
+                  className="w-full h-12 bg-white border border-[#D4A017]/30 rounded-xl px-4 text-xs font-bold outline-none focus:border-[#D4A017]"
                 />
                 <div className="flex gap-1.5 mt-1">
                   <button
@@ -6125,7 +6125,7 @@ function EntityProfileModal({
                     className={cn(
                       "px-3 py-1 rounded-xl text-[9px] font-black uppercase tracking-wider transition-all border",
                       newTx.date === todayIso 
-                        ? "bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-600/20" 
+                        ? "bg-[#0B0B0B] border-[#D4A017] text-white shadow-md shadow-black/10" 
                         : "bg-white border-zinc-200 text-zinc-700 hover:border-zinc-300"
                     )}
                   >
@@ -6137,7 +6137,7 @@ function EntityProfileModal({
                     className={cn(
                       "px-3 py-1 rounded-xl text-[9px] font-black uppercase tracking-wider transition-all border",
                       newTx.date === yesterdayIso 
-                        ? "bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-600/20" 
+                        ? "bg-[#0B0B0B] border-[#D4A017] text-white shadow-md shadow-black/10" 
                         : "bg-white border-zinc-200 text-zinc-700 hover:border-zinc-300"
                     )}
                   >
@@ -6147,10 +6147,10 @@ function EntityProfileModal({
               </div>
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-[9px] font-black uppercase text-indigo-400">Category</label>
+                  <label className="text-[9px] font-black uppercase text-[#D4A017]">Category</label>
                   <button 
                     onClick={() => setShowCustomCategoryInput(!showCustomCategoryInput)}
-                    className="text-[8px] font-black uppercase text-indigo-600 hover:underline"
+                    className="text-[8px] font-black uppercase text-[#8A6608] hover:underline"
                   >
                     {showCustomCategoryInput ? 'Cancel' : '+ Custom'}
                   </button>
@@ -6161,12 +6161,12 @@ function EntityProfileModal({
                       value={customCategoryName}
                       onChange={(e) => setCustomCategoryName(e.target.value)}
                       placeholder="New name..."
-                      className="flex-1 h-12 bg-white border border-indigo-200 rounded-xl px-4 text-xs font-bold outline-none"
+                      className="flex-1 h-12 bg-white border border-[#D4A017]/30 rounded-xl px-4 text-xs font-bold outline-none"
                     />
                     <button 
                       onClick={() => handleCreateCategory(false)}
                       disabled={isCreatingCategory}
-                      className="w-12 h-12 bg-indigo-600 text-white rounded-xl flex items-center justify-center"
+                      className="w-12 h-12 bg-[#0B0B0B] text-white rounded-xl flex items-center justify-center"
                     >
                       {isCreatingCategory ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />}
                     </button>
@@ -6178,49 +6178,49 @@ function EntityProfileModal({
                       const cat = allCategories.find(c => c.id === e.target.value);
                       setNewTx({...newTx, category: e.target.value, categoryName: cat?.name || e.target.value});
                     }}
-                    className="w-full h-12 bg-white border border-indigo-100 rounded-xl px-4 text-xs font-bold outline-none focus:border-indigo-400"
+                    className="w-full h-12 bg-white border border-[#D4A017]/30 rounded-xl px-4 text-xs font-bold outline-none focus:border-[#D4A017]"
                   >
                     {allCategories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </select>
                 )}
               </div>
               <div className="space-y-2">
-                <label className="text-[9px] font-black uppercase text-indigo-400">Amount (Rs)</label>
+                <label className="text-[9px] font-black uppercase text-[#D4A017]">Amount (Rs)</label>
                 <input 
                   type="number" 
                   placeholder="0.00"
                   value={newTx.amount}
                   onChange={(e) => setNewTx({...newTx, amount: e.target.value})}
-                  className="w-full h-12 bg-white border border-indigo-100 rounded-xl px-4 text-xs font-black outline-none focus:border-indigo-400 tabular-nums"
+                  className="w-full h-12 bg-white border border-[#D4A017]/30 rounded-xl px-4 text-xs font-black outline-none focus:border-[#D4A017] tabular-nums"
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[9px] font-black uppercase text-indigo-400">Discount (Rs)</label>
+                <label className="text-[9px] font-black uppercase text-[#D4A017]">Discount (Rs)</label>
                 <input 
                   type="number" 
                   placeholder="0.00"
                   value={newTx.discount}
                   onChange={(e) => setNewTx({...newTx, discount: e.target.value})}
-                  className="w-full h-12 bg-white border border-indigo-100 rounded-xl px-4 text-xs font-black outline-none focus:border-indigo-400 tabular-nums"
+                  className="w-full h-12 bg-white border border-[#D4A017]/30 rounded-xl px-4 text-xs font-black outline-none focus:border-[#D4A017] tabular-nums"
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[9px] font-black uppercase text-indigo-400">Return (Rs)</label>
+                <label className="text-[9px] font-black uppercase text-[#D4A017]">Return (Rs)</label>
                 <input 
                   type="number" 
                   placeholder="0.00"
                   value={newTx.returnAmount}
                   onChange={(e) => setNewTx({...newTx, returnAmount: e.target.value})}
-                  className="w-full h-12 bg-white border border-indigo-100 rounded-xl px-4 text-xs font-black outline-none focus:border-indigo-400 tabular-nums"
+                  className="w-full h-12 bg-white border border-[#D4A017]/30 rounded-xl px-4 text-xs font-black outline-none focus:border-[#D4A017] tabular-nums"
                 />
               </div>
               {stayOptions.length > 1 && (
                 <div className="space-y-2">
-                  <label className="text-[9px] font-black uppercase text-indigo-400">Stay Duration</label>
+                  <label className="text-[9px] font-black uppercase text-[#D4A017]">Stay Duration</label>
                   <select 
                     value={newTx.stayDurationIndex}
                     onChange={(e) => setNewTx({...newTx, stayDurationIndex: e.target.value})}
-                    className="w-full h-12 bg-white border border-indigo-100 rounded-xl px-4 text-xs font-bold outline-none focus:border-indigo-400"
+                    className="w-full h-12 bg-white border border-[#D4A017]/30 rounded-xl px-4 text-xs font-bold outline-none focus:border-[#D4A017]"
                   >
                     <option value="">Select Stay...</option>
                     {stayOptions.map((opt: any) => (
@@ -6232,7 +6232,7 @@ function EntityProfileModal({
               <button 
                 onClick={handleAddTransaction}
                 disabled={adding}
-                className="h-12 bg-indigo-600 text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg shadow-indigo-600/20 hover:bg-indigo-700 transition-all flex items-center justify-center gap-2"
+                className="h-12 bg-[#0B0B0B] text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg shadow-black/10 hover:bg-neutral-800 transition-all flex items-center justify-center gap-2"
               >
                 {adding ? <Loader2 size={14} className="animate-spin" /> : <Terminal size={14} />}
                 Execute
@@ -6243,7 +6243,7 @@ function EntityProfileModal({
                 placeholder="Optional narration / context..."
                 value={newTx.description}
                 onChange={(e) => setNewTx({...newTx, description: e.target.value})}
-                className="w-full h-10 bg-white/50 border border-indigo-100 rounded-xl px-4 text-[10px] font-bold outline-none focus:bg-white"
+                className="w-full h-10 bg-white/50 border border-[#D4A017]/30 rounded-xl px-4 text-[10px] font-bold outline-none focus:bg-white"
               />
             </div>
           </div>
@@ -6261,7 +6261,7 @@ function EntityProfileModal({
             </div>
           ) : (
             <>
-              <div className="hidden md:block">
+              <div tabIndex={0} role="region" aria-label="Cashier transactions table" className="hidden md:block table-responsive">
                 <table className="w-full border-collapse">
                   <thead>
                     <tr className="bg-zinc-50 border-b border-zinc-100">
@@ -6277,7 +6277,7 @@ function EntityProfileModal({
                                 setSelectedTxIds(new Set());
                               }
                             }}
-                            className="w-4 h-4 accent-indigo-600 rounded cursor-pointer"
+                            className="w-4 h-4 accent-[#D4A017] rounded cursor-pointer"
                           />
                         </th>
                       )}
@@ -6288,7 +6288,7 @@ function EntityProfileModal({
                         <div className="flex items-center gap-2">
                           <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400">Date</span>
                           {profileSortConfig.key === 'date' && (
-                            <div className="text-indigo-600">
+                            <div className="text-[#8A6608]">
                               {profileSortConfig.direction === 'asc' ? <ArrowUp size={12} /> : <ArrowDown size={12} />}
                             </div>
                           )}
@@ -6301,7 +6301,7 @@ function EntityProfileModal({
                       >
                         <div className="flex items-center justify-end gap-2">
                           {profileSortConfig.key === 'amount' && (
-                            <div className="text-indigo-600">
+                            <div className="text-[#8A6608]">
                               {profileSortConfig.direction === 'asc' ? <ArrowUp size={12} /> : <ArrowDown size={12} />}
                             </div>
                           )}
@@ -6316,7 +6316,7 @@ function EntityProfileModal({
                     {filtered.map((tx) => {
                       const isEditing = editingId === tx.id;
                       return (
-                        <tr key={tx.id} className={cn("hover:bg-zinc-50 transition-colors group", isEditing && "bg-indigo-50/50")}>
+                        <tr key={tx.id} className={cn("hover:bg-zinc-50 transition-colors group", isEditing && "bg-[#F7F7F5]")}>
                           {isSelectMode && (
                             <td className="px-6 py-4 text-center">
                               <input 
@@ -6331,7 +6331,7 @@ function EntityProfileModal({
                                   }
                                   setSelectedTxIds(next);
                                 }}
-                                className="w-4 h-4 accent-indigo-600 rounded cursor-pointer"
+                                className="w-4 h-4 accent-[#D4A017] rounded cursor-pointer"
                               />
                             </td>
                           )}
@@ -6361,7 +6361,7 @@ function EntityProfileModal({
                                     <div className="flex items-center justify-between">
                                       <button 
                                         onClick={() => setShowCustomCategoryInput(!showCustomCategoryInput)}
-                                        className="text-[8px] font-black uppercase text-indigo-600 hover:underline"
+                                        className="text-[8px] font-black uppercase text-[#8A6608] hover:underline"
                                       >
                                         {showCustomCategoryInput ? 'Cancel' : '+ Custom'}
                                       </button>
@@ -6377,7 +6377,7 @@ function EntityProfileModal({
                                         <button 
                                           onClick={() => handleCreateCategory(true)}
                                           disabled={isCreatingCategory}
-                                          className="w-9 h-9 bg-indigo-600 text-white rounded-lg flex items-center justify-center"
+                                          className="w-9 h-9 bg-[#0B0B0B] text-white rounded-lg flex items-center justify-center"
                                         >
                                           {isCreatingCategory ? <Loader2 size={12} className="animate-spin" /> : <Check size={12} />}
                                         </button>
@@ -6415,7 +6415,7 @@ function EntityProfileModal({
                                     <p className="text-xs sm:text-sm font-black text-zinc-900 truncate uppercase tracking-tight">{tx.categoryName || tx.category}</p>
                                     <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
                                       {tx.stayDurationIndex !== undefined && tx.stayDurationIndex !== null && (
-                                        <span className="px-1.5 py-0.5 bg-indigo-50 text-indigo-600 rounded text-[9px] font-black uppercase tracking-wider">
+                                        <span className="px-1.5 py-0.5 bg-[#F7F7F5] text-[#8A6608] rounded text-[9px] font-black uppercase tracking-wider">
                                           Stay #{Number(tx.stayDurationIndex) + 1}
                                         </span>
                                       )}
@@ -6519,7 +6519,7 @@ function EntityProfileModal({
                                           date: getLocalDateString(tx.transactionDate || tx.date || tx.createdAt)
                                         });
                                       }}
-                                      className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-all flex items-center justify-center lg:opacity-0 lg:group-hover:opacity-100"
+                                      className="w-8 h-8 rounded-lg bg-[#F7F7F5] text-[#8A6608] hover:bg-neutral-800 hover:text-white transition-all flex items-center justify-center lg:opacity-0 lg:group-hover:opacity-100"
                                     >
                                       <Terminal size={14} />
                                     </button>
@@ -6552,7 +6552,7 @@ function EntityProfileModal({
                   return (
                     <div key={tx.id} className={cn(
                       "bg-white rounded-xl border border-zinc-100 p-3.5 shadow-sm transition-all",
-                      isEditing && "ring-2 ring-indigo-500 border-transparent shadow-xl"
+                      isEditing && "ring-2 ring-[#D4A017]/40 border-transparent shadow-xl"
                     )}>
                       {isEditing ? (
                         <div className="space-y-3">
@@ -6566,7 +6566,7 @@ function EntityProfileModal({
                               <label className="text-[8px] font-black text-zinc-400 uppercase">Category</label>
                               <button 
                                 onClick={() => setShowCustomCategoryInput(!showCustomCategoryInput)}
-                                className="text-[8px] font-black text-indigo-600 uppercase"
+                                className="text-[8px] font-black text-[#8A6608] uppercase"
                               >
                                 {showCustomCategoryInput ? 'Cancel' : '+ Custom'}
                               </button>
@@ -6582,7 +6582,7 @@ function EntityProfileModal({
                                 <button 
                                   onClick={() => handleCreateCategory(true)}
                                   disabled={isCreatingCategory}
-                                  className="w-12 h-12 bg-indigo-600 text-white rounded-xl flex items-center justify-center"
+                                  className="w-12 h-12 bg-[#0B0B0B] text-white rounded-xl flex items-center justify-center"
                                 >
                                   {isCreatingCategory ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />}
                                 </button>
@@ -6679,7 +6679,7 @@ function EntityProfileModal({
                                     }
                                     setSelectedTxIds(next);
                                   }}
-                                  className="w-5 h-5 accent-indigo-600 rounded cursor-pointer flex-shrink-0"
+                                  className="w-5 h-5 accent-[#D4A017] rounded cursor-pointer flex-shrink-0"
                                 />
                               )}
                               <div className={cn(
@@ -6692,7 +6692,7 @@ function EntityProfileModal({
                                 <p className="text-xs font-black text-zinc-900 uppercase tracking-tight">{tx.categoryName || tx.category}</p>
                                 <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
                                   {tx.stayDurationIndex !== undefined && tx.stayDurationIndex !== null && (
-                                    <span className="px-1.5 py-0.5 bg-indigo-50 text-indigo-600 rounded text-[8px] font-black uppercase tracking-wider">
+                                    <span className="px-1.5 py-0.5 bg-[#F7F7F5] text-[#8A6608] rounded text-[8px] font-black uppercase tracking-wider">
                                       Stay #{Number(tx.stayDurationIndex) + 1}
                                     </span>
                                   )}
@@ -6749,7 +6749,7 @@ function EntityProfileModal({
                                     stayDurationIndex: tx.stayDurationIndex !== undefined ? String(tx.stayDurationIndex) : '',
                                   });
                                 }}
-                                className="flex-1 bg-indigo-50 text-indigo-600 h-9 rounded-lg font-black text-[9px] uppercase tracking-widest flex items-center justify-center gap-2"
+                                className="flex-1 bg-[#F7F7F5] text-[#8A6608] h-9 rounded-lg font-black text-[9px] uppercase tracking-widest flex items-center justify-center gap-2"
                               >
                                 <Terminal size={12} /> Edit
                               </button>

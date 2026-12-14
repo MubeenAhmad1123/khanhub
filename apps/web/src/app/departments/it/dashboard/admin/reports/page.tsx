@@ -154,8 +154,8 @@ export default function ITAdminReportsPage() {
         }
       `}</style>
 
-      <Link href="/departments/it/dashboard/admin" className="inline-flex items-center gap-3 text-[10px] font-black text-gray-400 hover:text-indigo-600 uppercase tracking-widest transition-colors group">
-        <div className="w-8 h-8 rounded-full bg-white border border-black/5 flex items-center justify-center group-hover:bg-indigo-50 transition-colors shadow-sm">
+      <Link href="/departments/it/dashboard/admin" className="inline-flex items-center gap-3 text-[10px] font-black text-gray-400 hover:text-[#8A6608] uppercase tracking-widest transition-colors group">
+        <div className="w-8 h-8 rounded-full bg-white border border-black/5 flex items-center justify-center group-hover:bg-[#EFECE4] transition-colors shadow-sm">
           <ArrowLeft size={14} />
         </div>
         Back to admin
@@ -167,14 +167,14 @@ export default function ITAdminReportsPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-black/5 pb-8">
           <div>
             <h1 className="text-3xl md:text-5xl font-black text-black flex items-center gap-4 tracking-tighter">
-              <FileBarChart className="w-10 h-10 text-indigo-600" />
+              <FileBarChart className="w-10 h-10 text-[#8A6608]" />
               IT Financial Reports
             </h1>
             <p className="text-[10px] text-gray-400 font-black uppercase tracking-[0.2em] mt-2">Generate approved transaction reports for any day, week, or month</p>
           </div>
           {generated && (
             <div className="flex gap-4">
-              <button onClick={handlePrint} className="bg-black hover:bg-indigo-600 text-white px-8 py-4 rounded-[2rem] font-black text-sm flex items-center justify-center gap-3 shadow-2xl transition-all active:scale-95">
+              <button onClick={handlePrint} className="bg-black hover:bg-neutral-800 text-white px-8 py-4 rounded-[2rem] font-black text-sm flex items-center justify-center gap-3 shadow-2xl transition-all active:scale-95">
                 <Printer className="w-5 h-5" />
                 Print / Save PDF
               </button>
@@ -185,7 +185,7 @@ export default function ITAdminReportsPage() {
         {/* Controls */}
         <div className="bg-white rounded-[2.5rem] shadow-sm border border-black/5 p-8 space-y-6">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <h2 className="text-sm font-black text-black uppercase tracking-widest flex items-center gap-3"><Calendar className="w-5 h-5 text-indigo-500" /> Select Period</h2>
+            <h2 className="text-sm font-black text-black uppercase tracking-widest flex items-center gap-3"><Calendar className="w-5 h-5 text-[#8A6608]" /> Select Period</h2>
             {/* View Toggle */}
             <div className="flex bg-gray-150 p-1 rounded-xl w-full sm:w-auto">
               {(['daily', 'weekly', 'monthly'] as const).map(t => (
@@ -193,7 +193,7 @@ export default function ITAdminReportsPage() {
                   key={t}
                   onClick={() => setReportType(t)}
                   className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
-                    reportType === t ? 'bg-white shadow-sm text-indigo-600 font-bold' : 'text-gray-400 hover:text-gray-700'
+                    reportType === t ? 'bg-white shadow-sm text-[#8A6608] font-bold' : 'text-gray-400 hover:text-gray-700'
                   }`}
                 >
                   {t}
@@ -210,7 +210,7 @@ export default function ITAdminReportsPage() {
                   type="date"
                   value={selectedDate}
                   onChange={e => setSelectedDate(e.target.value)}
-                  className="w-full bg-gray-50 border border-black/5 rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 focus:border-indigo-500/50 transition-all text-black"
+                  className="w-full bg-gray-50 border border-black/5 rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all text-black"
                 />
               </div>
             )}
@@ -221,7 +221,7 @@ export default function ITAdminReportsPage() {
                 <select
                   value={selectedWeek}
                   onChange={e => setSelectedWeek(Number(e.target.value))}
-                  className="w-full bg-gray-50 border border-black/5 rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 focus:border-indigo-500/50 transition-all text-black"
+                  className="w-full bg-gray-50 border border-black/5 rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all text-black"
                 >
                   <option value={1}>Week 1 (1st - 7th)</option>
                   <option value={2}>Week 2 (8th - 14th)</option>
@@ -239,7 +239,7 @@ export default function ITAdminReportsPage() {
                   <select
                     value={selectedMonth}
                     onChange={e => setSelectedMonth(Number(e.target.value))}
-                    className="w-full bg-gray-50 border border-black/5 rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 focus:border-indigo-500/50 transition-all text-black"
+                    className="w-full bg-gray-50 border border-black/5 rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all text-black"
                   >
                     {MONTHS.map((m, i) => <option key={i} value={i}>{m}</option>)}
                   </select>
@@ -252,7 +252,7 @@ export default function ITAdminReportsPage() {
                     onChange={e => setSelectedYear(Number(e.target.value))}
                     min={2020}
                     max={2100}
-                    className="w-full bg-gray-50 border border-black/5 rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 focus:border-indigo-500/50 transition-all text-black"
+                    className="w-full bg-gray-50 border border-black/5 rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all text-black"
                   />
                 </div>
               </>
@@ -261,7 +261,7 @@ export default function ITAdminReportsPage() {
             <button
               onClick={handleGenerate}
               disabled={generating}
-              className="bg-indigo-600 hover:bg-black text-white px-8 py-4 rounded-2xl font-black text-sm flex items-center justify-center gap-3 transition-all disabled:opacity-50 active:scale-95 shadow-xl shadow-indigo-100 h-[58px] w-full sm:w-auto"
+              className="bg-[#0B0B0B] hover:bg-black text-white px-8 py-4 rounded-2xl font-black text-sm flex items-center justify-center gap-3 transition-all disabled:opacity-50 active:scale-95 shadow-xl shadow-black/10 h-[58px] w-full sm:w-auto"
             >
               {generating ? <Loader2 className="w-5 h-5 animate-spin" /> : <BarChart3 className="w-5 h-5" />}
               Generate Report
@@ -276,16 +276,16 @@ export default function ITAdminReportsPage() {
             {/* Report Header */}
             <div className="text-center border-b border-black/5 pb-10">
               <h2 className="text-4xl font-black text-black tracking-tighter">IT DEPARTMENT</h2>
-              <p className="text-xl font-black text-indigo-600 uppercase tracking-widest mt-4">{reportData.reportLabel}</p>
+              <p className="text-xl font-black text-[#8A6608] uppercase tracking-widest mt-4">{reportData.reportLabel}</p>
               <p className="text-[10px] text-gray-400 font-black uppercase tracking-[0.2em] mt-2">Generated: {reportData.generatedAt}</p>
             </div>
 
             {/* Summary Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-indigo-50/50 border border-indigo-100 p-8 rounded-[2.5rem] text-center shadow-sm">
-                <TrendingUp className="w-8 h-8 text-indigo-600 mx-auto mb-4" />
-                <div className="text-[10px] font-black text-indigo-600 uppercase tracking-widest mb-2">Total Income</div>
-                <div className="text-3xl font-black text-indigo-900">{formatPKR(reportData.totalIncome)}</div>
+              <div className="bg-[#F7F7F5] border border-[#D4A017]/30 p-8 rounded-[2.5rem] text-center shadow-sm">
+                <TrendingUp className="w-8 h-8 text-[#8A6608] mx-auto mb-4" />
+                <div className="text-[10px] font-black text-[#8A6608] uppercase tracking-widest mb-2">Total Income</div>
+                <div className="text-3xl font-black text-[#0B0B0B]">{formatPKR(reportData.totalIncome)}</div>
               </div>
               <div className="bg-red-50/50 border border-red-100 p-8 rounded-[2.5rem] text-center shadow-sm">
                 <TrendingDown className="w-8 h-8 text-red-500 mx-auto mb-4" />
@@ -308,13 +308,13 @@ export default function ITAdminReportsPage() {
                 {/* Income Breakdown */}
                 {Object.keys(reportData.incomeByCategory).length > 0 && (
                   <div className="space-y-6">
-                    <h3 className="text-sm font-black text-black uppercase tracking-widest flex items-center gap-3"><TrendingUp className="w-5 h-5 text-indigo-500" /> Income Breakdown</h3>
-                    <div className="rounded-[2rem] border border-black/5 overflow-hidden">
+                    <h3 className="text-sm font-black text-black uppercase tracking-widest flex items-center gap-3"><TrendingUp className="w-5 h-5 text-emerald-600" /> Income Breakdown</h3>
+                    <div tabIndex={0} role="region" aria-label="IT income breakdown table" className="rounded-[2rem] border border-black/5 table-responsive">
                       <table className="w-full text-sm">
-                        <thead className="bg-indigo-50/50">
+                        <thead className="bg-emerald-50/70">
                           <tr>
-                            <th className="px-8 py-4 text-left font-black text-indigo-900 uppercase text-[10px] tracking-widest">Category</th>
-                            <th className="px-8 py-4 text-right font-black text-indigo-900 uppercase text-[10px] tracking-widest">Amount (PKR)</th>
+                            <th className="px-8 py-4 text-left font-black text-emerald-900 uppercase text-[10px] tracking-widest">Category</th>
+                            <th className="px-8 py-4 text-right font-black text-emerald-900 uppercase text-[10px] tracking-widest">Amount (PKR)</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-black/5">
@@ -324,9 +324,9 @@ export default function ITAdminReportsPage() {
                               <td className="px-8 py-5 text-right text-black font-black">{formatPKR(amt)}</td>
                             </tr>
                           ))}
-                          <tr className="bg-indigo-50/30">
-                            <td className="px-8 py-5 text-indigo-900 font-black uppercase text-[10px] tracking-widest">Total Income</td>
-                            <td className="px-8 py-5 text-right text-indigo-900 font-black text-lg">{formatPKR(reportData.totalIncome)}</td>
+                          <tr className="bg-emerald-50/50">
+                            <td className="px-8 py-5 text-emerald-900 font-black uppercase text-[10px] tracking-widest">Total Income</td>
+                            <td className="px-8 py-5 text-right text-emerald-900 font-black text-lg">{formatPKR(reportData.totalIncome)}</td>
                           </tr>
                         </tbody>
                       </table>
@@ -338,7 +338,7 @@ export default function ITAdminReportsPage() {
                 {Object.keys(reportData.expenseByCategory).length > 0 && (
                   <div className="space-y-6">
                     <h3 className="text-sm font-black text-black uppercase tracking-widest flex items-center gap-3"><TrendingDown className="w-5 h-5 text-red-500" /> Expense Breakdown</h3>
-                    <div className="rounded-[2rem] border border-black/5 overflow-hidden">
+                    <div tabIndex={0} role="region" aria-label="IT expense breakdown table" className="rounded-[2rem] border border-black/5 table-responsive">
                       <table className="w-full text-sm">
                         <thead className="bg-red-50/50">
                           <tr>
@@ -388,7 +388,7 @@ export default function ITAdminReportsPage() {
                             <td className="px-6 py-4 text-gray-650 font-bold uppercase tracking-tight">{formatCat(t.category)}</td>
                             <td className="px-6 py-4 text-gray-400 font-medium max-w-[200px] truncate" title={t.description}>{t.description || '—'}</td>
                             <td className="px-6 py-4 text-right font-black text-black">{formatPKR(t.amount)}</td>
-                            <td className="px-6 py-4 text-indigo-600 font-mono text-[9px] uppercase font-black">{t.cashierId || t.submittedBy || '—'}</td>
+                            <td className="px-6 py-4 text-[#8A6608] font-mono text-[9px] uppercase font-black">{t.cashierId || t.submittedBy || '—'}</td>
                           </tr>
                         ))}
                       </tbody>

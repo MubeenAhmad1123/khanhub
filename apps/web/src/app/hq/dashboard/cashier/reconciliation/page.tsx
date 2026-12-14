@@ -72,7 +72,7 @@ export default function ReconciliationAuditPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FCFBF8]">
         <div className="flex flex-col items-center gap-4 animate-pulse">
-          <Loader2 className="w-12 h-12 animate-spin text-indigo-600" />
+          <Loader2 className="w-12 h-12 animate-spin text-[#8A6608]" />
           <p className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400">Accessing Audit Vault</p>
         </div>
       </div>
@@ -80,7 +80,7 @@ export default function ReconciliationAuditPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FCFBF8] text-zinc-900 font-sans selection:bg-indigo-100 selection:text-indigo-900">
+    <div className="min-h-screen bg-[#FCFBF8] text-zinc-900 font-sans selection:bg-[#F7F7F5] selection:text-[#0B0B0B]">
       <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-zinc-100 px-4 py-4 md:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="flex items-center gap-5 w-full sm:w-auto">
@@ -103,18 +103,18 @@ export default function ReconciliationAuditPage() {
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
              <div className="relative group w-full sm:w-64">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-300 group-focus-within:text-indigo-600 transition-colors" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-300 group-focus-within:text-[#8A6608] transition-colors" />
                 <input 
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Search by date or name..."
-                  className="w-full bg-white border border-zinc-100 rounded-2xl pl-11 pr-4 py-2.5 text-sm font-bold placeholder:text-zinc-200 outline-none focus:border-indigo-500 focus:shadow-xl focus:shadow-indigo-100/50 transition-all"
+                  className="w-full bg-white border border-zinc-100 rounded-2xl pl-11 pr-4 py-2.5 text-sm font-bold placeholder:text-zinc-200 outline-none focus:border-[#D4A017] focus:shadow-xl focus:shadow-black/10 transition-all"
                 />
              </div>
              <button 
                onClick={() => router.push('/hq/dashboard/cashier/day-close')}
-               className="px-6 py-3 bg-indigo-600 text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-zinc-900 transition-all active:scale-95 flex items-center justify-center gap-2 shadow-2xl shadow-indigo-600/20 w-full sm:w-auto"
+               className="px-6 py-3 bg-[#0B0B0B] text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-zinc-900 transition-all active:scale-95 flex items-center justify-center gap-2 shadow-2xl shadow-black/10 w-full sm:w-auto"
              >
                 <Clock className="w-4 h-4" />
                 End Day
@@ -158,11 +158,11 @@ export default function ReconciliationAuditPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
            {filtered.map((record) => (
              <div key={record.id} className="group bg-white border border-zinc-100 rounded-[3rem] p-10 space-y-8 hover:shadow-2xl hover:shadow-zinc-200/50 transition-all duration-500 hover:translate-y-[-8px] relative overflow-hidden flex flex-col">
-                <div className="absolute top-0 right-0 w-48 h-48 bg-indigo-600/5 rounded-full -mr-24 -mt-24 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                <div className="absolute top-0 right-0 w-48 h-48 bg-[#D4A017]/5 rounded-full -mr-24 -mt-24 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                 
                 <div className="flex items-center justify-between relative z-10">
                    <div className="flex items-center gap-4">
-                      <div className="h-12 w-12 rounded-2xl bg-zinc-50 border border-zinc-100 flex items-center justify-center group-hover:bg-indigo-600 group-hover:border-indigo-600 transition-all duration-500">
+                      <div className="h-12 w-12 rounded-2xl bg-zinc-50 border border-zinc-100 flex items-center justify-center group-hover:bg-neutral-800 group-hover:border-[#D4A017]/50 transition-all duration-500">
                          <Calendar className="w-6 h-6 text-zinc-400 group-hover:text-white transition-colors duration-500" />
                       </div>
                       <div>
@@ -196,7 +196,7 @@ export default function ReconciliationAuditPage() {
                       {record.variance !== 0 ? (
                         <div className={cn(
                             "rounded-2xl p-4 flex items-center justify-between border",
-                            record.variance > 0 ? "bg-indigo-600 text-white border-indigo-600" : "bg-rose-500 text-white border-rose-500"
+                            record.variance > 0 ? "bg-[#0B0B0B] text-white border-[#D4A017]" : "bg-rose-500 text-white border-rose-500"
                         )}>
                             <div className="flex items-center gap-3">
                             <div className="p-1.5 bg-white/20 rounded-lg">

@@ -7,7 +7,7 @@ export default function ActivitiesTab({ childId, session }: any) {
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
       <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
-        <div className="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600">
+        <div className="w-10 h-10 rounded-xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]">
           <Palette size={20} />
         </div>
         <h2 className="text-xl font-black text-gray-900">Extracurricular Activities</h2>

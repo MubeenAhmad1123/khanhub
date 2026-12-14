@@ -74,7 +74,7 @@ export default function MedicationTab({ clientId, session }: { clientId: string,
   };
 
   if (loading) {
-    return <div className="py-12 flex justify-center"><Loader2 className="animate-spin text-purple-600" /></div>;
+    return <div className="py-12 flex justify-center"><Loader2 className="animate-spin text-[#8A6608]" /></div>;
   }
 
   return (
@@ -83,7 +83,7 @@ export default function MedicationTab({ clientId, session }: { clientId: string,
         <h2 className="text-xl font-black text-gray-900">Medication Assisted Therapy</h2>
         <button
           onClick={() => setShowAddModal(true)}
-          className="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 text-white px-5 py-2.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-purple-900/10 active:scale-95 transition-all"
+          className="w-full sm:w-auto bg-[#0B0B0B] hover:bg-neutral-800 text-white px-5 py-2.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-black/10 active:scale-95 transition-all"
         >
           <Plus size={16} /> Add Record
         </button>
@@ -101,10 +101,10 @@ export default function MedicationTab({ clientId, session }: { clientId: string,
             <div key={r.id} className="rounded-2xl border border-gray-100 shadow-sm bg-white p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 font-bold text-gray-900 text-sm">
-                  <Calendar size={14} className="text-purple-500" />
+                  <Calendar size={14} className="text-[#8A6608]" />
                   <span>{formatDateDMY(r.date)}</span>
                 </div>
-                <span className="text-[10px] font-black bg-purple-50 text-purple-700 px-2 py-0.5 rounded-md uppercase tracking-widest">
+                <span className="text-[10px] font-black bg-[#F7F7F5] text-[#0B0B0B] px-2 py-0.5 rounded-md uppercase tracking-widest">
                   {r.timing}
                 </span>
               </div>
@@ -146,13 +146,13 @@ export default function MedicationTab({ clientId, session }: { clientId: string,
             </thead>
             <tbody className="divide-y divide-gray-100">
               {records.map(r => (
-                <tr key={r.id} className="hover:bg-purple-50/30 transition-colors">
+                <tr key={r.id} className="hover:bg-[#EFECE4] transition-colors">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2 font-bold text-gray-900 mb-1">
-                      <Calendar size={14} className="text-purple-500" />
+                      <Calendar size={14} className="text-[#8A6608]" />
                       {formatDateDMY(r.date)}
                     </div>
-                    <span className="text-[10px] font-black bg-purple-50 text-purple-700 px-2 py-0.5 rounded-md uppercase tracking-widest">
+                    <span className="text-[10px] font-black bg-[#F7F7F5] text-[#0B0B0B] px-2 py-0.5 rounded-md uppercase tracking-widest">
                       {r.timing}
                     </span>
                   </td>
@@ -215,12 +215,12 @@ export default function MedicationTab({ clientId, session }: { clientId: string,
                       const parsed = parseDateDMY(e.target.value);
                       if (parsed) setDate(parsed.toISOString().split('T')[0]);
                     }}
-                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none"
                   />
                 </div>
                 <div>
                    <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Timing *</label>
-                   <select value={timing} onChange={e => setTiming(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none appearance-none">
+                   <select value={timing} onChange={e => setTiming(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none appearance-none">
                      <option value="Morning">Morning</option>
                      <option value="Afternoon">Afternoon</option>
                      <option value="Night">Night</option>
@@ -230,26 +230,26 @@ export default function MedicationTab({ clientId, session }: { clientId: string,
               
               <div>
                 <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Medications *</label>
-                <textarea required rows={2} value={medications} onChange={e => setMedications(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none resize-none" placeholder="List medications..."></textarea>
+                <textarea required rows={2} value={medications} onChange={e => setMedications(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none resize-none" placeholder="List medications..."></textarea>
               </div>
 
               <div>
                 <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Notes (Optional)</label>
-                <input value={notes} onChange={e => setNotes(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="Special instructions..." />
+                <input value={notes} onChange={e => setNotes(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="Special instructions..." />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">M.O. Signature (Name)</label>
-                  <input value={medicalOfficerSig} onChange={e => setMedicalOfficerSig(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="Name" />
+                  <input value={medicalOfficerSig} onChange={e => setMedicalOfficerSig(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="Name" />
                 </div>
                 <div>
                   <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Dispenser Signature (Name)</label>
-                  <input value={dispenserSig} onChange={e => setDispenserSig(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="Name" />
+                  <input value={dispenserSig} onChange={e => setDispenserSig(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="Name" />
                 </div>
               </div>
 
-              <button type="submit" disabled={saving} className="w-full bg-purple-600 hover:bg-purple-700 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-2 transition shadow-lg shadow-purple-100 disabled:opacity-70 mt-4">
+              <button type="submit" disabled={saving} className="w-full bg-[#0B0B0B] hover:bg-neutral-800 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-2 transition shadow-lg shadow-black/10 disabled:opacity-70 mt-4">
                 {saving ? <Loader2 className="w-5 h-5 animate-spin" /> : <Plus size={18} />}
                 {saving ? 'Saving...' : 'Save Record'}
               </button>

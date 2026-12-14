@@ -242,7 +242,7 @@ export default function ManagerApprovalsPage() {
               onClick={() => setFilter(f)}
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center gap-2 whitespace-nowrap border shadow-sm flex-shrink-0 ${
                 filter === f
-                  ? 'bg-indigo-600 text-white border-indigo-600'
+                  ? 'bg-[#0B0B0B] text-white border-[#D4A017]'
                   : 'bg-white text-gray-700 border-gray-100 hover:bg-gray-50'
               }`}
             >
@@ -275,13 +275,13 @@ export default function ManagerApprovalsPage() {
             return (
               <div key={t.id} className={`group bg-white rounded-3xl border transition-all duration-300 hover:shadow-md ${
                 isUrgent 
-                  ? 'border-indigo-200 bg-indigo-50/10' 
+                  ? 'border-[#D4A017]/30 bg-[#F7F7F5]' 
                   : 'border-gray-100 hover:border-gray-200'
               }`}>
                 <div className="p-6">
                   <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
                     <div className="flex flex-wrap gap-2">
-                      <span className="px-3 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider border border-indigo-100 bg-indigo-50 text-indigo-600">
+                      <span className="px-3 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider border border-[#D4A017]/30 bg-[#F7F7F5] text-[#8A6608]">
                         {t.dept}
                       </span>
                       {isUrgent && (
@@ -323,7 +323,7 @@ export default function ManagerApprovalsPage() {
                       <input
                         type="text"
                         placeholder="State rejection criteria..."
-                        className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-semibold text-gray-900 outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all placeholder:text-gray-300"
+                        className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-semibold text-gray-900 outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all placeholder:text-gray-300"
                         value={rejectReason}
                         onChange={e => setRejectReason(e.target.value)}
                         autoFocus
@@ -349,7 +349,7 @@ export default function ManagerApprovalsPage() {
                       <button
                         onClick={() => handleApprove(t.id, t.dept)}
                         disabled={actionLoading === t.id}
-                        className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm active:scale-[0.98]"
+                        className="flex-1 bg-[#0B0B0B] hover:bg-neutral-800 text-white py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm active:scale-[0.98]"
                       >
                         {actionLoading === t.id ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle size={16} strokeWidth={2.5} />}
                         Approve

@@ -303,11 +303,11 @@ export default function ManagerStaffPage() {
       case 'rehab': return { base: 'rose', from: 'from-rose-500/20', to: 'to-rose-500/5', text: 'text-rose-600', border: 'border-rose-200/50', icon: 'bg-rose-500' };
       case 'spims': return { base: 'emerald', from: 'from-emerald-500/20', to: 'to-emerald-500/5', text: 'text-emerald-600', border: 'border-emerald-200/50', icon: 'bg-emerald-500' };
       case 'hospital': return { base: 'blue', from: 'from-blue-500/20', to: 'to-blue-500/5', text: 'text-blue-600', border: 'border-blue-200/50', icon: 'bg-blue-500' };
-      case 'sukoon': return { base: 'purple', from: 'from-purple-500/20', to: 'to-purple-500/5', text: 'text-purple-600', border: 'border-purple-200/50', icon: 'bg-purple-500' };
+      case 'sukoon': return { base: 'purple', from: 'from-[#F7F7F5]', to: 'to-neutral-950', text: 'text-[#8A6608]', border: 'border-[#D4A017]/30', icon: 'bg-[#0B0B0B]' };
       case 'welfare': return { base: 'amber', from: 'from-amber-500/20', to: 'to-amber-500/5', text: 'text-amber-600', border: 'border-amber-200/50', icon: 'bg-amber-500' };
       case 'job-center': return { base: 'orange', from: 'from-orange-500/20', to: 'to-orange-500/5', text: 'text-orange-600', border: 'border-orange-200/50', icon: 'bg-orange-500' };
-      case 'social-media': return { base: 'indigo', from: 'from-indigo-500/20', to: 'to-indigo-500/5', text: 'text-indigo-600', border: 'border-indigo-200/50', icon: 'bg-indigo-500' };
-      case 'it': return { base: 'indigo', from: 'from-indigo-500/20', to: 'to-indigo-500/5', text: 'text-indigo-600', border: 'border-indigo-200/50', icon: 'bg-indigo-500' };
+      case 'social-media': return { base: 'indigo', from: 'from-[#F7F7F5]', to: 'to-neutral-950', text: 'text-[#8A6608]', border: 'border-[#D4A017]/30', icon: 'bg-[#0B0B0B]' };
+      case 'it': return { base: 'indigo', from: 'from-[#F7F7F5]', to: 'to-neutral-950', text: 'text-[#8A6608]', border: 'border-[#D4A017]/30', icon: 'bg-[#0B0B0B]' };
       default: return { base: 'zinc', from: 'from-zinc-500/20', to: 'to-zinc-500/5', text: 'text-zinc-600', border: 'border-zinc-200/50', icon: 'bg-zinc-500' };
     }
   };
@@ -349,7 +349,7 @@ export default function ManagerStaffPage() {
               <button
                 type="button"
                 onClick={openReportModal}
-                className="flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-blue-500/25 active:scale-95 transition-all whitespace-nowrap cursor-pointer"
+                className="flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-[#D4A017] hover:bg-[#c29114] text-[#0B0B0B] font-black text-xs uppercase tracking-wider shadow-md active:scale-95 transition-all whitespace-nowrap cursor-pointer"
               >
                 <Printer size={18} />
                 <span>Generate Printable Report</span>
@@ -473,11 +473,11 @@ export default function ManagerStaffPage() {
                 onClick={() => setStatusFilter('active_vacancy')}
                 className={`h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest transition-all border flex items-center justify-center gap-2 hover:scale-[1.02] flex-shrink-0 ${
                   statusFilter === 'active_vacancy'
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-600/10'
-                    : 'bg-gray-50 text-gray-500 border-gray-100 hover:border-indigo-300'
+                    ? 'bg-[#0B0B0B] text-white border-[#D4A017] shadow-md shadow-black/10'
+                    : 'bg-gray-50 text-gray-500 border-gray-100 hover:border-[#D4A017]/50'
                 }`}
               >
-                <div className={`w-2 h-2 rounded-full ${statusFilter === 'active_vacancy' ? 'bg-white animate-pulse' : 'bg-indigo-500'}`} />
+                <div className={`w-2 h-2 rounded-full ${statusFilter === 'active_vacancy' ? 'bg-white animate-pulse' : 'bg-[#0B0B0B]'}`} />
                 <span>Vacancies</span>
               </button>
 
@@ -525,11 +525,11 @@ export default function ManagerStaffPage() {
                 onClick={() => setStatusFilter('executive')}
                 className={`h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest transition-all border flex items-center justify-center gap-2 hover:scale-[1.02] flex-shrink-0 ${
                   statusFilter === 'executive'
-                    ? 'bg-purple-650 text-white border-purple-650 shadow-md shadow-purple-650/10'
+                    ? 'bg-[#0B0B0B] text-white border-[#D4A017]/40 shadow-md shadow-purple-650/10'
                     : 'bg-gray-50 text-gray-500 border-gray-100 hover:border-gray-200'
                 }`}
               >
-                <div className={`w-2 h-2 rounded-full ${statusFilter === 'executive' ? 'bg-white animate-pulse' : 'bg-purple-500'}`} />
+                <div className={`w-2 h-2 rounded-full ${statusFilter === 'executive' ? 'bg-white animate-pulse' : 'bg-[#0B0B0B]'}`} />
                 <span>Hide</span>
               </button>
 
@@ -583,7 +583,7 @@ export default function ManagerStaffPage() {
                   onClick={() => setAttendanceFilter('leave')}
                   className={`h-11 px-5 rounded-full text-[9px] font-black uppercase tracking-widest transition-all border flex items-center justify-center gap-2 hover:scale-[1.02] flex-shrink-0 ${
                     attendanceFilter === 'leave'
-                      ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-600/10'
+                      ? 'bg-[#0B0B0B] text-white border-[#0B0B0B] shadow-md'
                       : 'bg-gray-50 text-gray-500 border-gray-100 hover:border-gray-200'
                   }`}
                 >
@@ -663,7 +663,7 @@ export default function ManagerStaffPage() {
                     </div>
                   </div>
 
-                  <span className="text-[13px] font-black uppercase tracking-[0.2em] px-4 py-1.5 bg-gray-50 text-gray-900 border border-gray-100 rounded-xl transition-all group-hover:bg-indigo-50 group-hover:text-indigo-600 group-hover:border-indigo-100 select-none leading-none">
+                  <span className="text-[13px] font-black uppercase tracking-[0.2em] px-4 py-1.5 bg-gray-50 text-gray-900 border border-gray-100 rounded-xl transition-all group-hover:bg-[#EFECE4] group-hover:text-[#8A6608] group-hover:border-[#D4A017]/50 select-none leading-none">
                     {getDesignationLabel(s.designation)}
                   </span>
                   <h3 className="text-xs font-semibold text-gray-400 transition-colors leading-tight mt-2 group-hover:text-gray-600 select-none">{s.name}</h3>
@@ -708,7 +708,7 @@ export default function ManagerStaffPage() {
 
                 {/* Quick Action Overlay */}
                 <div className="absolute bottom-6 right-6 opacity-0 group-hover:opacity-100 transition-all translate-y-4 group-hover:translate-y-0 duration-700">
-                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center transition-all shadow-2xl bg-indigo-600 text-white shadow-indigo-500/30 group-hover:scale-110 active:scale-95">
+                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center transition-all shadow-2xl bg-[#0B0B0B] text-white shadow-black/10 group-hover:scale-110 active:scale-95">
                     <ArrowRight size={20} strokeWidth={2.5} />
                   </div>
                 </div>
@@ -778,7 +778,7 @@ export default function ManagerStaffPage() {
                 <button
                   type="button"
                   onClick={() => setReportStatuses(['active', 'hidden'])}
-                  className="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-xs transition-all cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-[#F7F7F5] hover:bg-[#EFECE4] text-[#0B0B0B] font-bold text-xs transition-all cursor-pointer"
                 >
                   Active + Hidden Staff
                 </button>
@@ -799,7 +799,7 @@ export default function ManagerStaffPage() {
                 <button
                   type="button"
                   onClick={() => setReportStatuses(['active', 'hidden', 'inactive', 'resigned', 'terminated', 'vacancy'])}
-                  className="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs transition-all cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-[#F7F7F5] hover:bg-[#EFECE4] text-[#0B0B0B] font-bold text-xs transition-all cursor-pointer"
                 >
                   All + Vacancies
                 </button>
@@ -838,7 +838,7 @@ export default function ManagerStaffPage() {
                     >
                       <span
                         className={`w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0 ${
-                          checked ? 'bg-blue-600 text-white' : 'bg-slate-200 text-transparent'
+                          checked ? 'bg-[#0B0B0B] text-[#D4A017]' : 'bg-slate-200 text-transparent'
                         }`}
                       >
                         <Check size={13} strokeWidth={3} />
@@ -887,7 +887,7 @@ export default function ManagerStaffPage() {
                 type="button"
                 onClick={handleLaunchReport}
                 disabled={reportStatuses.length === 0}
-                className="flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-blue-500/25 active:scale-95 transition-all disabled:opacity-50 cursor-pointer"
+                className="flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#D4A017] hover:bg-[#c29114] text-[#0B0B0B] font-black text-xs uppercase tracking-wider shadow-md active:scale-95 transition-all disabled:opacity-50 cursor-pointer"
               >
                 <Printer size={16} />
                 <span>Open Printable Report</span>

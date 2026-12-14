@@ -369,11 +369,11 @@ export default function FineLetterGenerator() {
                 setSearchQuery(e.target.value);
                 setIsDropdownOpen(true);
               }}
-              className="w-full bg-slate-50 border border-slate-100 focus:border-indigo-500 focus:bg-white rounded-2xl pl-10 pr-4 py-3 text-sm font-semibold text-slate-800 outline-none transition-all placeholder:text-slate-400"
+              className="w-full bg-slate-50 border border-slate-100 focus:border-[#D4A017] focus:bg-white rounded-2xl pl-10 pr-4 py-3 text-sm font-semibold text-slate-800 outline-none transition-all placeholder:text-slate-400"
             />
             {loadingStaff && (
               <div className="absolute right-3.5 top-3.5">
-                <Loader2 className="w-4 h-4 animate-spin text-indigo-600" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#D4A017]" />
               </div>
             )}
           </div>
@@ -426,7 +426,7 @@ export default function FineLetterGenerator() {
               value={form.referenceNumber}
               placeholder="e.g. WELFARE-ST-002"
               onChange={(e) => setForm({ ...form, referenceNumber: e.target.value })}
-              className="w-full bg-slate-50 border border-slate-100 focus:border-indigo-500 focus:bg-white rounded-2xl px-4 py-2.5 text-sm font-semibold text-slate-800 outline-none transition-all"
+              className="w-full bg-slate-50 border border-slate-100 focus:border-[#D4A017] focus:bg-white rounded-2xl px-4 py-2.5 text-sm font-semibold text-slate-800 outline-none transition-all"
             />
           </div>
 
@@ -437,7 +437,7 @@ export default function FineLetterGenerator() {
               type="date"
               value={form.date}
               onChange={(e) => setForm({ ...form, date: e.target.value })}
-              className="w-full bg-slate-50 border border-slate-100 focus:border-indigo-500 focus:bg-white rounded-2xl px-4 py-2.5 text-sm font-semibold text-slate-800 outline-none transition-all"
+              className="w-full bg-slate-50 border border-slate-100 focus:border-[#D4A017] focus:bg-white rounded-2xl px-4 py-2.5 text-sm font-semibold text-slate-800 outline-none transition-all"
             />
           </div>
         </div>
@@ -450,7 +450,7 @@ export default function FineLetterGenerator() {
             value={form.administration}
             placeholder="e.g. Khan Hub Rehab Center"
             onChange={(e) => setForm({ ...form, administration: e.target.value })}
-            className="w-full bg-slate-50 border border-slate-100 focus:border-indigo-500 focus:bg-white rounded-2xl px-4 py-2.5 text-sm font-semibold text-slate-800 outline-none transition-all"
+            className="w-full bg-slate-50 border border-slate-100 focus:border-[#D4A017] focus:bg-white rounded-2xl px-4 py-2.5 text-sm font-semibold text-slate-800 outline-none transition-all"
           />
         </div>
 
@@ -462,7 +462,7 @@ export default function FineLetterGenerator() {
             value={form.letterTitle}
             placeholder="e.g. FINE NOTICE & WARNING LETTER"
             onChange={(e) => setForm({ ...form, letterTitle: e.target.value })}
-            className="w-full bg-slate-50 border border-slate-100 focus:border-indigo-500 focus:bg-white rounded-2xl px-4 py-2.5 text-sm font-semibold text-slate-800 outline-none transition-all"
+            className="w-full bg-slate-50 border border-slate-100 focus:border-[#D4A017] focus:bg-white rounded-2xl px-4 py-2.5 text-sm font-semibold text-slate-800 outline-none transition-all"
           />
         </div>
 
@@ -474,7 +474,7 @@ export default function FineLetterGenerator() {
             value={form.subject}
             placeholder="Letter subject..."
             onChange={(e) => setForm({ ...form, subject: e.target.value })}
-            className="w-full bg-slate-50 border border-slate-100 focus:border-indigo-500 focus:bg-white rounded-2xl px-4 py-2.5 text-sm font-semibold text-slate-800 outline-none transition-all"
+            className="w-full bg-slate-50 border border-slate-100 focus:border-[#D4A017] focus:bg-white rounded-2xl px-4 py-2.5 text-sm font-semibold text-slate-800 outline-none transition-all"
           />
         </div>
 
@@ -485,7 +485,7 @@ export default function FineLetterGenerator() {
             <button
               type="button"
               onClick={addViolationRow}
-              className="text-xs font-black uppercase text-indigo-600 hover:text-indigo-700 flex items-center gap-1 transition-all"
+              className="text-xs font-black uppercase text-[#8A6608] hover:text-[#0B0B0B] flex items-center gap-1 transition-all"
             >
               <Plus className="w-3.5 h-3.5" /> Add Violation
             </button>
@@ -500,7 +500,7 @@ export default function FineLetterGenerator() {
                     placeholder="Violation description..."
                     value={v.description}
                     onChange={(e) => updateViolationRow(idx, 'description', e.target.value)}
-                    className="w-full bg-white border border-slate-100 focus:border-indigo-500 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 outline-none transition-all"
+                    className="w-full bg-white border border-slate-100 focus:border-[#D4A017] rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 outline-none transition-all"
                   />
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] text-slate-400 font-bold">Fine Amount (Rs.):</span>
@@ -509,7 +509,7 @@ export default function FineLetterGenerator() {
                       placeholder="e.g. 500"
                       value={v.amount || ''}
                       onChange={(e) => updateViolationRow(idx, 'amount', e.target.value)}
-                      className="w-28 bg-white border border-slate-100 focus:border-indigo-500 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 outline-none transition-all font-mono"
+                      className="w-28 bg-white border border-slate-100 focus:border-[#D4A017] rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 outline-none transition-all font-mono"
                     />
                   </div>
                 </div>
@@ -536,7 +536,7 @@ export default function FineLetterGenerator() {
             value={form.body}
             placeholder="Type warning text..."
             onChange={(e) => setForm({ ...form, body: e.target.value })}
-            className="w-full bg-slate-50 border border-slate-100 focus:border-indigo-500 focus:bg-white rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-800 outline-none transition-all leading-relaxed"
+            className="w-full bg-slate-50 border border-slate-100 focus:border-[#D4A017] focus:bg-white rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-800 outline-none transition-all leading-relaxed"
           />
         </div>
 
@@ -597,7 +597,7 @@ export default function FineLetterGenerator() {
             type="button"
             disabled={!isValid || downloading}
             onClick={downloadImage}
-            className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-100 disabled:text-slate-400 text-white font-bold py-3.5 rounded-2xl text-sm transition-all shadow-sm flex items-center justify-center gap-2"
+            className="w-full bg-[#0B0B0B] hover:bg-neutral-800 disabled:bg-slate-100 disabled:text-slate-400 text-white font-bold py-3.5 rounded-2xl text-sm transition-all shadow-sm flex items-center justify-center gap-2"
           >
             {downloading ? (
               <>
@@ -629,8 +629,8 @@ export default function FineLetterGenerator() {
               boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1)'
             }}
           >
-            {/* Header section matching medical letterhead */}
-            <div className="flex items-center gap-4 pb-4" style={{ borderBottom: '2px solid #0f172a' }}>
+            {/* Header section matching Khan Hub letterhead */}
+            <div className="flex items-center gap-4 pb-4" style={{ borderBottom: '2px solid #D4A017' }}>
               <img
                 src="/logo_for_fine_letter.webp"
                 alt="Khan Hub Logo"
@@ -714,7 +714,7 @@ export default function FineLetterGenerator() {
             </div>
 
             {/* Callout section */}
-            <div className="mt-6 p-4 text-center rounded-xl" style={{ border: '2px solid #0f172a', backgroundColor: 'rgba(248, 250, 252, 0.4)' }}>
+            <div className="mt-6 p-4 text-center rounded-xl" style={{ border: '2px solid #D4A017', backgroundColor: '#ffffff' }}>
               <p className="text-xs font-bold uppercase tracking-widest" style={{ color: '#64748b' }}>Total Fine Payable</p>
               <p className="text-xl font-black tracking-wide mt-1" style={{ color: '#0f172a' }}>Rs. {totalFinePayable.toLocaleString('en-PK')}/-</p>
             </div>

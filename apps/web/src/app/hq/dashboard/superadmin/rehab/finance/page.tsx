@@ -131,7 +131,7 @@ export default function HqRehabFinancePage() {
 
   if (sessionLoading) return (
     <div className="min-h-screen bg-[#FCFBF8] flex items-center justify-center">
-      <Loader2 className="animate-spin text-indigo-600" size={40} />
+      <Loader2 className="animate-spin text-[#8A6608]" size={40} />
     </div>
   );
 
@@ -142,14 +142,14 @@ export default function HqRehabFinancePage() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-12 mb-20">
           <div className="space-y-6">
             <h1 className="text-6xl font-black text-gray-900 uppercase tracking-tighter leading-none flex items-center gap-8">
-              <div className="p-5 rounded-[2.5rem] bg-white shadow-2xl shadow-gray-200/50 border border-gray-100 text-indigo-600">
+              <div className="p-5 rounded-[2.5rem] bg-white shadow-2xl shadow-gray-200/50 border border-gray-100 text-[#8A6608]">
                 <BarChart3 size={48} strokeWidth={2.5} />
               </div>
               Rehab Ledger
             </h1>
             <p className="text-[10px] font-black uppercase tracking-[0.5em] text-gray-400 mt-2 italic ml-2">Chrono-Financial Audit • Authorization Matrix • Flow Control</p>
           </div>
-          <button className="bg-white border border-gray-100 text-indigo-600 px-10 py-5 rounded-[2rem] shadow-2xl shadow-gray-200/50 font-black text-[10px] uppercase tracking-[0.3em] flex items-center gap-4 transition-all hover:scale-105 active:scale-95 group">
+          <button className="bg-white border border-gray-100 text-[#8A6608] px-10 py-5 rounded-[2rem] shadow-2xl shadow-gray-200/50 font-black text-[10px] uppercase tracking-[0.3em] flex items-center gap-4 transition-all hover:scale-105 active:scale-95 group">
             <Download size={22} strokeWidth={2.5} className="group-hover:translate-y-1 transition-transform" />
             AUTHORIZE DATA EXPORT
           </button>
@@ -160,7 +160,7 @@ export default function HqRehabFinancePage() {
           <FinanceCard 
             label="Gross Liquidity" 
             value={summary.totalRevenue} 
-            icon={<TrendingUp className="text-indigo-600" />} 
+            icon={<TrendingUp className="text-[#8A6608]" />} 
             trend="AUTHENTICATED"
             color="indigo"
           />
@@ -192,7 +192,7 @@ export default function HqRehabFinancePage() {
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-12 mb-20">
           <div className="xl:col-span-2 bg-white border border-gray-100 p-12 rounded-[3rem] shadow-2xl shadow-gray-200/50">
             <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.5em] mb-16 flex items-center gap-4">
-              <div className="p-2 bg-indigo-50 rounded-lg text-indigo-600">
+              <div className="p-2 bg-[#F7F7F5] rounded-lg text-[#8A6608]">
                 <PieChart size={18} />
               </div>
               QUARTERLY FLOW PROJECTION
@@ -204,7 +204,7 @@ export default function HqRehabFinancePage() {
                   <div className="w-full flex justify-center gap-3 h-64 items-end">
                     {/* Income Bar */}
                     <div 
-                      className="w-1/4 bg-indigo-600 rounded-t-2xl transition-all duration-700 hover:scale-x-125 relative group/bar shadow-lg shadow-indigo-200"
+                      className="w-1/4 bg-[#0B0B0B] rounded-t-2xl transition-all duration-700 hover:scale-x-125 relative group/bar shadow-lg shadow-black/10"
                       style={{ height: `${(d.income / maxVal) * 100}%` }}
                     >
                       <div className="absolute -top-14 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-[10px] font-black px-4 py-2 rounded-xl opacity-0 group-hover/bar:opacity-100 transition-all whitespace-nowrap z-10 shadow-2xl uppercase tracking-widest border border-gray-800">
@@ -228,7 +228,7 @@ export default function HqRehabFinancePage() {
             
             <div className="mt-12 flex items-center justify-center gap-12 pt-10 border-t border-gray-50">
               <div className="flex items-center gap-4">
-                <div className="w-5 h-5 rounded-full bg-indigo-600 shadow-lg shadow-indigo-200" />
+                <div className="w-5 h-5 rounded-full bg-[#0B0B0B] shadow-lg shadow-black/10" />
                 <span className="text-[10px] font-black text-gray-900 uppercase tracking-[0.3em]">Primary Revenue</span>
               </div>
               <div className="flex items-center gap-4">
@@ -245,7 +245,7 @@ export default function HqRehabFinancePage() {
                 <div className="relative group">
                   <p className="text-[9px] font-black text-gray-400 uppercase tracking-[0.3em] mb-4 px-2">Lifecycle State</p>
                   <select 
-                    className="w-full bg-gray-50 border border-gray-100 rounded-[1.5rem] px-8 py-5 outline-none font-black text-[10px] uppercase tracking-widest text-gray-900 transition-all appearance-none cursor-pointer focus:border-indigo-600"
+                    className="w-full bg-gray-50 border border-gray-100 rounded-[1.5rem] px-8 py-5 outline-none font-black text-[10px] uppercase tracking-widest text-gray-900 transition-all appearance-none cursor-pointer focus:border-[#D4A017]"
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
                   >
@@ -259,7 +259,7 @@ export default function HqRehabFinancePage() {
                 <div className="relative group">
                   <p className="text-[9px] font-black text-gray-400 uppercase tracking-[0.3em] mb-4 px-2">Flow Categorization</p>
                   <select 
-                    className="w-full bg-gray-50 border border-gray-100 rounded-[1.5rem] px-8 py-5 outline-none font-black text-[10px] uppercase tracking-widest text-gray-900 transition-all appearance-none cursor-pointer focus:border-indigo-600"
+                    className="w-full bg-gray-50 border border-gray-100 rounded-[1.5rem] px-8 py-5 outline-none font-black text-[10px] uppercase tracking-widest text-gray-900 transition-all appearance-none cursor-pointer focus:border-[#D4A017]"
                     value={typeFilter}
                     onChange={(e) => setTypeFilter(e.target.value)}
                   >
@@ -273,7 +273,7 @@ export default function HqRehabFinancePage() {
             
             <div className="mt-12 p-8 bg-gray-900 text-white rounded-[2rem] shadow-2xl shadow-gray-400/20 hover:scale-[1.02] transition-all group">
               <div className="flex items-center gap-5 mb-4">
-                <RefreshCw size={24} strokeWidth={2.5} className="animate-spin-slow text-indigo-400" />
+                <RefreshCw size={24} strokeWidth={2.5} className="animate-spin-slow text-[#D4A017]" />
                 <p className="text-[10px] font-black uppercase tracking-[0.3em]">Sub-Second Sync</p>
               </div>
               <p className="text-[10px] font-black uppercase tracking-widest leading-loose opacity-40 italic group-hover:opacity-60 transition-opacity">
@@ -301,7 +301,7 @@ export default function HqRehabFinancePage() {
                 {loading ? (
                   <tr>
                     <td colSpan={6} className="px-6 py-20 text-center">
-                      <Loader2 className="animate-spin text-indigo-600 mx-auto mb-4" size={32} />
+                      <Loader2 className="animate-spin text-[#8A6608] mx-auto mb-4" size={32} />
                       <p className="text-gray-400 font-bold uppercase tracking-widest text-[10px]">Recalculating Ledger...</p>
                     </td>
                   </tr>
@@ -314,7 +314,7 @@ export default function HqRehabFinancePage() {
                     <tr key={tx.id} className="hover:bg-gray-50/50 transition-all group">
                       <td className="px-10 py-8">
                         <div className="flex items-center gap-6">
-                          <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 ${tx.type === 'income' ? 'bg-indigo-600 text-white shadow-indigo-200' : 'bg-gray-100 text-gray-400 shadow-gray-100'}`}>
+                          <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 ${tx.type === 'income' ? 'bg-[#0B0B0B] text-white shadow-black/10' : 'bg-gray-100 text-gray-400 shadow-gray-100'}`}>
                             {tx.type === 'income' ? <ArrowDownLeft size={20} strokeWidth={2.5} /> : <ArrowUpRight size={20} strokeWidth={2.5} />}
                           </div>
                           <div>
@@ -324,19 +324,19 @@ export default function HqRehabFinancePage() {
                         </div>
                       </td>
                       <td className="px-10 py-8">
-                        <p className={`font-black text-xl tracking-tighter ${tx.type === 'income' ? 'text-indigo-600' : 'text-rose-600'}`}>
+                        <p className={`font-black text-xl tracking-tighter ${tx.type === 'income' ? 'text-[#8A6608]' : 'text-rose-600'}`}>
                           {tx.type === 'income' ? '+' : '-'} {Number(tx.amount).toLocaleString()}
                         </p>
                       </td>
                       <td className="px-10 py-8">
-                        <span className={`text-[10px] font-black uppercase tracking-[0.3em] ${tx.type === 'income' ? 'text-indigo-600' : 'text-gray-400'}`}>
+                        <span className={`text-[10px] font-black uppercase tracking-[0.3em] ${tx.type === 'income' ? 'text-[#8A6608]' : 'text-gray-400'}`}>
                           {tx.type}
                         </span>
                       </td>
                       <td className="px-10 py-8">
                         <span className={`inline-flex items-center gap-2 px-5 py-2 rounded-full text-[9px] font-black uppercase tracking-[0.2em] shadow-sm border ${
                           tx.status === 'approved' 
-                            ? 'bg-indigo-600 text-white border-indigo-600' 
+                            ? 'bg-[#0B0B0B] text-white border-[#D4A017]' 
                             : tx.status === 'pending'
                             ? 'bg-amber-50 text-amber-600 border-amber-100'
                             : 'bg-rose-50 text-rose-600 border-rose-100'
@@ -376,7 +376,7 @@ function FinanceCard({ label, value, icon, trend, highlight, color }: {
   color: 'indigo' | 'rose' | 'emerald' | 'amber';
 }) {
   const colorMap = {
-    indigo: 'text-indigo-600 bg-indigo-50 shadow-indigo-100 border-indigo-100',
+    indigo: 'text-[#8A6608] bg-[#F7F7F5] shadow-black/10 border-[#D4A017]/30',
     rose: 'text-rose-600 bg-rose-50 shadow-rose-100 border-rose-100',
     emerald: 'text-emerald-600 bg-emerald-50 shadow-emerald-100 border-emerald-100',
     amber: 'text-amber-600 bg-amber-50 shadow-amber-100 border-amber-100'
@@ -398,7 +398,7 @@ function FinanceCard({ label, value, icon, trend, highlight, color }: {
       {/* Decorative pulse if highlighted */}
       {highlight && (
         <div className="absolute top-0 right-0 p-6">
-          <div className="w-3 h-3 rounded-full bg-indigo-600 animate-ping" />
+          <div className="w-3 h-3 rounded-full bg-[#0B0B0B] animate-ping" />
         </div>
       )}
     </div>

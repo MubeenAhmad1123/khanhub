@@ -79,7 +79,7 @@ export default function SuperadminSpimsStudentsListPage() {
           <p className="mt-2 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 italic">Centralized SPIMS Enrollments • Global Ledger Status</p>
         </div>
 
-        <div className="mt-8 rounded-[1.5rem] border border-gray-150 bg-white shadow-sm px-6 py-4 focus-within:ring-2 focus-within:ring-indigo-500/20 focus-within:border-indigo-500 transition-all">
+        <div className="mt-8 rounded-[1.5rem] border border-gray-150 bg-white shadow-sm px-6 py-4 focus-within:ring-2 focus-within:ring-[#D4A017]/40 focus-within:border-[#D4A017] transition-all">
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
@@ -106,7 +106,7 @@ export default function SuperadminSpimsStudentsListPage() {
                   >
                     <div className="flex items-center justify-between gap-4">
                       <div className="flex items-center gap-5 min-w-0">
-                        <div className="w-12 h-12 rounded-2xl bg-indigo-650 text-white flex items-center justify-center text-sm font-black shadow-lg">
+                        <div className="w-12 h-12 rounded-2xl bg-[#0B0B0B] text-white flex items-center justify-center text-sm font-black shadow-lg">
                           {r.name.charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0">

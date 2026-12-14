@@ -499,8 +499,8 @@ export default function NewChildAdmissionPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className={sectionClass}>
-            <div className="flex items-center gap-3 border-b border-gray-50 pb-6 mb-8 text-purple-600">
-              <div className="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center">
+            <div className="flex items-center gap-3 border-b border-gray-50 pb-6 mb-8 text-[#8A6608]">
+              <div className="w-10 h-10 bg-[#F7F7F5] rounded-xl flex items-center justify-center">
                 <GraduationCap size={20} />
               </div>
               <h2 className="text-xl font-black text-gray-900 tracking-tight">{admissionType === 'orphan' ? 'Academic History' : 'Background Information'}</h2>
@@ -551,8 +551,8 @@ export default function NewChildAdmissionPage() {
 
         {/* Section 7: Documents Checklist */}
         <div className={sectionClass}>
-          <div className="flex items-center gap-3 border-b border-gray-50 pb-6 mb-8 text-indigo-600">
-            <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center">
+          <div className="flex items-center gap-3 border-b border-gray-50 pb-6 mb-8 text-[#8A6608]">
+            <div className="w-10 h-10 bg-[#F7F7F5] rounded-xl flex items-center justify-center">
               <FileText size={20} />
             </div>
             <h2 className="text-xl font-black text-gray-900 tracking-tight">Document Checklist (Physical Copies Verified)</h2>

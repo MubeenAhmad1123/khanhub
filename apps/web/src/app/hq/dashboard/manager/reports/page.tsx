@@ -1298,7 +1298,7 @@ export default function ManagerReportsPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC]">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-10 h-10 animate-spin text-indigo-600" />
+          <Loader2 className="w-10 h-10 animate-spin text-[#8A6608]" />
           <p className="text-gray-500 text-xs font-bold uppercase tracking-wider">Loading Performance Intelligence...</p>
         </div>
       </div>
@@ -1331,11 +1331,11 @@ export default function ManagerReportsPage() {
                     : `Showing month: ${selectedMonth}`}
                 </span>
                 <span className="hidden md:inline w-1.5 h-1.5 rounded-full bg-slate-300" />
-                <Link href="/hq/dashboard/manager/reports/daily" className="text-indigo-600 font-bold hover:underline flex items-center gap-1 hover:text-indigo-700 transition-colors mt-1 md:mt-0">
+                <Link href="/hq/dashboard/manager/reports/daily" className="text-[#8A6608] font-bold hover:underline flex items-center gap-1 hover:text-[#8A6608] transition-colors mt-1 md:mt-0">
                   View Daily Log <ArrowRight size={14} />
                 </Link>
                 <span className="hidden md:inline w-1.5 h-1.5 rounded-full bg-slate-300" />
-                <Link href="/hq/dashboard/manager/reports/fine-letter" className="text-indigo-600 font-bold hover:underline flex items-center gap-1 hover:text-indigo-700 transition-colors mt-1 md:mt-0">
+                <Link href="/hq/dashboard/manager/reports/fine-letter" className="text-[#8A6608] font-bold hover:underline flex items-center gap-1 hover:text-[#8A6608] transition-colors mt-1 md:mt-0">
                   Fine Letter Generator <ArrowRight size={14} />
                 </Link>
                 <span className="hidden md:inline w-1.5 h-1.5 rounded-full bg-slate-300" />
@@ -1355,7 +1355,7 @@ export default function ManagerReportsPage() {
                 onClick={() => setReportPeriod('monthly')}
                 className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-200 ${
                   reportPeriod === 'monthly'
-                    ? 'bg-indigo-600 text-white shadow-sm'
+                    ? 'bg-[#0B0B0B] text-white shadow-sm'
                     : 'text-slate-500 hover:text-slate-800 hover:bg-slate-50'
                 }`}
               >
@@ -1366,7 +1366,7 @@ export default function ManagerReportsPage() {
                 onClick={() => setReportPeriod('weekly')}
                 className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-200 ${
                   reportPeriod === 'weekly'
-                    ? 'bg-indigo-600 text-white shadow-sm'
+                    ? 'bg-[#0B0B0B] text-white shadow-sm'
                     : 'text-slate-500 hover:text-slate-800 hover:bg-slate-50'
                 }`}
               >
@@ -1375,18 +1375,18 @@ export default function ManagerReportsPage() {
             </div>
 
             <div className="relative flex-1 md:flex-initial w-1/2 md:w-auto">
-              <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-indigo-500 w-4 h-4 pointer-events-none" />
+              <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8A6608] w-4 h-4 pointer-events-none" />
               <input 
                 type="month" 
                 value={selectedMonth} 
                 onChange={e => setSelectedMonth(e.target.value)} 
-                className="w-full bg-white border border-slate-100 rounded-2xl pl-11 pr-5 py-3 text-slate-800 text-xs font-bold outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm cursor-pointer" 
+                className="w-full bg-white border border-slate-100 rounded-2xl pl-11 pr-5 py-3 text-slate-800 text-xs font-bold outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all shadow-sm cursor-pointer" 
               />
             </div>
             <button 
               type="button"
               onClick={() => handleOpenBulkModal('one_click')} 
-              className="w-1/2 md:w-auto bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-extrabold text-xs px-5 py-3 rounded-2xl transition-all shadow-md hover:shadow-indigo-500/25 flex items-center justify-center gap-2 active:scale-95 duration-200"
+              className="w-1/2 md:w-auto bg-gradient-to-r from-[#0B0B0B] to-neutral-950 hover:from-[#0B0B0B] hover:to-neutral-950 text-white font-extrabold text-xs px-5 py-3 rounded-2xl transition-all shadow-md hover:shadow-black/10 flex items-center justify-center gap-2 active:scale-95 duration-200"
               title="1-Click Mark Whole Month (Attendance, Uniform, Duties = 3/3 Pts)"
             >
               <Sparkles size={16} className="text-amber-300 animate-pulse" /> 1-Click Mark Month
@@ -1425,18 +1425,18 @@ export default function ManagerReportsPage() {
 
         {/* ==================== PODIUM TOP 3 SECTION ==================== */}
         {first && (
-          <div className="bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-950 rounded-[2.5rem] px-5 py-6 sm:p-8 text-white relative overflow-hidden shadow-2xl border border-indigo-900/50 print:hidden">
+          <div className="bg-gradient-to-br from-[#0B0B0B] via-neutral-900 to-slate-950 rounded-[2.5rem] px-5 py-6 sm:p-8 text-white relative overflow-hidden shadow-2xl border border-[#D4A017]/40 print:hidden">
             {/* Visual background decorations */}
-            <div className="absolute top-0 right-0 w-[40rem] h-[40rem] bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-20 -left-20 w-[30rem] h-[30rem] bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute top-0 right-0 w-[40rem] h-[40rem] bg-[#D4A017]/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-20 -left-20 w-[30rem] h-[30rem] bg-[#D4A017]/10 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative z-10 flex flex-col items-center">
-              <div className="flex items-center gap-2 mb-4 bg-indigo-900/40 border border-indigo-700/30 px-4 py-1.5 rounded-full">
+              <div className="flex items-center gap-2 mb-4 bg-[#0B0B0B] border border-[#D4A017]/30 px-4 py-1.5 rounded-full">
                 <Sparkles className="text-amber-400 w-4 h-4 animate-bounce" />
-                <span className="text-[11px] font-bold tracking-widest uppercase text-indigo-200">Top Performers</span>
+                <span className="text-[11px] font-bold tracking-widest uppercase text-[#D4A017]">Top Performers</span>
               </div>
               <h2 className="text-xl md:text-2xl font-extrabold text-white text-center tracking-tight">Top Performers</h2>
-              <p className="text-xs text-indigo-300 font-medium text-center mt-1">
+              <p className="text-xs text-[#D4A017] font-medium text-center mt-1">
                 {reportPeriod === 'weekly' 
                   ? `Based on performance from ${dateRange.start} to ${dateRange.end}` 
                   : `Based on attendance, dress code, and contributions for ${selectedMonth}`}
@@ -1460,7 +1460,7 @@ export default function ManagerReportsPage() {
                     </div>
                     
                     <div className="text-center mt-3 max-w-full">
-                       <p className="font-extrabold text-xs sm:text-sm truncate w-24 sm:w-36 text-white group-hover:text-indigo-200 transition-colors">{second.name}</p>
+                       <p className="font-extrabold text-xs sm:text-sm truncate w-24 sm:w-36 text-white group-hover:text-[#D4A017] transition-colors">{second.name}</p>
                        <p className="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-0.5 truncate">{formatDesignation(second.designation)}</p>
                     </div>
  
@@ -1487,14 +1487,14 @@ export default function ManagerReportsPage() {
                     </div>
 
                     <div className="relative">
-                      <div className="w-18 h-18 sm:w-24 sm:h-24 rounded-[1.5rem] bg-indigo-900 border-3 border-amber-400 flex items-center justify-center text-2xl sm:text-4xl font-black text-amber-400 overflow-hidden shadow-2xl ring-4 ring-amber-400/20 group-hover:scale-105 transition-transform">
+                      <div className="w-18 h-18 sm:w-24 sm:h-24 rounded-[1.5rem] bg-[#0B0B0B] border-3 border-amber-400 flex items-center justify-center text-2xl sm:text-4xl font-black text-amber-400 overflow-hidden shadow-2xl ring-4 ring-amber-400/20 group-hover:scale-105 transition-transform">
                         {first.photoUrl ? (
                           <img src={first.photoUrl} alt={first.name} className="w-full h-full object-cover" />
                         ) : (
                           first.name?.[0]
                         )}
                       </div>
-                      <div className="absolute -top-3 -right-2 bg-amber-400 border border-amber-205 text-indigo-955 bg-amber-450 border-amber-200 text-indigo-950 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shadow-md">1</div>
+                      <div className="absolute -top-3 -right-2 bg-amber-400 border border-amber-205 text-[#0B0B0B] bg-amber-450 border-amber-200 text-[#0B0B0B] w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shadow-md">1</div>
                     </div>
                     
                     <div className="text-center mt-3 max-w-full">
@@ -1531,7 +1531,7 @@ export default function ManagerReportsPage() {
                     </div>
                     
                     <div className="text-center mt-3 max-w-full">
-                      <p className="font-extrabold text-xs sm:text-sm truncate w-24 sm:w-36 text-white group-hover:text-indigo-200 transition-colors">{third.name}</p>
+                      <p className="font-extrabold text-xs sm:text-sm truncate w-24 sm:w-36 text-white group-hover:text-[#D4A017] transition-colors">{third.name}</p>
                       <p className="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-0.5 truncate">{formatDesignation(third.designation)}</p>
                     </div>
 
@@ -1565,7 +1565,7 @@ export default function ManagerReportsPage() {
                 placeholder="Search by name or department..." 
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-100/80 rounded-2xl pl-11 pr-5 py-3.5 text-xs font-semibold outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all text-slate-800"
+                className="w-full bg-slate-50 border border-slate-100/80 rounded-2xl pl-11 pr-5 py-3.5 text-xs font-semibold outline-none focus:bg-white focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all text-slate-800"
               />
             </div>
             
@@ -1573,11 +1573,11 @@ export default function ManagerReportsPage() {
             <div className="grid grid-cols-2 md:flex md:flex-wrap items-center gap-3 w-full md:w-auto">
               {/* Department Dropdown */}
               <div className="relative w-full md:w-auto md:min-w-[130px] col-span-1">
-                <Filter className="absolute left-4 top-1/2 -translate-y-1/2 text-indigo-500 w-3.5 h-3.5" />
+                <Filter className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8A6608] w-3.5 h-3.5" />
                 <select 
                   value={deptFilter} 
                   onChange={e => setDeptFilter(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-100 rounded-2xl pl-10 pr-8 py-3 text-[11px] font-extrabold text-slate-700 outline-none focus:bg-white focus:border-indigo-500 cursor-pointer appearance-none capitalize"
+                  className="w-full bg-slate-50 border border-slate-100 rounded-2xl pl-10 pr-8 py-3 text-[11px] font-extrabold text-slate-700 outline-none focus:bg-white focus:border-[#D4A017] cursor-pointer appearance-none capitalize"
                 >
                   <option value="all">All Departments</option>
                   <option value="hq">HQ</option>
@@ -1597,7 +1597,7 @@ export default function ManagerReportsPage() {
                 <select 
                   value={desigFilter} 
                   onChange={e => setDesigFilter(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-100 rounded-2xl px-5 py-3 text-[11px] font-extrabold text-slate-700 outline-none focus:bg-white focus:border-indigo-500 cursor-pointer appearance-none"
+                  className="w-full bg-slate-50 border border-slate-100 rounded-2xl px-5 py-3 text-[11px] font-extrabold text-slate-700 outline-none focus:bg-white focus:border-[#D4A017] cursor-pointer appearance-none"
                 >
                   <option value="all">All Roles</option>
                   {designations.map(d => (
@@ -1610,13 +1610,13 @@ export default function ManagerReportsPage() {
               <div className="col-span-2 md:col-span-1 flex items-center bg-slate-50 border border-slate-100 rounded-2xl p-1 w-full md:w-auto">
                 <button 
                   onClick={() => setSortBy('points')}
-                  className={`w-1/2 md:w-auto px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all duration-200 ${sortBy === 'points' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
+                  className={`w-1/2 md:w-auto px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all duration-200 ${sortBy === 'points' ? 'bg-white text-[#8A6608] shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
                 >
                   By Points
                 </button>
                 <button 
                   onClick={() => setSortBy('seniority')}
-                  className={`w-1/2 md:w-auto px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all duration-200 ${sortBy === 'seniority' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
+                  className={`w-1/2 md:w-auto px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all duration-200 ${sortBy === 'seniority' ? 'bg-white text-[#8A6608] shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
                 >
                   By Seniority
                 </button>
@@ -1630,10 +1630,10 @@ export default function ManagerReportsPage() {
         <div className="bg-white border border-slate-100 rounded-[2rem] overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
           <div className="px-5 sm:px-6 py-5 border-b border-slate-55 flex justify-between items-center bg-slate-50/20 w-full gap-2 shrink-0">
             <div className="flex items-center gap-2.5">
-              <Award className="text-indigo-600 w-5 h-5 shrink-0" />
+              <Award className="text-[#8A6608] w-5 h-5 shrink-0" />
               <h3 className="text-slate-900 font-extrabold text-sm sm:text-base">Scoreboard Rankings</h3>
             </div>
-            <span className="text-[10px] font-black uppercase tracking-wider bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full shrink-0">
+            <span className="text-[10px] font-black uppercase tracking-wider bg-[#F7F7F5] text-[#8A6608] px-3 py-1 rounded-full shrink-0">
               {filteredStaff.length} active staff member{filteredStaff.length !== 1 ? 's' : ''}
             </span>
           </div>
@@ -1670,7 +1670,7 @@ export default function ManagerReportsPage() {
                       
                       <td className="sticky left-20 bg-white group-hover:bg-slate-50 z-10 transition-colors px-6 py-4.5 cursor-pointer min-w-[200px] border-r border-slate-100" onClick={() => handleOpenStaffModal(member)}>
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-indigo-55 bg-indigo-50 border border-indigo-100 flex items-center justify-center font-extrabold text-sm text-indigo-600 overflow-hidden shadow-inner shrink-0">
+                          <div className="w-10 h-10 rounded-xl bg-[#F7F7F5] bg-[#F7F7F5] border border-[#D4A017]/30 flex items-center justify-center font-extrabold text-sm text-[#8A6608] overflow-hidden shadow-inner shrink-0">
                             {member.photoUrl ? (
                               <img src={member.photoUrl} alt={member.name} className="w-full h-full object-cover" />
                             ) : (
@@ -1678,7 +1678,7 @@ export default function ManagerReportsPage() {
                             )}
                           </div>
                           <div>
-                            <p className="text-slate-900 font-extrabold text-sm group-hover:text-indigo-600 transition-colors leading-snug">{member.name}</p>
+                            <p className="text-slate-900 font-extrabold text-sm group-hover:text-[#8A6608] transition-colors leading-snug">{member.name}</p>
                             <p className="text-slate-400 font-bold uppercase text-[9px] tracking-wider mt-0.5">{formatDesignation(member.designation)}</p>
                           </div>
                         </div>
@@ -1734,8 +1734,8 @@ export default function ManagerReportsPage() {
                       {/* Cumulative points */}
                       <td className="px-6 py-4.5">
                         <div className="flex items-center gap-2">
-                          <span className="text-indigo-600 font-black text-sm bg-indigo-50 border border-indigo-100/50 px-3 py-2 rounded-xl shadow-inner min-w-[70px] text-center">
-                            {stats.totalPoints} <span className="text-[10px] text-indigo-400 font-bold">/ {stats.maxPoints}</span>
+                          <span className="text-[#8A6608] font-black text-sm bg-[#F7F7F5] border border-[#D4A017]/30 px-3 py-2 rounded-xl shadow-inner min-w-[70px] text-center">
+                            {stats.totalPoints} <span className="text-[10px] text-[#D4A017] font-bold">/ {stats.maxPoints}</span>
                           </span>
                           <button
                             type="button"
@@ -1743,7 +1743,7 @@ export default function ManagerReportsPage() {
                               e.stopPropagation();
                               handleOpenQuickMarkStaffModal(member);
                             }}
-                            className="opacity-0 group-hover:opacity-100 p-2 hover:bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-xl text-[10px] font-black flex items-center gap-1 transition-all shadow-xs"
+                            className="opacity-0 group-hover:opacity-100 p-2 hover:bg-[#EFECE4] text-[#0B0B0B] border border-[#D4A017]/30 rounded-xl text-[10px] font-black flex items-center gap-1 transition-all shadow-xs"
                             title="1-Click Mark Whole Month (Attendance, Uniform, Duties)"
                           >
                             <Sparkles size={12} className="text-amber-500" />
@@ -1792,7 +1792,7 @@ export default function ManagerReportsPage() {
                       }`}>
                         {getOrdinalRank(index + 1)}
                       </span>
-                      <div className="w-10 h-10 rounded-xl bg-indigo-55 bg-indigo-50 border border-indigo-100 flex items-center justify-center font-extrabold text-sm text-indigo-600 overflow-hidden shadow-inner shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-[#F7F7F5] bg-[#F7F7F5] border border-[#D4A017]/30 flex items-center justify-center font-extrabold text-sm text-[#8A6608] overflow-hidden shadow-inner shrink-0">
                         {member.photoUrl ? (
                           <img src={member.photoUrl} alt={member.name} className="w-full h-full object-cover" />
                         ) : (
@@ -1853,8 +1853,8 @@ export default function ManagerReportsPage() {
                         <span className="text-slate-350 font-extrabold text-xs select-none">—</span>
                       )}
                     </div>
-                    <span className="text-indigo-600 font-black text-xs bg-indigo-50 border border-indigo-100/50 px-3 py-2 rounded-xl shadow-inner min-w-[70px] text-center">
-                      {stats.totalPoints} <span className="text-[10px] text-indigo-400 font-bold">/ {stats.maxPoints}</span>
+                    <span className="text-[#8A6608] font-black text-xs bg-[#F7F7F5] border border-[#D4A017]/30 px-3 py-2 rounded-xl shadow-inner min-w-[70px] text-center">
+                      {stats.totalPoints} <span className="text-[10px] text-[#D4A017] font-bold">/ {stats.maxPoints}</span>
                     </span>
                   </div>
 
@@ -1865,7 +1865,7 @@ export default function ManagerReportsPage() {
                         e.stopPropagation();
                         handleOpenQuickMarkStaffModal(member);
                       }}
-                      className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-[10px] font-black flex items-center gap-1 transition-all"
+                      className="px-3 py-1.5 bg-[#F7F7F5] hover:bg-[#EFECE4] text-[#0B0B0B] border border-[#D4A017]/30 rounded-xl text-[10px] font-black flex items-center gap-1 transition-all"
                       title="1-Click Mark Whole Month"
                     >
                       <Sparkles size={12} className="text-amber-500" />
@@ -1911,7 +1911,7 @@ export default function ManagerReportsPage() {
               {/* Modal Header */}
               <div className="flex justify-between items-start print:hidden">
                 <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 rounded-[1.25rem] bg-indigo-50 border border-indigo-100 flex items-center justify-center text-2xl font-black text-indigo-600 overflow-hidden shadow-inner">
+                  <div className="w-16 h-16 rounded-[1.25rem] bg-[#F7F7F5] border border-[#D4A017]/30 flex items-center justify-center text-2xl font-black text-[#8A6608] overflow-hidden shadow-inner">
                     {activeViewingStaff.photoUrl ? (
                       <img src={activeViewingStaff.photoUrl} alt={activeViewingStaff.name} className="w-full h-full object-cover" />
                     ) : (
@@ -1920,7 +1920,7 @@ export default function ManagerReportsPage() {
                   </div>
                   <div>
                     <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 leading-none">{activeViewingStaff.name}</h2>
-                    <p className="text-indigo-600 text-xs font-extrabold tracking-wide mt-1.5 uppercase">{formatDesignation(activeViewingStaff.designation)}</p>
+                    <p className="text-[#8A6608] text-xs font-extrabold tracking-wide mt-1.5 uppercase">{formatDesignation(activeViewingStaff.designation)}</p>
                     <p className="text-slate-400 font-bold text-[9px] uppercase tracking-widest mt-1.5">{getDeptLabel(activeViewingStaff.department)} Department • ID: {activeViewingStaff.employeeId || activeViewingStaff.customId}</p>
                   </div>
                 </div>
@@ -1929,7 +1929,7 @@ export default function ManagerReportsPage() {
                   <button
                     type="button"
                     onClick={() => handleOpenQuickMarkStaffModal(activeViewingStaff)}
-                    className="bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-2xl transition-all shadow-md hover:shadow-indigo-500/25 flex items-center gap-1.5 active:scale-95"
+                    className="bg-gradient-to-r from-[#0B0B0B] to-neutral-950 hover:from-[#0B0B0B] hover:to-neutral-950 text-white font-extrabold text-xs px-4 py-2.5 rounded-2xl transition-all shadow-md hover:shadow-black/10 flex items-center gap-1.5 active:scale-95"
                     title="1-Click Mark Whole Month (Attendance + Uniform + Duties = 3/3 Pts)"
                   >
                     <Sparkles size={15} className="text-amber-300 animate-pulse" />
@@ -1959,7 +1959,7 @@ export default function ManagerReportsPage() {
               {/* Print Only Title Block */}
               <div className="hidden print:block border-b border-slate-200 pb-4 mb-6">
                 <h1 className="text-3xl font-black text-slate-900">Performance Audit Record</h1>
-                <p className="text-sm font-bold text-indigo-600 mt-1 uppercase tracking-wider">Staff: {activeViewingStaff.name} ({formatDesignation(activeViewingStaff.designation)})</p>
+                <p className="text-sm font-bold text-[#8A6608] mt-1 uppercase tracking-wider">Staff: {activeViewingStaff.name} ({formatDesignation(activeViewingStaff.designation)})</p>
                 <p className="text-xs text-slate-400 mt-1">
                   Period: {reportPeriod === 'weekly' ? `Weekly (${dateRange.start} to ${dateRange.end})` : `Monthly (${selectedMonth})`} • Department: {getDeptLabel(activeViewingStaff.department).toUpperCase()}
                 </p>
@@ -1968,10 +1968,10 @@ export default function ManagerReportsPage() {
               {/* Grid Metrics */}
               <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
                 {[
-                  { label: 'Cumulative Score', val: `${activeViewingStaff.stats.totalPoints} / ${activeViewingStaff.stats.maxPoints}`, color: 'text-indigo-600', bg: 'bg-indigo-50 border-indigo-100/50' },
+                  { label: 'Cumulative Score', val: `${activeViewingStaff.stats.totalPoints} / ${activeViewingStaff.stats.maxPoints}`, color: 'text-[#8A6608]', bg: 'bg-[#F7F7F5] border-[#D4A017]/30' },
                   { label: 'Attendance Rate', val: `${activeViewingStaff.stats.attPct}%`, color: 'text-emerald-600', bg: 'bg-emerald-50 border-emerald-100/50' },
                   { label: 'Dress Code Rate', val: `${activeViewingStaff.stats.dressPct}%`, color: 'text-blue-600', bg: 'bg-blue-50 border-blue-100/50' },
-                  { label: 'Duty Done Rate', val: `${activeViewingStaff.stats.dutyPct}%`, color: 'text-purple-600', bg: 'bg-purple-50 border-purple-100/50' },
+                  { label: 'Duty Done Rate', val: `${activeViewingStaff.stats.dutyPct}%`, color: 'text-[#8A6608]', bg: 'bg-[#F7F7F5] border-[#D4A017]/30' },
                   { label: 'Fines Total', val: `₨${activeViewingStaff.stats.finesTotal.toLocaleString()}`, color: activeViewingStaff.stats.finesTotal > 0 ? 'text-rose-600' : 'text-slate-400', bg: activeViewingStaff.stats.finesTotal > 0 ? 'bg-rose-50 border-rose-100/50' : 'bg-slate-50 border-slate-100/50' },
                 ].map(s => (
                   <div key={s.label} className={`border rounded-2xl p-4 text-center ${s.bg}`}>
@@ -1986,7 +1986,7 @@ export default function ManagerReportsPage() {
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
                   <div>
                     <h3 className="text-slate-900 font-extrabold text-sm sm:text-base flex items-center gap-2">
-                      <Calendar size={18} className="text-indigo-600 animate-pulse" />
+                      <Calendar size={18} className="text-[#8A6608] animate-pulse" />
                       Performance Calendar Heatmap
                     </h3>
                     <p className="text-slate-400 text-[11px] font-medium mt-0.5">Click any day box below to audit or modify daily granular logs</p>
@@ -1998,7 +1998,7 @@ export default function ManagerReportsPage() {
                     <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-emerald-100 border border-emerald-200 block" /> 2 Pts</div>
                     <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-amber-100 border border-amber-200 block" /> 1 Pt</div>
                     <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-rose-100 border border-rose-200 block" /> Absent</div>
-                    <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-purple-100 border border-purple-200 block" /> Leave</div>
+                    <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-[#F7F7F5] border border-[#D4A017]/30 block" /> Leave</div>
                     <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-slate-200 block" /> Unmarked</div>
                   </div>
                 </div>
@@ -2030,9 +2030,9 @@ export default function ManagerReportsPage() {
                       const isLeave = dayLog.attendance === 'leave';
 
                       if (isLeave) {
-                        cellBg = 'bg-purple-100 hover:bg-purple-200';
-                        cellText = 'text-purple-700 font-extrabold';
-                        borderClass = 'border border-purple-200';
+                        cellBg = 'bg-[#F7F7F5] hover:bg-[#EFECE4]';
+                        cellText = 'text-[#0B0B0B] font-extrabold';
+                        borderClass = 'border border-[#D4A017]/30';
                       } else if (isAbsent) {
                         cellBg = 'bg-rose-100 hover:bg-rose-200';
                         cellText = 'text-rose-700 font-extrabold';
@@ -2077,7 +2077,7 @@ export default function ManagerReportsPage() {
                           setIsEditingDay(false);
                         }}
                         className={`aspect-square rounded-2xl flex flex-col items-center justify-center relative transition-all duration-200 ${cellBg} ${cellText} ${borderClass} ${
-                          isCurrentlySelected ? 'ring-4 ring-indigo-500 shadow-lg scale-105 z-10' : 'hover:scale-103'
+                          isCurrentlySelected ? 'ring-4 ring-[#D4A017]/40 shadow-lg scale-105 z-10' : 'hover:scale-103'
                         }`}
                       >
                         <span className="text-xs sm:text-sm">{cell}</span>
@@ -2098,7 +2098,7 @@ export default function ManagerReportsPage() {
                     <div>
                       <div className="flex items-center gap-2">
                         <h4 className="font-extrabold text-sm text-slate-900 uppercase tracking-wider">Granular Day Audit Logs</h4>
-                        <span className="text-[10px] font-black bg-indigo-50 border border-indigo-100 text-indigo-700 px-2.5 py-0.5 rounded-lg uppercase">
+                        <span className="text-[10px] font-black bg-[#F7F7F5] border border-[#D4A017]/30 text-[#0B0B0B] px-2.5 py-0.5 rounded-lg uppercase">
                           {selectedDay.date}
                         </span>
                       </div>
@@ -2108,14 +2108,14 @@ export default function ManagerReportsPage() {
                     </div>
 
                     <div className="flex items-center gap-2.5">
-                      <span className="text-xs font-black bg-indigo-100 border border-indigo-200/50 text-indigo-700 px-3 py-1.5 rounded-xl">
+                      <span className="text-xs font-black bg-[#F7F7F5] border border-[#D4A017]/30 text-[#0B0B0B] px-3 py-1.5 rounded-xl">
                         Score: {isEditingDay ? liveCalculatedScore : selectedDay.score} / 3 Pts
                       </span>
 
                       {!isEditingDay ? (
                         <button
                           onClick={() => setIsEditingDay(true)}
-                          className="flex items-center gap-1.5 px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-extrabold text-xs shadow-md transition-all active:scale-95"
+                          className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#0B0B0B] hover:bg-neutral-800 text-white rounded-xl font-extrabold text-xs shadow-md transition-all active:scale-95"
                         >
                           <Edit3 size={14} /> Edit / Modify
                         </button>
@@ -2136,7 +2136,7 @@ export default function ManagerReportsPage() {
                               }));
                               toast.success("1-Click 3/3 applied! Click Save Audit to finalize.");
                             }}
-                            className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-amber-500 to-indigo-600 hover:from-amber-600 hover:to-indigo-700 text-white rounded-xl font-extrabold text-xs shadow-sm transition-all active:scale-95"
+                            className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-amber-500 to-neutral-950 hover:from-amber-600 hover:to-neutral-950 text-white rounded-xl font-extrabold text-xs shadow-sm transition-all active:scale-95"
                             title="Quick mark 3/3 points (Present + 100% Uniform + 100% Duties)"
                           >
                             <Sparkles size={13} className="text-amber-200" />
@@ -2171,7 +2171,7 @@ export default function ManagerReportsPage() {
                             selectedDay.attendance === 'present' ? 'bg-emerald-50 border-emerald-100 text-emerald-700' :
                             selectedDay.attendance === 'late' ? 'bg-amber-50 border-amber-100 text-amber-700' :
                             selectedDay.attendance === 'absent' ? 'bg-rose-50 border-rose-100 text-rose-700' :
-                            selectedDay.attendance === 'leave' ? 'bg-purple-50 border-purple-100 text-purple-700' :
+                            selectedDay.attendance === 'leave' ? 'bg-[#F7F7F5] border-[#D4A017]/30 text-[#0B0B0B]' :
                             'bg-slate-100 border-slate-200 text-slate-400'
                           }`}>
                             {selectedDay.attendance}
@@ -2184,7 +2184,7 @@ export default function ManagerReportsPage() {
                           <span className={`inline-block px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider border ${
                             selectedDay.uniform === 'yes' ? 'bg-emerald-50 border-emerald-100 text-emerald-700' :
                             selectedDay.uniform === 'incomplete' ? 'bg-amber-50 border-amber-100 text-amber-700' :
-                            selectedDay.uniform === 'na' ? 'bg-purple-50 border-purple-100 text-purple-700' :
+                            selectedDay.uniform === 'na' ? 'bg-[#F7F7F5] border-[#D4A017]/30 text-[#0B0B0B]' :
                             'bg-rose-50 border-rose-100 text-rose-700'
                           }`}>
                             {selectedDay.uniform === 'yes' ? 'Full Compliant' : selectedDay.uniform === 'incomplete' ? 'Incomplete' : selectedDay.uniform === 'na' ? 'Not Applicable' : 'Non Compliant'}
@@ -2203,7 +2203,7 @@ export default function ManagerReportsPage() {
                           <span className={`inline-block px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider border ${
                             selectedDay.duty === 'yes' ? 'bg-emerald-50 border-emerald-100 text-emerald-700' :
                             selectedDay.duty === 'incomplete' ? 'bg-amber-50 border-amber-100 text-amber-700' :
-                            selectedDay.duty === 'na' ? 'bg-purple-50 border-purple-100 text-purple-700' :
+                            selectedDay.duty === 'na' ? 'bg-[#F7F7F5] border-[#D4A017]/30 text-[#0B0B0B]' :
                             'bg-rose-50 border-rose-100 text-rose-700'
                           }`}>
                             {selectedDay.duty === 'yes' ? 'Accomplished' : selectedDay.duty === 'incomplete' ? 'Incomplete' : selectedDay.duty === 'na' ? 'Not Applicable' : 'Non Compliant'}
@@ -2237,7 +2237,7 @@ export default function ManagerReportsPage() {
                         <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5 shadow-sm">
                           <div className="flex items-center justify-between">
                             <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">1. Attendance Status</p>
-                            <span className="text-[9px] font-black bg-purple-50 border border-purple-100 text-purple-700 px-2 py-0.5 rounded-lg">
+                            <span className="text-[9px] font-black bg-[#F7F7F5] border border-[#D4A017]/30 text-[#0B0B0B] px-2 py-0.5 rounded-lg">
                               Paid Leaves: {activeViewingStaff?.stats?.paidLeaves ?? 0} / 2
                             </span>
                           </div>
@@ -2246,7 +2246,7 @@ export default function ManagerReportsPage() {
                               { id: 'present', label: 'Present (+1 pt)', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
                               { id: 'late', label: 'Late (0 pt)', cls: 'bg-amber-50 text-amber-700 border-amber-200' },
                               { id: 'absent', label: 'Absent (0 pt)', cls: 'bg-rose-50 text-rose-700 border-rose-200' },
-                              { id: 'paid_leave', label: 'Paid Leave', cls: 'bg-purple-50 text-purple-700 border-purple-200' },
+                              { id: 'paid_leave', label: 'Paid Leave', cls: 'bg-[#F7F7F5] text-[#0B0B0B] border-[#D4A017]/30' },
                               { id: 'unpaid_leave', label: 'Unpaid Leave', cls: 'bg-amber-50 text-amber-800 border-amber-300' },
                               { id: 'unmarked', label: 'Unmarked', cls: 'bg-slate-100 text-slate-600 border-slate-200' },
                             ].map(opt => (
@@ -2261,7 +2261,7 @@ export default function ManagerReportsPage() {
                                 }))}
                                 className={`px-2 py-2 rounded-xl border text-center transition-all ${
                                   editForm.attendance === opt.id
-                                    ? `${opt.cls} ring-2 ring-indigo-500 font-extrabold shadow-sm scale-[1.02]`
+                                    ? `${opt.cls} ring-2 ring-[#D4A017]/40 font-extrabold shadow-sm scale-[1.02]`
                                     : 'bg-slate-50 text-slate-600 border-slate-100 hover:bg-slate-100'
                                 }`}
                               >
@@ -2284,7 +2284,7 @@ export default function ManagerReportsPage() {
                               { id: 'yes', label: 'Full Compliant (+1 pt)', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
                               { id: 'incomplete', label: 'Incomplete (0 pt)', cls: 'bg-amber-50 text-amber-700 border-amber-200' },
                               { id: 'no', label: 'Non Compliant (0 pt)', cls: 'bg-rose-50 text-rose-700 border-rose-200' },
-                              { id: 'na', label: 'N/A', cls: 'bg-purple-50 text-purple-700 border-purple-200' },
+                              { id: 'na', label: 'N/A', cls: 'bg-[#F7F7F5] text-[#0B0B0B] border-[#D4A017]/30' },
                             ].map(opt => (
                               <button
                                 key={opt.id}
@@ -2292,7 +2292,7 @@ export default function ManagerReportsPage() {
                                 onClick={() => setEditForm((prev: any) => ({ ...prev, uniform: opt.id }))}
                                 className={`px-2 py-2 rounded-xl border text-center transition-all ${
                                   editForm.uniform === opt.id
-                                    ? `${opt.cls} ring-2 ring-indigo-500 font-extrabold shadow-sm scale-[1.02]`
+                                    ? `${opt.cls} ring-2 ring-[#D4A017]/40 font-extrabold shadow-sm scale-[1.02]`
                                     : 'bg-slate-50 text-slate-600 border-slate-100 hover:bg-slate-100'
                                 }`}
                               >
@@ -2340,7 +2340,7 @@ export default function ManagerReportsPage() {
                               { id: 'yes', label: 'Accomplished (+1 pt)', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
                               { id: 'incomplete', label: 'Incomplete (0 pt)', cls: 'bg-amber-50 text-amber-700 border-amber-200' },
                               { id: 'no', label: 'Non Compliant (0 pt)', cls: 'bg-rose-50 text-rose-700 border-rose-200' },
-                              { id: 'na', label: 'N/A', cls: 'bg-purple-50 text-purple-700 border-purple-200' },
+                              { id: 'na', label: 'N/A', cls: 'bg-[#F7F7F5] text-[#0B0B0B] border-[#D4A017]/30' },
                             ].map(opt => (
                               <button
                                 key={opt.id}
@@ -2356,7 +2356,7 @@ export default function ManagerReportsPage() {
                                 }}
                                 className={`px-2 py-2 rounded-xl border text-center transition-all ${
                                   editForm.duty === opt.id
-                                    ? `${opt.cls} ring-2 ring-indigo-500 font-extrabold shadow-sm scale-[1.02]`
+                                    ? `${opt.cls} ring-2 ring-[#D4A017]/40 font-extrabold shadow-sm scale-[1.02]`
                                     : 'bg-slate-50 text-slate-600 border-slate-100 hover:bg-slate-100'
                                 }`}
                               >
@@ -2452,7 +2452,7 @@ export default function ManagerReportsPage() {
               {/* Printable day-by-day table */}
               <div className="space-y-4">
                 <h3 className="text-slate-900 font-extrabold text-sm sm:text-base flex items-center gap-2">
-                  <ClipboardList size={18} className="text-indigo-600" /> Complete Day-by-Day Historical Log
+                  <ClipboardList size={18} className="text-[#8A6608]" /> Complete Day-by-Day Historical Log
                 </h3>
                 
                 <div className="overflow-x-auto w-full border border-slate-100 rounded-3xl max-h-72 overflow-y-auto print:max-h-none print:overflow-visible">
@@ -2477,7 +2477,7 @@ export default function ManagerReportsPage() {
                               setIsEditingDay(false);
                             }}
                             className={`transition-all duration-150 cursor-pointer ${
-                              isSelectedRow ? 'bg-indigo-50/70 border-l-4 border-l-indigo-600 font-semibold' : 'hover:bg-slate-50/60'
+                              isSelectedRow ? 'bg-[#F7F7F5] border-l-4 border-l-[#D4A017] font-semibold' : 'hover:bg-slate-50/60'
                             } ${!isActive ? 'opacity-50 bg-slate-50/30' : ''}`}
                           >
                             <td className="px-5 py-3 font-extrabold text-slate-800">{b.date}</td>
@@ -2487,7 +2487,7 @@ export default function ManagerReportsPage() {
                                 b.attendance === 'present' ? 'bg-emerald-50 text-emerald-700' :
                                 b.attendance === 'late' ? 'bg-amber-50 text-amber-700' :
                                 b.attendance === 'absent' ? 'bg-rose-50 text-rose-700' :
-                                b.attendance === 'leave' ? 'bg-purple-50 text-purple-700' :
+                                b.attendance === 'leave' ? 'bg-[#F7F7F5] text-[#0B0B0B]' :
                                 'text-slate-400'
                               }`}>
                                 {b.attendance}
@@ -2495,13 +2495,13 @@ export default function ManagerReportsPage() {
                             </td>
 
                             <td className="px-5 py-3 font-bold uppercase text-[9px]">
-                              <span className={b.uniform === 'yes' ? 'text-emerald-600' : b.uniform === 'incomplete' ? 'text-amber-600' : b.uniform === 'na' ? 'text-purple-600' : 'text-rose-600'}>
+                              <span className={b.uniform === 'yes' ? 'text-emerald-600' : b.uniform === 'incomplete' ? 'text-amber-600' : b.uniform === 'na' ? 'text-[#8A6608]' : 'text-rose-600'}>
                                 {b.uniform === 'yes' ? 'yes' : b.uniform === 'incomplete' ? 'incomplete' : b.uniform === 'na' ? 'na' : 'no'}
                               </span>
                             </td>
 
                             <td className="px-5 py-3 font-bold uppercase text-[9px]">
-                              <span className={b.duty === 'yes' ? 'text-emerald-600' : b.duty === 'incomplete' ? 'text-amber-600' : b.duty === 'na' ? 'text-purple-600' : 'text-rose-600'}>
+                              <span className={b.duty === 'yes' ? 'text-emerald-600' : b.duty === 'incomplete' ? 'text-amber-600' : b.duty === 'na' ? 'text-[#8A6608]' : 'text-rose-600'}>
                                 {b.duty === 'yes' ? 'yes' : b.duty === 'incomplete' ? 'incomplete' : b.duty === 'na' ? 'na' : 'no'}
                               </span>
                             </td>
@@ -2526,7 +2526,7 @@ export default function ManagerReportsPage() {
                                   setSelectedDay(b);
                                   setIsEditingDay(true);
                                 }}
-                                className="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 border border-indigo-100 rounded-lg text-[10px] font-extrabold transition-all flex items-center gap-1 active:scale-95"
+                                className="px-2.5 py-1 bg-[#F7F7F5] hover:bg-[#EFECE4] text-[#8A6608] border border-[#D4A017]/30 rounded-lg text-[10px] font-extrabold transition-all flex items-center gap-1 active:scale-95"
                               >
                                 <Edit3 size={11} /> Edit
                               </button>
@@ -2550,7 +2550,7 @@ export default function ManagerReportsPage() {
                     }
                     window.print();
                   }}
-                  className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs uppercase tracking-wider py-4 rounded-2xl transition-all flex items-center justify-center gap-2 shadow-md active:scale-95 duration-200"
+                  className="flex-1 bg-[#0B0B0B] hover:bg-neutral-800 text-white font-extrabold text-xs uppercase tracking-wider py-4 rounded-2xl transition-all flex items-center justify-center gap-2 shadow-md active:scale-95 duration-200"
                 >
                   <Printer size={16} /> Print Audit Record
                 </button>
@@ -2578,7 +2578,7 @@ export default function ManagerReportsPage() {
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500 to-violet-600 text-white flex items-center justify-center shadow-md">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#0B0B0B] to-neutral-950 text-white flex items-center justify-center shadow-md">
                   <Sparkles size={24} className="text-amber-300" />
                 </div>
                 <div>
@@ -2595,8 +2595,8 @@ export default function ManagerReportsPage() {
             </div>
 
             {/* Staff Info Banner */}
-            <div className="bg-indigo-50/60 border border-indigo-100/80 rounded-2xl p-4 flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-xl bg-white border border-indigo-100 flex items-center justify-center font-black text-indigo-600 text-lg shadow-sm overflow-hidden shrink-0">
+            <div className="bg-[#F7F7F5] border border-[#D4A017]/30 rounded-2xl p-4 flex items-center gap-3.5">
+              <div className="w-12 h-12 rounded-xl bg-white border border-[#D4A017]/30 flex items-center justify-center font-black text-[#8A6608] text-lg shadow-sm overflow-hidden shrink-0">
                 {quickMarkStaff.photoUrl ? (
                   <img src={quickMarkStaff.photoUrl} alt={quickMarkStaff.name} className="w-full h-full object-cover" />
                 ) : (
@@ -2605,7 +2605,7 @@ export default function ManagerReportsPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <h4 className="font-extrabold text-slate-900 text-sm truncate">{quickMarkStaff.name}</h4>
-                <p className="text-indigo-600 font-extrabold text-[11px] uppercase tracking-wide">
+                <p className="text-[#8A6608] font-extrabold text-[11px] uppercase tracking-wide">
                   {formatDesignation(quickMarkStaff.designation)} • {getDeptLabel(quickMarkStaff.department)}
                 </p>
                 <p className="text-slate-400 font-bold text-[9px] uppercase tracking-widest mt-0.5">
@@ -2657,7 +2657,7 @@ export default function ManagerReportsPage() {
                   type="date"
                   value={quickMarkStartDate}
                   onChange={(e) => setQuickMarkStartDate(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30 cursor-pointer"
                 />
               </div>
               <div>
@@ -2668,7 +2668,7 @@ export default function ManagerReportsPage() {
                   type="date"
                   value={quickMarkEndDate}
                   onChange={(e) => setQuickMarkEndDate(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30 cursor-pointer"
                 />
               </div>
             </div>
@@ -2690,7 +2690,7 @@ export default function ManagerReportsPage() {
                     id: 'leave',
                     title: 'Sundays as Paid Off',
                     desc: 'Paid Leave / N/A',
-                    cls: 'border-indigo-200 bg-indigo-50/60 text-indigo-900'
+                    cls: 'border-[#D4A017]/30 bg-[#F7F7F5] text-[#0B0B0B]'
                   },
                   {
                     id: 'skip',
@@ -2705,7 +2705,7 @@ export default function ManagerReportsPage() {
                     onClick={() => setQuickMarkSundayRule(rule.id as any)}
                     className={`p-3 rounded-2xl border text-left transition-all ${
                       quickMarkSundayRule === rule.id
-                        ? `${rule.cls} ring-2 ring-indigo-500 font-extrabold shadow-sm scale-[1.02]`
+                        ? `${rule.cls} ring-2 ring-[#D4A017]/40 font-extrabold shadow-sm scale-[1.02]`
                         : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                     }`}
                   >
@@ -2729,7 +2729,7 @@ export default function ManagerReportsPage() {
                 type="button"
                 disabled={savingQuickMark}
                 onClick={handleExecuteQuickMarkStaff}
-                className="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white rounded-2xl font-extrabold text-xs shadow-md transition-all active:scale-95 disabled:opacity-50 flex items-center gap-2"
+                className="px-6 py-2.5 bg-gradient-to-r from-[#0B0B0B] to-neutral-950 hover:from-[#0B0B0B] hover:to-neutral-950 text-white rounded-2xl font-extrabold text-xs shadow-md transition-all active:scale-95 disabled:opacity-50 flex items-center gap-2"
               >
                 {savingQuickMark ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} className="text-amber-300" />}
                 <span>Confirm &amp; Mark Entire Month</span>
@@ -2746,7 +2746,7 @@ export default function ManagerReportsPage() {
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-2xl">
+                <div className="p-2.5 bg-[#F7F7F5] text-[#8A6608] rounded-2xl">
                   {bulkMode === 'one_click' ? <Sparkles size={20} className="text-amber-500" /> : <Edit3 size={20} />}
                 </div>
                 <div>
@@ -2775,7 +2775,7 @@ export default function ManagerReportsPage() {
                 onClick={() => setBulkMode('one_click')}
                 className={`flex-1 py-2.5 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 ${
                   bulkMode === 'one_click'
-                    ? 'bg-white text-indigo-600 shadow-sm'
+                    ? 'bg-white text-[#8A6608] shadow-sm'
                     : 'text-slate-500 hover:text-slate-700'
                 }`}
               >
@@ -2787,7 +2787,7 @@ export default function ManagerReportsPage() {
                 onClick={() => setBulkMode('single_action')}
                 className={`flex-1 py-2.5 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 ${
                   bulkMode === 'single_action'
-                    ? 'bg-white text-indigo-600 shadow-sm'
+                    ? 'bg-white text-[#8A6608] shadow-sm'
                     : 'text-slate-500 hover:text-slate-700'
                 }`}
               >
@@ -2800,10 +2800,10 @@ export default function ManagerReportsPage() {
               /* ── 1-CLICK MONTH FORM ── */
               <div className="space-y-4 text-xs font-bold">
                 {/* Visual Explanation Banner */}
-                <div className="bg-gradient-to-r from-indigo-50 to-emerald-50 border border-indigo-100/80 rounded-2xl p-4 flex items-start gap-3">
-                  <Zap className="text-indigo-600 shrink-0 mt-0.5" size={18} />
+                <div className="bg-gradient-to-r from-[#F7F7F5] to-emerald-50 border border-[#D4A017]/30 rounded-2xl p-4 flex items-start gap-3">
+                  <Zap className="text-[#8A6608] shrink-0 mt-0.5" size={18} />
                   <div className="text-xs space-y-1">
-                    <p className="font-extrabold uppercase tracking-wider text-[10px] text-indigo-700">
+                    <p className="font-extrabold uppercase tracking-wider text-[10px] text-[#0B0B0B]">
                       High-Speed 1-Click Monthly Audit
                     </p>
                     <p className="font-medium text-slate-600 leading-relaxed">
@@ -2820,7 +2820,7 @@ export default function ManagerReportsPage() {
                   <select
                     value={bulkStaffId}
                     onChange={(e) => setBulkStaffId(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30 cursor-pointer"
                   >
                     <option value="all">👥 All Active Staff ({staff.length} Members)</option>
                     {staff.map((s) => (
@@ -2841,7 +2841,7 @@ export default function ManagerReportsPage() {
                       type="date"
                       value={bulkStartDate}
                       onChange={(e) => setBulkStartDate(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30 cursor-pointer"
                     />
                   </div>
                   <div>
@@ -2852,7 +2852,7 @@ export default function ManagerReportsPage() {
                       type="date"
                       value={bulkEndDate}
                       onChange={(e) => setBulkEndDate(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30 cursor-pointer"
                     />
                   </div>
                 </div>
@@ -2874,7 +2874,7 @@ export default function ManagerReportsPage() {
                         id: 'leave',
                         title: 'Sundays as Paid Off',
                         desc: 'Paid Leave / N/A',
-                        cls: 'border-indigo-200 bg-indigo-50/60 text-indigo-900'
+                        cls: 'border-[#D4A017]/30 bg-[#F7F7F5] text-[#0B0B0B]'
                       },
                       {
                         id: 'skip',
@@ -2889,7 +2889,7 @@ export default function ManagerReportsPage() {
                         onClick={() => setBulkSundayRule(rule.id as any)}
                         className={`p-3 rounded-2xl border text-left transition-all ${
                           bulkSundayRule === rule.id
-                            ? `${rule.cls} ring-2 ring-indigo-500 font-extrabold shadow-sm scale-[1.02]`
+                            ? `${rule.cls} ring-2 ring-[#D4A017]/40 font-extrabold shadow-sm scale-[1.02]`
                             : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                         }`}
                       >
@@ -2903,7 +2903,7 @@ export default function ManagerReportsPage() {
                 {/* Fast Summary Badge */}
                 <div className="bg-slate-50 rounded-2xl p-3 border border-slate-200/70 text-slate-600 text-[11px] font-bold flex items-center justify-between">
                   <span>Scope: {bulkStaffId === 'all' ? `${staff.length} staff members` : '1 selected staff'}</span>
-                  <span className="text-indigo-600 font-black">
+                  <span className="text-[#8A6608] font-black">
                     {bulkStartDate && bulkEndDate && bulkStartDate <= bulkEndDate
                       ? `${getDatesBetween(bulkStartDate, bulkEndDate).length} Days Selected`
                       : 'Invalid Date Range'}
@@ -2932,7 +2932,7 @@ export default function ManagerReportsPage() {
                   <select
                     value={bulkStaffId}
                     onChange={(e) => setBulkStaffId(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30 cursor-pointer"
                   >
                     <option value="all">👥 All Active Staff ({staff.length} Members)</option>
                     {staff.map((s) => (
@@ -2953,7 +2953,7 @@ export default function ManagerReportsPage() {
                       type="date"
                       value={bulkStartDate}
                       onChange={(e) => setBulkStartDate(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30 cursor-pointer"
                     />
                   </div>
                   <div>
@@ -2964,7 +2964,7 @@ export default function ManagerReportsPage() {
                       type="date"
                       value={bulkEndDate}
                       onChange={(e) => setBulkEndDate(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30 cursor-pointer"
                     />
                   </div>
                 </div>
@@ -2976,8 +2976,8 @@ export default function ManagerReportsPage() {
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {[
-                      { id: 'auto_leave', label: 'Apply Leave (Auto Max 2 Paid)', desc: 'First 2 = Paid, 3rd+ = Unpaid', cls: 'bg-purple-50 border-purple-200 text-purple-800' },
-                      { id: 'paid_leave', label: 'Paid Leave', desc: 'Max 2 per month', cls: 'bg-indigo-50 border-indigo-200 text-indigo-800' },
+                      { id: 'auto_leave', label: 'Apply Leave (Auto Max 2 Paid)', desc: 'First 2 = Paid, 3rd+ = Unpaid', cls: 'bg-[#F7F7F5] border-[#D4A017]/30 text-[#0B0B0B]' },
+                      { id: 'paid_leave', label: 'Paid Leave', desc: 'Max 2 per month', cls: 'bg-[#F7F7F5] border-[#D4A017]/30 text-[#0B0B0B]' },
                       { id: 'unpaid_leave', label: 'Unpaid Leave', desc: 'Deducted from salary', cls: 'bg-amber-50 border-amber-200 text-amber-800' },
                       { id: 'present', label: 'Mark Present', desc: '+1 Point', cls: 'bg-emerald-50 border-emerald-200 text-emerald-800' },
                       { id: 'absent', label: 'Mark Absent', desc: '0 Point (Deducted)', cls: 'bg-rose-50 border-rose-200 text-rose-800' },
@@ -2989,7 +2989,7 @@ export default function ManagerReportsPage() {
                         onClick={() => setBulkAction(opt.id as any)}
                         className={`p-3 rounded-2xl border text-left transition-all ${
                           bulkAction === opt.id
-                            ? `${opt.cls} ring-2 ring-indigo-500 font-extrabold shadow-sm scale-[1.02]`
+                            ? `${opt.cls} ring-2 ring-[#D4A017]/40 font-extrabold shadow-sm scale-[1.02]`
                             : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
                         }`}
                       >
@@ -3015,7 +3015,7 @@ export default function ManagerReportsPage() {
                 type="button"
                 disabled={savingBulk}
                 onClick={handleSaveBulkAudit}
-                className="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white rounded-2xl font-extrabold text-xs shadow-md transition-all active:scale-95 disabled:opacity-50 flex items-center gap-2"
+                className="px-6 py-2.5 bg-gradient-to-r from-[#0B0B0B] to-neutral-950 hover:from-[#0B0B0B] hover:to-neutral-950 text-white rounded-2xl font-extrabold text-xs shadow-md transition-all active:scale-95 disabled:opacity-50 flex items-center gap-2"
               >
                 {savingBulk ? (
                   <>
@@ -3071,13 +3071,13 @@ export default function ManagerReportsPage() {
                   placeholder="Search staff by name, designation, or ID..."
                   value={staffPickerSearch}
                   onChange={(e) => setStaffPickerSearch(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs font-bold text-slate-800 outline-none focus:border-indigo-500 focus:bg-white transition"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs font-bold text-slate-800 outline-none focus:border-[#D4A017] focus:bg-white transition"
                 />
               </div>
               <select
                 value={staffPickerDept}
                 onChange={(e) => setStaffPickerDept(e.target.value)}
-                className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-700 outline-none focus:border-indigo-500 transition cursor-pointer"
+                className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-700 outline-none focus:border-[#D4A017] transition cursor-pointer"
               >
                 <option value="all">All Departments</option>
                 <option value="hq">Head Office (HQ)</option>
@@ -3110,7 +3110,7 @@ export default function ManagerReportsPage() {
                     className="flex items-center justify-between p-3 rounded-2xl border border-slate-100 hover:border-emerald-200 hover:bg-emerald-50/40 transition cursor-pointer group"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center font-extrabold text-xs text-indigo-600 overflow-hidden shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-[#F7F7F5] border border-[#D4A017]/30 flex items-center justify-center font-extrabold text-xs text-[#8A6608] overflow-hidden shrink-0">
                         {member.photoUrl ? (
                           <img src={member.photoUrl} alt={member.name} className="w-full h-full object-cover" />
                         ) : (

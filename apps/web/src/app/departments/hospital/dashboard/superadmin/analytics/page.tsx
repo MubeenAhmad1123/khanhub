@@ -15,7 +15,7 @@ import {
   CartesianGrid, Tooltip, BarChart, Bar, Legend, PieChart, Pie, Cell, LineChart, Line
 } from 'recharts';
 
-const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8', '#82ca9d', '#ff7300'];
+const COLORS = ['#0B0B0B', '#D4A017', '#10b981', '#0284c7', '#e11d48', '#525252', '#a16207'];
 
 export default function HospitalAnalyticsPage() {
   const router = useRouter();
@@ -307,7 +307,7 @@ export default function HospitalAnalyticsPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-black text-gray-900 flex items-center gap-2 tracking-tight uppercase">
-            <Heart className="w-8 h-8 text-teal-605 animate-pulse" /> Hospital Analytics
+            <Heart className="w-8 h-8 text-[#D4A017]" /> Hospital Analytics
           </h1>
           <p className="text-sm font-bold text-gray-500 mt-1 uppercase tracking-wider">OPD Checkups, USG Tests, Labs, Operations & Financial Trends</p>
         </div>
@@ -323,7 +323,7 @@ export default function HospitalAnalyticsPage() {
               key={opt.key}
               onClick={() => setDateRangeType(opt.key as any)}
               className={`flex-1 md:flex-none px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
-                dateRangeType === opt.key ? 'bg-white shadow-sm text-teal-600 font-bold' : 'text-gray-400 hover:text-gray-700'
+                dateRangeType === opt.key ? 'bg-[#0B0B0B] text-white shadow-sm' : 'text-gray-500 hover:text-gray-800'
               }`}
             >
               {opt.label}
@@ -334,28 +334,28 @@ export default function HospitalAnalyticsPage() {
 
       {/* Patient & Activity Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-100 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
-          <Activity className="w-8 h-8 text-teal-600 mx-auto mb-2 animate-bounce" />
-          <div className="text-3xl font-black text-teal-900 tracking-tight">{totalCheckups}</div>
-          <div className="text-xs font-bold text-teal-650 uppercase tracking-widest mt-1">Daily Checkups (OPD)</div>
+        <div className="bg-white border border-[#D4A017]/30 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
+          <Activity className="w-8 h-8 text-[#D4A017] mx-auto mb-2" />
+          <div className="text-3xl font-black text-[#0B0B0B] tracking-tight">{totalCheckups}</div>
+          <div className="text-xs font-bold text-gray-600 uppercase tracking-widest mt-1">Daily Checkups (OPD)</div>
         </div>
 
-        <div className="bg-gradient-to-br from-blue-50 to-sky-50 border border-blue-100 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
-          <Activity className="w-8 h-8 text-blue-500 mx-auto mb-2" />
-          <div className="text-3xl font-black text-blue-900 tracking-tight">{totalUsg}</div>
-          <div className="text-xs font-bold text-blue-605 uppercase tracking-widest mt-1">Ultrasound (USG) Counts</div>
+        <div className="bg-sky-50 border border-sky-200 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
+          <Activity className="w-8 h-8 text-sky-600 mx-auto mb-2" />
+          <div className="text-3xl font-black text-sky-900 tracking-tight">{totalUsg}</div>
+          <div className="text-xs font-bold text-sky-700 uppercase tracking-widest mt-1">Ultrasound (USG) Counts</div>
         </div>
 
-        <div className="bg-gradient-to-br from-indigo-50 to-violet-50 border border-indigo-100 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
-          <ShieldCheck className="w-8 h-8 text-indigo-600 mx-auto mb-2" />
-          <div className="text-3xl font-black text-indigo-900 tracking-tight">{totalLabTests}</div>
-          <div className="text-xs font-bold text-indigo-650 uppercase tracking-widest mt-1">Lab Tests Count</div>
+        <div className="bg-[#F7F7F5] border border-gray-200 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
+          <ShieldCheck className="w-8 h-8 text-[#0B0B0B] mx-auto mb-2" />
+          <div className="text-3xl font-black text-[#0B0B0B] tracking-tight">{totalLabTests}</div>
+          <div className="text-xs font-bold text-gray-600 uppercase tracking-widest mt-1">Lab Tests Count</div>
         </div>
 
-        <div className="bg-gradient-to-br from-rose-50 to-pink-50 border border-rose-100 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
-          <Heart className="w-8 h-8 text-rose-500 mx-auto mb-2 animate-pulse" />
+        <div className="bg-rose-50 border border-rose-100 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
+          <Heart className="w-8 h-8 text-rose-600 mx-auto mb-2" />
           <div className="text-3xl font-black text-rose-900 tracking-tight">{totalOperations}</div>
-          <div className="text-xs font-bold text-rose-650 uppercase tracking-widest mt-1">Operations Conducted</div>
+          <div className="text-xs font-bold text-rose-700 uppercase tracking-widest mt-1">Operations Conducted</div>
         </div>
       </div>
 
@@ -385,21 +385,21 @@ export default function HospitalAnalyticsPage() {
       {/* Daily Patient Count Timelines (USG, OPD, Labs, Ops) */}
       <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
         <div>
-          <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><Activity className="w-5 h-5 text-teal-600" /> Daily Patient counts (Timeline)</h2>
-          <p className="text-xs text-gray-400">Flow trends of OPD, ultrasound, labs, and operations</p>
+          <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><Activity className="w-5 h-5 text-[#D4A017]" /> Daily Patient counts (Timeline)</h2>
+          <p className="text-xs text-gray-500">Flow trends of OPD, ultrasound, labs, and operations</p>
         </div>
         <div className="h-80 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={timelineData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
-              <XAxis dataKey="label" tickLine={false} axisLine={false} style={{ fontSize: '11px', fontWeight: 'bold', fill: '#6B7280' }} />
-              <YAxis tickLine={false} axisLine={false} style={{ fontSize: '11px', fontWeight: 'bold', fill: '#6B7280' }} />
+              <XAxis dataKey="label" tickLine={false} axisLine={false} style={{ fontSize: '11px', fontWeight: 'bold', fill: '#4B5563' }} />
+              <YAxis tickLine={false} axisLine={false} style={{ fontSize: '11px', fontWeight: 'bold', fill: '#4B5563' }} />
               <Tooltip />
               <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', fontWeight: 'bold' }} />
-              <Line type="monotone" dataKey="checkups" stroke="#0088FE" strokeWidth={3} name="OPD Checkups" dot={false} />
-              <Line type="monotone" dataKey="usg" stroke="#00C49F" strokeWidth={3} name="Ultrasounds (USG)" dot={false} />
-              <Line type="monotone" dataKey="labTests" stroke="#FFBB28" strokeWidth={2.5} name="Lab Tests" dot={false} />
-              <Line type="monotone" dataKey="operations" stroke="#FF8042" strokeWidth={2} name="Operations" dot={false} />
+              <Line type="monotone" dataKey="checkups" stroke="#0284c7" strokeWidth={3} name="OPD Checkups" dot={false} />
+              <Line type="monotone" dataKey="usg" stroke="#0B0B0B" strokeWidth={3} name="Ultrasounds (USG)" dot={false} />
+              <Line type="monotone" dataKey="labTests" stroke="#D4A017" strokeWidth={2.5} name="Lab Tests" dot={false} />
+              <Line type="monotone" dataKey="operations" stroke="#e11d48" strokeWidth={2} name="Operations" dot={false} />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -441,7 +441,7 @@ export default function HospitalAnalyticsPage() {
         {/* Services Pie Chart */}
         <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
           <div>
-            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><BarChart2 className="w-5 h-5 text-teal-605" /> Service Distributions</h2>
+            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><BarChart2 className="w-5 h-5 text-[#D4A017]" /> Service Distributions</h2>
             <p className="text-xs text-gray-400">Activity share among hospital departments</p>
           </div>
           {servicesPieData.length > 0 ? (
@@ -468,7 +468,7 @@ export default function HospitalAnalyticsPage() {
               </div>
               <div className="grid grid-cols-2 gap-2 max-h-24 overflow-y-auto pr-1">
                 {servicesPieData.map((item, index) => (
-                  <div key={item.name} className="flex items-center gap-1.5 text-[10px] font-bold text-gray-650 truncate">
+                  <div key={item.name} className="flex items-center gap-1.5 text-[10px] font-bold text-gray-600 truncate">
                     <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: COLORS[index % COLORS.length] }} />
                     <span className="truncate">{item.name} ({item.value})</span>
                   </div>
@@ -483,18 +483,18 @@ export default function HospitalAnalyticsPage() {
         {/* Income Category Bar Chart */}
         <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
           <div>
-            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><DollarSign className="w-5 h-5 text-teal-605" /> Income Sources</h2>
-            <p className="text-xs text-gray-400">Total fees collected by billing category</p>
+            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><DollarSign className="w-5 h-5 text-[#D4A017]" /> Income Sources</h2>
+            <p className="text-xs text-gray-500">Total fees collected by billing category</p>
           </div>
           {incomeCategoryData.length > 0 ? (
             <div className="h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={incomeCategoryData} layout="vertical" margin={{ left: 20, right: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#E5E7EB" />
-                  <XAxis type="number" tickLine={false} axisLine={false} style={{ fontSize: '10px', fill: '#6B7280' }} />
+                  <XAxis type="number" tickLine={false} axisLine={false} style={{ fontSize: '10px', fill: '#4B5563' }} />
                   <YAxis dataKey="name" type="category" tickLine={false} axisLine={false} style={{ fontSize: '10px', fontWeight: 'bold', fill: '#4B5563' }} width={120} />
                   <Tooltip formatter={(value) => [`Rs. ${value.toLocaleString()}`, 'Total Income']} />
-                  <Bar dataKey="value" fill="#00C49F" radius={[0, 4, 4, 0]} barSize={16} />
+                  <Bar dataKey="value" fill="#D4A017" radius={[0, 4, 4, 0]} barSize={16} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -508,15 +508,15 @@ export default function HospitalAnalyticsPage() {
       <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><Filter className="w-5 h-5 text-teal-600" /> MoM Hospital Service & Income Comparison</h2>
-            <p className="text-xs text-gray-400">Compare daily checkups and revenues side-by-side between two months</p>
+            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><Filter className="w-5 h-5 text-[#D4A017]" /> MoM Hospital Service &amp; Income Comparison</h2>
+            <p className="text-xs text-gray-500">Compare daily checkups and revenues side-by-side between two months</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <select
               value={compareYear}
               onChange={e => setCompareYear(Number(e.target.value))}
-              className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-teal-500 font-bold text-black"
+              className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-[#D4A017] font-bold text-black"
             >
               {[2025, 2026, 2027, 2028].map(y => <option key={y} value={y}>{y}</option>)}
             </select>
@@ -524,7 +524,7 @@ export default function HospitalAnalyticsPage() {
               <select
                 value={monthA}
                 onChange={e => setMonthA(Number(e.target.value))}
-                className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-teal-500 font-bold text-black"
+                className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-[#D4A017] font-bold text-black"
               >
                 {Array.from({ length: 12 }).map((_, i) => (
                   <option key={i} value={i}>{new Date(2000, i).toLocaleDateString('en-US', { month: 'long' })}</option>
@@ -534,7 +534,7 @@ export default function HospitalAnalyticsPage() {
               <select
                 value={monthB}
                 onChange={e => setMonthB(Number(e.target.value))}
-                className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-teal-500 font-bold text-black"
+                className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-[#D4A017] font-bold text-black"
               >
                 {Array.from({ length: 12 }).map((_, i) => (
                   <option key={i} value={i}>{new Date(2000, i).toLocaleDateString('en-US', { month: 'long' })}</option>
@@ -555,8 +555,8 @@ export default function HospitalAnalyticsPage() {
                   <XAxis dataKey="day" style={{ fontSize: '9px', fill: '#6B7280' }} />
                   <YAxis allowDecimals={false} style={{ fontSize: '9px', fill: '#6B7280' }} />
                   <Tooltip />
-                  <Bar dataKey={`${compareNameA} Checkups`} fill="#0088FE" radius={[3, 3, 0, 0]} />
-                  <Bar dataKey={`${compareNameB} Checkups`} fill="#00C49F" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey={`${compareNameA} Checkups`} fill="#0B0B0B" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey={`${compareNameB} Checkups`} fill="#D4A017" radius={[3, 3, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -572,8 +572,8 @@ export default function HospitalAnalyticsPage() {
                   <XAxis dataKey="day" style={{ fontSize: '9px', fill: '#6B7280' }} />
                   <YAxis style={{ fontSize: '9px', fill: '#6B7280' }} tickFormatter={(val: number) => `Rs.${(val/1000).toFixed(0)}k`} />
                   <Tooltip formatter={(value) => [`Rs. ${value.toLocaleString()}`, 'Revenues']} />
-                  <Bar dataKey={`${compareNameA} Income`} fill="#8884d8" radius={[3, 3, 0, 0]} />
-                  <Bar dataKey={`${compareNameB} Income`} fill="#82ca9d" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey={`${compareNameA} Income`} fill="#0B0B0B" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey={`${compareNameB} Income`} fill="#D4A017" radius={[3, 3, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

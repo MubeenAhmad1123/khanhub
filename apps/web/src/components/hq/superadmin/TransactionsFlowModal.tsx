@@ -147,7 +147,7 @@ export function TransactionsFlowModal({ open, onClose, onGenerateReport }: Props
             )}
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 sm:gap-2 text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-gray-400 mb-0.5 animate-pulse truncate">
-                <CreditCard className="w-3 h-3 text-indigo-600 flex-shrink-0" />
+                <CreditCard className="w-3 h-3 text-[#8A6608] flex-shrink-0" />
                 <span className="truncate">
                   {level === 'breakdown' ? 'Daily Transaction Monitor' : `${activeDept?.deptName} Ledger`}
                 </span>
@@ -183,7 +183,7 @@ export function TransactionsFlowModal({ open, onClose, onGenerateReport }: Props
                 variants={slideVariants}
                 className="py-24 flex flex-col items-center gap-4 text-center px-4"
               >
-                <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+                <Loader2 className="w-8 h-8 animate-spin text-[#8A6608]" />
                 <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">
                   Consolidating daily ledger pipelines…
                 </p>
@@ -204,22 +204,22 @@ export function TransactionsFlowModal({ open, onClose, onGenerateReport }: Props
                     whileHover={{ scale: 1.01 }}
                     whileTap={{ scale: 0.99 }}
                     onClick={handleGenerateTodayReport}
-                    className="w-full flex items-center justify-between p-4 sm:p-5 rounded-3xl border border-indigo-100 bg-indigo-50/50 hover:bg-indigo-50 transition-all text-indigo-900 font-bold shadow-sm shadow-indigo-600/5 group cursor-pointer gap-2"
+                    className="w-full flex items-center justify-between p-4 sm:p-5 rounded-3xl border border-[#D4A017]/30 bg-[#F7F7F5] hover:bg-[#EFECE4] transition-all text-[#0B0B0B] font-bold shadow-sm shadow-black/10 group cursor-pointer gap-2"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-600/20 flex-shrink-0">
+                      <div className="w-10 h-10 rounded-2xl bg-[#0B0B0B] text-white flex items-center justify-center shadow-lg shadow-black/10 flex-shrink-0">
                         <FileText size={18} />
                       </div>
                       <div className="text-left min-w-0">
-                        <p className="text-xs font-black uppercase tracking-wider text-indigo-700 truncate">
+                        <p className="text-xs font-black uppercase tracking-wider text-[#0B0B0B] truncate">
                           Generate Today's Report
                         </p>
-                        <p className="text-[9.5px] text-indigo-500 font-bold uppercase tracking-widest mt-0.5 truncate">
+                        <p className="text-[9.5px] text-[#8A6608] font-bold uppercase tracking-widest mt-0.5 truncate">
                           Combine and print all departments
                         </p>
                       </div>
                     </div>
-                    <ArrowUpRight className="w-5 h-5 text-indigo-600 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0" />
+                    <ArrowUpRight className="w-5 h-5 text-[#8A6608] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0" />
                   </motion.button>
                 )}
 
@@ -265,7 +265,7 @@ export function TransactionsFlowModal({ open, onClose, onGenerateReport }: Props
                         )}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className={cn('w-2.5 h-2.5 rounded-full flex-shrink-0', hasTransactions ? 'bg-indigo-600' : 'bg-zinc-300')} />
+                          <span className={cn('w-2.5 h-2.5 rounded-full flex-shrink-0', hasTransactions ? 'bg-[#0B0B0B]' : 'bg-zinc-300')} />
                           <div className="min-w-0">
                             <p className="text-xs font-black uppercase tracking-wider text-gray-900 leading-tight truncate">
                               {dept.deptName}
@@ -376,7 +376,7 @@ export function TransactionsFlowModal({ open, onClose, onGenerateReport }: Props
             <div className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-gray-400">
               <span
                 className={cn(
-                  'cursor-pointer transition-colors hover:text-indigo-600',
+                  'cursor-pointer transition-colors hover:text-[#8A6608]',
                   level === 'breakdown' && 'text-gray-900 font-extrabold'
                 )}
                 onClick={level === 'txList' ? goBack : undefined}
@@ -386,7 +386,7 @@ export function TransactionsFlowModal({ open, onClose, onGenerateReport }: Props
               {level === 'txList' && activeDept && (
                 <>
                   <ChevronRight className="w-3 h-3 text-gray-300" />
-                  <span className="font-extrabold text-indigo-600">
+                  <span className="font-extrabold text-[#8A6608]">
                     {activeDept.deptName}
                   </span>
                 </>
@@ -398,7 +398,7 @@ export function TransactionsFlowModal({ open, onClose, onGenerateReport }: Props
                 onClose();
                 router.push('/hq/dashboard/superadmin/finance');
               }}
-              className="flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-indigo-600 hover:text-indigo-700 transition-colors cursor-pointer"
+              className="flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-[#8A6608] hover:text-[#8A6608] transition-colors cursor-pointer"
             >
               Central Hub
               <ArrowUpRight className="w-3 h-3" />

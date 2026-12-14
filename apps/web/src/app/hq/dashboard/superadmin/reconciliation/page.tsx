@@ -27,11 +27,11 @@ import { cn } from '@/lib/utils';
 import { StatCard } from '@/components/hq/superadmin/StatCard';
 
 const DEPT_THEMES: Record<string, { bg: string; text: string; border: string }> = {
-  hq: { bg: 'bg-purple-50', text: 'text-purple-600', border: 'border-purple-100' },
+  hq: { bg: 'bg-[#F7F7F5]', text: 'text-[#8A6608]', border: 'border-[#D4A017]/30' },
   rehab: { bg: 'bg-teal-50', text: 'text-teal-600', border: 'border-teal-100' },
   spims: { bg: 'bg-sky-50', text: 'text-sky-600', border: 'border-sky-100' },
   hospital: { bg: 'bg-rose-50', text: 'text-rose-600', border: 'border-rose-100' },
-  sukoon: { bg: 'bg-indigo-50', text: 'text-indigo-600', border: 'border-indigo-100' },
+  sukoon: { bg: 'bg-[#F7F7F5]', text: 'text-[#8A6608]', border: 'border-[#D4A017]/30' },
   welfare: { bg: 'bg-emerald-50', text: 'text-emerald-600', border: 'border-emerald-100' },
   'job-center': { bg: 'bg-amber-50', text: 'text-amber-600', border: 'border-amber-100' },
 };
@@ -212,8 +212,8 @@ export default function SuperadminReconciliationPage() {
                              </span>
                            </div>
                            <div className="flex items-center gap-6 text-[11px] font-black text-gray-400 uppercase tracking-widest">
-                              <span className="flex items-center gap-2"><User size={14} className="text-indigo-600"/> {r.cashierName}</span>
-                              <span className="flex items-center gap-2"><Clock size={14} className="text-indigo-600"/> {r.totalTransactions || 0} TX</span>
+                              <span className="flex items-center gap-2"><User size={14} className="text-[#8A6608]"/> {r.cashierName}</span>
+                              <span className="flex items-center gap-2"><Clock size={14} className="text-[#8A6608]"/> {r.totalTransactions || 0} TX</span>
                            </div>
                          </div>
                       </div>
@@ -255,9 +255,9 @@ export default function SuperadminReconciliationPage() {
                         </div>
 
                         {r.varianceNote && (
-                          <div className="bg-indigo-50/30 border border-indigo-100 p-10 rounded-[2.5rem] mb-10 shadow-inner">
-                             <p className="text-[11px] font-black text-indigo-400 uppercase mb-5 tracking-[0.4em] italic">Cashier Remark Node</p>
-                             <p className="text-lg font-bold text-gray-900 leading-relaxed italic pl-8 border-l-8 border-indigo-500">"{r.note || r.varianceNote}"</p>
+                          <div className="bg-[#F7F7F5] border border-[#D4A017]/30 p-10 rounded-[2.5rem] mb-10 shadow-inner">
+                             <p className="text-[11px] font-black text-[#D4A017] uppercase mb-5 tracking-[0.4em] italic">Cashier Remark Node</p>
+                             <p className="text-lg font-bold text-gray-900 leading-relaxed italic pl-8 border-l-8 border-[#D4A017]">"{r.note || r.varianceNote}"</p>
                           </div>
                         )}
 

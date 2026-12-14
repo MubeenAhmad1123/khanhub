@@ -128,7 +128,7 @@ export default function AdmissionTab({
     <div className="space-y-8 animate-in fade-in duration-300">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-4">
         <div className="flex items-center gap-2">
-          <GraduationCap className="text-[#1D9E75]" size={22} />
+          <GraduationCap className="text-[#8A6608]" size={22} />
           <h2 className="text-xl font-black text-gray-900">Admission</h2>
         </div>
         {canEdit && (
@@ -136,7 +136,7 @@ export default function AdmissionTab({
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1D9E75] text-white px-5 py-2.5 text-sm font-bold shadow-lg shadow-[#1D9E75]/20 hover:opacity-95 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B0B0B] text-white px-5 py-2.5 text-sm font-bold shadow-lg shadow-black/10 hover:opacity-95 disabled:opacity-50"
           >
             {saving ? <Loader2 className="animate-spin" size={18} /> : <Save size={18} />}
             Save
@@ -146,7 +146,7 @@ export default function AdmissionTab({
 
       <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm space-y-4">
         <div className="flex items-center gap-2 text-gray-800 font-black text-sm uppercase tracking-widest">
-          <User size={16} className="text-[#1D9E75]" /> Personal
+          <User size={16} className="text-[#8A6608]" /> Personal
         </div>
         <div className="grid sm:grid-cols-2 gap-4">
           {fld(
@@ -394,7 +394,7 @@ export default function AdmissionTab({
 
       <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm space-y-4">
         <div className="flex items-center gap-2 text-gray-800 font-black text-sm uppercase tracking-widest">
-          <IndianRupee size={16} className="text-[#1D9E75]" /> Fee structure
+          <IndianRupee size={16} className="text-[#8A6608]" /> Fee structure
         </div>
         <p className="text-xs text-gray-500 font-medium">
           Totals shown reflect admission-time structure. Running balance is updated when payments are approved.
@@ -535,7 +535,7 @@ export default function AdmissionTab({
 
       <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm space-y-4">
         <div className="flex items-center gap-2 text-gray-800 font-black text-sm uppercase tracking-widest">
-          <Share2 size={16} className="text-[#1D9E75]" /> Referral
+          <Share2 size={16} className="text-[#8A6608]" /> Referral
         </div>
         <div className="grid sm:grid-cols-2 gap-4">
           {fld(

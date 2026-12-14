@@ -36,7 +36,7 @@ export default function ITStudentDashboardIndex() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center p-4">
       <div className="max-w-md w-full bg-white rounded-[3rem] shadow-sm border border-black/5 p-12 text-center relative overflow-hidden">
-        <div className="w-24 h-24 bg-indigo-50 rounded-[2rem] flex items-center justify-center text-indigo-600 mx-auto mb-8">
+        <div className="w-24 h-24 bg-[#F7F7F5] rounded-[2rem] flex items-center justify-center text-[#8A6608] mx-auto mb-8">
           {session?.role === 'student' ? (
             <AlertCircle size={48} strokeWidth={1.5} />
           ) : (
@@ -59,7 +59,7 @@ export default function ITStudentDashboardIndex() {
           {(session?.role === 'admin' || session?.role === 'superadmin') && (
             <Link 
               href="/departments/it/dashboard/admin/students"
-              className="flex items-center justify-center gap-3 w-full bg-black text-white rounded-[1.5rem] py-5 font-black text-xs uppercase tracking-widest transition-all hover:bg-indigo-600 shadow-xl active:scale-95 group"
+              className="flex items-center justify-center gap-3 w-full bg-black text-white rounded-[1.5rem] py-5 font-black text-xs uppercase tracking-widest transition-all hover:bg-neutral-800 shadow-xl active:scale-95 group"
             >
               View All Students
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />

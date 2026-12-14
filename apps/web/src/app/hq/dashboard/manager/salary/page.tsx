@@ -311,7 +311,7 @@ export default function SalarySlipsPage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
           {[
             { label: 'Total Liability', value: `Rs ${totalPayroll.toLocaleString()}`, color: 'text-gray-900', bg: 'bg-white border border-gray-100 shadow-sm' },
-            { label: 'Drafted', value: monthSlips.filter(s => s.status === 'draft').length, color: 'text-indigo-600', bg: 'bg-white border border-gray-100 shadow-sm' },
+            { label: 'Drafted', value: monthSlips.filter(s => s.status === 'draft').length, color: 'text-[#8A6608]', bg: 'bg-white border border-gray-100 shadow-sm' },
             { label: 'Authorized', value: monthSlips.filter(s => s.status === 'approved').length, color: 'text-emerald-600', bg: 'bg-white border border-gray-100 shadow-sm' },
             { label: 'Disbursed', value: monthSlips.filter(s => s.status === 'paid').length, color: 'text-gray-500', bg: 'bg-gray-50/50 border border-gray-100 border-dashed' },
           ].map(item => (
@@ -361,7 +361,7 @@ export default function SalarySlipsPage() {
                         <span className={`px-3 py-1 rounded-xl text-[9px] font-black uppercase tracking-[0.2em] border ${
                           slip.status === 'paid' ? 'bg-gray-50 text-gray-600 border-gray-200 border-dashed' :
                           slip.status === 'approved' ? 'bg-emerald-50 text-emerald-700 border-emerald-100' :
-                          'bg-indigo-50 text-indigo-700 border-indigo-100'
+                          'bg-[#F7F7F5] text-[#0B0B0B] border-[#D4A017]/30'
                         }`}>{slip.status}</span>
 
                         {['manager', 'cashier'].includes(session?.role || '') && slip.status === 'draft' && (
@@ -402,14 +402,14 @@ export default function SalarySlipsPage() {
                             const urlPrefix = slip._col.replace('_salary_records', '');
                             window.open(`/hq/print-salary/${urlPrefix}/${slip.id}`, '_blank');
                           }}
-                          className="p-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-indigo-600 transition-all shadow-sm active:scale-90"
+                          className="p-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-[#8A6608] transition-all shadow-sm active:scale-90"
                           title="Print / View Slip"
                         >
                           <Printer size={16} strokeWidth={2.5} />
                         </button>
 
                         {session?.role === 'superadmin' && slip.status === 'draft' && (
-                          <button disabled={!!actionLoading} onClick={() => { void handleApprove(slip); }} className="bg-indigo-600 hover:bg-indigo-700 text-white font-black text-[9px] uppercase tracking-[0.2em] px-4 py-2.5 rounded-xl transition-all active:scale-95 flex items-center gap-2 shadow-sm">
+                          <button disabled={!!actionLoading} onClick={() => { void handleApprove(slip); }} className="bg-[#0B0B0B] hover:bg-neutral-800 text-white font-black text-[9px] uppercase tracking-[0.2em] px-4 py-2.5 rounded-xl transition-all active:scale-95 flex items-center gap-2 shadow-sm">
                             {actionLoading === slip.id ? <Loader2 size={12} className="animate-spin" /> : <CheckCircle size={12} strokeWidth={2.5} />} Authorize
                           </button>
                         )}
@@ -459,7 +459,7 @@ export default function SalarySlipsPage() {
                       type="number"
                       value={editValues.bonus}
                       onChange={(e) => setEditValues({ ...editValues, bonus: Number(e.target.value) })}
-                      className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-gray-800 text-sm font-bold outline-none focus:border-indigo-500/30 transition-all"
+                      className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-gray-800 text-sm font-bold outline-none focus:border-[#D4A017] transition-all"
                     />
                   </div>
                   <div className="space-y-2">
@@ -468,7 +468,7 @@ export default function SalarySlipsPage() {
                       type="number"
                       value={editValues.otherDeductions}
                       onChange={(e) => setEditValues({ ...editValues, otherDeductions: Number(e.target.value) })}
-                      className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-gray-800 text-sm font-bold outline-none focus:border-indigo-500/30 transition-all"
+                      className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-gray-800 text-sm font-bold outline-none focus:border-[#D4A017] transition-all"
                     />
                   </div>
                 </div>
@@ -479,7 +479,7 @@ export default function SalarySlipsPage() {
                     value={editValues.bonusReason}
                     onChange={(e) => setEditValues({ ...editValues, bonusReason: e.target.value })}
                     placeholder="Enter official justification..."
-                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-gray-800 text-sm font-bold outline-none focus:border-indigo-500/30 transition-all min-h-[90px] resize-none placeholder:text-gray-300"
+                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-gray-800 text-sm font-bold outline-none focus:border-[#D4A017] transition-all min-h-[90px] resize-none placeholder:text-gray-300"
                   />
                 </div>
 
@@ -489,7 +489,7 @@ export default function SalarySlipsPage() {
                     value={editValues.deductionReason}
                     onChange={(e) => setEditValues({ ...editValues, deductionReason: e.target.value })}
                     placeholder="Enter official justification..."
-                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-gray-800 text-sm font-bold outline-none focus:border-indigo-500/30 transition-all min-h-[90px] resize-none placeholder:text-gray-300"
+                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-gray-800 text-sm font-bold outline-none focus:border-[#D4A017] transition-all min-h-[90px] resize-none placeholder:text-gray-300"
                   />
                 </div>
               </div>
@@ -504,7 +504,7 @@ export default function SalarySlipsPage() {
                 <button
                   onClick={handleUpdateAdjustments}
                   disabled={!!actionLoading}
-                  className="flex-[2] bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-black text-xs uppercase tracking-[0.3em] px-6 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm"
+                  className="flex-[2] bg-[#0B0B0B] hover:bg-neutral-800 disabled:opacity-50 text-white font-black text-xs uppercase tracking-[0.3em] px-6 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm"
                 >
                   {actionLoading ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle size={16} strokeWidth={2.5} />}
                   Commit Changes

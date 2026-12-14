@@ -140,13 +140,13 @@ export default function StudentSelfServicePage() {
       let pointsText = 'Notice';
       
       if (type === 'exam') {
-        icon = <TrendingUp size={16} className="text-indigo-500" />;
+        icon = <TrendingUp size={16} className="text-[#8A6608]" />;
         pointsText = 'Exam';
       } else if (type === 'lesson') {
         icon = <BookOpen size={16} className="text-rose-500" />;
         pointsText = 'Lesson';
       } else if (type === 'task') {
-        icon = <ClipboardList size={16} className="text-[#1D9E75]" />;
+        icon = <ClipboardList size={16} className="text-[#8A6608]" />;
         pointsText = 'Homework';
       }
       
@@ -407,7 +407,7 @@ export default function StudentSelfServicePage() {
     <div className="p-4 md:p-10 max-w-6xl mx-auto space-y-8 pb-24">
       <Link
         href="/departments/spims/dashboard/student"
-        className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-[#1D9E75] transition-colors"
+        className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-[#8A6608] transition-colors"
       >
         <ArrowLeft size={14} strokeWidth={3} /> Dashboard
       </Link>
@@ -423,7 +423,7 @@ export default function StudentSelfServicePage() {
               onClick={() => setTab(t.id)}
               className={`px-6 py-2.5 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 ${
                 tab === t.id 
-                  ? 'bg-white text-[#1D9E75] shadow-lg shadow-gray-200/50 transform -translate-y-0.5' 
+                  ? 'bg-white text-[#8A6608] shadow-lg shadow-gray-200/50 transform -translate-y-0.5' 
                   : 'text-gray-400 hover:text-gray-600'
               }`}
             >
@@ -511,7 +511,7 @@ function StudentTasksView({ student, tasks: dbTasks }: StudentTasksViewProps) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h3 className="text-xl font-black text-gray-900 uppercase tracking-tight flex items-center gap-3">
-            <ClipboardList className="text-[#1D9E75]" /> Task Registry
+            <ClipboardList className="text-[#8A6608]" /> Task Registry
           </h3>
           <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-1.5">
             Active syllabus requirements and assignments
@@ -523,7 +523,7 @@ function StudentTasksView({ student, tasks: dbTasks }: StudentTasksViewProps) {
               key={f}
               onClick={() => setFilter(f as any)}
               className={`px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all ${
-                filter === f ? 'bg-[#1D9E75] text-white shadow-md' : 'text-gray-400 hover:text-gray-600'
+                filter === f ? 'bg-[#0B0B0B] text-white shadow-md' : 'text-gray-400 hover:text-gray-600'
               }`}
             >
               {f}
@@ -539,7 +539,7 @@ function StudentTasksView({ student, tasks: dbTasks }: StudentTasksViewProps) {
             className={`p-6 rounded-[2rem] border transition-all duration-300 flex flex-col md:flex-row md:items-center justify-between gap-6 ${
               t.completed 
                 ? 'bg-gray-50/50 border-gray-100 opacity-75' 
-                : 'bg-white border-gray-100 hover:border-[#1D9E75]/30 hover:shadow-2xl hover:shadow-gray-200/50'
+                : 'bg-white border-gray-100 hover:border-[#D4A017]/50 hover:shadow-2xl hover:shadow-gray-200/50'
             }`}
           >
             <div className="flex items-start gap-4 min-w-0">
@@ -547,8 +547,8 @@ function StudentTasksView({ student, tasks: dbTasks }: StudentTasksViewProps) {
                 onClick={() => toggleTask(t.id)}
                 className={`w-8 h-8 rounded-xl flex items-center justify-center border transition-all flex-shrink-0 mt-0.5 ${
                   t.completed 
-                    ? 'bg-[#1D9E75] border-[#1D9E75] text-white' 
-                    : 'border-gray-200 hover:border-[#1D9E75] hover:bg-emerald-50 text-transparent'
+                    ? 'bg-[#0B0B0B] border-[#D4A017]/40 text-white' 
+                    : 'border-gray-200 hover:border-[#D4A017]/50 hover:bg-emerald-50 text-transparent'
                 }`}
               >
                 <Check size={14} strokeWidth={3} className={t.completed ? 'block' : 'group-hover:block'} />
@@ -566,7 +566,7 @@ function StudentTasksView({ student, tasks: dbTasks }: StudentTasksViewProps) {
                 </h4>
                 {t.note && <p className="text-xs text-gray-500 mt-1">{t.note}</p>}
                 <div className="flex items-center gap-4 mt-2">
-                  <span className="text-[10px] font-bold text-[#1D9E75]">{t.subject}</span>
+                  <span className="text-[10px] font-bold text-[#8A6608]">{t.subject}</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-gray-200" />
                   <span className="text-[9px] font-black uppercase tracking-widest text-gray-400 flex items-center gap-1.5">
                     <Clock size={11} /> {t.due}
@@ -580,7 +580,7 @@ function StudentTasksView({ student, tasks: dbTasks }: StudentTasksViewProps) {
                 <p className="text-[8px] font-black uppercase tracking-widest text-gray-400 leading-none">Value</p>
                 <p className="text-md font-black text-gray-900 mt-1">+{t.points} <span className="text-[10px] text-gray-400">XP</span></p>
               </div>
-              <div className={`w-10 h-10 rounded-2xl flex items-center justify-center ${t.completed ? 'bg-emerald-50 text-[#1D9E75]' : 'bg-gray-50 text-gray-400'}`}>
+              <div className={`w-10 h-10 rounded-2xl flex items-center justify-center ${t.completed ? 'bg-emerald-50 text-[#8A6608]' : 'bg-gray-50 text-gray-400'}`}>
                 <Award size={18} />
               </div>
             </div>
@@ -646,7 +646,7 @@ function StudentLessonsView({ student, lessons: dbLessons }: StudentLessonsViewP
     <div className="space-y-8 animate-in fade-in duration-500">
       <div>
         <h3 className="text-xl font-black text-gray-900 uppercase tracking-tight flex items-center gap-3">
-          <BookOpen className="text-[#1D9E75]" /> Syllabus Courseware
+          <BookOpen className="text-[#8A6608]" /> Syllabus Courseware
         </h3>
         <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-1.5">
           Track learning modules, handouts, and lecture resources
@@ -659,11 +659,11 @@ function StudentLessonsView({ student, lessons: dbLessons }: StudentLessonsViewP
           return (
             <div
               key={l.id}
-              className="p-6 rounded-[2.5rem] border border-gray-100 bg-white hover:shadow-2xl hover:shadow-gray-200/50 hover:border-[#1D9E75]/30 transition-all duration-500 flex flex-col justify-between"
+              className="p-6 rounded-[2.5rem] border border-gray-100 bg-white hover:shadow-2xl hover:shadow-gray-200/50 hover:border-[#D4A017]/50 transition-all duration-500 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-4">
-                  <span className="px-3 py-1.5 rounded-xl text-[8px] font-black uppercase tracking-widest border border-emerald-100 bg-emerald-50 text-[#1D9E75]">
+                  <span className="px-3 py-1.5 rounded-xl text-[8px] font-black uppercase tracking-widest border border-emerald-100 bg-emerald-50 text-[#8A6608]">
                     {l.subject}
                   </span>
                   <span className="text-[9px] font-black uppercase tracking-widest text-gray-400 flex items-center gap-1">
@@ -679,11 +679,11 @@ function StudentLessonsView({ student, lessons: dbLessons }: StudentLessonsViewP
                 <div className="space-y-2 mt-6">
                   <div className="flex justify-between items-center text-[9px] font-black uppercase tracking-widest text-gray-400">
                     <span>Progress ({l.completed}/{l.topics} Topics)</span>
-                    <span className="text-[#1D9E75]">{completionRate}%</span>
+                    <span className="text-[#8A6608]">{completionRate}%</span>
                   </div>
                   <div className="w-full h-2 rounded-full bg-gray-50 border border-gray-100 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#1D9E75] transition-all duration-1000"
+                      className="h-full rounded-full bg-[#0B0B0B] transition-all duration-1000"
                       style={{ width: `${completionRate}%` }}
                     />
                   </div>
@@ -704,8 +704,8 @@ function StudentLessonsView({ student, lessons: dbLessons }: StudentLessonsViewP
                   onClick={() => toggleLesson(l.id)}
                   className={`flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest px-5 py-2.5 rounded-xl transition-all ${
                     l.completed === l.topics 
-                      ? 'bg-emerald-50 text-[#1D9E75] border border-emerald-200' 
-                      : 'text-white bg-[#1D9E75] hover:bg-[#15805D] shadow-lg shadow-emerald-200/50 hover:scale-105 active:scale-95'
+                      ? 'bg-emerald-50 text-[#8A6608] border border-emerald-200' 
+                      : 'text-white bg-[#0B0B0B] hover:bg-neutral-800 shadow-lg shadow-emerald-200/50 hover:scale-105 active:scale-95'
                   }`}
                 >
                   <Play size={10} fill="currentColor" /> {l.completed === l.topics ? 'COMPLETED' : 'MARK COMPLETED'}
@@ -756,7 +756,7 @@ function StudentProgressView({ student, exams, attendanceRecords }: StudentProgr
     <div className="space-y-10 animate-in fade-in duration-500">
       <div>
         <h3 className="text-xl font-black text-gray-900 uppercase tracking-tight flex items-center gap-3">
-          <TrendingUp className="text-[#1D9E75]" /> Student Efficiency Grid
+          <TrendingUp className="text-[#8A6608]" /> Student Efficiency Grid
         </h3>
         <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-1.5">
           Real-time academic performance dashboard and metrics
@@ -789,7 +789,7 @@ function StudentProgressView({ student, exams, attendanceRecords }: StudentProgr
               <span className="text-[8px] font-bold text-gray-400 mt-0.5">{presentDays}/{totalClasses} CLASSES</span>
             </div>
           </div>
-          <span className="mt-6 px-4 py-1.5 rounded-lg text-[8px] font-black uppercase tracking-widest bg-emerald-50 text-[#1D9E75] border border-emerald-100">
+          <span className="mt-6 px-4 py-1.5 rounded-lg text-[8px] font-black uppercase tracking-widest bg-emerald-50 text-emerald-700 border border-emerald-100">
             {attendancePercent >= 80 ? 'EXCELLENT RATING' : 'GOOD RATING'}
           </span>
         </div>
@@ -806,7 +806,7 @@ function StudentProgressView({ student, exams, attendanceRecords }: StudentProgr
                 </div>
                 <div className="w-full h-3 rounded-full bg-gray-50 border border-gray-100 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#1D9E75] transition-all duration-1000"
+                    className="h-full rounded-full bg-[#0B0B0B] transition-all duration-1000"
                     style={{ width: `${(t.score / t.max) * 100}%` }}
                   />
                 </div>
@@ -827,7 +827,7 @@ function StudentProgressView({ student, exams, attendanceRecords }: StudentProgr
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {[
-            { title: 'Early Bird Log', desc: '100% On-time Arrival', icon: <Clock size={20} className="text-indigo-600" />, bg: 'bg-indigo-50 border-indigo-100' },
+            { title: 'Early Bird Log', desc: '100% On-time Arrival', icon: <Clock size={20} className="text-[#8A6608]" />, bg: 'bg-[#F7F7F5] border-[#D4A017]/30' },
             { title: 'Code Warrior', desc: 'All Syllabus Labs Completed', icon: <BookOpen size={20} className="text-emerald-600" />, bg: 'bg-emerald-50 border-emerald-100' },
             { title: 'Perfect Score', desc: '100% score on Quiz', icon: <Award size={20} className="text-amber-600" />, bg: 'bg-amber-50 border-amber-100' },
             { title: 'Active Scholar', desc: 'Top Growth XP Points', icon: <Activity size={20} className="text-rose-600" />, bg: 'bg-rose-50 border-rose-100' },
@@ -859,7 +859,7 @@ function StudentTrackingView({ student, milestones }: StudentTrackingViewProps) 
     <div className="space-y-10 animate-in fade-in duration-500">
       <div>
         <h3 className="text-xl font-black text-gray-900 uppercase tracking-tight flex items-center gap-3">
-          <BarChart2 className="text-[#1D9E75]" /> Academic Roadmap
+          <BarChart2 className="text-[#8A6608]" /> Academic Roadmap
         </h3>
         <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-1.5">
           Audit timeline of student achievements, fees, and evaluations

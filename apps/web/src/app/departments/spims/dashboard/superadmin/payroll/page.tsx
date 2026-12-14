@@ -1000,8 +1000,8 @@ export default function SpimsPayrollPage() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="font-bold text-gray-900 flex items-center gap-2 text-sm">
-                    <Calendar className="w-4 h-4 text-teal-600" />
-                    Date-Wise Deduction & Advance History
+                    <Calendar className="w-4 h-4 text-[#D4A017]" />
+                    Date-Wise Deduction &amp; Advance History
                   </h3>
                   <span className="text-xs font-bold text-gray-400">
                     {selectedStaffModal.deductionItems.length} total items
@@ -1017,7 +1017,7 @@ export default function SpimsPayrollPage() {
                     </p>
                   </div>
                 ) : (
-                  <div className="border border-gray-200 rounded-2xl overflow-hidden">
+                  <div tabIndex={0} role="region" aria-label="SPIMS payroll deduction history table" className="border border-gray-200 rounded-2xl table-responsive">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead className="bg-gray-50 border-b border-gray-200">
                         <tr>

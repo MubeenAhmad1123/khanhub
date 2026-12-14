@@ -209,8 +209,8 @@ export default function UniversalEditProfilePage() {
       <div className="min-h-screen flex items-center justify-center bg-white">
         <div className="flex flex-col items-center gap-6">
           <div className="relative">
-            <div className="w-16 h-16 border-4 border-indigo-50 border-t-indigo-600 rounded-full animate-spin" />
-            <Sparkles className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-indigo-600 w-6 h-6 animate-pulse" />
+            <div className="w-16 h-16 border-4 border-[#D4A017]/30 border-t-[#D4A017] rounded-full animate-spin" />
+            <Sparkles className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[#8A6608] w-6 h-6 animate-pulse" />
           </div>
           <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] animate-pulse">Initializing Interface...</p>
         </div>
@@ -363,14 +363,14 @@ export default function UniversalEditProfilePage() {
                   <div className="space-y-2">
                     <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">{isEmployer ? 'Company Legal Name' : 'Full Name'}</label>
                     <div className="relative group">
-                      <div className="absolute inset-y-0 left-4 flex items-center text-gray-300 group-focus-within:text-indigo-600 transition-colors">
+                      <div className="absolute inset-y-0 left-4 flex items-center text-gray-300 group-focus-within:text-[#8A6608] transition-colors">
                         {isEmployer ? <Building size={16} /> : <User size={16} />}
                       </div>
                       <input 
                         type="text" 
                         value={profile.name}
                         onChange={(e) => setProfile({...profile, name: e.target.value})}
-                        className="w-full pl-12 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-indigo-600/10 focus:border-indigo-600 outline-none transition-all placeholder:text-gray-300"
+                        className="w-full pl-12 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-[#D4A017]/30 focus:border-[#D4A017] outline-none transition-all placeholder:text-gray-300"
                         placeholder={isEmployer ? "e.g. Google Pakistan" : "e.g. Abdullah Khan"}
                       />
                     </div>
@@ -379,14 +379,14 @@ export default function UniversalEditProfilePage() {
                   <div className="space-y-2">
                     <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">{isEmployer ? 'Industry Category' : 'Primary Career Goal'}</label>
                     <div className="relative group">
-                      <div className="absolute inset-y-0 left-4 flex items-center text-gray-300 group-focus-within:text-indigo-600 transition-colors">
+                      <div className="absolute inset-y-0 left-4 flex items-center text-gray-300 group-focus-within:text-[#8A6608] transition-colors">
                         <Briefcase size={16} />
                       </div>
                       <input 
                         type="text" 
                         value={profile.subtext}
                         onChange={(e) => setProfile({...profile, subtext: e.target.value})}
-                        className="w-full pl-12 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-indigo-600/10 focus:border-indigo-600 outline-none transition-all placeholder:text-gray-300"
+                        className="w-full pl-12 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-[#D4A017]/30 focus:border-[#D4A017] outline-none transition-all placeholder:text-gray-300"
                         placeholder={isEmployer ? "e.g. Technology & Logistics" : "e.g. Senior Frontend Developer"}
                       />
                     </div>
@@ -397,14 +397,14 @@ export default function UniversalEditProfilePage() {
                   <div className="space-y-2">
                     <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Contact Phone</label>
                     <div className="relative group">
-                      <div className="absolute inset-y-0 left-4 flex items-center text-gray-300 group-focus-within:text-indigo-600 transition-colors">
+                      <div className="absolute inset-y-0 left-4 flex items-center text-gray-300 group-focus-within:text-[#8A6608] transition-colors">
                         <Phone size={16} />
                       </div>
                       <input 
                         type="tel" 
                         value={profile.phone}
                         onChange={(e) => setProfile({...profile, phone: e.target.value})}
-                        className="w-full pl-12 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-indigo-600/10 focus:border-indigo-600 outline-none transition-all"
+                        className="w-full pl-12 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-[#D4A017]/30 focus:border-[#D4A017] outline-none transition-all"
                       />
                     </div>
                   </div>
@@ -412,14 +412,14 @@ export default function UniversalEditProfilePage() {
                   <div className="space-y-2">
                     <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Official Email</label>
                     <div className="relative group">
-                      <div className="absolute inset-y-0 left-4 flex items-center text-gray-300 group-focus-within:text-indigo-600 transition-colors">
+                      <div className="absolute inset-y-0 left-4 flex items-center text-gray-300 group-focus-within:text-[#8A6608] transition-colors">
                         <Mail size={16} />
                       </div>
                       <input 
                         type="email" 
                         value={profile.email}
                         onChange={(e) => setProfile({...profile, email: e.target.value})}
-                        className="w-full pl-12 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-indigo-600/10 focus:border-indigo-600 outline-none transition-all"
+                        className="w-full pl-12 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-[#D4A017]/30 focus:border-[#D4A017] outline-none transition-all"
                       />
                     </div>
                   </div>
@@ -430,14 +430,14 @@ export default function UniversalEditProfilePage() {
                     <div className="space-y-2">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Website URL</label>
                       <div className="relative group">
-                        <div className="absolute inset-y-0 left-4 flex items-center text-gray-300 group-focus-within:text-indigo-600 transition-colors">
+                        <div className="absolute inset-y-0 left-4 flex items-center text-gray-300 group-focus-within:text-[#8A6608] transition-colors">
                           <Globe size={16} />
                         </div>
                         <input 
                           type="url" 
                           value={profile.website}
                           onChange={(e) => setProfile({...profile, website: e.target.value})}
-                          className="w-full pl-12 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-indigo-600/10 focus:border-indigo-600 outline-none transition-all"
+                          className="w-full pl-12 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-[#D4A017]/30 focus:border-[#D4A017] outline-none transition-all"
                           placeholder="https://example.com"
                         />
                       </div>
@@ -446,14 +446,14 @@ export default function UniversalEditProfilePage() {
                     <div className="space-y-2">
                       <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Point of Contact (Name)</label>
                       <div className="relative group">
-                        <div className="absolute inset-y-0 left-4 flex items-center text-gray-300 group-focus-within:text-indigo-600 transition-colors">
+                        <div className="absolute inset-y-0 left-4 flex items-center text-gray-300 group-focus-within:text-[#8A6608] transition-colors">
                           <User size={16} />
                         </div>
                         <input 
                           type="text" 
                           value={profile.contactPerson}
                           onChange={(e) => setProfile({...profile, contactPerson: e.target.value})}
-                          className="w-full pl-12 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-indigo-600/10 focus:border-indigo-600 outline-none transition-all"
+                          className="w-full pl-12 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-[#D4A017]/30 focus:border-[#D4A017] outline-none transition-all"
                           placeholder="HR Manager Name"
                         />
                       </div>
@@ -463,14 +463,14 @@ export default function UniversalEditProfilePage() {
                  <div className="space-y-2">
                     <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Salary Expectation (PKR / Month)</label>
                     <div className="relative group">
-                      <div className="absolute inset-y-0 left-4 flex items-center text-gray-300 group-focus-within:text-indigo-600 transition-colors font-black text-sm">
+                      <div className="absolute inset-y-0 left-4 flex items-center text-gray-300 group-focus-within:text-[#8A6608] transition-colors font-black text-sm">
                         Rs.
                       </div>
                       <input 
                         type="number" 
                         value={profile.salaryExpectation}
                         onChange={(e) => setProfile({...profile, salaryExpectation: Number(e.target.value)})}
-                        className="w-full pl-12 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-indigo-600/10 focus:border-indigo-600 outline-none transition-all"
+                        className="w-full pl-12 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-[#D4A017]/30 focus:border-[#D4A017] outline-none transition-all"
                       />
                     </div>
                   </div>
@@ -479,14 +479,14 @@ export default function UniversalEditProfilePage() {
                <div className="space-y-2">
                   <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Physical Address</label>
                   <div className="relative group">
-                    <div className="absolute inset-y-0 left-4 flex items-center text-gray-300 group-focus-within:text-indigo-600 transition-colors">
+                    <div className="absolute inset-y-0 left-4 flex items-center text-gray-300 group-focus-within:text-[#8A6608] transition-colors">
                       <MapPin size={16} />
                     </div>
                     <input 
                       type="text" 
                       value={profile.address}
                       onChange={(e) => setProfile({...profile, address: e.target.value})}
-                      className="w-full pl-12 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-indigo-600/10 focus:border-indigo-600 outline-none transition-all"
+                      className="w-full pl-12 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-[#D4A017]/30 focus:border-[#D4A017] outline-none transition-all"
                       placeholder="e.g. Block 4, Gulshan-e-Iqbal, Karachi"
                     />
                   </div>
@@ -507,7 +507,7 @@ export default function UniversalEditProfilePage() {
                   rows={6}
                   value={profile.description}
                   onChange={(e) => setProfile({...profile, description: e.target.value})}
-                  className="w-full p-6 bg-gray-50 border border-gray-100 rounded-3xl text-sm font-medium focus:bg-white focus:ring-2 focus:ring-indigo-600/10 focus:border-indigo-600 outline-none transition-all resize-none leading-relaxed"
+                  className="w-full p-6 bg-gray-50 border border-gray-100 rounded-3xl text-sm font-medium focus:bg-white focus:ring-2 focus:ring-[#D4A017]/30 focus:border-[#D4A017] outline-none transition-all resize-none leading-relaxed"
                   placeholder={isEmployer ? "Tell us about your company's mission and values..." : "Write a brief summary of your skills and career objectives..."}
                 />
              </div>

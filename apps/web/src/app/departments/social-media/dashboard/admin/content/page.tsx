@@ -123,7 +123,7 @@ export default function MediaContentLogs() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-12 h-12 text-indigo-600 animate-spin" />
+          <Loader2 className="w-12 h-12 text-[#8A6608] animate-spin" />
           <p className="text-sm font-black uppercase tracking-widest text-slate-400">Loading Grid...</p>
         </div>
       </div>
@@ -137,11 +137,11 @@ export default function MediaContentLogs() {
       {/* Title Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <span className="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-[10px] font-black uppercase tracking-wider border border-indigo-500/20">
+          <span className="px-3 py-1 rounded-full bg-[#D4A017]/10 text-[#D4A017] text-[10px] font-black uppercase tracking-wider border border-[#D4A017]/20">
             Publishing Archives
           </span>
           <h1 className="text-3xl md:text-5xl font-[1000] text-gray-900 dark:text-white tracking-tighter mt-4 uppercase">
-            Content <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-cyan-400">Log Aggregation</span>
+            Content <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0B0B0B] to-cyan-400">Log Aggregation</span>
           </h1>
           <p className="text-slate-400 text-xs md:text-sm font-semibold mt-2 leading-relaxed">
             Review live content submissions, evaluate daily publications, and monitor branding compliance.
@@ -152,7 +152,7 @@ export default function MediaContentLogs() {
       {/* Stats row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
         {[
-          { label: 'Total Content Submissions', value: aggregations.totalLogs, icon: Bookmark, text: 'text-indigo-500' },
+          { label: 'Total Content Submissions', value: aggregations.totalLogs, icon: Bookmark, text: 'text-[#8A6608]' },
           { label: 'Approved & Active', value: aggregations.approvedCount, icon: CheckCircle2, text: 'text-emerald-500' },
           { label: 'Awaiting Approvals', value: aggregations.pendingCount, icon: Sparkles, text: 'text-amber-500' },
           { label: 'Rejected / Drafts', value: aggregations.rejectedCount, icon: AlertCircle, text: 'text-rose-500' }
@@ -186,7 +186,7 @@ export default function MediaContentLogs() {
                 onClick={() => setFilter(t.id as any)}
                 className={`px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap transition-all ${
                   filter === t.id
-                    ? 'bg-white dark:bg-white/10 text-indigo-500 shadow-sm'
+                    ? 'bg-white dark:bg-white/10 text-[#8A6608] shadow-sm'
                     : 'text-slate-400 hover:text-gray-900 dark:hover:text-white'
                 }`}
               >
@@ -218,10 +218,10 @@ export default function MediaContentLogs() {
         ) : (
           <div className="space-y-4 max-h-[580px] overflow-y-auto pr-1 custom-scrollbar">
             {filteredLogs.map((log) => (
-              <div key={log.id} className="p-6 bg-slate-50/50 dark:bg-white/5 border border-gray-100 dark:border-white/5 rounded-3xl space-y-4 hover:border-indigo-500/10 transition-all">
+              <div key={log.id} className="p-6 bg-slate-50/50 dark:bg-white/5 border border-gray-100 dark:border-white/5 rounded-3xl space-y-4 hover:border-[#D4A017]/50 transition-all">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center font-black uppercase text-sm">
+                    <div className="w-10 h-10 rounded-xl bg-[#D4A017]/10 text-[#8A6608] flex items-center justify-center font-black uppercase text-sm">
                       {log.staffName?.[0] || 'S'}
                     </div>
                     <div>

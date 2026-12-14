@@ -254,7 +254,7 @@ export default function StaffSelfPage() {
     return (
       <div className="min-h-screen bg-[#FCFBF8] flex items-center justify-center p-8">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-12 h-12 text-indigo-600 animate-spin" />
+          <Loader2 className="w-12 h-12 text-[#8A6608] animate-spin" />
           <p className="text-sm font-black uppercase tracking-widest text-gray-400">Loading Portal...</p>
         </div>
       </div>
@@ -273,7 +273,7 @@ export default function StaffSelfPage() {
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-gray-900">
               Good {new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening'},{' '}
-              <span className="text-indigo-600">{user?.displayName?.split?.(' ')?.[0] || 'User'}</span>
+              <span className="text-[#8A6608]">{user?.displayName?.split?.(' ')?.[0] || 'User'}</span>
             </h1>
             <p className="text-gray-400 text-xs font-medium uppercase tracking-wider mt-1.5">
               {formatDateDMY(new Date())}
@@ -292,7 +292,7 @@ export default function StaffSelfPage() {
             {sections.growthPoints !== false && (
               <div className={`p-6 ${glassStyle}`}>
                 <div className="flex items-center gap-2.5 mb-2">
-                  <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+                  <div className="p-2 bg-[#F7F7F5] text-[#8A6608] rounded-lg">
                     <Trophy size={15} />
                   </div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Growth Points</p>
@@ -318,7 +318,7 @@ export default function StaffSelfPage() {
         {sections.reports !== false && specialTasks.length > 0 && (
           <div className={`p-6 ${glassStyle}`}>
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
+              <div className="w-8 h-8 rounded-lg bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]">
                 <Sparkles size={16} />
               </div>
               <h2 className="text-lg font-bold text-gray-900">Special Tasks</h2>
@@ -331,7 +331,7 @@ export default function StaffSelfPage() {
                     {task.status === 'assigned' ? (
                       <button 
                         onClick={() => handleTaskUpdate(task.id, 'acknowledged')}
-                        className="flex-1 py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 text-xs font-semibold transition-all"
+                        className="flex-1 py-2 rounded-lg bg-[#F7F7F5] hover:bg-[#EFECE4] text-[#8A6608] text-xs font-semibold transition-all"
                       >
                         Acknowledge
                       </button>
@@ -362,7 +362,7 @@ export default function StaffSelfPage() {
             <p className="text-xs text-gray-400 font-medium mb-5">Submit daily achievements for growth points</p>
             
             <div className="space-y-4">
-              <div className="bg-gray-50 border border-gray-100 rounded-xl focus-within:ring-2 focus-within:ring-indigo-500/10 focus-within:bg-white focus-within:border-indigo-500/30 transition-all overflow-hidden">
+              <div className="bg-gray-50 border border-gray-100 rounded-xl focus-within:ring-2 focus-within:ring-[#D4A017]/40 focus-within:bg-white focus-within:border-[#D4A017]/30 transition-all overflow-hidden">
                 <textarea
                   value={contributionText}
                   onChange={(e) => setContributionText(e.target.value)}
@@ -424,7 +424,7 @@ export default function StaffSelfPage() {
             <div className="space-y-2.5">
               {staffProfile.duties.map((duty: any, idx: number) => (
                 <div key={idx} className="flex items-center gap-4 p-3.5 rounded-xl bg-gray-50 border border-gray-100">
-                  <div className="w-6 h-6 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 text-xs font-bold">
+                  <div className="w-6 h-6 rounded-lg bg-[#F7F7F5] flex items-center justify-center text-[#8A6608] text-xs font-bold">
                     {idx + 1}
                   </div>
                   <p className="text-sm text-gray-700 font-medium">{duty.description || duty}</p>

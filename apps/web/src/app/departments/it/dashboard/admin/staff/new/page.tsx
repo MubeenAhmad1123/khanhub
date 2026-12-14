@@ -66,7 +66,7 @@ export default function NewITStaffPage() {
           </button>
           <div>
             <h1 className="text-3xl md:text-5xl font-black text-black tracking-tighter">
-              Onboard <span className="text-indigo-600">Engineer</span> 🛠️
+              Onboard <span className="text-[#8A6608]">Engineer</span> 🛠️
             </h1>
             <p className="text-xs text-gray-400 font-bold uppercase tracking-widest mt-2">New IT Team Member Registration</p>
           </div>
@@ -74,7 +74,7 @@ export default function NewITStaffPage() {
 
         <form onSubmit={handleSubmit} className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm space-y-10">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600">
+            <div className="w-12 h-12 rounded-2xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]">
               <UserPlus size={24} />
             </div>
             <h2 className="text-xl font-black text-black uppercase tracking-tight">Identity & Credentials</h2>
@@ -87,7 +87,7 @@ export default function NewITStaffPage() {
                 type="text" required
                 value={formData.name}
                 onChange={e => setFormData({...formData, name: e.target.value})}
-                className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                 placeholder="e.g. Mubeen Ahmad"
               />
             </div>
@@ -96,7 +96,7 @@ export default function NewITStaffPage() {
               <input 
                 type="text" readOnly
                 value={formData.employeeId}
-                className="w-full bg-gray-100 border-none rounded-2xl px-6 py-4 text-sm font-black text-indigo-600 outline-none"
+                className="w-full bg-gray-100 border-none rounded-2xl px-6 py-4 text-sm font-black text-[#8A6608] outline-none"
               />
             </div>
             <div className="space-y-3">
@@ -105,7 +105,7 @@ export default function NewITStaffPage() {
                 type="text" required
                 value={formData.designation}
                 onChange={e => setFormData({...formData, designation: e.target.value})}
-                className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                 placeholder="e.g. Lead Software Engineer"
               />
             </div>
@@ -114,7 +114,7 @@ export default function NewITStaffPage() {
               <select 
                 value={formData.role}
                 onChange={e => setFormData({...formData, role: e.target.value})}
-                className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all appearance-none"
+                className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all appearance-none"
               >
                 <option value="staff">Engineering Staff</option>
                 <option value="admin">System Administrator</option>
@@ -126,7 +126,7 @@ export default function NewITStaffPage() {
                 type="email" required
                 value={formData.email}
                 onChange={e => setFormData({...formData, email: e.target.value})}
-                className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                 placeholder="name@khanhub.com"
               />
             </div>
@@ -136,7 +136,7 @@ export default function NewITStaffPage() {
                 type="tel" required
                 value={formData.phone}
                 onChange={e => setFormData({...formData, phone: e.target.value})}
-                className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                 placeholder="+92 XXX XXXXXXX"
               />
             </div>
@@ -146,7 +146,7 @@ export default function NewITStaffPage() {
                 type="password" required
                 value={formData.password}
                 onChange={e => setFormData({...formData, password: e.target.value})}
-                className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                 placeholder="••••••••"
               />
             </div>
@@ -163,24 +163,24 @@ export default function NewITStaffPage() {
             <div className="space-y-3">
               <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Duty Start Time</label>
               <div className="relative group">
-                <Clock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-600 transition-colors" size={18} />
+                <Clock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#8A6608] transition-colors" size={18} />
                 <input 
                   type="time" required
                   value={formData.dutyStartTime}
                   onChange={e => setFormData({...formData, dutyStartTime: e.target.value})}
-                  className="w-full bg-gray-50 border-none rounded-2xl pl-12 pr-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                  className="w-full bg-gray-50 border-none rounded-2xl pl-12 pr-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                 />
               </div>
             </div>
             <div className="space-y-3">
               <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Duty End Time</label>
               <div className="relative group">
-                <Clock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-600 transition-colors" size={18} />
+                <Clock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#8A6608] transition-colors" size={18} />
                 <input 
                   type="time" required
                   value={formData.dutyEndTime}
                   onChange={e => setFormData({...formData, dutyEndTime: e.target.value})}
-                  className="w-full bg-gray-50 border-none rounded-2xl pl-12 pr-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                  className="w-full bg-gray-50 border-none rounded-2xl pl-12 pr-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                 />
               </div>
             </div>
@@ -200,7 +200,7 @@ export default function NewITStaffPage() {
               className={`px-12 py-5 rounded-[2rem] text-[11px] font-black uppercase tracking-widest transition-all flex items-center gap-3 shadow-2xl active:scale-95 disabled:opacity-50 ${
                 submitStatus === 'success' ? 'bg-emerald-600 text-white shadow-emerald-500/20' :
                 submitStatus === 'error' ? 'bg-rose-600 text-white shadow-rose-500/20' :
-                'bg-black text-white hover:bg-indigo-600 shadow-black/10'
+                'bg-black text-white hover:bg-neutral-800 shadow-black/10'
               }`}
             >
               {submitting ? (

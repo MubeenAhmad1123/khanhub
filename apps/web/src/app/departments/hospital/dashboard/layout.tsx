@@ -39,11 +39,11 @@ const NAV_ITEMS: NavItem[] = [
 const ROLE_COLORS: Record<string, string> = {
   admin: 'bg-emerald-500',
   staff: 'bg-blue-500',
-  family: 'bg-purple-500',
+  family: 'bg-[#0B0B0B]',
   cashier: 'bg-orange-500',
   superadmin: 'bg-rose-500',
-  worker: 'bg-indigo-500',
-  receptionist: 'bg-indigo-500'
+  worker: 'bg-[#0B0B0B]',
+  receptionist: 'bg-[#0B0B0B]'
 };
 
 export default function HospitalDashboardLayout({

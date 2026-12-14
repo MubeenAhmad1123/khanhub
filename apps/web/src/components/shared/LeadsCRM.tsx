@@ -598,12 +598,12 @@ export default function LeadsCRM({ department }: LeadsCRMProps) {
       accent: 'text-teal-500'
     },
     spims: {
-      primary: 'bg-[#1D9E75]',
-      hover: 'hover:bg-[#15805d]',
-      text: 'text-[#1D9E75]',
-      border: 'border-emerald-100',
-      bg: 'bg-emerald-50',
-      accent: 'text-emerald-500'
+      primary: 'bg-[#D4A017]',
+      hover: 'hover:bg-[#c29114]',
+      text: 'text-[#8A6608]',
+      border: 'border-[#D4A017]/30',
+      bg: 'bg-[#F7F7F5]',
+      accent: 'text-[#D4A017]'
     },
     hospital: {
       primary: 'bg-rose-600',
@@ -796,7 +796,7 @@ export default function LeadsCRM({ department }: LeadsCRMProps) {
                     {allResponses.map(s => (
                       <option key={s.id} value={s.id}>{s.name}</option>
                     ))}
-                    <option value="ADD_NEW" className="text-indigo-600 font-black">+ CUSTOM STATUS</option>
+                    <option value="ADD_NEW" className="text-[#8A6608] font-black">+ CUSTOM STATUS</option>
                   </select>
                 </td>
                 <td className="px-6 py-4 space-y-1">
@@ -832,7 +832,7 @@ export default function LeadsCRM({ department }: LeadsCRMProps) {
                           {allResponses.map(s => (
                             <option key={s.id} value={s.id}>{s.name}</option>
                           ))}
-                          <option value="ADD_NEW" className="text-indigo-600 font-black">+ CUSTOM</option>
+                          <option value="ADD_NEW" className="text-[#8A6608] font-black">+ CUSTOM</option>
                         </select>
 
                         {showCustomResponseInput && (
@@ -841,14 +841,14 @@ export default function LeadsCRM({ department }: LeadsCRMProps) {
                               value={newCustomResponse}
                               onChange={(e) => setNewCustomResponse(e.target.value)}
                               placeholder="New type..."
-                              className="flex-1 text-[9px] font-bold bg-white border border-indigo-200 rounded-lg px-2 py-1 outline-none"
+                              className="flex-1 text-[9px] font-bold bg-white border border-[#D4A017]/50 rounded-lg px-2 py-1 outline-none"
                             />
                             <button 
                               onClick={async () => {
                                 const newId = await handleCreateResponse();
                                 if (newId) handleStatusUpdate(lead.id, newId);
                               }}
-                              className="p-1 bg-indigo-600 text-white rounded-lg"
+                              className="p-1 bg-[#0B0B0B] text-white rounded-lg"
                             >
                               <Check size={12} />
                             </button>
@@ -1011,7 +1011,7 @@ export default function LeadsCRM({ department }: LeadsCRMProps) {
                     {allResponses.map(s => (
                       <option key={s.id} value={s.id}>{s.name}</option>
                     ))}
-                    <option value="ADD_NEW" className="text-indigo-600 font-black">+ CUSTOM STATUS</option>
+                    <option value="ADD_NEW" className="text-[#8A6608] font-black">+ CUSTOM STATUS</option>
                   </select>
                 </div>
 

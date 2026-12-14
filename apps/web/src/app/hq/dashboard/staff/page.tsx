@@ -306,7 +306,7 @@ export default function HqStaffProfilePage() {
             { label: 'Present', value: attendance.present, color: 'text-emerald-600', bg: 'bg-emerald-50', icon: <CheckCircle size={16} className="text-emerald-500" /> },
             { label: 'Absent', value: attendance.absent, color: 'text-red-600', bg: 'bg-red-50', icon: <XCircle size={16} className="text-red-500" /> },
             { label: 'Late', value: attendance.late, color: 'text-amber-600', bg: 'bg-amber-50', icon: <AlertCircle size={16} className="text-amber-500" /> },
-            { label: 'Growth Pts', value: growthPoints, color: 'text-indigo-600', bg: 'bg-indigo-50', icon: <Star size={16} className="text-indigo-500" /> },
+            { label: 'Growth Pts', value: growthPoints, color: 'text-[#8A6608]', bg: 'bg-[#F7F7F5]', icon: <Star size={16} className="text-[#8A6608]" /> },
           ].map((s, i) => (
             <div key={i} className={`${s.bg} rounded-2xl p-4 flex flex-col gap-2`}>
               {s.icon}

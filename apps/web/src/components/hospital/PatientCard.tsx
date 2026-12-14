@@ -26,7 +26,7 @@ export default function PatientCard({ patient }: { patient: Patient }) {
           </div>
           <div className="flex flex-col">
             <span className="text-gray-400">Package</span>
-            <span className="text-[#1D9E75]">{patient.packageAmount.toLocaleString()} PKR</span>
+            <span className="text-[#8A6608]">{patient.packageAmount.toLocaleString()} PKR</span>
           </div>
         </div>
       </div>

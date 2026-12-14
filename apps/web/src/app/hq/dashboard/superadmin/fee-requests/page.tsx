@@ -124,7 +124,7 @@ export default function SuperadminFeeRequestsPage() {
   if (sessionLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FCFBF8]">
-        <Loader2 className="w-12 h-12 animate-spin text-indigo-600" />
+        <Loader2 className="w-12 h-12 animate-spin text-[#8A6608]" />
       </div>
     );
   }

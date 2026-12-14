@@ -174,7 +174,7 @@ export function SuperAdminPortalToolbar({
                   onClick={handleViewActivity}
                   className="flex items-center gap-1.5 rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700 hover:bg-slate-700 transition-all active:scale-95"
                 >
-                  <History className="h-3.5 w-3.5 text-indigo-400" />
+                  <History className="h-3.5 w-3.5 text-[#D4A017]" />
                   Activity
                 </button>
 
@@ -214,7 +214,7 @@ export function SuperAdminPortalToolbar({
 
             <button
               onClick={() => router.push('/hq/dashboard/superadmin/users')}
-              className="flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-1.5 text-xs font-bold text-white shadow-lg shadow-blue-900/20 hover:bg-blue-500 hover:-translate-y-0.5 transition-all active:translate-y-0 active:scale-95"
+              className="flex items-center gap-1.5 rounded-lg bg-[#D4A017] px-4 py-1.5 text-xs font-bold text-[#0B0B0B] shadow-md hover:bg-[#c29114] hover:-translate-y-0.5 transition-all active:translate-y-0 active:scale-95"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Matrix

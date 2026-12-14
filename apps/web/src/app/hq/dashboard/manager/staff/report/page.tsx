@@ -460,7 +460,7 @@ function StaffReportGeneratorContent() {
             <button
               onClick={handlePrint}
               disabled={loading || filteredStaff.length === 0}
-              className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-blue-500/25 active:scale-95 transition-all disabled:opacity-50 cursor-pointer"
+              className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-6 py-3 rounded-2xl bg-[#D4A017] hover:bg-[#c29114] text-[#0B0B0B] font-black text-xs uppercase tracking-wider shadow-md active:scale-95 transition-all disabled:opacity-50 cursor-pointer"
             >
               <Printer size={18} />
               <span>Print A4 Report</span>
@@ -532,7 +532,7 @@ function StaffReportGeneratorContent() {
                         : 'bg-slate-50/50 border-slate-200 text-slate-400 hover:border-slate-300'
                     }`}
                   >
-                    <div className={`mt-0.5 p-1 rounded-md ${isSelected ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-500'}`}>
+                    <div className={`mt-0.5 p-1 rounded-md ${isSelected ? 'bg-[#0B0B0B] text-[#D4A017]' : 'bg-slate-200 text-slate-500'}`}>
                       {isSelected ? <Check size={14} strokeWidth={3} /> : <Square size={14} />}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -645,7 +645,7 @@ function StaffReportGeneratorContent() {
                   <button
                     type="button"
                     onClick={() => setSelectedStatuses(['active', 'hidden'])}
-                    className="px-2.5 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-[11px] transition-all cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#F7F7F5] hover:bg-[#EFECE4] text-[#0B0B0B] font-bold text-[11px] transition-all cursor-pointer"
                   >
                     Active + Hidden
                   </button>
@@ -666,7 +666,7 @@ function StaffReportGeneratorContent() {
                   <button
                     type="button"
                     onClick={() => setSelectedStatuses(['active', 'hidden', 'inactive', 'resigned', 'terminated', 'vacancy'])}
-                    className="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-[11px] transition-all cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#F7F7F5] hover:bg-[#EFECE4] text-[#0B0B0B] font-bold text-[11px] transition-all cursor-pointer"
                   >
                     All + Vacancies
                   </button>

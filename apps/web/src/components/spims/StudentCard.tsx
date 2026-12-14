@@ -30,7 +30,7 @@ export default function StudentCard({ student }: { student: SpimsStudent }) {
           </div>
           <div className="flex flex-col">
             <span className="text-gray-400">Package</span>
-            <span className="text-[#1D9E75]">{student.totalPackage?.toLocaleString() || '0'} PKR</span>
+            <span className="text-[#8A6608]">{student.totalPackage?.toLocaleString() || '0'} PKR</span>
           </div>
         </div>
       </div>

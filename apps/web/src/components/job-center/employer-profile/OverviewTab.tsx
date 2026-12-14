@@ -16,7 +16,7 @@ export default function OverviewTab({ employer }: OverviewTabProps) {
       {/* Bio / Description */}
       <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
         <h3 className="text-sm font-black text-gray-900 uppercase tracking-widest mb-4 flex items-center gap-2">
-          <Info size={16} className="text-indigo-500" />
+          <Info size={16} className="text-[#8A6608]" />
           Company Profile
         </h3>
         <p className="text-gray-600 leading-relaxed">
@@ -28,7 +28,7 @@ export default function OverviewTab({ employer }: OverviewTabProps) {
         {/* Company Details */}
         <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 space-y-6">
           <h3 className="text-sm font-black text-gray-900 uppercase tracking-widest flex items-center gap-2">
-            <Building size={16} className="text-indigo-500" />
+            <Building size={16} className="text-[#8A6608]" />
             Company details
           </h3>
           
@@ -44,7 +44,7 @@ export default function OverviewTab({ employer }: OverviewTabProps) {
         {/* Contact Person Details */}
         <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 space-y-6">
           <h3 className="text-sm font-black text-gray-900 uppercase tracking-widest flex items-center gap-2">
-            <User size={16} className="text-indigo-500" />
+            <User size={16} className="text-[#8A6608]" />
             Contact Person
           </h3>
           
@@ -57,7 +57,7 @@ export default function OverviewTab({ employer }: OverviewTabProps) {
           <div className="mt-8 pt-6 border-t border-gray-50 flex items-center justify-between">
             <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Registration Date</div>
             <div className="flex items-center gap-2 text-sm font-bold text-gray-900">
-              <Calendar size={14} className="text-indigo-500" />
+              <Calendar size={14} className="text-[#8A6608]" />
               {formatDateDMY(employer.createdAt)}
             </div>
           </div>
@@ -71,17 +71,17 @@ function DetailItem({ icon: Icon, label, value, isLink }: { icon: any, label: st
   if (!value) return null;
   return (
     <div className="flex items-start gap-4 group">
-      <div className="w-10 h-10 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400 group-hover:bg-indigo-50 group-hover:text-indigo-500 transition-colors flex-shrink-0">
+      <div className="w-10 h-10 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400 group-hover:bg-[#EFECE4] group-hover:text-[#8A6608] transition-colors flex-shrink-0">
         <Icon size={18} />
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-0.5">{label}</p>
         {isLink ? (
-          <a href={value.startsWith('http') ? value : `https://${value}`} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-indigo-600 hover:underline truncate block">
+          <a href={value.startsWith('http') ? value : `https://${value}`} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-[#8A6608] hover:underline truncate block">
             {value}
           </a>
         ) : (
-          <p className="text-sm font-bold text-gray-900 group-hover:text-indigo-600 transition-colors truncate">{value}</p>
+          <p className="text-sm font-bold text-gray-900 group-hover:text-[#8A6608] transition-colors truncate">{value}</p>
         )}
       </div>
     </div>

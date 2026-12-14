@@ -65,14 +65,14 @@ export default function ITStaffTeamPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-b border-black/5 pb-8">
           <div>
             <h1 className="text-3xl md:text-5xl font-black text-black flex items-center gap-4 tracking-tighter">
-              <Users className="w-10 h-10 text-indigo-600" />
+              <Users className="w-10 h-10 text-[#8A6608]" />
               IT Engineering Team
             </h1>
             <p className="text-sm text-gray-400 font-bold uppercase tracking-widest mt-2">Managing IT personnel and roles</p>
           </div>
           <Link
             href="/departments/it/dashboard/admin/staff/new"
-            className="bg-indigo-600 hover:bg-black text-white px-8 py-4 rounded-[2rem] font-black text-sm flex items-center justify-center gap-3 shadow-2xl shadow-indigo-200 active:scale-95 transition-all"
+            className="bg-[#0B0B0B] hover:bg-black text-white px-8 py-4 rounded-[2rem] font-black text-sm flex items-center justify-center gap-3 shadow-2xl shadow-black/10 active:scale-95 transition-all"
           >
             <Plus size={18} />
             <span>Add Team Member</span>
@@ -82,7 +82,7 @@ export default function ITStaffTeamPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <div className="bg-white rounded-[2.5rem] p-8 shadow-sm border border-black/5">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600"><Shield size={20} /></div>
+              <div className="w-12 h-12 rounded-2xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]"><Shield size={20} /></div>
               <div><p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Total Engineers</p><p className="text-2xl font-black text-black">{staff.length}</p></div>
             </div>
           </div>
@@ -107,7 +107,7 @@ export default function ITStaffTeamPage() {
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Search team by name or designation..."
-            className="w-full bg-white border border-black/5 rounded-[2rem] pl-14 pr-6 py-5 text-sm font-bold outline-none focus:border-indigo-500/50 focus:ring-4 focus:ring-indigo-500/5 transition-all shadow-sm"
+            className="w-full bg-white border border-black/5 rounded-[2rem] pl-14 pr-6 py-5 text-sm font-bold outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all shadow-sm"
           />
         </div>
 
@@ -125,7 +125,7 @@ export default function ITStaffTeamPage() {
               <Link 
                 href={`/departments/it/dashboard/admin/staff/${member.id}`} 
                 key={member.id}
-                className="bg-white rounded-[2.5rem] p-8 border border-black/5 hover:border-indigo-500 shadow-sm hover:shadow-2xl transition-all group active:scale-[0.98] flex flex-col items-center text-center relative overflow-hidden"
+                className="bg-white rounded-[2.5rem] p-8 border border-black/5 hover:border-[#D4A017]/50 shadow-sm hover:shadow-2xl transition-all group active:scale-[0.98] flex flex-col items-center text-center relative overflow-hidden"
               >
                 <div className="absolute top-4 right-4">
                   <div className={`w-3 h-3 rounded-full ${member.status === 'active' ? 'bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.4)]' : 'bg-gray-300'}`} />
@@ -135,12 +135,12 @@ export default function ITStaffTeamPage() {
                   {member.name.charAt(0).toUpperCase()}
                 </div>
 
-                <h3 className="text-lg font-black text-black group-hover:text-indigo-600 transition-colors leading-tight mb-2">{member.name}</h3>
+                <h3 className="text-lg font-black text-black group-hover:text-[#8A6608] transition-colors leading-tight mb-2">{member.name}</h3>
                 <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-6">{member.designation || 'Engineer'}</p>
 
                 <div className="flex flex-wrap justify-center gap-2 mb-8">
                   <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${
-                    member.role === 'admin' ? 'bg-indigo-100 text-indigo-700' : 'bg-gray-100 text-gray-600'
+                    member.role === 'admin' ? 'bg-[#F7F7F5] text-[#0B0B0B]' : 'bg-gray-100 text-gray-600'
                   }`}>
                     {member.role || 'Staff'}
                   </span>

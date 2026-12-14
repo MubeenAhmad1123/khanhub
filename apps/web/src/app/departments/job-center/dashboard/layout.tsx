@@ -36,8 +36,8 @@ const NAV_ITEMS: NavItem[] = [
 const ROLE_COLORS: Record<string, string> = {
   admin:      'bg-blue-100 text-blue-700',
   staff:      'bg-teal-100 text-teal-700',
-  superadmin: 'bg-purple-100 text-purple-700',
-  manager:    'bg-indigo-100 text-indigo-700',
+  superadmin: 'bg-[#F7F7F5] text-[#0B0B0B]',
+  manager:    'bg-[#F7F7F5] text-[#0B0B0B]',
   seeker:     'bg-green-100 text-green-700',
 };
 
@@ -51,7 +51,7 @@ const ROLE_LABELS: Record<string, string> = {
 
 const DEPT_INFO: Record<string, { label: string; adminUrl: string; color: string; icon: React.ReactNode }> = {
   'job-center': { label: 'Job Center', adminUrl: '/departments/job-center/dashboard/admin', color: 'text-orange-500', icon: <Briefcase size={16} /> },
-  hq:           { label: 'HQ',         adminUrl: '/hq/dashboard/superadmin',                  color: 'text-indigo-500', icon: <Users size={16} /> },
+  hq:           { label: 'HQ',         adminUrl: '/hq/dashboard/superadmin',                  color: 'text-[#8A6608]', icon: <Users size={16} /> },
 };
 
 const HQ_NAV_ITEMS = [
@@ -301,7 +301,7 @@ export default function JobCenterDashboardLayout({ children }: { children: React
                         }`}
                       >
                         <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
-                          pathname.includes(key) ? 'bg-[#0B0B0B]/15 text-[#0B0B0B]' : 'bg-white/5 text-[#D4A017]'
+                          pathname.includes(key) ? 'bg-[#0B0B0B]/15 text-white' : 'bg-white/5 text-[#D4A017]'
                         }`}>
                           {React.cloneElement(info.icon as React.ReactElement, { size: 14, className: 'text-current' })}
                         </div>

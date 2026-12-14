@@ -77,7 +77,7 @@ export default function SuperadminAuditLogPage() {
   if (sessionLoading || loading) {
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6">
-        <Loader2 className="w-10 h-10 text-indigo-600 animate-spin mb-4" />
+        <Loader2 className="w-10 h-10 text-[#8A6608] animate-spin mb-4" />
         <p className="text-xs font-black uppercase tracking-widest text-slate-400">Loading Audit Logs...</p>
       </div>
     );
@@ -91,14 +91,14 @@ export default function SuperadminAuditLogPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 bg-white border border-slate-100 p-6 md:p-8 rounded-[2rem] shadow-sm">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <Link href="/hq/dashboard/superadmin" className="text-slate-400 hover:text-indigo-600 text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
+              <Link href="/hq/dashboard/superadmin" className="text-slate-400 hover:text-[#8A6608] text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
                 <ArrowLeft size={12} /> Dashboard
               </Link>
               <span className="text-slate-300">•</span>
-              <span className="text-indigo-600 text-[10px] font-black uppercase tracking-wider">Audit Security</span>
+              <span className="text-[#8A6608] text-[10px] font-black uppercase tracking-wider">Audit Security</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight flex items-center gap-3">
-              <Shield className="text-indigo-600" size={28} />
+              <Shield className="text-[#8A6608]" size={28} />
               Security Audit Log
             </h1>
             <p className="text-slate-400 text-xs font-medium">Real-time cross-departmental system activity and event logging</p>
@@ -126,7 +126,7 @@ export default function SuperadminAuditLogPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by user, entity ID, action details..."
-                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200/80 rounded-2xl text-xs font-bold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200/80 rounded-2xl text-xs font-bold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30"
               />
             </div>
 
@@ -181,7 +181,7 @@ export default function SuperadminAuditLogPage() {
                         log.action === 'approved' ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' :
                         log.action === 'rejected' ? 'bg-rose-50 text-rose-600 border border-rose-200' :
                         log.action === 'login' ? 'bg-blue-50 text-blue-600 border border-blue-200' :
-                        'bg-indigo-50 text-indigo-600 border border-indigo-200'
+                        'bg-[#F7F7F5] text-[#8A6608] border border-[#D4A017]/30'
                       }`}>
                         {log.action === 'approved' ? <CheckCircle2 size={18} /> :
                          log.action === 'rejected' ? <XCircle size={18} /> :
@@ -194,7 +194,7 @@ export default function SuperadminAuditLogPage() {
                           {log.readableMessage}
                         </p>
                         <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold text-slate-400 uppercase">
-                          <span className="text-indigo-600">By: {log.actorName}</span>
+                          <span className="text-[#8A6608]">By: {log.actorName}</span>
                           <span>•</span>
                           <span>Dept: {log.dept || log.source}</span>
                           {log.entityId && (

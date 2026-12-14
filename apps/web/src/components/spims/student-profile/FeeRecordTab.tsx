@@ -228,7 +228,7 @@ export default function FeeRecordTab({
   if (loading) {
     return (
       <div className="flex justify-center py-16">
-        <Loader2 className="animate-spin text-[#1D9E75] w-8 h-8" />
+        <Loader2 className="animate-spin text-[#8A6608] w-8 h-8" />
       </div>
     );
   }
@@ -246,7 +246,7 @@ export default function FeeRecordTab({
           <button
             type="button"
             onClick={() => setModal(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#1D9E75] text-white px-4 py-2.5 text-sm font-bold"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#0B0B0B] text-white px-4 py-2.5 text-sm font-bold"
           >
             <Plus size={18} /> Add payment
           </button>
@@ -341,7 +341,7 @@ export default function FeeRecordTab({
         <div className="flex flex-wrap gap-x-8 gap-y-4 px-5 py-6 bg-gray-50 border-t border-gray-100">
           <div className="min-w-[120px]">
             <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Total received</div>
-            <div className="text-xl font-black text-[#1D9E75]">Rs {totalReceived.toLocaleString()}</div>
+            <div className="text-xl font-black text-[#8A6608]">Rs {totalReceived.toLocaleString()}</div>
           </div>
           <div className="min-w-[120px]">
             <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Total Package</div>
@@ -410,7 +410,7 @@ export default function FeeRecordTab({
               <button
                 type="button"
                 disabled={submitting}
-                className="px-4 py-2 rounded-xl text-sm font-bold bg-[#1D9E75] text-white disabled:opacity-50 inline-flex items-center gap-2"
+                className="px-4 py-2 rounded-xl text-sm font-bold bg-[#0B0B0B] text-white disabled:opacity-50 inline-flex items-center gap-2"
                 onClick={submitPayment}
               >
                 {submitting && <Loader2 className="animate-spin w-4 h-4" />}

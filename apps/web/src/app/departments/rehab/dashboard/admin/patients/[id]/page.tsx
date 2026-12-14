@@ -2484,7 +2484,7 @@ export default function PatientDetailPage() {
                   <span className="text-xs">💰</span> Pkg Due: PKR {patient.dueTillDate?.toLocaleString()}
                 </div>
                 {Number(patient.medicineCharges || 0) > 0 && (
-                  <div className="flex items-center gap-1 text-purple-700 font-black bg-purple-50 px-2.5 py-1 sm:px-4 sm:py-2 rounded-xl border border-purple-100 text-[10px] sm:text-xs uppercase tracking-tight break-words flex-wrap text-left max-w-full">
+                  <div className="flex items-center gap-1 text-[#0B0B0B] font-black bg-[#F7F7F5] px-2.5 py-1 sm:px-4 sm:py-2 rounded-xl border border-[#D4A017]/30 text-[10px] sm:text-xs uppercase tracking-tight break-words flex-wrap text-left max-w-full">
                     <span className="text-xs">💊</span> Medicine / Extra Treatment: PKR {patient.medicineCharges?.toLocaleString()}
                   </div>
                 )}
@@ -2996,7 +2996,7 @@ export default function PatientDetailPage() {
                             </div>
                             <div className="flex flex-wrap items-center gap-1.5">
                               {p.stayDurationIndex !== undefined && p.stayDurationIndex !== null && (
-                                <span className="px-1.5 py-0.5 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded text-[8px] font-black uppercase tracking-wider">
+                                <span className="px-1.5 py-0.5 bg-[#F7F7F5] dark:bg-white/10 text-[#8A6608] dark:text-[#D4A017] rounded text-[8px] font-black uppercase tracking-wider">
                                   Stay #{Number(p.stayDurationIndex) + 1}
                                 </span>
                               )}
@@ -3083,7 +3083,7 @@ export default function PatientDetailPage() {
                                   <p className="text-[10px] text-gray-400 dark:text-gray-500 font-medium">Verifier: {p.cashierId || 'Admin'}</p>
                                   <div className="flex flex-wrap items-center gap-1 mt-1">
                                     {p.stayDurationIndex !== undefined && p.stayDurationIndex !== null && (
-                                      <span className="px-1.5 py-0.5 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded text-[8px] font-black uppercase tracking-wider">
+                                      <span className="px-1.5 py-0.5 bg-[#F7F7F5] dark:bg-white/10 text-[#8A6608] dark:text-[#D4A017] rounded text-[8px] font-black uppercase tracking-wider">
                                         Stay #{Number(p.stayDurationIndex) + 1}
                                       </span>
                                     )}
@@ -3412,7 +3412,7 @@ export default function PatientDetailPage() {
                             <p className="text-xs text-gray-500">
                               {formatDateDMY(vid.createdAt)}
                             </p>
-                            <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${isVideo ? 'bg-purple-50 text-purple-600' : isPdf ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600'
+                            <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${isVideo ? 'bg-[#F7F7F5] text-[#8A6608]' : isPdf ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600'
                               }`}>
                               {isVideo ? 'Video' : isPdf ? 'Document' : 'Image'}
                             </span>

@@ -128,7 +128,7 @@ export default function OverviewPage() {
         value: formatPKR(stats.txAmountToday),
         status: 'cleared' as UnitStatus,
         trend: { val: 8, up: false },
-        icon: <Database className="w-5 h-5 text-purple-400" />,
+        icon: <Database className="w-5 h-5 text-[#D4A017]" />,
         delay: '0.4s'
       }
     ];

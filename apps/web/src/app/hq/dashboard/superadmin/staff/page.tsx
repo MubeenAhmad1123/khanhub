@@ -27,15 +27,15 @@ import { cn } from '@/lib/utils';
 import { resolveStaffDuties } from '@/data/hqConfig';
 
 const DEPT_INFO: Record<string, { label: string; color: string; border: string; bg: string; text: string; gradient: string }> = {
-  hq: { label: 'HQ Governance', color: 'bg-purple-600', border: 'border-purple-200', bg: 'bg-purple-50', text: 'text-purple-600', gradient: 'from-purple-500/10 to-transparent' },
+  hq: { label: 'HQ Governance', color: 'bg-[#0B0B0B]', border: 'border-[#D4A017]/30', bg: 'bg-[#F7F7F5]', text: 'text-[#8A6608]', gradient: 'from-[#F7F7F5] to-transparent' },
   rehab: { label: 'Rehab Center', color: 'bg-teal-600', border: 'border-teal-200', bg: 'bg-teal-50', text: 'text-teal-600', gradient: 'from-teal-500/10 to-transparent' },
   spims: { label: 'SPIMS Academy', color: 'bg-sky-600', border: 'border-sky-200', bg: 'bg-sky-50', text: 'text-sky-600', gradient: 'from-sky-500/10 to-transparent' },
   hospital: { label: 'Khan Hospital', color: 'bg-rose-600', border: 'border-rose-200', bg: 'bg-rose-50', text: 'text-rose-600', gradient: 'from-rose-500/10 to-transparent' },
-  sukoon: { label: 'Sukoon Center', color: 'bg-indigo-600', border: 'border-indigo-200', bg: 'bg-indigo-50', text: 'text-indigo-600', gradient: 'from-indigo-500/10 to-transparent' },
+  sukoon: { label: 'Sukoon Center', color: 'bg-[#0B0B0B]', border: 'border-[#D4A017]/30', bg: 'bg-[#F7F7F5]', text: 'text-[#8A6608]', gradient: 'from-[#F7F7F5] to-transparent' },
   welfare: { label: 'Welfare', color: 'bg-emerald-600', border: 'border-emerald-200', bg: 'bg-emerald-50', text: 'text-emerald-600', gradient: 'from-emerald-500/10 to-transparent' },
   'job-center': { label: 'Job Center', color: 'bg-amber-600', border: 'border-amber-200', bg: 'bg-amber-50', text: 'text-amber-600', gradient: 'from-amber-500/10 to-transparent' },
   'social-media': { label: 'Social Media', color: 'bg-fuchsia-600', border: 'border-fuchsia-200', bg: 'bg-fuchsia-50', text: 'text-fuchsia-600', gradient: 'from-fuchsia-500/10 to-transparent' },
-  'it': { label: 'IT Department', color: 'bg-violet-600', border: 'border-violet-200', bg: 'bg-violet-50', text: 'text-violet-600', gradient: 'from-violet-500/10 to-transparent' },
+  'it': { label: 'IT Department', color: 'bg-[#0B0B0B]', border: 'border-[#D4A017]/30', bg: 'bg-[#F7F7F5]', text: 'text-[#8A6608]', gradient: 'from-[#F7F7F5] to-transparent' },
 };
 
 const SENIORITY_RANKS: Record<string, number> = {
@@ -358,25 +358,25 @@ export default function SuperadminStaffPage() {
   const deptsList = ['all', 'hq', 'rehab', 'spims', 'hospital', 'sukoon', 'welfare', 'job-center', 'social-media', 'it'] as const;
 
   return (
-    <div className="min-h-screen py-12 bg-[#FCFBF8] dark:bg-slate-950 font-sans selection:bg-indigo-600 selection:text-white transition-colors duration-500">
+    <div className="min-h-screen py-12 bg-[#FCFBF8] dark:bg-slate-950 font-sans selection:bg-[#0B0B0B] selection:text-white transition-colors duration-500">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         
         {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-16">
           <div className="space-y-4">
             <div className="flex items-center gap-5">
-              <div className="w-20 h-20 bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 rounded-[2.5rem] flex items-center justify-center shadow-2xl shadow-indigo-500/20 group overflow-hidden relative">
+              <div className="w-20 h-20 bg-gradient-to-tr from-[#0B0B0B] via-neutral-900 to-pink-500 rounded-[2.5rem] flex items-center justify-center shadow-2xl shadow-black/10 group overflow-hidden relative">
                 <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <Users2 className="text-white relative z-10" size={36} />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-5xl font-black tracking-tight bg-gradient-to-r from-gray-900 via-slate-800 to-indigo-900 dark:from-white dark:to-slate-300 bg-clip-text text-transparent uppercase leading-none">
+                  <h1 className="text-5xl font-black tracking-tight bg-gradient-to-r from-gray-900 via-slate-800 to-neutral-950 dark:from-white dark:to-slate-300 bg-clip-text text-transparent uppercase leading-none">
                     Personnel
                   </h1>
-                  <Sparkles size={20} className="text-indigo-500 animate-pulse" />
+                  <Sparkles size={20} className="text-[#8A6608] animate-pulse" />
                 </div>
-                <p className="mt-3 text-[10px] font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-[0.5em] italic pl-1">
+                <p className="mt-3 text-[10px] font-black text-[#8A6608] dark:text-[#D4A017] uppercase tracking-[0.5em] italic pl-1">
                   Global HQ Staff Registry Overview
                 </p>
               </div>
@@ -393,7 +393,7 @@ export default function SuperadminStaffPage() {
               }}
               className={cn(
                 "px-5 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all whitespace-nowrap",
-                drillLevel === 'overview' ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/10" : "text-slate-400 hover:text-indigo-600 dark:text-slate-500"
+                drillLevel === 'overview' ? "bg-[#0B0B0B] text-white shadow-md shadow-black/10" : "text-slate-400 hover:text-[#8A6608] dark:text-slate-500"
               )}
             >
               Overview
@@ -406,7 +406,7 @@ export default function SuperadminStaffPage() {
               }}
               className={cn(
                 "px-5 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all whitespace-nowrap",
-                drillLevel === 'list' && !drillDept ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/10" : "text-slate-400 hover:text-indigo-600 dark:text-slate-500"
+                drillLevel === 'list' && !drillDept ? "bg-[#0B0B0B] text-white shadow-md shadow-black/10" : "text-slate-400 hover:text-[#8A6608] dark:text-slate-500"
               )}
             >
               Full Roster
@@ -421,7 +421,7 @@ export default function SuperadminStaffPage() {
                   }}
                   className={cn(
                     "px-5 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all whitespace-nowrap",
-                    drillLevel === 'presence' ? "bg-indigo-600 text-white shadow-md" : "text-slate-400 hover:text-indigo-600"
+                    drillLevel === 'presence' ? "bg-[#0B0B0B] text-white shadow-md" : "text-slate-400 hover:text-[#8A6608]"
                   )}
                 >
                   {drillPresence === 'present' ? 'Present' : 'Absent'}
@@ -432,7 +432,7 @@ export default function SuperadminStaffPage() {
               <>
                 <ChevronRight size={14} className="text-slate-300 shrink-0" />
                 <button
-                  className="px-5 py-2 rounded-full text-[10px] font-bold bg-indigo-600 text-white shadow-md uppercase tracking-widest whitespace-nowrap"
+                  className="px-5 py-2 rounded-full text-[10px] font-bold bg-[#0B0B0B] text-white shadow-md uppercase tracking-widest whitespace-nowrap"
                 >
                   {DEPT_INFO[drillDept]?.label || drillDept.toUpperCase()}
                 </button>
@@ -449,7 +449,7 @@ export default function SuperadminStaffPage() {
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search by name, designation, department or seniority..."
-                className="w-full h-16 pl-14 pr-12 rounded-full border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 text-sm font-bold text-slate-800 dark:text-white outline-none focus:bg-white dark:focus:bg-slate-900 focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-400 transition-all shadow-inner"
+                className="w-full h-16 pl-14 pr-12 rounded-full border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 text-sm font-bold text-slate-800 dark:text-white outline-none focus:bg-white dark:focus:bg-slate-900 focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all shadow-inner"
               />
               <div className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400">
                 <Search size={20} />
@@ -483,11 +483,11 @@ export default function SuperadminStaffPage() {
                 className={cn(
                   "h-16 px-6 rounded-full text-xs font-black uppercase tracking-widest transition-all border flex items-center justify-center gap-2 shadow-sm hover:scale-[1.02]",
                   status === 'active_vacancy'
-                    ? 'bg-indigo-600 text-white border-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-600/10'
-                    : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border-slate-100 dark:border-slate-800 hover:border-indigo-300 shadow-sm'
+                    ? 'bg-[#0B0B0B] text-white border-[#D4A017] hover:bg-neutral-800 shadow-md shadow-black/10'
+                    : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border-slate-100 dark:border-slate-800 hover:border-[#D4A017]/50 shadow-sm'
                 )}
               >
-                <div className={cn("w-2 h-2 rounded-full", status === 'active_vacancy' ? 'bg-white animate-pulse' : 'bg-indigo-500')} />
+                <div className={cn("w-2 h-2 rounded-full", status === 'active_vacancy' ? 'bg-white animate-pulse' : 'bg-[#0B0B0B]')} />
                 <span>Active Vacancies</span>
               </button>
 
@@ -509,11 +509,11 @@ export default function SuperadminStaffPage() {
                 className={cn(
                   "h-16 px-6 rounded-full text-xs font-black uppercase tracking-widest transition-all border flex items-center justify-center gap-2 shadow-sm hover:scale-[1.02]",
                   status === 'executive'
-                    ? 'bg-purple-650 text-white border-purple-650 hover:bg-purple-700 shadow-md shadow-purple-650/10'
+                    ? 'bg-[#0B0B0B] text-white border-[#D4A017]/40 hover:bg-neutral-800 shadow-md shadow-purple-650/10'
                     : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border-slate-100 dark:border-slate-800 hover:border-slate-300 shadow-sm'
                 )}
               >
-                <div className={cn("w-2 h-2 rounded-full", status === 'executive' ? 'bg-white animate-pulse' : 'bg-purple-500')} />
+                <div className={cn("w-2 h-2 rounded-full", status === 'executive' ? 'bg-white animate-pulse' : 'bg-[#0B0B0B]')} />
                 <span>Hide</span>
               </button>
 
@@ -542,7 +542,7 @@ export default function SuperadminStaffPage() {
               {deptsList.map((t) => {
                 const isActive = dept === t;
                 const count = deptCounts[t] || 0;
-                const info = DEPT_INFO[t] || { label: 'All Departments', color: 'bg-indigo-600', border: 'border-slate-200', bg: 'bg-slate-50', text: 'text-slate-600' };
+                const info = DEPT_INFO[t] || { label: 'All Departments', color: 'bg-[#0B0B0B]', border: 'border-slate-200', bg: 'bg-slate-50', text: 'text-slate-600' };
                 
                 return (
                   <button
@@ -551,7 +551,7 @@ export default function SuperadminStaffPage() {
                     className={cn(
                       "flex items-center gap-2.5 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-all border shrink-0 whitespace-nowrap hover:scale-[1.02] shadow-sm",
                       isActive 
-                        ? `${info.bg} ${info.text} ${info.border} dark:bg-indigo-950/20 dark:text-indigo-400 dark:border-indigo-800/50 shadow-md font-black ring-2 ring-indigo-500/5` 
+                        ? `${info.bg} ${info.text} ${info.border} dark:bg-white/10 dark:text-[#D4A017] dark:border-[#D4A017]/40 shadow-md font-black ring-2 ring-[#D4A017]/40` 
                         : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border-slate-100 dark:border-slate-800 hover:border-slate-300 shadow-sm'
                     )}
                   >
@@ -582,21 +582,21 @@ export default function SuperadminStaffPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
                 <div 
                   onClick={() => { setDrillLevel('presence'); setDrillPresence('present'); }}
-                  className="group relative p-12 rounded-[3rem] bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-xl hover:shadow-2xl hover:border-indigo-500/20 transition-all cursor-pointer overflow-hidden"
+                  className="group relative p-12 rounded-[3rem] bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-xl hover:shadow-2xl hover:border-[#D4A017]/50 transition-all cursor-pointer overflow-hidden"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#F7F7F5] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="relative z-10 flex flex-col items-center text-center gap-6">
-                    <div className="w-20 h-20 rounded-3xl bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-inner">
+                    <div className="w-20 h-20 rounded-3xl bg-[#F7F7F5] dark:bg-white/10 text-[#8A6608] dark:text-[#D4A017] flex items-center justify-center shadow-inner">
                       <ShieldCheck size={40} />
                     </div>
                     <div>
                       <h2 className="text-4xl font-black text-gray-900 dark:text-white uppercase tracking-tight mb-2">Total staff</h2>
                       <p className="text-xs font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">Global personnel status overview</p>
                     </div>
-                    <div className="text-6xl font-black text-indigo-600 dark:text-indigo-400 leading-none">
+                    <div className="text-6xl font-black text-[#8A6608] dark:text-[#D4A017] leading-none">
                       {filtered.length}
                     </div>
-                    <button className="px-8 py-4 bg-gray-900 dark:bg-slate-800 text-white rounded-2xl text-[10px] font-bold uppercase tracking-[0.2em] group-hover:bg-indigo-600 transition-colors shadow-md shadow-indigo-600/5">
+                    <button className="px-8 py-4 bg-gray-900 dark:bg-slate-800 text-white rounded-2xl text-[10px] font-bold uppercase tracking-[0.2em] group-hover:bg-neutral-800 transition-colors shadow-md shadow-black/10">
                       Enter Drill-down Overview
                     </button>
                   </div>
@@ -650,7 +650,7 @@ export default function SuperadminStaffPage() {
                     <div 
                       key={d}
                       onClick={() => { setDrillDept(d as StaffDept); setDrillLevel('list'); }}
-                      className="group relative p-8 rounded-[2.5rem] bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-lg hover:shadow-xl hover:border-indigo-500/20 transition-all cursor-pointer"
+                      className="group relative p-8 rounded-[2.5rem] bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-lg hover:shadow-xl hover:border-[#D4A017]/50 transition-all cursor-pointer"
                     >
                       <div className="flex items-center justify-between mb-6">
                         <div className={cn("w-14 h-14 rounded-2xl flex items-center justify-center", info.bg, info.text)}>
@@ -673,7 +673,7 @@ export default function SuperadminStaffPage() {
             {drillLevel === 'list' && (
               <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 space-y-6">
                 {enriching && (
-                  <div className="mb-8 p-4 bg-indigo-50 border border-indigo-100 rounded-2xl flex items-center gap-3 text-indigo-600 text-xs font-bold animate-pulse">
+                  <div className="mb-8 p-4 bg-[#F7F7F5] border border-[#D4A017]/30 rounded-2xl flex items-center gap-3 text-[#8A6608] text-xs font-bold animate-pulse">
                     <Zap className="animate-spin" size={14} />
                     Syncing historical dossiers for {drillDept ? DEPT_INFO[drillDept]?.label : 'All Departments'}...
                   </div>
@@ -915,7 +915,7 @@ function StaffInteractiveCard({ row: r, onStatusChange }: { row: StaffCardRow; o
             <span className="text-[11px] font-black uppercase tracking-wider text-gray-900 truncate select-none leading-normal">
               {r.designation || r.role || 'Personnel'}
             </span>
-            <h4 className="text-xs font-medium text-gray-500 truncate mt-0.5 group-hover:text-indigo-600 transition-colors select-none leading-tight">
+            <h4 className="text-xs font-medium text-gray-500 truncate mt-0.5 group-hover:text-[#8A6608] transition-colors select-none leading-tight">
               {r.name}
             </h4>
           </div>
@@ -1007,7 +1007,7 @@ function PresenceCard({ type, count, onClick }: { type: 'present' | 'absent' | '
     iconBgClass = "bg-white text-blue-600 shadow-blue-500/10 dark:bg-slate-900";
     textClass = "text-blue-900 dark:text-blue-400";
     numClass = "text-blue-600";
-    buttonClass = "bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-600/10";
+    buttonClass = "bg-[#0B0B0B] hover:bg-neutral-800 shadow-md";
     icon = <Clock className="w-5 h-5 sm:w-10 sm:h-10" />;
     title = "On Leave";
     gradFrom = "from-blue-500";

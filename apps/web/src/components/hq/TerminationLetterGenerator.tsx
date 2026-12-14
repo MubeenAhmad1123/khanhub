@@ -360,7 +360,7 @@ export default function TerminationLetterGenerator() {
           </div>
           <Link
             href="/hq/dashboard/manager/reports/fine-letter"
-            className="text-[11px] font-bold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100/70 px-3 py-1.5 rounded-xl transition-all flex items-center gap-1"
+            className="text-[11px] font-bold text-[#0B0B0B] hover:text-[#8A6608] bg-[#F7F7F5] border border-[#D4A017]/50 hover:bg-[#EFECE4] px-3 py-1.5 rounded-xl transition-all flex items-center gap-1"
           >
             <span>Fine Letter</span>
             <ArrowRight className="w-3 h-3" />
@@ -619,7 +619,7 @@ export default function TerminationLetterGenerator() {
             type="button"
             disabled={!isValid || downloading}
             onClick={downloadImage}
-            className="w-full bg-slate-900 hover:bg-slate-800 disabled:bg-slate-100 disabled:text-slate-400 text-white font-bold py-3.5 rounded-2xl text-sm transition-all shadow-sm flex items-center justify-center gap-2"
+            className="w-full bg-[#0B0B0B] hover:bg-neutral-800 disabled:bg-slate-100 disabled:text-slate-400 text-white font-bold py-3.5 rounded-2xl text-sm transition-all shadow-sm flex items-center justify-center gap-2"
           >
             {downloading ? (
               <>
@@ -652,7 +652,7 @@ export default function TerminationLetterGenerator() {
             }}
           >
             {/* Header section with Khan Hub Letterhead */}
-            <div className="flex items-center gap-4 pb-4" style={{ borderBottom: '2px solid #0f172a' }}>
+            <div className="flex items-center gap-4 pb-4" style={{ borderBottom: '2px solid #D4A017' }}>
               <img
                 src="/logo_for_fine_letter.webp"
                 alt="Khan Hub Logo"

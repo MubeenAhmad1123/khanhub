@@ -39,7 +39,7 @@ const ROLE_COLORS: Record<RehabRole, string> = {
   admin:      'bg-blue-100 text-blue-700',
   staff:      'bg-teal-100 text-teal-700',
   family:     'bg-green-100 text-green-700',
-  superadmin: 'bg-purple-100 text-purple-700',
+  superadmin: 'bg-[#F7F7F5] text-[#0B0B0B]',
 };
 
 const ROLE_LABELS: Record<RehabRole, string> = {
@@ -53,7 +53,7 @@ const DEPT_INFO: Record<string, { label: string; adminUrl: string; color: string
   rehab:        { label: 'Rehab',      adminUrl: '/departments/rehab/dashboard/admin',       color: 'text-rose-500',   icon: <Heart size={16} /> },
   hospital:     { label: 'Hospital',   adminUrl: '/departments/hospital/dashboard/admin',    color: 'text-blue-500',   icon: <Building2 size={16} /> },
   spims:        { label: 'SPIMS',      adminUrl: '/departments/spims/dashboard/admin',       color: 'text-teal-500',   icon: <GraduationCap size={16} /> },
-  sukoon:       { label: 'Sukoon',     adminUrl: '/departments/sukoon/dashboard/admin',      color: 'text-purple-500', icon: <Heart size={16} /> },
+  sukoon:       { label: 'Sukoon',     adminUrl: '/departments/sukoon/dashboard/admin',      color: 'text-[#8A6608]', icon: <Heart size={16} /> },
   welfare:      { label: 'Welfare',    adminUrl: '/departments/welfare/dashboard/admin',     color: 'text-amber-500',  icon: <Heart size={16} /> },
   'job-center': { label: 'Job Center', adminUrl: '/departments/job-center/dashboard/admin',  color: 'text-orange-500', icon: <User size={16} /> },
 };
@@ -338,7 +338,7 @@ export default function RehabDashboardLayout({ children }: { children: React.Rea
                         }`}
                       >
                         <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
-                          pathname.includes(key) ? 'bg-[#0B0B0B]/15 text-[#0B0B0B]' : 'bg-white/5 text-[#D4A017]'
+                          pathname.includes(key) ? 'bg-[#0B0B0B]/15 text-white' : 'bg-white/5 text-[#D4A017]'
                         }`}>
                           {React.cloneElement(info.icon as React.ReactElement, { size: 14, className: 'text-current' })}
                         </div>

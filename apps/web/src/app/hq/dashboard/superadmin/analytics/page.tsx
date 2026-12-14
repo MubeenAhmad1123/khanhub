@@ -16,7 +16,7 @@ import {
   CartesianGrid, Tooltip, BarChart, Bar, Legend, PieChart, Pie, Cell, LineChart, Line
 } from 'recharts';
 
-const COLORS = ['#ef4444', '#14b8a6', '#0088FE', '#ff9f1c', '#8884d8', '#82ca9d', '#ff7300'];
+const COLORS = ['#0B0B0B', '#D4A017', '#10b981', '#0284c7', '#e11d48', '#525252', '#a16207'];
 
 const DEPT_LABELS: Record<string, string> = {
   rehab: 'Rehab Center',
@@ -406,7 +406,7 @@ export default function HQSuperAdminAnalyticsPage() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-gray-200 pb-6">
         <div>
           <h1 className="text-2xl md:text-3xl font-black text-gray-900 flex items-center gap-2 uppercase tracking-tight italic">
-            <Layers className="w-8 h-8 text-primary animate-pulse" /> HQ Intelligence Analytics
+            <Layers className="w-8 h-8 text-[#D4A017]" /> HQ Intelligence Analytics
           </h1>
           <p className="text-xs md:text-sm font-semibold text-gray-500 mt-1 uppercase tracking-wider">
             Consolidated network dashboard & cross-department intelligence comparisons
@@ -438,7 +438,7 @@ export default function HQSuperAdminAnalyticsPage() {
           <select
             value={selectedDept}
             onChange={e => setSelectedDept(e.target.value as any)}
-            className="bg-white border border-gray-300 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-primary font-bold text-black"
+            className="bg-white border border-gray-300 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-[#D4A017] font-bold text-black"
           >
             <option value="all">All Departments</option>
             <option value="rehab">Rehab Center</option>
@@ -454,18 +454,18 @@ export default function HQSuperAdminAnalyticsPage() {
         <button
           onClick={() => setActiveTab('finance')}
           className={`flex-1 md:flex-none px-6 py-3 border-b-2 font-bold text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2 ${
-            activeTab === 'finance' ? 'border-primary text-primary font-black bg-white/50' : 'border-transparent text-gray-400 hover:text-gray-650'
+            activeTab === 'finance' ? 'border-[#D4A017] text-[#0B0B0B] font-black bg-white' : 'border-transparent text-gray-500 hover:text-gray-800'
           }`}
         >
-          <DollarSign className="w-4 h-4" /> Finance Analytics
+          <DollarSign className="w-4 h-4 text-[#D4A017]" /> Finance Analytics
         </button>
         <button
           onClick={() => setActiveTab('stats')}
           className={`flex-1 md:flex-none px-6 py-3 border-b-2 font-bold text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2 ${
-            activeTab === 'stats' ? 'border-primary text-primary font-black bg-white/50' : 'border-transparent text-gray-400 hover:text-gray-650'
+            activeTab === 'stats' ? 'border-[#D4A017] text-[#0B0B0B] font-black bg-white' : 'border-transparent text-gray-500 hover:text-gray-800'
           }`}
         >
-          <Activity className="w-4 h-4" /> Stats & Activity
+          <Activity className="w-4 h-4 text-[#D4A017]" /> Stats &amp; Activity
         </button>
       </div>
 
@@ -492,15 +492,15 @@ export default function HQSuperAdminAnalyticsPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-purple-50 border border-purple-100 p-5 rounded-2xl text-center shadow-sm">
-            <Users className="w-8 h-8 text-purple-600 mx-auto mb-2" />
-            <div className="text-xl md:text-2xl font-black text-purple-900 tracking-tight">{activeMetrics.statValA}</div>
-            <div className="text-[10px] font-bold text-purple-650 uppercase tracking-widest mt-1">{activeMetrics.statLabelA}</div>
+          <div className="bg-[#F7F7F5] border border-[#D4A017]/30 p-5 rounded-2xl text-center shadow-sm">
+            <Users className="w-8 h-8 text-[#D4A017] mx-auto mb-2" />
+            <div className="text-xl md:text-2xl font-black text-[#0B0B0B] tracking-tight">{activeMetrics.statValA}</div>
+            <div className="text-[10px] font-bold text-gray-600 uppercase tracking-widest mt-1">{activeMetrics.statLabelA}</div>
           </div>
-          <div className="bg-blue-50 border border-blue-100 p-5 rounded-2xl text-center shadow-sm">
-            <Activity className="w-8 h-8 text-blue-500 mx-auto mb-2 animate-pulse" />
-            <div className="text-xl md:text-2xl font-black text-blue-900 tracking-tight">{activeMetrics.statValB}</div>
-            <div className="text-[10px] font-bold text-blue-650 uppercase tracking-widest mt-1">{activeMetrics.statLabelB}</div>
+          <div className="bg-sky-50 border border-sky-200 p-5 rounded-2xl text-center shadow-sm">
+            <Activity className="w-8 h-8 text-sky-600 mx-auto mb-2" />
+            <div className="text-xl md:text-2xl font-black text-sky-900 tracking-tight">{activeMetrics.statValB}</div>
+            <div className="text-[10px] font-bold text-sky-700 uppercase tracking-widest mt-1">{activeMetrics.statLabelB}</div>
           </div>
         </div>
       )}
@@ -511,10 +511,10 @@ export default function HQSuperAdminAnalyticsPage() {
         <div className="bg-white p-4 md:p-6 rounded-3xl border border-gray-100 shadow-sm lg:col-span-2 space-y-4">
           <div>
             <h2 className="text-md md:text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide">
-              {activeTab === 'finance' ? <TrendingUp className="w-5 h-5 text-primary" /> : <Activity className="w-5 h-5 text-primary" />}
+              {activeTab === 'finance' ? <TrendingUp className="w-5 h-5 text-[#D4A017]" /> : <Activity className="w-5 h-5 text-[#D4A017]" />}
               {activeTab === 'finance' ? 'Liquidity Flow Timeline' : 'Activity & Volume Growth'}
             </h2>
-            <p className="text-xs text-gray-400">Monthly aggregate data trended across domains</p>
+            <p className="text-xs text-gray-500">Monthly aggregate data trended across domains</p>
           </div>
           <div className="h-72 md:h-80 w-full">
             {activeTab === 'finance' ? (
@@ -522,13 +522,13 @@ export default function HQSuperAdminAnalyticsPage() {
                 <AreaChart data={chartTimelineData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <defs>
                     <linearGradient id="hqIncGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#10b981" stopOpacity={0.4}/>
+                      <stop offset="5%" stopColor="#10b981" stopOpacity={0.35}/>
                       <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
-                  <XAxis dataKey="label" tickLine={false} axisLine={false} style={{ fontSize: '9px', fontWeight: 'bold', fill: '#9CA3AF' }} />
-                  <YAxis tickLine={false} axisLine={false} style={{ fontSize: '9px', fontWeight: 'bold', fill: '#9CA3AF' }} />
+                  <XAxis dataKey="label" tickLine={false} axisLine={false} style={{ fontSize: '10px', fontWeight: 'bold', fill: '#4B5563' }} />
+                  <YAxis tickLine={false} axisLine={false} style={{ fontSize: '10px', fontWeight: 'bold', fill: '#4B5563' }} />
                   <Tooltip formatter={(value) => [`Rs. ${value.toLocaleString()}`, '']} />
                   <Legend wrapperStyle={{ fontSize: '10px', fontWeight: 'bold' }} />
                   <Area type="monotone" dataKey="totalInc" stroke="#10b981" strokeWidth={3} fillOpacity={1} fill="url(#hqIncGrad)" name="Total Income" />
@@ -539,14 +539,14 @@ export default function HQSuperAdminAnalyticsPage() {
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartTimelineData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
-                  <XAxis dataKey="label" tickLine={false} axisLine={false} style={{ fontSize: '9px', fontWeight: 'bold', fill: '#9CA3AF' }} />
-                  <YAxis tickLine={false} axisLine={false} style={{ fontSize: '9px', fontWeight: 'bold', fill: '#9CA3AF' }} />
+                  <XAxis dataKey="label" tickLine={false} axisLine={false} style={{ fontSize: '10px', fontWeight: 'bold', fill: '#4B5563' }} />
+                  <YAxis tickLine={false} axisLine={false} style={{ fontSize: '10px', fontWeight: 'bold', fill: '#4B5563' }} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: '10px', fontWeight: 'bold' }} />
-                  <Line type="monotone" dataKey="rehabCount" stroke="#ef4444" strokeWidth={2.5} name="Rehab Admissions" dot={false} />
-                  <Line type="monotone" dataKey="spimsCount" stroke="#14b8a6" strokeWidth={2.5} name="SPIMS Admissions" dot={false} />
-                  <Line type="monotone" dataKey="hospCount" stroke="#0088FE" strokeWidth={2.5} name="OPD Checkups" dot={false} />
-                  <Line type="monotone" dataKey="jobCount" stroke="#ff9f1c" strokeWidth={2.5} name="Job Seekers" dot={false} />
+                  <Line type="monotone" dataKey="rehabCount" stroke="#e11d48" strokeWidth={2.5} name="Rehab Admissions" dot={false} />
+                  <Line type="monotone" dataKey="spimsCount" stroke="#0B0B0B" strokeWidth={2.5} name="SPIMS Admissions" dot={false} />
+                  <Line type="monotone" dataKey="hospCount" stroke="#0284c7" strokeWidth={2.5} name="OPD Checkups" dot={false} />
+                  <Line type="monotone" dataKey="jobCount" stroke="#D4A017" strokeWidth={2.5} name="Job Seekers" dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             )}
@@ -557,7 +557,7 @@ export default function HQSuperAdminAnalyticsPage() {
         <div className="bg-white p-4 md:p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
           <div>
             <h2 className="text-md md:text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide">
-              <PieIcon className="w-5 h-5 text-primary" /> Department Shares
+              <PieIcon className="w-5 h-5 text-[#D4A017]" /> Department Shares
             </h2>
             <p className="text-xs text-gray-400">Consolidated percentage distributions</p>
           </div>
@@ -619,7 +619,7 @@ export default function HQSuperAdminAnalyticsPage() {
       <div className="bg-white p-4 md:p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
         <div>
           <h2 className="text-md md:text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide">
-            <BarChart2 className="w-5 h-5 text-primary" /> Consolidated Financials breakdown
+            <BarChart2 className="w-5 h-5 text-[#D4A017]" /> Consolidated Financials breakdown
           </h2>
           <p className="text-xs text-gray-400">Total Income vs Expenses per department</p>
         </div>
@@ -651,9 +651,9 @@ export default function HQSuperAdminAnalyticsPage() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h2 className="text-md md:text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide">
-              <Filter className="w-5 h-5 text-primary" /> Overlay Department Comparison
+              <Filter className="w-5 h-5 text-[#D4A017]" /> Overlay Department Comparison
             </h2>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-gray-500">
               Select two departments to compare their {activeTab === 'finance' ? 'daily/monthly revenues' : 'registration volumes'} side-by-side
             </p>
           </div>
@@ -663,7 +663,7 @@ export default function HQSuperAdminAnalyticsPage() {
             <select
               value={compDeptA}
               onChange={e => setCompDeptA(e.target.value)}
-              className="bg-gray-50 border border-gray-300 rounded-xl px-2.5 py-1.5 text-xs outline-none focus:ring-2 focus:ring-primary font-bold text-black"
+              className="bg-gray-50 border border-gray-300 rounded-xl px-2.5 py-1.5 text-xs outline-none focus:ring-2 focus:ring-[#D4A017] font-bold text-black"
             >
               <option value="rehab">Rehab</option>
               <option value="spims">SPIMS</option>
@@ -674,7 +674,7 @@ export default function HQSuperAdminAnalyticsPage() {
             <select
               value={compDeptB}
               onChange={e => setCompDeptB(e.target.value)}
-              className="bg-gray-50 border border-gray-300 rounded-xl px-2.5 py-1.5 text-xs outline-none focus:ring-2 focus:ring-primary font-bold text-black"
+              className="bg-gray-50 border border-gray-300 rounded-xl px-2.5 py-1.5 text-xs outline-none focus:ring-2 focus:ring-[#D4A017] font-bold text-black"
             >
               <option value="rehab">Rehab</option>
               <option value="spims">SPIMS</option>
@@ -692,8 +692,8 @@ export default function HQSuperAdminAnalyticsPage() {
               <YAxis tickLine={false} axisLine={false} style={{ fontSize: '9px', fill: '#4B5563' }} />
               <Tooltip formatter={(value) => [activeTab === 'finance' ? `Rs. ${value.toLocaleString()}` : `${value} admissions`, '']} />
               <Legend wrapperStyle={{ fontSize: '10px', fontWeight: 'bold' }} />
-              <Bar dataKey={DEPT_LABELS[compDeptA] || compDeptA} fill="#8884d8" radius={[4, 4, 0, 0]} />
-              <Bar dataKey={DEPT_LABELS[compDeptB] || compDeptB} fill="#82ca9d" radius={[4, 4, 0, 0]} />
+              <Bar dataKey={DEPT_LABELS[compDeptA] || compDeptA} fill="#0B0B0B" radius={[4, 4, 0, 0]} />
+              <Bar dataKey={DEPT_LABELS[compDeptB] || compDeptB} fill="#D4A017" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

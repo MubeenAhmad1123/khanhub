@@ -207,7 +207,7 @@ export default function HospitalPatientViewPage() {
                 <Clock size={10} /> {(patient.remainingDays || 0) > 0 ? patient.remainingDays : (patient.daysAdmitted || 0)} {(patient.remainingDays || 0) > 0 ? 'days remaining' : 'days admitted'}
               </span>
               {patient.diagnosis && (
-                <span className="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-600 text-[10px] font-black uppercase tracking-widest border border-indigo-100">
+                <span className="px-3 py-1 rounded-lg bg-[#F7F7F5] text-[#8A6608] text-[10px] font-black uppercase tracking-widest border border-[#D4A017]/30">
                   {patient.diagnosis}
                 </span>
               )}

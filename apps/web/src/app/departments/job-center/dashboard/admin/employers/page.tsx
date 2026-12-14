@@ -105,7 +105,7 @@ export default function EmployersListPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC]">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#8A6608]" />
           <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest transition-all">Loading Companies...</p>
         </div>
       </div>
@@ -135,7 +135,7 @@ export default function EmployersListPage() {
           </div>
           <Link
             href="/departments/job-center/dashboard/admin/employers/new"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-bold text-sm transition-all active:scale-[0.98] shadow-lg shadow-indigo-200"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0B0B0B] hover:bg-neutral-800 text-white rounded-2xl font-bold text-sm transition-all active:scale-[0.98] shadow-lg shadow-black/10"
           >
             <Plus size={18} />
             <span>Add Employer</span>
@@ -146,7 +146,7 @@ export default function EmployersListPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600 flex-shrink-0"><Building className="w-5 h-5" /></div>
+              <div className="w-10 h-10 rounded-2xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608] flex-shrink-0"><Building className="w-5 h-5" /></div>
               <div><p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Total Employers</p><p className="text-xl font-black text-gray-900">{allEmployers.length}</p></div>
             </div>
           </div>
@@ -158,7 +158,7 @@ export default function EmployersListPage() {
           </div>
           <div className="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-purple-50 flex items-center justify-center text-purple-600 flex-shrink-0"><Globe className="w-5 h-5" /></div>
+              <div className="w-10 h-10 rounded-2xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608] flex-shrink-0"><Globe className="w-5 h-5" /></div>
               <div><p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Verified</p><p className="text-xl font-black text-gray-900">{allEmployers.filter(e => e.isActive).length}</p></div>
             </div>
           </div>
@@ -175,7 +175,7 @@ export default function EmployersListPage() {
                 onChange={e => setSearchQuery(e.target.value)}
                 onFocus={() => searchQuery && setSearchOpen(true)}
                 placeholder="Search by company name, ID or industry..."
-                className="w-full bg-white border border-gray-100 rounded-2xl pl-12 pr-10 py-3.5 text-sm font-semibold outline-none focus:border-indigo-500/50 focus:ring-4 focus:ring-indigo-500/5 transition-all duration-200"
+                className="w-full bg-white border border-gray-100 rounded-2xl pl-12 pr-10 py-3.5 text-sm font-semibold outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all duration-200"
               />
               {searchQuery && (
                 <button
@@ -199,7 +199,7 @@ export default function EmployersListPage() {
                     }}
                     className="w-full flex items-center gap-3 px-4 py-4 hover:bg-gray-50 transition-colors text-left border-b border-gray-50 last:border-0"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 font-black text-xs flex-shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#F7F7F5] border border-[#D4A017]/30 flex items-center justify-center text-[#8A6608] font-black text-xs flex-shrink-0">
                       {e.logoUrl ? <img src={e.logoUrl} className="w-full h-full object-cover rounded-xl" /> : String(e.companyName)[0]?.toUpperCase()}
                     </div>
                     <div>
@@ -246,10 +246,10 @@ export default function EmployersListPage() {
               <Link 
                 href={`/departments/job-center/dashboard/admin/employers/${employer.id}`} 
                 key={employer.id}
-                className="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-100 hover:shadow-2xl hover:shadow-indigo-900/5 hover:-translate-y-1 hover:border-indigo-200 transition-all active:scale-[0.98] group flex flex-col h-full relative overflow-hidden"
+                className="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-100 hover:shadow-2xl hover:shadow-black/10 hover:-translate-y-1 hover:border-[#D4A017]/50 transition-all active:scale-[0.98] group flex flex-col h-full relative overflow-hidden"
               >
                 <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div className="w-9 h-9 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-500">
+                    <div className="w-9 h-9 rounded-2xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]">
                         <ChevronRight size={18} />
                     </div>
                 </div>
@@ -259,7 +259,7 @@ export default function EmployersListPage() {
                         {employer.logoUrl ? (
                             <img src={employer.logoUrl} alt={employer.companyName} className="w-16 h-16 rounded-[1.25rem] object-cover border-2 border-white shadow-lg" />
                         ) : (
-                            <div className="w-16 h-16 rounded-[1.25rem] bg-gradient-to-br from-indigo-50 to-indigo-100 text-indigo-700 flex items-center justify-center font-black text-2xl border border-indigo-200/50">
+                            <div className="w-16 h-16 rounded-[1.25rem] bg-gradient-to-br from-[#F7F7F5] to-white text-[#0B0B0B] flex items-center justify-center font-black text-2xl border border-[#D4A017]/30">
                                 {employer.companyName.charAt(0).toUpperCase()}
                             </div>
                         )}
@@ -267,7 +267,7 @@ export default function EmployersListPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                         <h3 className="text-base font-black text-gray-900 truncate leading-tight mb-0.5">{employer.companyName}</h3>
-                        <p className="text-[10px] font-mono text-indigo-600 font-black truncate">{employer.loginId || `#${employer.id.slice(0, 8)}`}</p>
+                        <p className="text-[10px] font-mono text-[#8A6608] font-black truncate">{employer.loginId || `#${employer.id.slice(0, 8)}`}</p>
                         <span className="inline-block mt-1.5 px-2.5 py-1 rounded-lg bg-gray-50 text-gray-500 text-[9px] font-black uppercase tracking-wider border border-gray-100">
                           {employer.industry}
                         </span>
@@ -287,7 +287,7 @@ export default function EmployersListPage() {
 
                     <div className="flex items-center justify-between pt-2">
                         <div className="flex items-center gap-1.5 text-[11px] font-bold text-gray-400">
-                            <Calendar size={13} className="text-indigo-400" />
+                            <Calendar size={13} className="text-[#D4A017]" />
                             {formatDateDMY(employer.createdAt)}
                         </div>
                         <div className={`flex items-center gap-1 text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg ${

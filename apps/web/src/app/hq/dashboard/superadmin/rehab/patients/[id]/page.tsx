@@ -96,7 +96,7 @@ export default function HqRehabPatientProfilePage() {
     return (
       <div className="min-h-screen bg-[#FCFBF8] flex items-center justify-center">
         <div className="text-center">
-          <Loader2 className="w-16 h-16 animate-spin text-indigo-600 mx-auto mb-6" />
+          <Loader2 className="w-16 h-16 animate-spin text-[#8A6608] mx-auto mb-6" />
           <p className="text-[10px] font-black uppercase tracking-[0.5em] text-gray-400 italic animate-pulse">Synchronizing Patient Matrix...</p>
         </div>
       </div>
@@ -139,7 +139,7 @@ export default function HqRehabPatientProfilePage() {
         <button
           type="button"
           onClick={() => router.back()}
-          className="group inline-flex items-center gap-4 text-gray-400 hover:text-indigo-600 transition-all font-black text-[10px] uppercase tracking-[0.3em]"
+          className="group inline-flex items-center gap-4 text-gray-400 hover:text-[#8A6608] transition-all font-black text-[10px] uppercase tracking-[0.3em]"
         >
           <div className="w-10 h-10 rounded-xl bg-white border border-gray-100 flex items-center justify-center shadow-sm group-hover:shadow-md group-hover:-translate-x-1 transition-all">
             <ArrowLeft size={16} /> 
@@ -151,7 +151,7 @@ export default function HqRehabPatientProfilePage() {
           {/* Header Section */}
           <div className="flex flex-col lg:flex-row items-start justify-between gap-10 mb-16 pb-16 border-b border-gray-50">
             <div className="flex items-center gap-10">
-              <div className="w-24 h-24 rounded-[2rem] bg-indigo-600 text-white flex items-center justify-center shadow-2xl shadow-indigo-200 transition-transform hover:scale-105 duration-500">
+              <div className="w-24 h-24 rounded-[2rem] bg-[#0B0B0B] text-white flex items-center justify-center shadow-2xl shadow-black/10 transition-transform hover:scale-105 duration-500">
                 <Heart size={44} strokeWidth={2.5} />
               </div>
               <div className="min-w-0">
@@ -163,7 +163,7 @@ export default function HqRehabPatientProfilePage() {
                 </p>
               </div>
             </div>
-            <div className="inline-flex items-center gap-4 bg-indigo-50 text-indigo-600 px-8 py-4 rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] shadow-sm border border-indigo-100">
+            <div className="inline-flex items-center gap-4 bg-[#F7F7F5] text-[#8A6608] px-8 py-4 rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] shadow-sm border border-[#D4A017]/30">
               <ShieldCheck size={20} /> Verified Secure Node
             </div>
           </div>
@@ -171,7 +171,7 @@ export default function HqRehabPatientProfilePage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-16">
             <div className="rounded-[2.5rem] border border-gray-100 bg-gray-50/30 p-10 shadow-sm transition-all hover:scale-[1.02]">
               <div className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 mb-4">Financial Clearance</div>
-              <div className="text-2xl font-black text-indigo-600 tracking-tighter">{formatPKR(totals.totalApproved)}</div>
+              <div className="text-2xl font-black text-[#8A6608] tracking-tighter">{formatPKR(totals.totalApproved)}</div>
             </div>
             <div className="rounded-[2.5rem] border border-gray-100 bg-gray-50/30 p-10 shadow-sm transition-all hover:scale-[1.02]">
               <div className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 mb-4">Pending Tasks</div>
@@ -189,7 +189,7 @@ export default function HqRehabPatientProfilePage() {
               {/* Identity Info */}
               <div className="bg-white border border-gray-100 rounded-[2.5rem] p-10 shadow-2xl shadow-gray-200/40">
                 <div className="flex items-center gap-4 mb-10">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-100">
+                  <div className="w-10 h-10 rounded-xl bg-[#0B0B0B] text-white flex items-center justify-center shadow-lg shadow-black/10">
                     <Info size={18} />
                   </div>
                   <p className="text-[12px] font-black uppercase tracking-[0.3em] text-gray-900">Identity Profile</p>
@@ -214,7 +214,7 @@ export default function HqRehabPatientProfilePage() {
                   <div className="flex flex-col">
                     <span className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-400 mb-2">Live Status</span>
                     <div className="inline-flex items-center gap-3">
-                       <div className={`w-2.5 h-2.5 rounded-full ${patient.isActive !== false ? 'bg-indigo-600' : 'bg-rose-600'} animate-pulse`} />
+                       <div className={`w-2.5 h-2.5 rounded-full ${patient.isActive !== false ? 'bg-[#0B0B0B]' : 'bg-rose-600'} animate-pulse`} />
                        <span className="font-black text-gray-900 uppercase tracking-widest">{getVal(['status', 'isActive'])}</span>
                     </div>
                   </div>
@@ -224,15 +224,15 @@ export default function HqRehabPatientProfilePage() {
               {/* Admission & Contact Info */}
               <div className="bg-white border border-gray-100 rounded-[2.5rem] p-10 shadow-2xl shadow-gray-200/40">
                 <div className="flex items-center gap-4 mb-10">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-100">
+                  <div className="w-10 h-10 rounded-xl bg-[#0B0B0B] text-white flex items-center justify-center shadow-lg shadow-black/10">
                     <User size={18} />
                   </div>
                   <p className="text-[12px] font-black uppercase tracking-[0.3em] text-gray-900">Logistics & Comms</p>
                 </div>
                 <div className="space-y-8">
                   <div className="flex items-center gap-6 group">
-                    <div className="w-14 h-14 rounded-2xl bg-gray-50 flex items-center justify-center shrink-0 border border-gray-100 group-hover:bg-indigo-50 transition-colors">
-                      <Calendar size={22} className="text-indigo-600" />
+                    <div className="w-14 h-14 rounded-2xl bg-gray-50 flex items-center justify-center shrink-0 border border-gray-100 group-hover:bg-[#EFECE4] transition-colors">
+                      <Calendar size={22} className="text-[#8A6608]" />
                     </div>
                     <div>
                       <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest block mb-1">Inception Node</span>
@@ -251,8 +251,8 @@ export default function HqRehabPatientProfilePage() {
                     </div>
                   )}
                   <div className="flex items-center gap-6 group">
-                    <div className="w-14 h-14 rounded-2xl bg-gray-50 flex items-center justify-center shrink-0 border border-gray-100 group-hover:bg-indigo-50 transition-colors">
-                      <Phone size={22} className="text-indigo-600" />
+                    <div className="w-14 h-14 rounded-2xl bg-gray-50 flex items-center justify-center shrink-0 border border-gray-100 group-hover:bg-[#EFECE4] transition-colors">
+                      <Phone size={22} className="text-[#8A6608]" />
                     </div>
                     <div>
                       <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest block mb-1">Communication Protocol</span>
@@ -260,8 +260,8 @@ export default function HqRehabPatientProfilePage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-6 group">
-                    <div className="w-14 h-14 rounded-2xl bg-gray-50 flex items-center justify-center shrink-0 border border-gray-100 group-hover:bg-indigo-50 transition-colors">
-                      <MapPin size={22} className="text-indigo-600" />
+                    <div className="w-14 h-14 rounded-2xl bg-gray-50 flex items-center justify-center shrink-0 border border-gray-100 group-hover:bg-[#EFECE4] transition-colors">
+                      <MapPin size={22} className="text-[#8A6608]" />
                     </div>
                     <div className="min-w-0">
                       <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest block mb-1">Geospatial Data</span>
@@ -273,7 +273,7 @@ export default function HqRehabPatientProfilePage() {
                     <div className="flex justify-between items-center bg-gray-50 p-6 rounded-2xl border border-gray-100">
                        <div>
                          <span className="text-[9px] font-black text-gray-400 uppercase tracking-[0.2em] block mb-1">Department</span>
-                         <span className="font-black text-indigo-600 uppercase">REHAB</span>
+                         <span className="font-black text-[#8A6608] uppercase">REHAB</span>
                        </div>
                        <div className="text-right">
                          <span className="text-[9px] font-black text-gray-400 uppercase tracking-[0.2em] block mb-1">Node Class</span>
@@ -281,7 +281,7 @@ export default function HqRehabPatientProfilePage() {
                        </div>
                     </div>
                     <div className="bg-gray-900 p-8 rounded-3xl shadow-xl">
-                      <span className="text-[10px] font-black text-indigo-400/60 uppercase tracking-[0.4em] block mb-3 italic">Authorization Signature</span>
+                      <span className="text-[10px] font-black text-[#D4A017]/60 uppercase tracking-[0.4em] block mb-3 italic">Authorization Signature</span>
                       <span className="font-black text-white uppercase text-lg tracking-widest block font-mono">{getVal(['inpatientNumber', 'outpatientNumber'])}</span>
                     </div>
                     <div>
@@ -293,7 +293,7 @@ export default function HqRehabPatientProfilePage() {
               </div>
 
               {/* Notes Section */}
-              <div className="md:col-span-2 bg-indigo-600 rounded-[3rem] p-12 md:p-16 shadow-2xl shadow-indigo-200">
+              <div className="md:col-span-2 bg-[#0B0B0B] rounded-[3rem] p-12 md:p-16 shadow-2xl shadow-black/10">
                 <div className="flex items-center gap-4 mb-10">
                   <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md text-white flex items-center justify-center">
                     <Heart size={24} strokeWidth={2.5} />
@@ -316,8 +316,8 @@ export default function HqRehabPatientProfilePage() {
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {additionalFields.map(([key, val]) => (
-                      <div key={key} className="flex flex-col bg-white p-6 rounded-2xl border border-gray-100 shadow-sm transition-all hover:border-indigo-200 hover:shadow-md group">
-                        <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest truncate mb-3 group-hover:text-indigo-600" title={key}>{key}</span>
+                      <div key={key} className="flex flex-col bg-white p-6 rounded-2xl border border-gray-100 shadow-sm transition-all hover:border-[#D4A017]/50 hover:shadow-md group">
+                        <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest truncate mb-3 group-hover:text-[#8A6608]" title={key}>{key}</span>
                         <span className="font-black text-sm text-gray-900 uppercase break-all">{renderValue(val)}</span>
                       </div>
                     ))}
@@ -345,14 +345,14 @@ export default function HqRehabPatientProfilePage() {
                   const isApproved = String(t.status) === 'approved';
                   const isRejected = String(t.status) === 'rejected';
                   return (
-                    <div key={t.id} className="group rounded-[2.5rem] border border-gray-100 bg-white p-10 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-8 hover:scale-[1.01] hover:border-indigo-100">
+                    <div key={t.id} className="group rounded-[2.5rem] border border-gray-100 bg-white p-10 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-8 hover:scale-[1.01] hover:border-[#D4A017]/50">
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-6 mb-4">
                           <p className="truncate text-2xl font-black text-gray-900 uppercase tracking-tight group-hover:translate-x-1 transition-transform">
                             {String(t.transactionType || t.categoryName || t.category || t.type || 'Activity Node')}
                           </p>
                           <span className={`px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] shadow-sm border ${
-                            isApproved ? 'bg-indigo-600 text-white border-indigo-600' :
+                            isApproved ? 'bg-[#0B0B0B] text-white border-[#D4A017]' :
                             isRejected ? 'bg-rose-50 text-rose-600 border-rose-100' :
                             'bg-gray-50 text-gray-400 border-gray-100'
                           }`}>
@@ -364,10 +364,10 @@ export default function HqRehabPatientProfilePage() {
                           {t.receiptNo && <span className="text-gray-900/60 bg-gray-50 px-3 py-1 rounded-lg">HASH #{t.receiptNo}</span>}
                           {t.cashierName && <span className="italic flex items-center gap-2"><ShieldCheck size={12} /> Authority: {t.cashierName.toUpperCase()}</span>}
                         </div>
-                        {t.notes && <p className="mt-6 text-[11px] font-black uppercase tracking-[0.1em] text-gray-600 bg-gray-50 p-4 rounded-xl border-l-4 border-indigo-600 line-clamp-2 italic">Memo: {t.notes}</p>}
+                        {t.notes && <p className="mt-6 text-[11px] font-black uppercase tracking-[0.1em] text-gray-600 bg-gray-50 p-4 rounded-xl border-l-4 border-[#D4A017] line-clamp-2 italic">Memo: {t.notes}</p>}
                       </div>
                       <div className="shrink-0 sm:text-right flex flex-col items-start sm:items-end">
-                        <p className={`text-4xl font-black tracking-tighter ${isApproved ? 'text-indigo-600' : 'text-gray-900'}`}>{formatPKR(Number(t.amount || 0))}</p>
+                        <p className={`text-4xl font-black tracking-tighter ${isApproved ? 'text-[#8A6608]' : 'text-gray-900'}`}>{formatPKR(Number(t.amount || 0))}</p>
                         <p className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-400 mt-2">Cleared Assets</p>
                       </div>
                     </div>

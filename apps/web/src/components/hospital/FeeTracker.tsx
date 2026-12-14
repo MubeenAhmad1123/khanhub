@@ -29,7 +29,7 @@ export default function FeeTracker({ feeRecord }: { feeRecord: FeeRecord | null 
       
       <div className="w-full bg-gray-100 h-3 rounded-full overflow-hidden mb-6">
         <div 
-          className="h-full bg-[#1D9E75] transition-all duration-500" 
+          className="h-full bg-[#0B0B0B] transition-all duration-500" 
           style={{ width: `${percent}%` }}
         />
       </div>

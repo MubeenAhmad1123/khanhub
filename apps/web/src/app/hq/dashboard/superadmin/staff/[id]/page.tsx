@@ -204,7 +204,7 @@ export default function SuperadminStaffProfilePage({ params }: { params: { id: s
   const getDeptTheme = (dept: string) => {
     switch (dept.toLowerCase()) {
       case 'rehab': return { accent: 'bg-rose-600', light: 'bg-rose-50', text: 'text-rose-600', border: 'border-rose-200', shadow: 'shadow-rose-500/20' };
-      case 'it': return { accent: 'bg-indigo-600', light: 'bg-indigo-50', text: 'text-indigo-600', border: 'border-indigo-200', shadow: 'shadow-indigo-500/20' };
+      case 'it': return { accent: 'bg-[#0B0B0B]', light: 'bg-[#F7F7F5]', text: 'text-[#8A6608]', border: 'border-[#D4A017]/30', shadow: 'shadow-black/10' };
       case 'spims': return { accent: 'bg-sky-600', light: 'bg-sky-50', text: 'text-sky-600', border: 'border-sky-200', shadow: 'shadow-sky-500/20' };
       case 'hospital': return { accent: 'bg-rose-500', light: 'bg-rose-50', text: 'text-rose-500', border: 'border-rose-200', shadow: 'shadow-rose-500/20' };
       case 'sukoon': return { accent: 'bg-teal-600', light: 'bg-teal-50', text: 'text-teal-600', border: 'border-teal-200', shadow: 'shadow-teal-500/20' };

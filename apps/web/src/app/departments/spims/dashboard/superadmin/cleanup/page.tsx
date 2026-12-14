@@ -299,9 +299,9 @@ export default function SpimsCleanupPage() {
           <p className="text-[10px] font-black text-black/40 uppercase tracking-widest mb-1">Orphans</p>
           <p className={cn("text-3xl font-[1000]", (stats.orphanFees + stats.orphanTransactions) > 0 ? "text-amber-500" : "text-black")}>{stats.orphanFees + stats.orphanTransactions}</p>
         </div>
-        <div className={cn("bg-white border-4 border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]", stats.doubleTxs > 0 ? "border-purple-500" : "")}>
+        <div className={cn("bg-white border-4 border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]", stats.doubleTxs > 0 ? "border-[#D4A017]" : "")}>
           <p className="text-[10px] font-black text-black/40 uppercase tracking-widest mb-1">Double Txs</p>
-          <p className={cn("text-3xl font-[1000]", stats.doubleTxs > 0 ? "text-purple-500" : "text-black")}>{stats.doubleTxs}</p>
+          <p className={cn("text-3xl font-[1000]", stats.doubleTxs > 0 ? "text-[#8A6608]" : "text-black")}>{stats.doubleTxs}</p>
         </div>
       </div>
 
@@ -428,7 +428,7 @@ export default function SpimsCleanupPage() {
                       {d.date} • Rs {d.amount.toLocaleString()} • Student: {d.studentId}
                     </p>
                   </div>
-                  <Receipt className="text-purple-500 w-8 h-8" />
+                  <Receipt className="text-[#8A6608] w-8 h-8" />
                 </div>
                 
                 <div className="space-y-2">

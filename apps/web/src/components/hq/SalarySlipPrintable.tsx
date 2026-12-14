@@ -346,7 +346,7 @@ export function SalarySlipPrintable({
             className={`px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer border ${
               isEditing
                 ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-600 shadow'
-                : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-200'
+                : 'bg-[#F7F7F5] hover:bg-[#EFECE4] text-[#0B0B0B] border-[#D4A017]'
             }`}
           >
             {isEditing ? <Check size={14} /> : <Edit3 size={14} />}
@@ -375,13 +375,13 @@ export function SalarySlipPrintable({
           <div className="flex items-center gap-2">
             <button
               onClick={handleDownload}
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+              className="px-4 py-2 bg-[#D4A017] hover:bg-[#c29114] text-[#0B0B0B] rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
             >
               <Download size={14} /> Download PNG
             </button>
             <button
               onClick={handlePrint}
-              className="px-4 py-2 bg-gray-900 hover:bg-black text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+              className="px-4 py-2 bg-[#0B0B0B] hover:bg-neutral-800 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
             >
               <Printer size={14} /> Print
             </button>
@@ -392,7 +392,7 @@ export function SalarySlipPrintable({
       {/* ROOT ELEMENT (OFFICIAL LETTERHEAD SLIP) */}
       <div
         id={containerId || "salary-slip-print-root"}
-        className="bg-white text-black font-sans w-full max-w-[780px] mx-auto p-6 text-sm border border-slate-300 relative"
+        className="bg-white text-black font-sans w-full max-w-[780px] mx-auto p-6 text-sm border border-[#D4A017] relative"
       >
         {/* ROW 1 — LETTERHEAD HEADER */}
         <div className="flex items-center justify-between border border-black p-3">
@@ -462,7 +462,7 @@ export function SalarySlipPrintable({
         </div>
 
         {/* ROW 2 — TITLE BAR */}
-        <div className="w-full border-x border-b border-black text-center font-black text-base py-2 bg-gray-50 uppercase tracking-wide">
+        <div className="w-full border-x border-b border-black border-t-2 border-t-[#D4A017] text-center font-black text-base py-2 bg-white uppercase tracking-wide">
           {isEditing ? (
             <div className="flex items-center justify-center gap-1">
               <span>Salary Slips For The Month Of (</span>

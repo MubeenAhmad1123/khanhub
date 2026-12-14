@@ -639,7 +639,7 @@ export default function AdminDashboardPage() {
             href="/departments/hospital/dashboard/profile"
             className="flex items-center justify-center gap-2 px-4 py-3 bg-slate-100 text-slate-800 border border-slate-200 hover:bg-slate-200 rounded-xl text-[11px] font-black transition-all shadow-sm text-center"
           >
-            <UserCircle size={14} className="text-slate-650" /> Profile
+            <UserCircle size={14} className="text-slate-600" /> Profile
           </Link>
         </div>
       </div>
@@ -654,7 +654,7 @@ export default function AdminDashboardPage() {
               onClick={() => setAnalyticsTab(tab)}
               className={`flex-1 lg:flex-none px-6 py-2.5 text-xs font-black uppercase tracking-wider rounded-xl transition-all ${
                 analyticsTab === tab
-                  ? 'bg-emerald-100 text-emerald-950 border border-emerald-200/50 shadow-sm'
+                  ? 'bg-[#0B0B0B] text-white border border-[#0B0B0B] shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -665,7 +665,7 @@ export default function AdminDashboardPage() {
         
         {/* Date Selector input */}
         <div className="flex items-center gap-3 bg-slate-50 p-2.5 rounded-2xl border border-slate-200 w-full lg:w-auto justify-center lg:justify-start">
-          <Calendar className="w-4 h-4 text-emerald-600" />
+          <Calendar className="w-4 h-4 text-[#D4A017]" />
           <span className="text-xs font-black text-slate-500 uppercase tracking-widest">Selected Date:</span>
           <input 
             type="date"
@@ -677,9 +677,9 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Day-Close Operational Stats Banner */}
-      <div className="bg-indigo-50 border border-indigo-150 p-6 md:p-8 rounded-[2rem] shadow-sm relative overflow-hidden group">
+      <div className="bg-[#F7F7F5] border border-[#D4A017]/30 p-6 md:p-8 rounded-[2rem] shadow-sm relative overflow-hidden group">
         <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none group-hover:scale-110 transition-transform">
-          <Activity size={180} className="text-indigo-600" />
+          <Activity size={180} className="text-[#D4A017]" />
         </div>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div className="space-y-2">
@@ -689,7 +689,7 @@ export default function AdminDashboardPage() {
               </span>
               <span className="text-xs text-slate-600 font-bold">Official Operational Stats</span>
             </div>
-            <h2 className="text-xl md:text-2xl font-black tracking-tight text-indigo-950">
+            <h2 className="text-xl md:text-2xl font-black tracking-tight text-[#0B0B0B]">
               {dailyStats ? "Verified report has been filed" : "Day-Close report is pending submission"}
             </h2>
             <p className="text-xs text-slate-700 font-medium max-w-xl">
@@ -703,28 +703,28 @@ export default function AdminDashboardPage() {
               setShowStatsModal(true);
               handleDateChangeInStatsForm(selectedDateStr);
             }}
-            className="flex items-center justify-center gap-2 px-6 py-3.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-950 border border-indigo-200/60 rounded-2xl text-xs font-black transition-all shadow-sm whitespace-nowrap"
+            className="flex items-center justify-center gap-2 px-6 py-3.5 bg-[#D4A017] hover:bg-[#c29114] text-[#0B0B0B] rounded-2xl text-xs font-black transition-all shadow-sm whitespace-nowrap cursor-pointer"
           >
-            <Plus size={16} className="text-indigo-700" />
+            <Plus size={16} />
             {dailyStats ? 'Update Day-Close Stats' : 'Submit Day-Close Stats'}
           </button>
         </div>
 
         {dailyStats && (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-indigo-200/50">
-            <div className="bg-white border border-indigo-100 p-4 rounded-2xl text-center shadow-sm">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-[#D4A017]/20">
+            <div className="bg-white border border-gray-200 p-4 rounded-2xl text-center shadow-sm">
               <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Check-ups</p>
               <p className="text-lg md:text-xl font-black text-slate-900 mt-1">{dailyStats.checkupCount || 0}</p>
             </div>
-            <div className="bg-white border border-indigo-100 p-4 rounded-2xl text-center shadow-sm">
+            <div className="bg-white border border-gray-200 p-4 rounded-2xl text-center shadow-sm">
               <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">USG</p>
               <p className="text-lg md:text-xl font-black text-slate-900 mt-1">{dailyStats.usgCount || 0}</p>
             </div>
-            <div className="bg-white border border-indigo-100 p-4 rounded-2xl text-center shadow-sm">
+            <div className="bg-white border border-gray-200 p-4 rounded-2xl text-center shadow-sm">
               <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Operations</p>
               <p className="text-lg md:text-xl font-black text-slate-900 mt-1">{dailyStats.operationsCount || 0}</p>
             </div>
-            <div className="bg-white border border-indigo-100 p-4 rounded-2xl text-center shadow-sm">
+            <div className="bg-white border border-gray-200 p-4 rounded-2xl text-center shadow-sm">
               <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Labs</p>
               <p className="text-lg md:text-xl font-black text-slate-900 mt-1">{dailyStats.labTestsCount || 0}</p>
             </div>
@@ -891,7 +891,7 @@ export default function AdminDashboardPage() {
             </h2>
             
             <div className="space-y-4">
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between hover:bg-slate-100/50 hover:border-emerald-250 transition-all cursor-default">
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between hover:bg-slate-100/50 hover:border-emerald-200 transition-all cursor-default">
                 <div>
                   <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">OPD Patients</p>
                   <p className="font-bold text-slate-800">
@@ -903,7 +903,7 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between hover:bg-slate-100/50 hover:border-blue-250 transition-all cursor-default">
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between hover:bg-slate-100/50 hover:border-blue-200 transition-all cursor-default">
                 <div>
                   <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Lab Tests</p>
                   <p className="font-bold text-slate-800">
@@ -915,7 +915,7 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between hover:bg-slate-100/50 hover:border-purple-250 transition-all cursor-default">
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between hover:bg-slate-100/50 hover:border-[#D4A017]/50 transition-all cursor-default">
                 <div>
                   <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Operations</p>
                   <p className="font-bold text-slate-800">
@@ -923,7 +923,7 @@ export default function AdminDashboardPage() {
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-purple-700 font-black">₨ {currentOpAmount.toLocaleString()}</p>
+                  <p className="text-[#8A6608] font-black">₨ {currentOpAmount.toLocaleString()}</p>
                 </div>
               </div>
             </div>
@@ -1102,7 +1102,7 @@ export default function AdminDashboardPage() {
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-200">
             <div className="p-6 border-b border-slate-200 flex items-center justify-between bg-slate-100 text-slate-900">
               <h2 className="text-lg font-black flex items-center gap-2.5">
-                <Calendar className="w-5 h-5 text-indigo-650" />
+                <Calendar className="w-5 h-5 text-[#8A6608]" />
                 Day-Close Operational Stats
               </h2>
               <button 

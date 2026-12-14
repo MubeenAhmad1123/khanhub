@@ -565,7 +565,7 @@ export default function DailyReportPage() {
     return (
       <div className="min-h-screen bg-[#FCFBF8] flex items-center justify-center">
         <div className="text-center animate-pulse">
-          <Loader2 className="w-12 h-12 text-indigo-600 animate-spin mx-auto mb-4" />
+          <Loader2 className="w-12 h-12 text-[#8A6608] animate-spin mx-auto mb-4" />
           <p className="text-zinc-400 font-black uppercase tracking-[0.2em] text-[10px]">Gathering Financial Data...</p>
         </div>
       </div>
@@ -573,7 +573,7 @@ export default function DailyReportPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FCFBF8] pb-20 print:bg-white print:pb-0 print:text-black font-sans selection:bg-indigo-100 selection:text-indigo-900">
+    <div className="min-h-screen bg-[#FCFBF8] pb-20 print:bg-white print:pb-0 print:text-black font-sans selection:bg-[#F7F7F5] selection:text-[#0B0B0B]">
       <style dangerouslySetInnerHTML={{ __html: `
         @media print {
           @page {
@@ -583,14 +583,14 @@ export default function DailyReportPage() {
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
           }
-          .bg-indigo-600, div[class*="bg-indigo-600"] {
+          [class*="bg-[#0B0B0B]"] {
             background-color: #ffffff !important;
             background: #ffffff !important;
-            border: 1px solid #d1d5db !important;
+            border: 1px solid #D4A017 !important;
             color: #000000 !important;
             box-shadow: none !important;
           }
-          .bg-indigo-600 *, div[class*="bg-indigo-600"] * {
+          [class*="bg-[#0B0B0B]"] * {
             color: #000000 !important;
           }
           .bg-zinc-900, .bg-zinc-900 * {
@@ -605,7 +605,7 @@ export default function DailyReportPage() {
           .text-zinc-400, .text-zinc-500, .text-zinc-600, .text-zinc-700, .text-zinc-800,
           .text-gray-400, .text-gray-500, .text-gray-600, .text-gray-700, .text-gray-800,
           .text-slate-400, .text-slate-500, .text-slate-600, .text-slate-700,
-          .text-indigo-200, .text-indigo-200\\/60, .text-indigo-400, .text-indigo-600,
+          [class*="text-[#D4A017]"], [class*="text-[#8A6608]"],
           .text-emerald-500, .text-emerald-600, .text-rose-500, .text-rose-600, .text-amber-600 {
             color: #000000 !important;
           }
@@ -634,7 +634,7 @@ export default function DailyReportPage() {
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
             <div className="relative group overflow-hidden rounded-2xl border border-zinc-100 shadow-sm bg-white w-full sm:w-48 flex items-center">
-              <Calendar className="absolute left-3 w-4 h-4 text-zinc-400 group-hover:text-indigo-600 transition-colors pointer-events-none z-10" />
+              <Calendar className="absolute left-3 w-4 h-4 text-zinc-400 group-hover:text-[#8A6608] transition-colors pointer-events-none z-10" />
               <input 
                 type="date" 
                 value={reportDate}
@@ -661,7 +661,7 @@ export default function DailyReportPage() {
               </button>
               <button 
                 onClick={() => setReportOpen(true)}
-                className="px-3 sm:px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl text-xs sm:text-sm font-black transition-all active:scale-95 flex items-center justify-center gap-1.5 sm:gap-2 shadow-md shadow-indigo-600/10 cursor-pointer w-full sm:w-auto"
+                className="px-3 sm:px-5 py-2.5 bg-[#0B0B0B] hover:bg-neutral-800 text-white rounded-2xl text-xs sm:text-sm font-black transition-all active:scale-95 flex items-center justify-center gap-1.5 sm:gap-2 shadow-md shadow-black/10 cursor-pointer w-full sm:w-auto"
               >
                 <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 <span className="truncate">Generate Report</span>
@@ -670,7 +670,7 @@ export default function DailyReportPage() {
               {!isDayClosed ? (
                 <button 
                   onClick={() => setShowCloseModal(true)}
-                  className="px-3 sm:px-5 py-2.5 bg-indigo-600 hover:bg-zinc-900 text-white rounded-2xl text-xs sm:text-sm font-black transition-all shadow-xl shadow-indigo-600/10 active:scale-95 flex items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-auto"
+                  className="px-3 sm:px-5 py-2.5 bg-[#0B0B0B] hover:bg-zinc-900 text-white rounded-2xl text-xs sm:text-sm font-black transition-all shadow-xl shadow-black/10 active:scale-95 flex items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-auto"
                 >
                   <FileCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   <span className="truncate">End Day</span>
@@ -773,20 +773,20 @@ export default function DailyReportPage() {
                 </div>
               </div>
 
-              <div className="bg-indigo-600 print:!bg-white print:!border print:!border-zinc-300 p-7 rounded-[2.5rem] shadow-2xl shadow-indigo-200/50 print:!shadow-none relative overflow-hidden group col-span-1 md:col-span-2">
+              <div className="bg-[#0B0B0B] print:!bg-white print:!border print:!border-zinc-300 p-7 rounded-[2.5rem] shadow-2xl shadow-black/10 print:!shadow-none relative overflow-hidden group col-span-1 md:col-span-2">
                 <div className="absolute top-0 right-0 p-4 opacity-20 print:hidden">
                     <Wallet className="w-20 h-20 text-white" />
                 </div>
-                <h3 className="text-sm font-black text-indigo-200 print:!text-zinc-600 uppercase tracking-widest mb-1">Net Balance</h3>
+                <h3 className="text-sm font-black text-[#D4A017] print:!text-zinc-600 uppercase tracking-widest mb-1">Net Balance</h3>
                 <p className="text-4xl font-black text-white print:!text-black tracking-tighter">PKR {stats.netTotal.toLocaleString()}</p>
                 <div className="mt-6 flex items-center gap-3 sm:gap-6 border-t border-white/10 print:!border-zinc-300 pt-6">
                   <div className="flex-1 min-w-0">
-                    <span className="text-[9px] sm:text-[10px] font-black text-indigo-200/60 print:!text-zinc-600 uppercase tracking-widest block truncate">Cash Expected</span>
+                    <span className="text-[9px] sm:text-[10px] font-black text-[#D4A017]/60 print:!text-zinc-600 uppercase tracking-widest block truncate">Cash Expected</span>
                     <span className="text-white print:!text-black text-sm sm:text-base font-black truncate block">PKR {stats.cashExpected.toLocaleString()}</span>
                   </div>
                   <div className="w-[1px] h-8 bg-white/20 print:!bg-zinc-300 shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <span className="text-[9px] sm:text-[10px] font-black text-indigo-200/60 print:!text-zinc-600 uppercase tracking-widest block truncate">Digital / Bank</span>
+                    <span className="text-[9px] sm:text-[10px] font-black text-[#D4A017]/60 print:!text-zinc-600 uppercase tracking-widest block truncate">Digital / Bank</span>
                     <span className="text-white print:!text-black text-sm sm:text-base font-black truncate block">PKR {(stats.netTotal - stats.cashExpected).toLocaleString()}</span>
                   </div>
                 </div>
@@ -804,8 +804,8 @@ export default function DailyReportPage() {
                       {stats.incomeEntriesCount + stats.expenseEntriesCount} <span className="text-sm font-bold text-zinc-400">Total Entries</span>
                     </p>
                   </div>
-                  <div className="bg-indigo-50 p-3 rounded-2xl">
-                    <List className="w-6 h-6 text-indigo-600" />
+                  <div className="bg-[#F7F7F5] p-3 rounded-2xl">
+                    <List className="w-6 h-6 text-[#8A6608]" />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
@@ -1065,7 +1065,7 @@ export default function DailyReportPage() {
           <div className="bg-white rounded-[2.5rem] border border-zinc-100 shadow-sm overflow-hidden animate-in fade-in zoom-in-95 duration-300">
             <div className="p-6 border-b border-zinc-50 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <h2 className="font-bold text-zinc-900 flex items-center gap-2">
-                <List className="w-5 h-5 text-indigo-600" />
+                <List className="w-5 h-5 text-[#8A6608]" />
                 Transaction Audit Logs
               </h2>
             </div>
@@ -1221,7 +1221,7 @@ export default function DailyReportPage() {
                     value={actualCash}
                     onChange={(e) => setActualCash(e.target.value)}
                     placeholder="Enter amount..."
-                    className="w-full pl-12 pr-6 py-5 bg-white border border-zinc-100 rounded-[2rem] text-xl font-black text-zinc-900 focus:ring-4 focus:ring-indigo-50 outline-none transition-all placeholder:text-zinc-200"
+                    className="w-full pl-12 pr-6 py-5 bg-white border border-zinc-100 rounded-[2rem] text-xl font-black text-zinc-900 focus:ring-4 focus:ring-[#D4A017]/30 outline-none transition-all placeholder:text-zinc-200"
                   />
                 </div>
               </div>
@@ -1233,14 +1233,14 @@ export default function DailyReportPage() {
                   onChange={(e) => setClosingNote(e.target.value)}
                   placeholder="Any discrepancies or notes..."
                   rows={3}
-                  className="w-full px-6 py-5 bg-white border border-zinc-100 rounded-[2rem] text-sm font-bold text-zinc-900 focus:ring-4 focus:ring-indigo-50 outline-none transition-all placeholder:text-zinc-200 resize-none"
+                  className="w-full px-6 py-5 bg-white border border-zinc-100 rounded-[2rem] text-sm font-bold text-zinc-900 focus:ring-4 focus:ring-[#D4A017]/30 outline-none transition-all placeholder:text-zinc-200 resize-none"
                 />
               </div>
 
               <button 
                 onClick={handleCloseDay}
                 disabled={submitting}
-                className="w-full py-6 bg-indigo-600 hover:bg-zinc-900 text-white rounded-[2rem] font-black text-lg shadow-xl shadow-indigo-600/10 transition-all active:scale-[0.98] flex items-center justify-center gap-3 disabled:opacity-50"
+                className="w-full py-6 bg-[#0B0B0B] hover:bg-zinc-900 text-white rounded-[2rem] font-black text-lg shadow-xl shadow-black/10 transition-all active:scale-[0.98] flex items-center justify-center gap-3 disabled:opacity-50"
               >
                 {submitting ? (
                   <>

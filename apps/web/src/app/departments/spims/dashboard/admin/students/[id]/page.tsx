@@ -146,13 +146,13 @@ export default function AdminStudentProfilePage() {
       let pointsText = 'Notice';
       
       if (type === 'exam') {
-        icon = <TrendingUp size={16} className="text-indigo-500" />;
+        icon = <TrendingUp size={16} className="text-[#8A6608]" />;
         pointsText = 'Exam';
       } else if (type === 'lesson') {
         icon = <BookOpen size={16} className="text-rose-500" />;
         pointsText = 'Lesson';
       } else if (type === 'task') {
-        icon = <ClipboardList size={16} className="text-[#1D9E75]" />;
+        icon = <ClipboardList size={16} className="text-[#8A6608]" />;
         pointsText = 'Homework';
       }
       
@@ -488,7 +488,7 @@ export default function AdminStudentProfilePage() {
       <div className="p-4 md:p-10 max-w-6xl mx-auto space-y-8 w-full">
         <Link
           href="/departments/spims/dashboard/admin/students"
-          className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-[#1D9E75] transition-colors"
+          className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-[#8A6608] transition-colors"
         >
           <ArrowLeft size={14} strokeWidth={3} /> Students Registry
         </Link>
@@ -509,7 +509,7 @@ export default function AdminStudentProfilePage() {
               setActivitySelect(student?.activity || 'Active');
               setShowStatusModal(true);
             }}
-            className="inline-flex items-center gap-2 rounded-2xl bg-[#1D9E75]/10 text-[#1D9E75] px-5 py-2 text-sm font-black uppercase tracking-widest shadow-sm hover:bg-[#1D9E75]/20 transition-all"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#F7F7F5] text-[#8A6608] px-5 py-2 text-sm font-black uppercase tracking-widest shadow-sm hover:bg-[#F7F7F5] transition-all"
           >
             Edit Status
           </button>
@@ -529,7 +529,7 @@ export default function AdminStudentProfilePage() {
                     <select
                       value={activitySelect}
                       onChange={e => setActivitySelect(e.target.value as SpimsStudentActivity)}
-                      className="w-full appearance-none bg-gray-50 border border-gray-100 rounded-2xl px-4 py-3 text-sm font-bold text-gray-900 outline-none focus:border-[#1D9E75] focus:ring-1 focus:ring-[#1D9E75] transition-all"
+                      className="w-full appearance-none bg-gray-50 border border-gray-100 rounded-2xl px-4 py-3 text-sm font-bold text-gray-900 outline-none focus:border-[#D4A017] focus:ring-1 focus:ring-[#D4A017]/30 transition-all"
                     >
                       {['Active', 'Inactive'].map(s => (
                         <option key={s} value={s}>{s}</option>
@@ -547,7 +547,7 @@ export default function AdminStudentProfilePage() {
                     <select
                       value={statusSelect}
                       onChange={e => setStatusSelect(e.target.value)}
-                      className="w-full appearance-none bg-gray-50 border border-gray-100 rounded-2xl px-4 py-3 text-sm font-bold text-gray-900 outline-none focus:border-[#1D9E75] focus:ring-1 focus:ring-[#1D9E75] transition-all"
+                      className="w-full appearance-none bg-gray-50 border border-gray-100 rounded-2xl px-4 py-3 text-sm font-bold text-gray-900 outline-none focus:border-[#D4A017] focus:ring-1 focus:ring-[#D4A017]/30 transition-all"
                     >
                       {['Active', 'Pass', 'Fail', 'Left', '1st Year Supply', '2nd Year Supply', 'First Year Pass', 'Second Year Pass', 'First Year Fail', 'Second Year Fail', 'First Year Supply', 'Second Year Supply', 'Overall Pass', 'Overall Fail'].map(s => (
                         <option key={s} value={s}>{s}</option>
@@ -568,7 +568,7 @@ export default function AdminStudentProfilePage() {
                 <button
                   type="button"
                   onClick={handleStatusUpdate}
-                  className="flex-[2] px-5 py-3 bg-[#1D9E75] text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg shadow-[#1D9E75]/20 hover:bg-[#15805D] transition-all active:scale-95"
+                  className="flex-[2] px-5 py-3 bg-[#D4A017] text-[#0B0B0B] rounded-2xl font-black text-xs uppercase tracking-widest shadow-sm hover:bg-[#c29114] transition-all active:scale-95 cursor-pointer"
                 >Save Changes</button>
               </div>
             </div>
@@ -596,19 +596,19 @@ export default function AdminStudentProfilePage() {
         )}
 
         {!student.isVirtual && (student.status === 'Pass' || student.status === 'Left' || student.status === 'Fail') && (
-          <div className="bg-indigo-50 border border-indigo-200 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 animate-in slide-in-from-top duration-500 w-full">
+          <div className="bg-[#F7F7F5] border border-[#D4A017]/40 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 animate-in slide-in-from-top duration-500 w-full">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 shrink-0">
+              <div className="w-12 h-12 rounded-full bg-[#0B0B0B] flex items-center justify-center text-[#D4A017] shrink-0">
                 <RefreshCw size={24} />
               </div>
               <div>
-                <h3 className="text-sm font-black text-indigo-900 uppercase tracking-tight">Ready for Re-admission?</h3>
-                <p className="text-xs font-medium text-indigo-700/80">This student has {student.status.toLowerCase()} their previous session. You can start a new admission for them.</p>
+                <h3 className="text-sm font-black text-[#0B0B0B] uppercase tracking-tight">Ready for Re-admission?</h3>
+                <p className="text-xs font-medium text-gray-600">This student has {student.status.toLowerCase()} their previous session. You can start a new admission for them.</p>
               </div>
             </div>
             <Link
               href={`/departments/spims/dashboard/admin/students/new?prefill_uid=${student.login?.uid || ''}&prefill_name=${encodeURIComponent(student.name)}&prefill_login_id=${student.login?.customId || student.rollNo || ''}&re_admission_from=${student.id}`}
-              className="whitespace-nowrap bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-indigo-600/20 hover:scale-105 active:scale-95 transition-all"
+              className="whitespace-nowrap bg-[#0B0B0B] hover:bg-neutral-800 text-white px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-md hover:scale-105 active:scale-95 transition-all"
             >
               New Admission / Re-join
             </Link>
@@ -625,8 +625,8 @@ export default function AdminStudentProfilePage() {
                   type="button"
                   onClick={() => scrollToSection(t.id)}
                   className={`px-4 sm:px-5 md:px-6 py-2.5 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 flex-1 sm:flex-none text-center ${tab === t.id
-                      ? 'bg-white text-[#1D9E75] shadow-lg shadow-gray-200/50 transform -translate-y-0.5 font-extrabold'
-                      : 'text-gray-400 hover:text-gray-600'
+                      ? 'bg-[#0B0B0B] text-[#D4A017] shadow-md transform -translate-y-0.5 font-extrabold'
+                      : 'text-gray-500 hover:text-gray-900'
                     }`}
                 >
                   {t.label}
@@ -668,7 +668,7 @@ export default function AdminStudentProfilePage() {
 
             <div id="section-fees" className="scroll-mt-24 bg-white border border-gray-100 rounded-[2.5rem] p-4 sm:p-6 lg:p-10 shadow-xl shadow-gray-200/50 w-full">
               <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-                <Layers className="w-6 h-6 text-[#1D9E75]" />
+                <Layers className="w-6 h-6 text-[#8A6608]" />
                 <h2 className="text-xl font-black text-gray-800 uppercase tracking-tight">Fee Record</h2>
               </div>
               <FeeRecordTab student={student} session={session} />
@@ -676,7 +676,7 @@ export default function AdminStudentProfilePage() {
 
             <div id="section-finance" className="scroll-mt-24 bg-white border border-gray-100 rounded-[2.5rem] p-4 sm:p-6 lg:p-10 shadow-xl shadow-gray-200/50 w-full">
               <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-                <TrendingUp className="w-6 h-6 text-[#1D9E75]" />
+                <TrendingUp className="w-6 h-6 text-[#8A6608]" />
                 <h2 className="text-xl font-black text-gray-800 uppercase tracking-tight">Finance Summary</h2>
               </div>
               <FinanceSummaryTab student={student} />
@@ -684,7 +684,7 @@ export default function AdminStudentProfilePage() {
 
             <div id="section-tests" className="scroll-mt-24 bg-white border border-gray-100 rounded-[2.5rem] p-4 sm:p-6 lg:p-10 shadow-xl shadow-gray-200/50 w-full">
               <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-                <Award className="w-6 h-6 text-[#1D9E75]" />
+                <Award className="w-6 h-6 text-[#8A6608]" />
                 <h2 className="text-xl font-black text-gray-800 uppercase tracking-tight">Tests</h2>
               </div>
               <TestsTab student={student} />
@@ -692,7 +692,7 @@ export default function AdminStudentProfilePage() {
 
             <div id="section-attendance" className="scroll-mt-24 bg-white border border-gray-100 rounded-[2.5rem] p-4 sm:p-6 lg:p-10 shadow-xl shadow-gray-200/50 w-full">
               <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-                <Clock className="w-6 h-6 text-[#1D9E75]" />
+                <Clock className="w-6 h-6 text-[#8A6608]" />
                 <h2 className="text-xl font-black text-gray-800 uppercase tracking-tight">Attendance</h2>
               </div>
               <AttendanceTab studentId={student.id} />
@@ -700,7 +700,7 @@ export default function AdminStudentProfilePage() {
 
             <div id="section-exam" className="scroll-mt-24 bg-white border border-gray-100 rounded-[2.5rem] p-4 sm:p-6 lg:p-10 shadow-xl shadow-gray-200/50 w-full">
               <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-                <Award className="w-6 h-6 text-[#1D9E75]" />
+                <Award className="w-6 h-6 text-[#8A6608]" />
                 <h2 className="text-xl font-black text-gray-800 uppercase tracking-tight">Exam Record</h2>
               </div>
               <ExamRecordTab student={student} session={session} onSaved={load} />
@@ -708,7 +708,7 @@ export default function AdminStudentProfilePage() {
 
             <div id="section-admission" className="scroll-mt-24 bg-white border border-gray-100 rounded-[2.5rem] p-4 sm:p-6 lg:p-10 shadow-xl shadow-gray-200/50 w-full">
               <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-                <BookOpen className="w-6 h-6 text-[#1D9E75]" />
+                <BookOpen className="w-6 h-6 text-[#8A6608]" />
                 <h2 className="text-xl font-black text-gray-800 uppercase tracking-tight">Admission Details</h2>
               </div>
               <AdmissionTab student={student} session={session} onSaved={load} />
@@ -716,7 +716,7 @@ export default function AdminStudentProfilePage() {
 
             <div id="section-documents" className="scroll-mt-24 bg-white border border-gray-100 rounded-[2.5rem] p-4 sm:p-6 lg:p-10 shadow-xl shadow-gray-200/50 w-full">
               <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-                <Upload className="w-6 h-6 text-[#1D9E75]" />
+                <Upload className="w-6 h-6 text-[#8A6608]" />
                 <h2 className="text-xl font-black text-gray-800 uppercase tracking-tight">Documents</h2>
               </div>
               <DocumentsTab studentId={student.id} session={session} />
@@ -885,7 +885,7 @@ function StudentTasksView({ student, tasks: dbTasks }: StudentTasksViewProps) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h3 className="text-xl font-black text-gray-900 dark:text-white uppercase tracking-tight flex items-center gap-3">
-            <ClipboardList className="text-[#1D9E75]" /> Task Registry
+            <ClipboardList className="text-[#8A6608]" /> Task Registry
           </h3>
           <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-1.5">
             Active syllabus requirements and assignments
@@ -897,7 +897,7 @@ function StudentTasksView({ student, tasks: dbTasks }: StudentTasksViewProps) {
               key={f}
               onClick={() => setFilter(f as any)}
               className={`px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all ${
-                filter === f ? 'bg-[#1D9E75] text-white shadow-md' : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'
+                filter === f ? 'bg-[#0B0B0B] text-white shadow-md' : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'
               }`}
             >
               {f}
@@ -913,7 +913,7 @@ function StudentTasksView({ student, tasks: dbTasks }: StudentTasksViewProps) {
             className={`p-6 rounded-[2rem] border transition-all duration-300 flex flex-col md:flex-row md:items-center justify-between gap-6 ${
               t.completed 
                 ? 'bg-gray-50/50 dark:bg-gray-900/50 border-gray-100 dark:border-white/5 opacity-75' 
-                : 'bg-white dark:bg-gray-900 border-gray-100 dark:border-white/5 hover:border-[#1D9E75]/30 hover:shadow-2xl hover:shadow-gray-200/50'
+                : 'bg-white dark:bg-gray-900 border-gray-100 dark:border-white/5 hover:border-[#D4A017]/50 hover:shadow-2xl hover:shadow-gray-200/50'
             }`}
           >
             <div className="flex items-start gap-4 min-w-0">
@@ -921,8 +921,8 @@ function StudentTasksView({ student, tasks: dbTasks }: StudentTasksViewProps) {
                 onClick={() => toggleTask(t.id)}
                 className={`w-8 h-8 rounded-xl flex items-center justify-center border transition-all flex-shrink-0 mt-0.5 ${
                   t.completed 
-                    ? 'bg-[#1D9E75] border-[#1D9E75] text-white' 
-                    : 'border-gray-200 hover:border-[#1D9E75] hover:bg-emerald-50 text-transparent'
+                    ? 'bg-[#0B0B0B] border-[#D4A017]/40 text-white' 
+                    : 'border-gray-200 hover:border-[#D4A017]/50 hover:bg-emerald-50 text-transparent'
                 }`}
               >
                 <Check size={14} strokeWidth={3} className={t.completed ? 'block' : 'group-hover:block'} />
@@ -940,7 +940,7 @@ function StudentTasksView({ student, tasks: dbTasks }: StudentTasksViewProps) {
                 </h4>
                 {t.note && <p className="text-xs text-gray-500 mt-1">{t.note}</p>}
                 <div className="flex items-center gap-4 mt-2">
-                  <span className="text-[10px] font-bold text-[#1D9E75]">{t.subject}</span>
+                  <span className="text-[10px] font-bold text-[#8A6608]">{t.subject}</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-gray-200" />
                   <span className="text-[9px] font-black uppercase tracking-widest text-gray-400 flex items-center gap-1.5">
                     <Clock size={11} /> {t.due}
@@ -954,7 +954,7 @@ function StudentTasksView({ student, tasks: dbTasks }: StudentTasksViewProps) {
                 <p className="text-[8px] font-black uppercase tracking-widest text-gray-400 leading-none">Value</p>
                 <p className="text-md font-black text-gray-900 dark:text-white mt-1">+{t.points} <span className="text-[10px] text-gray-400">XP</span></p>
               </div>
-              <div className={`w-10 h-10 rounded-2xl flex items-center justify-center ${t.completed ? 'bg-emerald-50 text-[#1D9E75]' : 'bg-gray-50 dark:bg-gray-800 text-gray-400'}`}>
+              <div className={`w-10 h-10 rounded-2xl flex items-center justify-center ${t.completed ? 'bg-emerald-50 text-[#8A6608]' : 'bg-gray-50 dark:bg-gray-800 text-gray-400'}`}>
                 <Award size={18} />
               </div>
             </div>
@@ -1020,7 +1020,7 @@ function StudentLessonsView({ student, lessons: dbLessons }: StudentLessonsViewP
     <div className="space-y-8 animate-in fade-in duration-500">
       <div>
         <h3 className="text-xl font-black text-gray-900 dark:text-white uppercase tracking-tight flex items-center gap-3">
-          <BookOpen className="text-[#1D9E75]" /> Syllabus Courseware
+          <BookOpen className="text-[#8A6608]" /> Syllabus Courseware
         </h3>
         <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-1.5">
           Track learning modules, handouts, and lecture resources
@@ -1033,11 +1033,11 @@ function StudentLessonsView({ student, lessons: dbLessons }: StudentLessonsViewP
           return (
             <div
               key={l.id}
-              className="p-6 rounded-[2.5rem] border border-gray-100 dark:border-white/5 bg-white dark:bg-gray-900 hover:shadow-2xl hover:shadow-gray-200/50 hover:border-[#1D9E75]/30 transition-all duration-500 flex flex-col justify-between"
+              className="p-6 rounded-[2.5rem] border border-gray-100 dark:border-white/5 bg-white dark:bg-gray-900 hover:shadow-2xl hover:shadow-gray-200/50 hover:border-[#D4A017]/50 transition-all duration-500 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-4">
-                  <span className="px-3 py-1.5 rounded-xl text-[8px] font-black uppercase tracking-widest border border-emerald-100 bg-emerald-50 text-[#1D9E75]">
+                  <span className="px-3 py-1.5 rounded-xl text-[8px] font-black uppercase tracking-widest border border-emerald-100 bg-emerald-50 text-[#8A6608]">
                     {l.subject}
                   </span>
                   <span className="text-[9px] font-black uppercase tracking-widest text-gray-400 flex items-center gap-1">
@@ -1053,11 +1053,11 @@ function StudentLessonsView({ student, lessons: dbLessons }: StudentLessonsViewP
                 <div className="space-y-2 mt-6">
                   <div className="flex justify-between items-center text-[9px] font-black uppercase tracking-widest text-gray-400">
                     <span>Progress ({l.completed}/{l.topics} Topics)</span>
-                    <span className="text-[#1D9E75]">{completionRate}%</span>
+                    <span className="text-[#8A6608]">{completionRate}%</span>
                   </div>
                   <div className="w-full h-2 rounded-full bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-white/5 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#1D9E75] transition-all duration-1000"
+                      className="h-full rounded-full bg-[#0B0B0B] transition-all duration-1000"
                       style={{ width: `${completionRate}%` }}
                     />
                   </div>
@@ -1078,8 +1078,8 @@ function StudentLessonsView({ student, lessons: dbLessons }: StudentLessonsViewP
                   onClick={() => toggleLesson(l.id)}
                   className={`flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest px-5 py-2.5 rounded-xl transition-all ${
                     l.completed === l.topics 
-                      ? 'bg-emerald-50 text-[#1D9E75] border border-emerald-200' 
-                      : 'text-white bg-[#1D9E75] hover:bg-[#15805D] shadow-lg shadow-emerald-200/50 hover:scale-105 active:scale-95'
+                      ? 'bg-emerald-50 text-[#8A6608] border border-emerald-200' 
+                      : 'text-white bg-[#0B0B0B] hover:bg-neutral-800 shadow-lg shadow-emerald-200/50 hover:scale-105 active:scale-95'
                   }`}
                 >
                   <Play size={10} fill="currentColor" /> {l.completed === l.topics ? 'COMPLETED' : 'MARK COMPLETED'}
@@ -1130,7 +1130,7 @@ function StudentProgressView({ student, exams, attendanceRecords }: StudentProgr
     <div className="space-y-10 animate-in fade-in duration-500">
       <div>
         <h3 className="text-xl font-black text-gray-900 dark:text-white uppercase tracking-tight flex items-center gap-3">
-          <TrendingUp className="text-[#1D9E75]" /> Student Efficiency Grid
+          <TrendingUp className="text-[#8A6608]" /> Student Efficiency Grid
         </h3>
         <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-1.5">
           Real-time academic performance dashboard and metrics
@@ -1163,7 +1163,7 @@ function StudentProgressView({ student, exams, attendanceRecords }: StudentProgr
               <span className="text-[8px] font-bold text-gray-400 mt-0.5">{presentDays}/{totalClasses} CLASSES</span>
             </div>
           </div>
-          <span className="mt-6 px-4 py-1.5 rounded-lg text-[8px] font-black uppercase tracking-widest bg-emerald-50 text-[#1D9E75] border border-emerald-100">
+          <span className="mt-6 px-4 py-1.5 rounded-lg text-[8px] font-black uppercase tracking-widest bg-emerald-50 text-emerald-700 border border-emerald-100">
             {attendancePercent >= 80 ? 'EXCELLENT RATING' : 'GOOD RATING'}
           </span>
         </div>
@@ -1180,7 +1180,7 @@ function StudentProgressView({ student, exams, attendanceRecords }: StudentProgr
                 </div>
                 <div className="w-full h-3 rounded-full bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-white/5 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#1D9E75] transition-all duration-1000"
+                    className="h-full rounded-full bg-[#0B0B0B] transition-all duration-1000"
                     style={{ width: `${(t.score / t.max) * 100}%` }}
                   />
                 </div>
@@ -1201,7 +1201,7 @@ function StudentProgressView({ student, exams, attendanceRecords }: StudentProgr
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {[
-            { title: 'Early Bird Log', desc: '100% On-time Arrival', icon: <Clock size={20} className="text-indigo-600" />, bg: 'bg-indigo-50 dark:bg-indigo-950/20 border-indigo-100 dark:border-indigo-900/10' },
+            { title: 'Early Bird Log', desc: '100% On-time Arrival', icon: <Clock size={20} className="text-[#8A6608]" />, bg: 'bg-[#F7F7F5] dark:bg-white/10 border-[#D4A017]/30 dark:border-[#D4A017]/40' },
             { title: 'Code Warrior', desc: 'All Syllabus Labs Completed', icon: <BookOpen size={20} className="text-emerald-600" />, bg: 'bg-emerald-50 dark:bg-emerald-950/20 border-emerald-100 dark:border-emerald-900/10' },
             { title: 'Perfect Score', desc: '100% score on Quiz', icon: <Award size={20} className="text-amber-600" />, bg: 'bg-amber-50 dark:bg-amber-950/20 border-amber-100 dark:border-amber-900/10' },
             { title: 'Active Scholar', desc: 'Top Growth XP Points', icon: <Activity size={20} className="text-rose-600" />, bg: 'bg-rose-50 dark:bg-rose-950/20 border-rose-100 dark:border-rose-900/10' },
@@ -1233,7 +1233,7 @@ function StudentTrackingView({ student, milestones }: StudentTrackingViewProps) 
     <div className="space-y-10 animate-in fade-in duration-500">
       <div>
         <h3 className="text-xl font-black text-gray-900 dark:text-white uppercase tracking-tight flex items-center gap-3">
-          <BarChart2 className="text-[#1D9E75]" /> Academic Roadmap
+          <BarChart2 className="text-[#8A6608]" /> Academic Roadmap
         </h3>
         <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-1.5">
           Audit timeline of student achievements, fees, and evaluations
@@ -1331,7 +1331,7 @@ const ReportModal = ({ student, allPayments, onClose }: { student: any, allPayme
               <div className="flex flex-row justify-between items-start border-b-4 border-gray-900 pb-5 mb-6 w-full">
                 <div className="space-y-1">
                   <h1 className="text-4xl font-black uppercase tracking-tighter text-gray-900 leading-none">Academic</h1>
-                  <h1 className="text-4xl font-black uppercase tracking-tighter text-[#1D9E75] leading-none">Statement</h1>
+                  <h1 className="text-4xl font-black uppercase tracking-tighter text-[#8A6608] leading-none">Statement</h1>
                   <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] mt-4">SPIMS Medical Institute</p>
                 </div>
                 <div className="text-right">
@@ -1345,12 +1345,12 @@ const ReportModal = ({ student, allPayments, onClose }: { student: any, allPayme
               {/* Student Details Section */}
               <div className="grid grid-cols-2 gap-6 mb-6 w-full">
                 <div className="space-y-6">
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#1D9E75] border-b border-[#1D9E75]/10 pb-2">Student Information</h3>
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#8A6608] border-b border-[#D4A017]/40 pb-2">Student Information</h3>
                   <div className="space-y-4">
                     <div>
                       <label className="text-[9px] font-black uppercase text-gray-400 block mb-1">Full Name</label>
                       <input
-                        className="text-lg font-black w-full border-b border-gray-200 focus:border-[#1D9E75] outline-none transition-colors py-1 text-gray-900 bg-transparent"
+                        className="text-lg font-black w-full border-b border-gray-200 focus:border-[#D4A017] outline-none transition-colors py-1 text-gray-900 bg-transparent"
                         value={reportData.name}
                         onChange={e => setReportData({ ...reportData, name: e.target.value })}
                       />
@@ -1358,7 +1358,7 @@ const ReportModal = ({ student, allPayments, onClose }: { student: any, allPayme
                     <div>
                       <label className="text-[9px] font-black uppercase text-gray-400 block mb-1">Student Contact</label>
                       <input
-                        className="text-sm font-bold w-full border-b border-gray-200 focus:border-[#1D9E75] outline-none transition-colors py-1 text-gray-900 bg-transparent"
+                        className="text-sm font-bold w-full border-b border-gray-200 focus:border-[#D4A017] outline-none transition-colors py-1 text-gray-900 bg-transparent"
                         value={reportData.studentContact}
                         onChange={e => setReportData({ ...reportData, studentContact: e.target.value })}
                       />
@@ -1366,7 +1366,7 @@ const ReportModal = ({ student, allPayments, onClose }: { student: any, allPayme
                     <div>
                       <label className="text-[9px] font-black uppercase text-gray-400 block mb-1">Roll Number / Serial No</label>
                       <input
-                        className="text-sm font-bold w-full border-b border-gray-200 focus:border-[#1D9E75] outline-none transition-colors py-1 text-gray-900 bg-transparent"
+                        className="text-sm font-bold w-full border-b border-gray-200 focus:border-[#D4A017] outline-none transition-colors py-1 text-gray-900 bg-transparent"
                         value={reportData.rollNo}
                         onChange={e => setReportData({ ...reportData, rollNo: e.target.value })}
                       />
@@ -1374,7 +1374,7 @@ const ReportModal = ({ student, allPayments, onClose }: { student: any, allPayme
                     <div>
                       <label className="text-[9px] font-black uppercase text-gray-400 block mb-1">Student ID</label>
                       <input
-                        className="text-sm font-bold w-full border-b border-gray-200 focus:border-[#1D9E75] outline-none transition-colors py-1 text-gray-900 bg-transparent"
+                        className="text-sm font-bold w-full border-b border-gray-200 focus:border-[#D4A017] outline-none transition-colors py-1 text-gray-900 bg-transparent"
                         value={reportData.studentId}
                         onChange={e => setReportData({ ...reportData, studentId: e.target.value })}
                       />
@@ -1382,12 +1382,12 @@ const ReportModal = ({ student, allPayments, onClose }: { student: any, allPayme
                   </div>
                 </div>
                 <div className="space-y-6">
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#1D9E75] border-b border-[#1D9E75]/10 pb-2">Academic & Session Info</h3>
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#8A6608] border-b border-[#D4A017]/40 pb-2">Academic & Session Info</h3>
                   <div className="space-y-4">
                     <div>
                       <label className="text-[9px] font-black uppercase text-gray-400 block mb-1">Course Name</label>
                       <input
-                        className="text-sm font-bold w-full border-b border-gray-200 focus:border-[#1D9E75] outline-none transition-colors py-1 text-gray-900 bg-transparent"
+                        className="text-sm font-bold w-full border-b border-gray-200 focus:border-[#D4A017] outline-none transition-colors py-1 text-gray-900 bg-transparent"
                         value={reportData.course}
                         onChange={e => setReportData({ ...reportData, course: e.target.value })}
                       />
@@ -1395,7 +1395,7 @@ const ReportModal = ({ student, allPayments, onClose }: { student: any, allPayme
                     <div>
                       <label className="text-[9px] font-black uppercase text-gray-400 block mb-1">Admission Date</label>
                       <input
-                        className="text-sm font-bold w-full border-b border-gray-200 focus:border-[#1D9E75] outline-none transition-colors py-1 text-gray-900 bg-transparent"
+                        className="text-sm font-bold w-full border-b border-gray-200 focus:border-[#D4A017] outline-none transition-colors py-1 text-gray-900 bg-transparent"
                         value={reportData.admissionDate}
                         onChange={e => setReportData({ ...reportData, admissionDate: e.target.value })}
                       />
@@ -1403,7 +1403,7 @@ const ReportModal = ({ student, allPayments, onClose }: { student: any, allPayme
                     <div>
                       <label className="text-[9px] font-black uppercase text-gray-400 block mb-1">Father's Name</label>
                       <input
-                        className="text-sm font-bold w-full border-b border-gray-200 focus:border-[#1D9E75] outline-none transition-colors py-1 text-gray-900 bg-transparent"
+                        className="text-sm font-bold w-full border-b border-gray-200 focus:border-[#D4A017] outline-none transition-colors py-1 text-gray-900 bg-transparent"
                         value={reportData.fatherName}
                         onChange={e => setReportData({ ...reportData, fatherName: e.target.value })}
                       />
@@ -1411,7 +1411,7 @@ const ReportModal = ({ student, allPayments, onClose }: { student: any, allPayme
                     <div>
                       <label className="text-[9px] font-black uppercase text-gray-400 block mb-1">Father's Contact</label>
                       <input
-                        className="text-sm font-bold w-full border-b border-gray-200 focus:border-[#1D9E75] outline-none transition-colors py-1 text-gray-900 bg-transparent"
+                        className="text-sm font-bold w-full border-b border-gray-200 focus:border-[#D4A017] outline-none transition-colors py-1 text-gray-900 bg-transparent"
                         value={reportData.fatherContact}
                         onChange={e => setReportData({ ...reportData, fatherContact: e.target.value })}
                       />
@@ -1419,7 +1419,7 @@ const ReportModal = ({ student, allPayments, onClose }: { student: any, allPayme
                     <div>
                       <label className="text-[9px] font-black uppercase text-gray-400 block mb-1">Address</label>
                       <textarea
-                        className="text-sm font-bold w-full border-b border-gray-200 focus:border-[#1D9E75] outline-none transition-colors py-1 resize-none text-gray-900 bg-transparent"
+                        className="text-sm font-bold w-full border-b border-gray-200 focus:border-[#D4A017] outline-none transition-colors py-1 resize-none text-gray-900 bg-transparent"
                         rows={1}
                         value={reportData.address}
                         onChange={e => setReportData({ ...reportData, address: e.target.value })}
@@ -1437,7 +1437,7 @@ const ReportModal = ({ student, allPayments, onClose }: { student: any, allPayme
                     <span className="text-[10px] font-black text-gray-400">PKR</span>
                     <input
                       type="number"
-                      className="text-2xl font-black w-full bg-transparent border-b border-gray-200 focus:border-[#1D9E75] outline-none py-1 text-gray-900"
+                      className="text-2xl font-black w-full bg-transparent border-b border-gray-200 focus:border-[#D4A017] outline-none py-1 text-gray-900"
                       value={reportData.monthlyFee}
                       onChange={e => {
                         const val = Number(e.target.value);
@@ -1456,7 +1456,7 @@ const ReportModal = ({ student, allPayments, onClose }: { student: any, allPayme
                   <label className="text-[9px] font-black uppercase text-gray-500 block mb-2">Months Billable</label>
                   <input
                     type="number"
-                    className="text-2xl font-black w-full bg-transparent border-b border-gray-200 focus:border-[#1D9E75] outline-none py-1 text-center text-gray-900"
+                    className="text-2xl font-black w-full bg-transparent border-b border-gray-200 focus:border-[#D4A017] outline-none py-1 text-center text-gray-900"
                     value={reportData.billableMonths}
                     onChange={e => {
                       const val = Number(e.target.value);
@@ -1477,9 +1477,9 @@ const ReportModal = ({ student, allPayments, onClose }: { student: any, allPayme
               </div>
 
               <div className="grid grid-cols-2 gap-4 mb-6 w-full">
-                <div className="p-4 bg-[#1D9E75]/5 rounded-3xl border-2 border-[#1D9E75]/10 flex flex-col justify-center">
-                  <label className="text-[10px] font-black uppercase text-[#1D9E75] block mb-1 tracking-widest">Total Received</label>
-                  <p className="text-2xl font-black text-[#1D9E75] tracking-tighter">PKR {reportData.receivedAmount.toLocaleString()}</p>
+                <div className="p-4 bg-[#F7F7F5] rounded-3xl border-2 border-[#D4A017]/40 flex flex-col justify-center">
+                  <label className="text-[10px] font-black uppercase text-[#8A6608] block mb-1 tracking-widest">Total Received</label>
+                  <p className="text-2xl font-black text-[#8A6608] tracking-tighter">PKR {reportData.receivedAmount.toLocaleString()}</p>
                 </div>
                 <div className="p-4 bg-red-50/50 rounded-3xl border-2 border-red-100 flex flex-col justify-center">
                   <label className="text-[10px] font-black uppercase text-red-600 block mb-1 tracking-widest">Outstanding</label>
@@ -1507,7 +1507,7 @@ const ReportModal = ({ student, allPayments, onClose }: { student: any, allPayme
                         <tr key={idx} className="font-bold text-gray-700 hover:bg-gray-50/50 transition-colors">
                           <td className="py-2.5 px-2 whitespace-nowrap text-xs">{formatDateDMY(p.date)}</td>
                           <td className="py-2.5 px-2 text-[10px] text-gray-500 uppercase tracking-tight">{p.type || 'Monthly Fee'} {p.month ? `(${p.month})` : ''}</td>
-                          <td className="py-2.5 px-2 text-right text-[#1D9E75] font-black tracking-tighter">PKR {Number(p.amount).toLocaleString()}</td>
+                          <td className="py-2.5 px-2 text-right text-[#8A6608] font-black tracking-tighter">PKR {Number(p.amount).toLocaleString()}</td>
                         </tr>
                       ))}
                       {reportData.transactions.length === 0 && (
@@ -1549,7 +1549,7 @@ const ReportModal = ({ student, allPayments, onClose }: { student: any, allPayme
           <button
             onClick={downloadReport}
             disabled={isDownloading}
-            className="px-6 sm:px-10 py-3 sm:py-4 bg-[#1D9E75] hover:bg-[#1D9E75]/90 text-white rounded-2xl font-black text-xs flex items-center gap-3 shadow-2xl shadow-[#1D9E75]/30 active:scale-95 disabled:opacity-50 transition-all uppercase tracking-widest"
+            className="px-6 sm:px-10 py-3 sm:py-4 bg-[#0B0B0B] hover:bg-neutral-800 text-white rounded-2xl font-black text-xs flex items-center gap-3 shadow-2xl shadow-black/10 active:scale-95 disabled:opacity-50 transition-all uppercase tracking-widest"
           >
             {isDownloading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Camera className="w-5 h-5" />}
             {isDownloading ? 'Generating...' : 'Download Statement'}

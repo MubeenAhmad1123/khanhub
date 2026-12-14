@@ -124,7 +124,7 @@ export default function MediaCampaignsManagement() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-12 h-12 text-indigo-600 animate-spin" />
+          <Loader2 className="w-12 h-12 text-[#8A6608] animate-spin" />
           <p className="text-sm font-black uppercase tracking-widest text-slate-400">Loading Grid...</p>
         </div>
       </div>
@@ -138,11 +138,11 @@ export default function MediaCampaignsManagement() {
       {/* Title Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <span className="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-[10px] font-black uppercase tracking-wider border border-indigo-500/20">
+          <span className="px-3 py-1 rounded-full bg-[#D4A017]/10 text-[#D4A017] text-[10px] font-black uppercase tracking-wider border border-[#D4A017]/20">
             Social Branding Hub
           </span>
           <h1 className="text-3xl md:text-5xl font-[1000] text-gray-900 dark:text-white tracking-tighter mt-4 uppercase">
-            Branding <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-cyan-400">Campaigns</span>
+            Branding <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0B0B0B] to-cyan-400">Campaigns</span>
           </h1>
           <p className="text-slate-400 text-xs md:text-sm font-semibold mt-2 leading-relaxed">
             Create, manage, and scale marketing initiatives across multi-channel distribution grids.
@@ -173,7 +173,7 @@ export default function MediaCampaignsManagement() {
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                   placeholder="e.g. Summer Wellness Vlog Series"
-                  className="w-full px-4 py-3.5 bg-slate-50 dark:bg-white/5 border border-gray-200/50 dark:border-white/5 rounded-2xl text-xs font-bold text-gray-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                  className="w-full px-4 py-3.5 bg-slate-50 dark:bg-white/5 border border-gray-200/50 dark:border-white/5 rounded-2xl text-xs font-bold text-gray-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30"
                 />
               </div>
 
@@ -185,7 +185,7 @@ export default function MediaCampaignsManagement() {
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   placeholder="Describe content goals, guidelines, and key assets..."
-                  className="w-full px-4 py-3.5 bg-slate-50 dark:bg-white/5 border border-gray-200/50 dark:border-white/5 rounded-2xl text-xs font-bold text-gray-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 resize-none"
+                  className="w-full px-4 py-3.5 bg-slate-50 dark:bg-white/5 border border-gray-200/50 dark:border-white/5 rounded-2xl text-xs font-bold text-gray-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30 resize-none"
                 />
               </div>
 
@@ -213,7 +213,7 @@ export default function MediaCampaignsManagement() {
                     value={form.target}
                     onChange={(e) => setForm({ ...form, target: e.target.value })}
                     placeholder="e.g. 50k Views"
-                    className="w-full px-4 py-3.5 bg-slate-50 dark:bg-white/5 border border-gray-200/50 dark:border-white/5 rounded-2xl text-xs font-bold text-gray-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                    className="w-full px-4 py-3.5 bg-slate-50 dark:bg-white/5 border border-gray-200/50 dark:border-white/5 rounded-2xl text-xs font-bold text-gray-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30"
                   />
                 </div>
               </div>
@@ -247,7 +247,7 @@ export default function MediaCampaignsManagement() {
                 <button
                   type="submit"
                   disabled={actionLoading}
-                  className="flex-1 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl text-xs font-black uppercase tracking-widest transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="flex-1 py-3.5 bg-[#0B0B0B] hover:bg-neutral-800 text-white rounded-2xl text-xs font-black uppercase tracking-widest transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {actionLoading ? <Loader2 size={14} className="animate-spin" /> : <Flame size={14} className="animate-pulse" />}
                   {editingId ? 'Update Node' : 'Broadcast'}
@@ -279,19 +279,19 @@ export default function MediaCampaignsManagement() {
             ) : (
               <div className="space-y-4 max-h-[560px] overflow-y-auto pr-1 custom-scrollbar">
                 {campaigns.map((camp) => (
-                  <div key={camp.id} className="p-6 bg-slate-50/50 dark:bg-white/5 border border-gray-100 dark:border-white/5 rounded-3xl space-y-4 hover:border-indigo-500/20 transition-all">
+                  <div key={camp.id} className="p-6 bg-slate-50/50 dark:bg-white/5 border border-gray-100 dark:border-white/5 rounded-3xl space-y-4 hover:border-[#D4A017]/50 transition-all">
                     <div className="flex items-center justify-between gap-4">
                       <div>
                         <h3 className="text-sm font-black text-gray-900 dark:text-white uppercase truncate max-w-[280px]">{camp.title}</h3>
                         <p className="text-[10px] text-slate-400 mt-1 font-bold uppercase tracking-wider">
-                          Platform: <strong className="text-indigo-500">{camp.platform}</strong> • Target: <strong className="text-cyan-500">{camp.target}</strong>
+                          Platform: <strong className="text-[#8A6608]">{camp.platform}</strong> • Target: <strong className="text-cyan-500">{camp.target}</strong>
                         </p>
                       </div>
 
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => handleEditClick(camp)}
-                          className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 hover:bg-indigo-600 hover:text-white text-indigo-500 border border-indigo-500/10 transition-all active:scale-95"
+                          className="p-2 rounded-xl bg-[#F7F7F5] dark:bg-[#D4A017]/10 hover:bg-neutral-800 hover:text-white text-[#8A6608] border border-[#D4A017]/10 transition-all active:scale-95"
                           title="Edit Campaign"
                         >
                           <Edit size={14} />

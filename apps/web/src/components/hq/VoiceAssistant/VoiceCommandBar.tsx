@@ -123,8 +123,8 @@ export default function VoiceCommandBar() {
   if (!isActive) return null;
 
   let statusLabel = 'Listening...';
-  let statusIcon = <Mic size={14} className="text-indigo-500 animate-pulse" />;
-  let barBorderColor = 'border-indigo-100';
+  let statusIcon = <Mic size={14} className="text-[#D4A017] animate-pulse" />;
+  let barBorderColor = 'border-[#D4A017]/30';
 
   if (processing) {
     statusLabel = 'Processing Command...';
@@ -137,7 +137,7 @@ export default function VoiceCommandBar() {
   } else if (isEditing) {
     statusLabel = 'Editing...';
     statusIcon = <Mic size={14} className="text-gray-400" />;
-    barBorderColor = 'border-indigo-200';
+    barBorderColor = 'border-[#D4A017]/50';
   } else if (error) {
     statusLabel = 'Error';
     statusIcon = <AlertCircle size={14} className="text-rose-500" />;
@@ -204,7 +204,7 @@ export default function VoiceCommandBar() {
       case 'discharges_by_date': {
         const list = topic === 'admissions_by_date' ? data.admissions : data.discharges;
         const actionLabel = topic === 'admissions_by_date' ? 'Admitted' : 'Discharged';
-        const colorLabel = topic === 'admissions_by_date' ? 'text-blue-400 border-blue-900/50 bg-blue-950/30' : 'text-purple-400 border-purple-900/50 bg-purple-950/30';
+        const colorLabel = topic === 'admissions_by_date' ? 'text-blue-400 border-blue-900/50 bg-blue-950/30' : 'text-[#D4A017] border-[#D4A017]/40 bg-[#0B0B0B]';
         
         return (
           <div className="space-y-3 text-xs">
@@ -231,7 +231,7 @@ export default function VoiceCommandBar() {
                       <Link 
                         href={profilePath}
                         onClick={closeAssistantCard}
-                        className="text-[10px] font-bold text-indigo-400 hover:text-indigo-300 hover:underline flex items-center gap-0.5"
+                        className="text-[10px] font-bold text-[#D4A017] hover:text-[#D4A017] hover:underline flex items-center gap-0.5"
                       >
                         View Profile <ArrowRight size={10} />
                       </Link>
@@ -265,9 +265,9 @@ export default function VoiceCommandBar() {
                 <p className="text-amber-400 font-bold text-[8px] uppercase tracking-wider mb-0.5">Leave</p>
                 <p className="text-base font-black text-amber-400">{data.leave}</p>
               </div>
-              <div className="bg-indigo-950/20 p-2 rounded-lg border border-indigo-900/30">
-                <p className="text-indigo-400 font-bold text-[8px] uppercase tracking-wider mb-0.5">Total</p>
-                <p className="text-base font-black text-indigo-400">{data.total}</p>
+              <div className="bg-[#0B0B0B] p-2 rounded-lg border border-[#D4A017]/40">
+                <p className="text-[#D4A017] font-bold text-[8px] uppercase tracking-wider mb-0.5">Total</p>
+                <p className="text-base font-black text-[#D4A017]">{data.total}</p>
               </div>
             </div>
 
@@ -388,7 +388,7 @@ export default function VoiceCommandBar() {
                       <Link 
                         href={profilePath}
                         onClick={closeAssistantCard}
-                        className="text-[10px] font-bold text-indigo-400 hover:text-indigo-300 hover:underline flex items-center gap-0.5"
+                        className="text-[10px] font-bold text-[#D4A017] hover:text-[#D4A017] hover:underline flex items-center gap-0.5"
                       >
                         View Profile <ArrowRight size={10} />
                       </Link>
@@ -439,7 +439,7 @@ export default function VoiceCommandBar() {
                           <Link 
                             href={profilePath}
                             onClick={closeAssistantCard}
-                            className="text-[10px] font-bold text-indigo-400 hover:text-indigo-300 hover:underline flex items-center gap-0.5"
+                            className="text-[10px] font-bold text-[#D4A017] hover:text-[#D4A017] hover:underline flex items-center gap-0.5"
                           >
                             Profile <ArrowRight size={10} />
                           </Link>
@@ -501,7 +501,7 @@ export default function VoiceCommandBar() {
                           <Link 
                             href={profilePath}
                             onClick={closeAssistantCard}
-                            className="text-[10px] font-bold text-indigo-400 hover:text-indigo-300 hover:underline flex items-center gap-0.5"
+                            className="text-[10px] font-bold text-[#D4A017] hover:text-[#D4A017] hover:underline flex items-center gap-0.5"
                           >
                             Profile <ArrowRight size={10} />
                           </Link>
@@ -606,7 +606,7 @@ export default function VoiceCommandBar() {
                 data.ranking.map((s: any) => (
                   <div key={s.rank} className="bg-slate-950/40 p-2.5 rounded-lg border border-slate-800 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <span className="text-xs font-bold text-indigo-400">#{s.rank}</span>
+                      <span className="text-xs font-bold text-[#D4A017]">#{s.rank}</span>
                       <div>
                         <p className="font-bold text-slate-200">{s.name}</p>
                         <p className="text-[9px] text-slate-500 uppercase tracking-wider">{s.designation} • {s.department}</p>
@@ -617,9 +617,9 @@ export default function VoiceCommandBar() {
                         <span className="block">Pres: {s.presents} | Abs: {s.absents}</span>
                         {s.fines > 0 && <span className="block text-rose-400 font-semibold">Fine: Rs {s.fines}</span>}
                       </div>
-                      <div className="bg-indigo-950/40 border border-indigo-900/50 px-1.5 py-0.5 rounded text-center min-w-[40px] shrink-0">
-                        <p className="text-[7px] text-indigo-400 uppercase tracking-widest leading-none mb-0.5">Points</p>
-                        <p className="text-[11px] font-black text-indigo-300 leading-none">{s.totalPoints}</p>
+                      <div className="bg-[#0B0B0B] border border-[#D4A017]/40 px-1.5 py-0.5 rounded text-center min-w-[40px] shrink-0">
+                        <p className="text-[7px] text-[#D4A017] uppercase tracking-widest leading-none mb-0.5">Points</p>
+                        <p className="text-[11px] font-black text-[#D4A017] leading-none">{s.totalPoints}</p>
                       </div>
                     </div>
                   </div>
@@ -757,12 +757,12 @@ export default function VoiceCommandBar() {
                   value={correctionText}
                   onChange={(e) => setCorrectionText(e.target.value)}
                   placeholder="e.g. Show staff ranking, not finance"
-                  className="flex-1 text-xs bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-indigo-500"
+                  className="flex-1 text-xs bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-[#D4A017]"
                 />
                 <button 
                   onClick={handleSaveCorrection}
                   disabled={submittingFeedback}
-                  className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-800 text-white text-xs font-semibold rounded transition-colors min-h-[36px] flex items-center justify-center shrink-0"
+                  className="px-3 py-1.5 bg-[#D4A017] hover:bg-[#c29114] disabled:bg-neutral-700 text-[#0B0B0B] text-xs font-semibold rounded transition-colors min-h-[36px] flex items-center justify-center shrink-0"
                 >
                   {submittingFeedback ? 'Saving...' : 'Save'}
                 </button>
@@ -778,7 +778,7 @@ export default function VoiceCommandBar() {
             <button
               key={idx}
               onClick={() => submitManualCommand(question)}
-              className="px-2.5 py-1 bg-slate-900/80 backdrop-blur border border-slate-800 hover:bg-slate-800 hover:border-slate-700 text-indigo-300 hover:text-indigo-200 text-[10px] font-medium rounded-full shadow transition-all truncate max-w-full"
+              className="px-2.5 py-1 bg-[#0B0B0B] backdrop-blur border border-[#D4A017]/40 hover:bg-neutral-900 hover:border-[#D4A017] text-[#D4A017] hover:text-white text-[10px] font-medium rounded-full shadow transition-all truncate max-w-full"
               style={{ minHeight: '32px' }}
             >
               {question}
@@ -800,13 +800,13 @@ export default function VoiceCommandBar() {
             <div className="flex bg-slate-100 p-0.5 rounded-xl border border-slate-200/60 shrink-0 text-[9px] font-bold">
               <button
                 onClick={() => setInputLanguage('en')}
-                className={`px-2 py-1 rounded-lg transition-all ${inputLanguage === 'en' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
+                className={`px-2 py-1 rounded-lg transition-all ${inputLanguage === 'en' ? 'bg-[#0B0B0B] text-[#D4A017] shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
               >
                 EN
               </button>
               <button
                 onClick={() => setInputLanguage('ur')}
-                className={`px-2 py-1 rounded-lg transition-all ${inputLanguage === 'ur' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
+                className={`px-2 py-1 rounded-lg transition-all ${inputLanguage === 'ur' ? 'bg-[#0B0B0B] text-[#D4A017] shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
               >
                 اردو
               </button>
@@ -824,7 +824,7 @@ export default function VoiceCommandBar() {
                       submitManualCommand(editValue);
                     }
                   }}
-                  className="w-full text-xs font-bold text-gray-800 bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="w-full text-xs font-bold text-gray-800 bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-[#D4A017]"
                   autoFocus
                 />
               ) : liveTranscript ? (
@@ -861,7 +861,7 @@ export default function VoiceCommandBar() {
                   </button>
                   <button
                     onClick={() => submitManualCommand(editValue)}
-                    className="p-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center"
+                    className="p-1.5 rounded-lg bg-[#D4A017] hover:bg-[#c29114] text-[#0B0B0B] transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center"
                     title="Send command"
                   >
                     <ArrowRight size={14} />
@@ -883,7 +883,7 @@ export default function VoiceCommandBar() {
                   </button>
                   <button
                     onClick={() => submitManualCommand(liveTranscript)}
-                    className="p-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center"
+                    className="p-1.5 rounded-lg bg-[#D4A017] hover:bg-[#c29114] text-[#0B0B0B] transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center"
                     title="Send command immediately"
                   >
                     <ArrowRight size={14} />
@@ -893,9 +893,9 @@ export default function VoiceCommandBar() {
                 /* Pulse indicator for capturing */
                 (listening || capturingCommand) && !processing && !speaking && (
                   <div className="flex gap-1 items-center flex-shrink-0">
-                    <span className="w-1.5 h-3 bg-indigo-500 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                    <span className="w-1.5 h-4 bg-indigo-500 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                    <span className="w-1.5 h-3 bg-indigo-500 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                    <span className="w-1.5 h-3 bg-[#D4A017] rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                    <span className="w-1.5 h-4 bg-[#D4A017] rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+                    <span className="w-1.5 h-3 bg-[#D4A017] rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
                   </div>
                 )
               )}
@@ -906,7 +906,7 @@ export default function VoiceCommandBar() {
           {!isEditing && countdownTimeLeft > 0 && countdownDuration > 0 && (
             <div className="w-full bg-gray-100 h-1 rounded-full overflow-hidden">
               <div 
-                className="bg-indigo-500 h-full transition-all duration-100 ease-linear"
+                className="bg-[#D4A017] h-full transition-all duration-100 ease-linear"
                 style={{ width: `${(countdownTimeLeft / countdownDuration) * 100}%` }}
               />
             </div>

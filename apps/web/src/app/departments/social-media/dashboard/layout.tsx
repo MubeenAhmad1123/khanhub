@@ -35,9 +35,9 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 const ROLE_COLORS: Record<MediaRole, string> = {
-  admin: 'bg-indigo-100 text-indigo-700',
+  admin: 'bg-[#F7F7F5] text-[#0B0B0B]',
   staff: 'bg-blue-100 text-blue-700',
-  manager: 'bg-purple-100 text-purple-700',
+  manager: 'bg-[#F7F7F5] text-[#0B0B0B]',
   superadmin: 'bg-zinc-100 text-zinc-700',
 };
 
@@ -52,11 +52,11 @@ const DEPT_INFO: Record<string, { label: string; adminUrl: string; color: string
   rehab:        { label: 'Rehab',      adminUrl: '/departments/rehab/dashboard/admin',       color: 'text-rose-500',   icon: <Heart size={16} /> },
   hospital:     { label: 'Hospital',   adminUrl: '/departments/hospital/dashboard/admin',    color: 'text-blue-500',   icon: <Building2 size={16} /> },
   spims:        { label: 'SPIMS',      adminUrl: '/departments/spims/dashboard/admin',       color: 'text-teal-500',   icon: <GraduationCap size={16} /> },
-  it:           { label: 'IT Dept',    adminUrl: '/departments/it/dashboard/admin',          color: 'text-indigo-500', icon: <Monitor size={16} /> },
-  sukoon:       { label: 'Sukoon',     adminUrl: '/departments/sukoon/dashboard/admin',      color: 'text-purple-500', icon: <Heart size={16} /> },
+  it:           { label: 'IT Dept',    adminUrl: '/departments/it/dashboard/admin',          color: 'text-[#8A6608]', icon: <Monitor size={16} /> },
+  sukoon:       { label: 'Sukoon',     adminUrl: '/departments/sukoon/dashboard/admin',      color: 'text-[#8A6608]', icon: <Heart size={16} /> },
   welfare:      { label: 'Welfare',    adminUrl: '/departments/welfare/dashboard/admin',     color: 'text-amber-500',  icon: <Heart size={16} /> },
   'job-center': { label: 'Job Center', adminUrl: '/departments/job-center/dashboard/admin',  color: 'text-orange-500', icon: <User size={16} /> },
-  'social-media': { label: 'Media',    adminUrl: '/departments/social-media/dashboard/admin', color: 'text-indigo-500', icon: <Monitor size={16} /> },
+  'social-media': { label: 'Media',    adminUrl: '/departments/social-media/dashboard/admin', color: 'text-[#8A6608]', icon: <Monitor size={16} /> },
 };
 
 const HQ_NAV_ITEMS = [

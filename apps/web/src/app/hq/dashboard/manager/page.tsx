@@ -81,7 +81,7 @@ const ImageCarousel = () => {
             key={index}
             onClick={() => setCurrentIndex(index)}
             className={`h-1.5 rounded-full transition-all duration-300 ${
-              index === currentIndex ? 'w-4 bg-indigo-600' : 'w-1.5 bg-gray-300 hover:bg-gray-400'
+              index === currentIndex ? 'w-4 bg-[#0B0B0B]' : 'w-1.5 bg-gray-300 hover:bg-gray-400'
             }`}
             aria-label={`Go to image ${index + 1}`}
           />
@@ -324,7 +324,7 @@ export default function ManagerOverviewPage() {
   if (sessionLoading || loading || !mounted) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50/50">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#8A6608]" />
       </div>
     );
   }
@@ -334,7 +334,7 @@ export default function ManagerOverviewPage() {
       {/* Header Section with Carousel */}
       <div className="bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-8">
         <div className="flex-1 space-y-4 text-center lg:text-left order-2 lg:order-1 w-full">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F7F7F5] border border-[#D4A017]/30 text-[#0B0B0B] text-xs font-semibold mb-2">
             <Activity size={14} />
             <span>Manager Dashboard</span>
           </div>
@@ -348,7 +348,7 @@ export default function ManagerOverviewPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4 w-full">
             <button 
               onClick={() => setShowBroadcast(true)}
-              className="flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 text-white rounded-xl text-sm font-semibold transition-all hover:bg-indigo-700 hover:shadow-md hover:scale-105 active:scale-95 w-full sm:w-auto"
+              className="flex items-center justify-center gap-2 px-6 py-3 bg-[#0B0B0B] text-white rounded-xl text-sm font-semibold transition-all hover:bg-neutral-800 hover:shadow-md hover:scale-105 active:scale-95 w-full sm:w-auto"
             >
               <Calendar size={18} /> Start Meeting
             </button>
@@ -376,7 +376,7 @@ export default function ManagerOverviewPage() {
 
       {/* Stats Grid */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        <StatCard label="Total Staff" value={stats.totalStaff} icon={<Users size={20} />} color="bg-indigo-50" textColor="text-indigo-600" onClick={() => setSelectedMetric('total')} />
+        <StatCard label="Total Staff" value={stats.totalStaff} icon={<Users size={20} />} color="bg-[#F7F7F5]" textColor="text-[#8A6608]" onClick={() => setSelectedMetric('total')} />
         <StatCard label="Present" value={stats.presentToday} icon={<CheckCircle size={20} />} color="bg-emerald-50" textColor="text-emerald-600" onClick={() => setSelectedMetric('present')} />
         <StatCard label="Absent" value={stats.absentToday} icon={<XCircle size={20} />} color="bg-rose-50" textColor="text-rose-600" onClick={() => setSelectedMetric('absent')} />
         <StatCard label="On Leave" value={stats.leaveToday} icon={<AlertTriangle size={20} />} color="bg-amber-50" textColor="text-amber-600" onClick={() => setSelectedMetric('leave')} />
@@ -419,9 +419,9 @@ export default function ManagerOverviewPage() {
               if (selectedMetric === 'total') return true;
               return false;
             }).map(s => (
-              <div key={s.id} className="p-4 rounded-xl border border-gray-100 bg-white flex items-center justify-between group hover:border-indigo-100 hover:shadow-sm transition-all">
+              <div key={s.id} className="p-4 rounded-xl border border-gray-100 bg-white flex items-center justify-between group hover:border-[#D4A017]/50 hover:shadow-sm transition-all">
                 <Link href={`/hq/dashboard/manager/staff/${s.department}_${s.id}`} className="flex items-center gap-3 truncate">
-                  <div className="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">
+                  <div className="w-10 h-10 rounded-full bg-[#F7F7F5] text-[#8A6608] flex items-center justify-center font-bold text-sm">
                     {s.name?.[0] || 'S'}
                   </div>
                   <div className="truncate">
@@ -429,7 +429,7 @@ export default function ManagerOverviewPage() {
                     <p className="text-xs text-gray-500 uppercase tracking-wider">{s.department}</p>
                   </div>
                 </Link>
-                <ChevronRight size={16} className="text-gray-400 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all" />
+                <ChevronRight size={16} className="text-gray-400 group-hover:text-[#8A6608] group-hover:translate-x-1 transition-all" />
               </div>
             ))}
           </div>
@@ -445,7 +445,7 @@ export default function ManagerOverviewPage() {
               <h3 className="text-xl font-bold text-gray-900">Department Attendance</h3>
               <p className="text-sm text-gray-500 mt-1">Today's attendance by department</p>
             </div>
-            <div className="px-4 py-1.5 bg-indigo-50 text-indigo-700 rounded-full text-xs font-semibold flex-shrink-0">
+            <div className="px-4 py-1.5 bg-[#F7F7F5] text-[#0B0B0B] rounded-full text-xs font-semibold flex-shrink-0">
               Last 24 Hours
             </div>
           </div>
@@ -455,7 +455,7 @@ export default function ManagerOverviewPage() {
               <div key={dept} className="group">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-3 gap-2">
                   <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 rounded-full bg-indigo-500 opacity-50 group-hover:opacity-100 group-hover:scale-125 transition-all" />
+                    <div className="w-2 h-2 rounded-full bg-[#0B0B0B] opacity-50 group-hover:opacity-100 group-hover:scale-125 transition-all" />
                     <span className="text-sm font-semibold text-gray-700 uppercase tracking-wide">{mapDeptName(dept)}</span>
                   </div>
                   <div className="flex gap-4 self-end sm:self-auto">
@@ -493,38 +493,38 @@ export default function ManagerOverviewPage() {
               {[
                 { href: '/hq/dashboard/manager/reports/termination-letter', label: 'Termination Letter Generator', icon: <UserMinus className="text-rose-600" /> },
                 { href: '/hq/dashboard/manager/reports/fine-letter', label: 'Fine Letter Generator', icon: <Receipt className="text-amber-600" /> },
-                { href: '/hq/dashboard/manager/reports/daily', label: 'Daily Performance Log', icon: <FileText className="text-indigo-600" /> },
-                { href: '/hq/dashboard/manager/staff/attendance', label: 'Attendance Logs', icon: <CheckCircle className="text-indigo-600" /> },
+                { href: '/hq/dashboard/manager/reports/daily', label: 'Daily Performance Log', icon: <FileText className="text-[#8A6608]" /> },
+                { href: '/hq/dashboard/manager/staff/attendance', label: 'Attendance Logs', icon: <CheckCircle className="text-[#8A6608]" /> },
                 { href: '/hq/dashboard/manager/approvals', label: 'Contributions', icon: <FileText className="text-emerald-600" /> },
                 { href: '/hq/dashboard/manager/staff', label: 'Staff Records', icon: <Users className="text-blue-600" /> },
                 { href: '/hq/dashboard/manager/users', label: 'ID Management', icon: <KeyRound className="text-amber-600" /> },
                 { href: '/hq/dashboard/manager/passwords', label: 'Login & Access', icon: <Lock className="text-slate-600" /> }
               ].map((op, i) => (
-                <Link key={i} href={op.href} className="flex items-center justify-between p-4 min-h-[48px] rounded-2xl border border-gray-100 hover:border-indigo-100 hover:bg-indigo-50/50 transition-all group w-full gap-2">
+                <Link key={i} href={op.href} className="flex items-center justify-between p-4 min-h-[48px] rounded-2xl border border-gray-100 hover:border-[#D4A017]/50 hover:bg-[#EFECE4] transition-all group w-full gap-2">
                   <div className="flex items-center gap-4">
                     <div className="w-10 h-10 rounded-xl bg-white border border-gray-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform flex-shrink-0">
                       {op.icon}
                     </div>
                     <span className="text-sm font-semibold text-gray-700">{op.label}</span>
                   </div>
-                  <ChevronRight size={18} className="text-gray-400 group-hover:text-indigo-600 transition-colors flex-shrink-0" />
+                  <ChevronRight size={18} className="text-gray-400 group-hover:text-[#8A6608] transition-colors flex-shrink-0" />
                 </Link>
               ))}
             </div>
           </div>
 
           {pendingList.length > 0 && (
-            <div className="bg-indigo-950 rounded-3xl p-8 border border-indigo-900 shadow-lg text-white">
+            <div className="bg-[#0B0B0B] rounded-3xl p-8 border border-[#D4A017]/40 shadow-lg text-white">
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-xl font-bold">Pending Sync</h3>
-                <Link href="/hq/dashboard/manager/approvals" className="text-xs text-indigo-300 hover:text-white transition-colors font-medium">View All</Link>
+                <Link href="/hq/dashboard/manager/approvals" className="text-xs text-[#D4A017] hover:text-white transition-colors font-medium">View All</Link>
               </div>
               <div className="space-y-3">
                 {pendingList.map(p => (
                   <div key={p.id} className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between hover:bg-white/10 transition-all cursor-pointer">
                     <div className="truncate pr-4">
-                      <p className="text-sm font-semibold text-indigo-50 truncate">{p.title}</p>
-                      <p className="text-xs text-indigo-300 mt-1 uppercase tracking-wider">{p.dept} • {p.staffName}</p>
+                      <p className="text-sm font-semibold text-gray-200 truncate">{p.title}</p>
+                      <p className="text-xs text-[#D4A017] mt-1 uppercase tracking-wider">{p.dept} • {p.staffName}</p>
                     </div>
                     <div className="text-right shrink-0">
                       <p className="text-xs font-medium text-emerald-400">{timeAgo(p.createdAt)}</p>
@@ -550,7 +550,7 @@ export default function ManagerOverviewPage() {
                 <select 
                   value={broadcastForm.dept}
                   onChange={e => setBroadcastForm({ ...broadcastForm, dept: e.target.value as any })}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 outline-none focus:ring-2 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all"
                 >
                   {Object.keys(deptStats).map(d => <option key={d} value={d}>{d.toUpperCase()}</option>)}
                 </select>
@@ -563,7 +563,7 @@ export default function ManagerOverviewPage() {
                   placeholder="e.g. Monthly Operational Review"
                   value={broadcastForm.title}
                   onChange={e => setBroadcastForm({ ...broadcastForm, title: e.target.value })}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 outline-none focus:ring-2 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all"
                 />
               </div>
 
@@ -574,7 +574,7 @@ export default function ManagerOverviewPage() {
                     type="time"
                     value={broadcastForm.time}
                     onChange={e => setBroadcastForm({ ...broadcastForm, time: e.target.value })}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 outline-none focus:ring-2 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all"
                   />
                 </div>
                 <div>
@@ -583,7 +583,7 @@ export default function ManagerOverviewPage() {
                     type="text"
                     value={broadcastForm.location}
                     onChange={e => setBroadcastForm({ ...broadcastForm, location: e.target.value })}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 outline-none focus:ring-2 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all"
                   />
                 </div>
               </div>
@@ -598,7 +598,7 @@ export default function ManagerOverviewPage() {
                 <button 
                   onClick={handleBroadcastMeeting}
                   disabled={sendingBroadcast || !broadcastForm.title}
-                  className="flex-1 px-4 py-3 bg-indigo-600 text-white rounded-xl text-sm font-semibold hover:bg-indigo-700 transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center gap-2 disabled:opacity-50 disabled:shadow-none"
+                  className="flex-1 px-4 py-3 bg-[#0B0B0B] text-white rounded-xl text-sm font-semibold hover:bg-neutral-800 transition-all shadow-md shadow-black/10 flex items-center justify-center gap-2 disabled:opacity-50 disabled:shadow-none"
                 >
                   {sendingBroadcast ? 'Sending...' : <><Send size={16} /> Send Signal</>}
                 </button>

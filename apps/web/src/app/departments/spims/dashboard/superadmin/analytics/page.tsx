@@ -15,7 +15,7 @@ import {
   CartesianGrid, Tooltip, BarChart, Bar, Legend, PieChart, Pie, Cell
 } from 'recharts';
 
-const COLORS = ['#8884d8', '#82ca9d', '#ffc658', '#ff7300', '#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
+const COLORS = ['#0B0B0B', '#D4A017', '#10b981', '#0284c7', '#e11d48', '#525252', '#a16207', '#7c3aed'];
 
 export default function SpimsAnalyticsPage() {
   const router = useRouter();
@@ -178,7 +178,7 @@ export default function SpimsAnalyticsPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-black text-gray-900 flex items-center gap-2 tracking-tight uppercase">
-            <Activity className="w-8 h-8 text-violet-600 animate-pulse" /> SPIMS Analytics
+            <Activity className="w-8 h-8 text-[#D4A017]" /> SPIMS Analytics
           </h1>
           <p className="text-sm font-bold text-gray-500 mt-1 uppercase tracking-wider">Detailed student enrollment insights & course distributions</p>
         </div>
@@ -186,11 +186,11 @@ export default function SpimsAnalyticsPage() {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-        <div className="bg-gradient-to-br from-violet-50 to-purple-50 border border-violet-100 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
-          <div className="absolute right-2 -top-2 opacity-10 text-violet-500 text-7xl font-bold select-none group-hover:scale-110 transition-transform">#</div>
-          <Users className="w-8 h-8 text-violet-600 mx-auto mb-2" />
-          <div className="text-3xl font-black text-violet-900 tracking-tight">{totalStudents}</div>
-          <div className="text-xs font-bold text-violet-600 uppercase tracking-widest mt-1">Total Enrolled</div>
+        <div className="bg-[#F7F7F5] border border-[#D4A017]/30 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
+          <div className="absolute right-2 -top-2 opacity-10 text-[#D4A017] text-7xl font-bold select-none group-hover:scale-110 transition-transform">#</div>
+          <Users className="w-8 h-8 text-[#D4A017] mx-auto mb-2" />
+          <div className="text-3xl font-black text-[#0B0B0B] tracking-tight">{totalStudents}</div>
+          <div className="text-xs font-bold text-gray-600 uppercase tracking-widest mt-1">Total Enrolled</div>
         </div>
 
         <div className="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
@@ -200,18 +200,18 @@ export default function SpimsAnalyticsPage() {
           <div className="text-xs font-bold text-emerald-600 uppercase tracking-widest mt-1">Currently Active</div>
         </div>
 
-        <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
-          <div className="absolute right-2 -top-2 opacity-10 text-blue-500 text-7xl font-bold select-none group-hover:scale-110 transition-transform">🎓</div>
-          <GraduationCap className="w-8 h-8 text-blue-600 mx-auto mb-2" />
-          <div className="text-3xl font-black text-blue-900 tracking-tight">{totalPassed}</div>
-          <div className="text-xs font-bold text-blue-600 uppercase tracking-widest mt-1">Completed / passed</div>
+        <div className="bg-gradient-to-br from-sky-50 to-blue-50 border border-sky-100 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
+          <div className="absolute right-2 -top-2 opacity-10 text-sky-500 text-7xl font-bold select-none group-hover:scale-110 transition-transform">🎓</div>
+          <GraduationCap className="w-8 h-8 text-sky-600 mx-auto mb-2" />
+          <div className="text-3xl font-black text-sky-900 tracking-tight">{totalPassed}</div>
+          <div className="text-xs font-bold text-sky-700 uppercase tracking-widest mt-1">Completed / passed</div>
         </div>
 
         <div className="bg-gradient-to-br from-red-50 to-rose-50 border border-red-100 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
           <div className="absolute right-2 -top-2 opacity-10 text-red-500 text-7xl font-bold select-none group-hover:scale-110 transition-transform">✗</div>
           <TrendingDown className="w-8 h-8 text-red-500 mx-auto mb-2" />
           <div className="text-3xl font-black text-red-900 tracking-tight">{totalLeftFailed}</div>
-          <div className="text-xs font-bold text-red-650 uppercase tracking-widest mt-1">Left / Failed</div>
+          <div className="text-xs font-bold text-red-600 uppercase tracking-widest mt-1">Left / Failed</div>
         </div>
 
         <div className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-100 p-6 rounded-2xl shadow-sm text-center relative overflow-hidden group hover:shadow-md transition-shadow">
@@ -227,29 +227,29 @@ export default function SpimsAnalyticsPage() {
         {/* Trend Area Chart */}
         <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm lg:col-span-2 space-y-4">
           <div>
-            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><TrendingUp className="w-5 h-5 text-violet-600" /> Enrollments & Active Students Timeline</h2>
-            <p className="text-xs text-gray-400">Monthly admission volume and active student census</p>
+            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><TrendingUp className="w-5 h-5 text-[#D4A017]" /> Enrollments &amp; Active Students Timeline</h2>
+            <p className="text-xs text-gray-500">Monthly admission volume and active student census</p>
           </div>
           <div className="h-80 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={timelineData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorAdmissions" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#82ca9d" stopOpacity={0.8}/>
-                    <stop offset="95%" stopColor="#82ca9d" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.35}/>
+                    <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
                   </linearGradient>
                   <linearGradient id="colorActive" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#8884d8" stopOpacity={0.8}/>
-                    <stop offset="95%" stopColor="#8884d8" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#0B0B0B" stopOpacity={0.25}/>
+                    <stop offset="95%" stopColor="#0B0B0B" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
-                <XAxis dataKey="monthLabel" tickLine={false} axisLine={false} style={{ fontSize: '11px', fontWeight: 'bold', fill: '#6B7280' }} />
-                <YAxis tickLine={false} axisLine={false} style={{ fontSize: '11px', fontWeight: 'bold', fill: '#6B7280' }} />
-                <Tooltip contentStyle={{ borderRadius: '12px', border: '1px solid #F3F4F6', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)' }} />
+                <XAxis dataKey="monthLabel" tickLine={false} axisLine={false} style={{ fontSize: '11px', fontWeight: 'bold', fill: '#4B5563' }} />
+                <YAxis tickLine={false} axisLine={false} style={{ fontSize: '11px', fontWeight: 'bold', fill: '#4B5563' }} />
+                <Tooltip contentStyle={{ borderRadius: '12px', border: '1px solid #D4A017', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)' }} />
                 <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', fontWeight: 'bold' }} />
-                <Area type="monotone" dataKey="activeCount" stroke="#8884d8" fillOpacity={1} fill="url(#colorActive)" name="Active Student Census" strokeWidth={3} />
-                <Area type="monotone" dataKey="admissions" stroke="#82ca9d" fillOpacity={1} fill="url(#colorAdmissions)" name="Monthly Admissions" strokeWidth={2} />
+                <Area type="monotone" dataKey="activeCount" stroke="#0B0B0B" fillOpacity={1} fill="url(#colorActive)" name="Active Student Census" strokeWidth={3} />
+                <Area type="monotone" dataKey="admissions" stroke="#10b981" fillOpacity={1} fill="url(#colorAdmissions)" name="Monthly Admissions" strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -258,7 +258,7 @@ export default function SpimsAnalyticsPage() {
         {/* Course Pie Chart */}
         <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
           <div>
-            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><BarChart2 className="w-5 h-5 text-violet-600" /> Course Distribution</h2>
+            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><BarChart2 className="w-5 h-5 text-[#D4A017]" /> Course Distribution</h2>
             <p className="text-xs text-gray-400">Share of student enrollment by course</p>
           </div>
           <div className="h-64 w-full relative flex items-center justify-center">
@@ -283,7 +283,7 @@ export default function SpimsAnalyticsPage() {
           </div>
           <div className="grid grid-cols-2 gap-2 max-h-24 overflow-y-auto pr-1">
             {courseData.map((item, index) => (
-              <div key={item.name} className="flex items-center gap-1.5 text-[10px] font-bold text-gray-650 truncate">
+              <div key={item.name} className="flex items-center gap-1.5 text-[10px] font-bold text-gray-600 truncate">
                 <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: COLORS[index % COLORS.length] }} />
                 <span className="truncate">{item.name} ({item.value})</span>
               </div>
@@ -296,15 +296,15 @@ export default function SpimsAnalyticsPage() {
       <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><Filter className="w-5 h-5 text-violet-600" /> Month-over-Month Enrollment Comparison</h2>
-            <p className="text-xs text-gray-400">Compare daily admission counts side-by-side between two months</p>
+            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2 uppercase tracking-wide"><Filter className="w-5 h-5 text-[#D4A017]" /> Month-over-Month Enrollment Comparison</h2>
+            <p className="text-xs text-gray-500">Compare daily admission counts side-by-side between two months</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <select
               value={compareYear}
               onChange={e => setCompareYear(Number(e.target.value))}
-              className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-violet-500 font-bold text-black"
+              className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-[#D4A017] font-bold text-black"
             >
               {[2025, 2026, 2027, 2028].map(y => <option key={y} value={y}>{y}</option>)}
             </select>
@@ -312,7 +312,7 @@ export default function SpimsAnalyticsPage() {
               <select
                 value={monthA}
                 onChange={e => setMonthA(Number(e.target.value))}
-                className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-violet-500 font-bold text-black"
+                className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-[#D4A017] font-bold text-black"
               >
                 {Array.from({ length: 12 }).map((_, i) => (
                   <option key={i} value={i}>{new Date(2000, i).toLocaleDateString('en-US', { month: 'long' })}</option>
@@ -322,7 +322,7 @@ export default function SpimsAnalyticsPage() {
               <select
                 value={monthB}
                 onChange={e => setMonthB(Number(e.target.value))}
-                className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-violet-500 font-bold text-black"
+                className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-[#D4A017] font-bold text-black"
               >
                 {Array.from({ length: 12 }).map((_, i) => (
                   <option key={i} value={i}>{new Date(2000, i).toLocaleDateString('en-US', { month: 'long' })}</option>
@@ -340,8 +340,8 @@ export default function SpimsAnalyticsPage() {
               <YAxis allowDecimals={false} tickLine={false} axisLine={false} style={{ fontSize: '10px', fontWeight: 'bold', fill: '#6B7280' }} />
               <Tooltip />
               <Legend wrapperStyle={{ fontSize: '11px', fontWeight: 'bold' }} />
-              <Bar dataKey={compareNameA} fill="#8884d8" radius={[4, 4, 0, 0]} />
-              <Bar dataKey={compareNameB} fill="#82ca9d" radius={[4, 4, 0, 0]} />
+              <Bar dataKey={compareNameA} fill="#0B0B0B" radius={[4, 4, 0, 0]} />
+              <Bar dataKey={compareNameB} fill="#D4A017" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

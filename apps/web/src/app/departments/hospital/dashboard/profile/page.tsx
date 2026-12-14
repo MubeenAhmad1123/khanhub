@@ -1117,7 +1117,7 @@ export default function ProfilePage() {
               <div ref={el => { sectionRefs.current['tasks'] = el; }} id="section-tasks" className={`${cardStyle} p-6 scroll-mt-[140px]`}>
                 <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-50">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600">
+                    <div className="w-10 h-10 bg-[#F7F7F5] rounded-xl flex items-center justify-center text-[#8A6608]">
                       <Target size={20} />
                     </div>
                     <div>
@@ -1371,10 +1371,10 @@ export default function ProfilePage() {
 
                 <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-8">
                   {[
-                    { label: 'Cumulative Score', val: `${computedScores.totalPoints} / ${computedScores.maxPoints}`, color: 'text-indigo-600', bg: 'bg-indigo-50 border-indigo-100/50' },
+                    { label: 'Cumulative Score', val: `${computedScores.totalPoints} / ${computedScores.maxPoints}`, color: 'text-[#8A6608]', bg: 'bg-[#F7F7F5] border-[#D4A017]/30' },
                     { label: 'Attendance Rate', val: `${computedScores.attPct}%`, color: 'text-emerald-600', bg: 'bg-emerald-50 border-emerald-100/50' },
                     { label: 'Dress Code Rate', val: `${computedScores.dressPct}%`, color: 'text-blue-600', bg: 'bg-blue-50 border-blue-100/50' },
-                    { label: 'Duty Done Rate', val: `${computedScores.dutyPct}%`, color: 'text-purple-600', bg: 'bg-purple-50 border-purple-100/50' },
+                    { label: 'Duty Done Rate', val: `${computedScores.dutyPct}%`, color: 'text-[#8A6608]', bg: 'bg-[#F7F7F5] border-[#D4A017]/30' },
                     { label: 'Fines Total', val: `₨${computedScores.finesTotal.toLocaleString()}`, color: computedScores.finesTotal > 0 ? 'text-rose-600' : 'text-slate-400', bg: computedScores.finesTotal > 0 ? 'bg-rose-50 border-rose-100/50' : 'bg-slate-50 border-slate-100/50' },
                   ].map(s => (
                     <div key={s.label} className={`border rounded-2xl p-4 text-center ${s.bg}`}>
@@ -1389,7 +1389,7 @@ export default function ProfilePage() {
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
                     <div>
                       <h3 className="text-slate-900 font-extrabold text-sm sm:text-base flex items-center gap-2">
-                        <Calendar size={18} className="text-indigo-600 animate-pulse" />
+                        <Calendar size={18} className="text-[#8A6608] animate-pulse" />
                         Performance Calendar Heatmap
                       </h3>
                       <p className="text-slate-400 text-[11px] font-medium mt-0.5">Click any day box below to audit daily granular logs</p>
@@ -1401,7 +1401,7 @@ export default function ProfilePage() {
                       <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-emerald-100 border border-emerald-200 block" /> 2 Pts</div>
                       <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-amber-100 border border-amber-200 block" /> 1 Pt</div>
                       <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-rose-100 border border-rose-200 block" /> Absent</div>
-                      <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-purple-100 border border-purple-200 block" /> Leave</div>
+                      <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-[#F7F7F5] border border-[#D4A017]/30 block" /> Leave</div>
                       <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-slate-200 block" /> Unmarked</div>
                     </div>
                   </div>
@@ -1433,9 +1433,9 @@ export default function ProfilePage() {
                         const isLeave = dayLog.attendance === 'leave';
 
                         if (isLeave) {
-                          cellBg = 'bg-purple-100 hover:bg-purple-200';
-                          cellText = 'text-purple-700 font-extrabold';
-                          borderClass = 'border border-purple-200';
+                          cellBg = 'bg-[#F7F7F5] hover:bg-[#EFECE4]';
+                          cellText = 'text-[#0B0B0B] font-extrabold';
+                          borderClass = 'border border-[#D4A017]/30';
                         } else if (isAbsent) {
                           cellBg = 'bg-rose-100 hover:bg-rose-200';
                           cellText = 'text-rose-700 font-extrabold';
@@ -1468,7 +1468,7 @@ export default function ProfilePage() {
                           key={`cell-${cell}`}
                           onClick={() => setSelectedDay(dayLog || null)}
                           className={`aspect-square rounded-2xl flex flex-col items-center justify-center relative transition-all duration-200 ${cellBg} ${cellText} ${borderClass} ${
-                            isCurrentlySelected ? 'ring-4 ring-indigo-500 shadow-lg scale-105 z-10' : 'hover:scale-103'
+                            isCurrentlySelected ? 'ring-4 ring-[#D4A017]/40 shadow-lg scale-105 z-10' : 'hover:scale-103'
                           }`}
                         >
                           <span className="text-xs sm:text-sm">{cell}</span>
@@ -1487,9 +1487,9 @@ export default function ProfilePage() {
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-200">
                       <div>
                         <h4 className="font-extrabold text-sm text-slate-900 uppercase tracking-wider">Granular Day Audit Logs</h4>
-                        <p className="text-xs text-indigo-600 font-extrabold mt-0.5">Selected Date: {selectedDay.date}</p>
+                        <p className="text-xs text-[#8A6608] font-extrabold mt-0.5">Selected Date: {selectedDay.date}</p>
                       </div>
-                      <span className="text-xs font-black bg-indigo-100 border border-indigo-200/50 text-indigo-700 px-3 py-1 rounded-xl">
+                      <span className="text-xs font-black bg-[#F7F7F5] border border-[#D4A017]/30 text-[#0B0B0B] px-3 py-1 rounded-xl">
                         Score: {selectedDay.score} / 3 Pts
                       </span>
                     </div>
@@ -1502,7 +1502,7 @@ export default function ProfilePage() {
                           selectedDay.attendance === 'present' ? 'bg-emerald-55 bg-emerald-55/10 bg-emerald-50 border-emerald-100 text-emerald-700' :
                           selectedDay.attendance === 'late' ? 'bg-amber-50 border-amber-100 text-amber-700' :
                           selectedDay.attendance === 'absent' ? 'bg-rose-50 border-rose-100 text-rose-700' :
-                          selectedDay.attendance === 'leave' ? 'bg-purple-50 border-purple-100 text-purple-700' :
+                          selectedDay.attendance === 'leave' ? 'bg-[#F7F7F5] border-[#D4A017]/30 text-[#0B0B0B]' :
                           'bg-slate-100 border-slate-200 text-slate-400'
                         }`}>
                           {selectedDay.attendance}
@@ -1515,7 +1515,7 @@ export default function ProfilePage() {
                         <span className={`inline-block px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider border ${
                           selectedDay.uniform === 'yes' ? 'bg-emerald-55 bg-emerald-55/10 bg-emerald-50 border-emerald-100 text-emerald-700' :
                           selectedDay.uniform === 'incomplete' ? 'bg-amber-50 border-amber-100 text-amber-700' :
-                          selectedDay.uniform === 'na' ? 'bg-purple-50 border-purple-100 text-purple-700' :
+                          selectedDay.uniform === 'na' ? 'bg-[#F7F7F5] border-[#D4A017]/30 text-[#0B0B0B]' :
                           'bg-rose-50 border-rose-100 text-rose-700'
                         }`}>
                           {selectedDay.uniform === 'yes' ? 'Full Compliant' : selectedDay.uniform === 'incomplete' ? 'Incomplete' : selectedDay.uniform === 'na' ? 'Not Applicable' : 'Non Compliant'}
@@ -1535,7 +1535,7 @@ export default function ProfilePage() {
                         <span className={`inline-block px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider border ${
                           selectedDay.duty === 'yes' ? 'bg-emerald-55 bg-emerald-55/10 bg-emerald-50 border-emerald-100 text-emerald-700' :
                           selectedDay.duty === 'incomplete' ? 'bg-amber-55 bg-amber-55/10 bg-amber-50 border-amber-100 text-amber-700' :
-                          selectedDay.duty === 'na' ? 'bg-purple-55 bg-purple-55/10 bg-purple-50 border-purple-100 text-purple-700' :
+                          selectedDay.duty === 'na' ? 'bg-[#F7F7F5] bg-[#F7F7F5] bg-[#F7F7F5] border-[#D4A017]/30 text-[#0B0B0B]' :
                           'bg-rose-55 bg-rose-55/10 bg-rose-50 border-rose-100 text-rose-700'
                         }`}>
                           {selectedDay.duty === 'yes' ? 'Accomplished' : selectedDay.duty === 'incomplete' ? 'Incomplete' : selectedDay.duty === 'na' ? 'Not Applicable' : 'Incomplete'}
@@ -1566,7 +1566,7 @@ export default function ProfilePage() {
                 {/* Complete Day-by-Day Historical Log */}
                 <div className="space-y-4 mb-8">
                   <h3 className="font-extrabold text-sm sm:text-base flex items-center gap-2 text-slate-900">
-                    <ClipboardList size={18} className="text-indigo-600" /> Complete Day-by-Day Historical Log
+                    <ClipboardList size={18} className="text-[#8A6608]" /> Complete Day-by-Day Historical Log
                   </h3>
                   
                   <div className="overflow-x-auto w-full border border-slate-100 rounded-3xl max-h-72 overflow-y-auto">
@@ -1591,7 +1591,7 @@ export default function ProfilePage() {
                                   b.attendance === 'present' ? 'bg-emerald-50 text-emerald-700' :
                                   b.attendance === 'late' ? 'bg-amber-50 text-amber-700' :
                                   b.attendance === 'absent' ? 'bg-rose-50 text-rose-700' :
-                                  b.attendance === 'leave' ? 'bg-purple-50 text-purple-700' :
+                                  b.attendance === 'leave' ? 'bg-[#F7F7F5] text-[#0B0B0B]' :
                                   'text-slate-400'
                                 }`}>
                                   {b.attendance}
@@ -1599,13 +1599,13 @@ export default function ProfilePage() {
                               </td>
 
                               <td className="px-5 py-3 font-bold uppercase text-[9px]">
-                                <span className={b.uniform === 'yes' ? 'text-emerald-600' : b.uniform === 'incomplete' ? 'text-amber-600' : b.uniform === 'na' ? 'text-purple-600' : 'text-rose-600'}>
+                                <span className={b.uniform === 'yes' ? 'text-emerald-600' : b.uniform === 'incomplete' ? 'text-amber-600' : b.uniform === 'na' ? 'text-[#8A6608]' : 'text-rose-600'}>
                                   {b.uniform === 'yes' ? 'yes' : b.uniform === 'incomplete' ? 'incomplete' : b.uniform === 'na' ? 'na' : 'no'}
                                 </span>
                               </td>
 
                               <td className="px-5 py-3 font-bold uppercase text-[9px]">
-                                <span className={b.duty === 'yes' ? 'text-emerald-600' : b.duty === 'incomplete' ? 'text-amber-600' : b.duty === 'na' ? 'text-purple-600' : 'text-rose-600'}>
+                                <span className={b.duty === 'yes' ? 'text-emerald-600' : b.duty === 'incomplete' ? 'text-amber-600' : b.duty === 'na' ? 'text-[#8A6608]' : 'text-rose-600'}>
                                   {b.duty === 'yes' ? 'yes' : b.duty === 'incomplete' ? 'incomplete' : b.duty === 'na' ? 'na' : 'no'}
                                 </span>
                               </td>
@@ -1901,7 +1901,7 @@ export default function ProfilePage() {
                     {profile?.education?.length > 0 && (
                       <div className="bg-gray-50 border border-gray-100 rounded-2xl p-6">
                         <h4 className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-4 flex items-center gap-2">
-                          <Award size={14} className="text-indigo-500" /> Education
+                          <Award size={14} className="text-[#8A6608]" /> Education
                         </h4>
                         <div className="space-y-3">
                           {profile.education.map((edu: any, idx: number) => (

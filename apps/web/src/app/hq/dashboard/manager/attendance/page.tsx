@@ -169,7 +169,7 @@ export default function ManagerAttendancePage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FDFDFD]">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#8A6608]" />
           <p className="text-gray-500 text-xs font-semibold">Loading Attendance...</p>
         </div>
       </div>
@@ -184,7 +184,7 @@ export default function ManagerAttendancePage() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <div className="flex items-center gap-3 mb-1">
-                <div className="w-11 h-11 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-sm">
+                <div className="w-11 h-11 bg-[#0B0B0B] rounded-2xl flex items-center justify-center text-white shadow-sm">
                   <Calendar size={20} />
                 </div>
                 <h1 className="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">Attendance Register</h1>
@@ -228,8 +228,8 @@ export default function ManagerAttendancePage() {
               <span className="text-2xl md:text-3xl font-bold text-rose-600 leading-none mb-1">{stats.absent}</span>
               <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Absent</span>
             </div>
-            <div className="bg-white border border-indigo-50 rounded-3xl p-5 flex flex-col items-center shadow-sm hover:shadow-md transition-all duration-300">
-              <span className="text-2xl md:text-3xl font-bold text-indigo-600 leading-none mb-1">{stats.unmarked}</span>
+            <div className="bg-white border border-[#D4A017]/30 rounded-3xl p-5 flex flex-col items-center shadow-sm hover:shadow-md transition-all duration-300">
+              <span className="text-2xl md:text-3xl font-bold text-[#8A6608] leading-none mb-1">{stats.unmarked}</span>
               <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Unmarked</span>
             </div>
           </div>
@@ -240,20 +240,20 @@ export default function ManagerAttendancePage() {
         {/* Controls */}
         <div className="flex flex-col md:flex-row gap-4 mb-6">
           <div className="flex-1 relative group">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4 transition-colors group-focus-within:text-indigo-600" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4 transition-colors group-focus-within:text-[#8A6608]" />
             <input 
               type="text" 
               placeholder="Search by name or Employee ID..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-gray-100 rounded-2xl pl-11 pr-4 py-3 text-sm font-semibold shadow-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all placeholder:text-gray-300"
+              className="w-full bg-white border border-gray-100 rounded-2xl pl-11 pr-4 py-3 text-sm font-semibold shadow-sm focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 outline-none transition-all placeholder:text-gray-300"
             />
           </div>
           <div className="flex gap-3">
             <select 
               value={deptFilter}
               onChange={(e) => setDeptFilter(e.target.value)}
-              className="bg-white border border-gray-100 rounded-2xl px-5 py-3 text-xs font-bold shadow-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all cursor-pointer min-w-[160px]"
+              className="bg-white border border-gray-100 rounded-2xl px-5 py-3 text-xs font-bold shadow-sm focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 outline-none transition-all cursor-pointer min-w-[160px]"
             >
               <option value="all">Global Fleet</option>
               <option value="hq">HQ Admin</option>
@@ -291,11 +291,11 @@ export default function ManagerAttendancePage() {
                     <tr key={s.id} className="hover:bg-gray-50/30 transition-colors group">
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 bg-indigo-50 border border-indigo-100 rounded-xl flex items-center justify-center text-indigo-600 font-bold text-xs group-hover:scale-105 transition-transform">
+                          <div className="w-10 h-10 bg-[#F7F7F5] border border-[#D4A017]/30 rounded-xl flex items-center justify-center text-[#8A6608] font-bold text-xs group-hover:scale-105 transition-transform">
                             {s.name[0].toUpperCase()}
                           </div>
                           <div>
-                            <div className="text-sm font-bold text-gray-900 group-hover:text-indigo-600 transition-colors">{s.name}</div>
+                            <div className="text-sm font-bold text-gray-900 group-hover:text-[#8A6608] transition-colors">{s.name}</div>
                             <div className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-wider">{s.employeeId || 'No ID'}</div>
                           </div>
                         </div>

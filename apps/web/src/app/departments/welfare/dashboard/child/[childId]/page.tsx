@@ -402,7 +402,7 @@ export default function FamilyChildViewPage() {
                             {formatDateDMY(vid.createdAt)}
                           </p>
                           <span className={`text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded ${
-                            isVideo ? 'bg-purple-50 text-purple-600' : isPdf ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600'
+                            isVideo ? 'bg-[#F7F7F5] text-[#8A6608]' : isPdf ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600'
                           }`}>
                             {isVideo ? 'Video' : isPdf ? 'Doc' : 'Image'}
                           </span>

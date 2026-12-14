@@ -50,7 +50,7 @@ export default function TransactionForm({ cashierId, onSuccess }: { cashierId: s
         <button
           type="button"
           onClick={() => setFormData({ ...formData, type: 'income', category: 'patient_fee' })}
-          className={`flex-1 py-3 rounded-xl font-bold transition-all ${formData.type === 'income' ? 'bg-[#1D9E75] text-white shadow-md shadow-[#1D9E75]/20' : 'text-gray-500'}`}
+          className={`flex-1 py-3 rounded-xl font-bold transition-all ${formData.type === 'income' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-gray-500'}`}
         >
           Income
         </button>
@@ -67,7 +67,7 @@ export default function TransactionForm({ cashierId, onSuccess }: { cashierId: s
         <div className="space-y-2">
           <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">Category</label>
           <select
-            className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-4 py-4 text-gray-700 font-medium focus:ring-2 focus:ring-[#1D9E75]/20 outline-none appearance-none"
+            className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-4 py-4 text-gray-700 font-medium focus:ring-2 focus:ring-[#D4A017]/30 outline-none appearance-none"
             value={formData.category}
             onChange={(e) => setFormData({ ...formData, category: e.target.value })}
           >
@@ -81,7 +81,7 @@ export default function TransactionForm({ cashierId, onSuccess }: { cashierId: s
           <input
             type="text"
             placeholder="DD MM YYYY"
-            className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-4 py-4 text-gray-700 font-medium focus:ring-2 focus:ring-[#1D9E75]/20 outline-none"
+            className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-4 py-4 text-gray-700 font-medium focus:ring-2 focus:ring-[#D4A017]/30 outline-none"
             value={formatDateDMY(formData.date)}
             onChange={(e) => setFormData({ ...formData, date: e.target.value })}
             onBlur={(e) => {
@@ -98,7 +98,7 @@ export default function TransactionForm({ cashierId, onSuccess }: { cashierId: s
           type="number"
           required
           placeholder="Enter amount..."
-          className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-6 py-5 text-2xl font-black text-gray-900 placeholder:text-gray-300 focus:ring-2 focus:ring-[#1D9E75]/20 outline-none"
+          className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-6 py-5 text-2xl font-black text-gray-900 placeholder:text-gray-300 focus:ring-2 focus:ring-[#D4A017]/30 outline-none"
           value={formData.amount}
           onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
         />
@@ -111,7 +111,7 @@ export default function TransactionForm({ cashierId, onSuccess }: { cashierId: s
             type="text"
             required
             placeholder="e.g. PAT-001"
-            className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-4 py-4 text-gray-700 font-medium focus:ring-2 focus:ring-[#1D9E75]/20 outline-none"
+            className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-4 py-4 text-gray-700 font-medium focus:ring-2 focus:ring-[#D4A017]/30 outline-none"
             value={formData.patientId}
             onChange={(e) => setFormData({ ...formData, patientId: e.target.value })}
           />
@@ -124,7 +124,7 @@ export default function TransactionForm({ cashierId, onSuccess }: { cashierId: s
           required
           rows={3}
           placeholder="Provide more details..."
-          className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-4 py-4 text-gray-700 font-medium focus:ring-2 focus:ring-[#1D9E75]/20 outline-none resize-none"
+          className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-4 py-4 text-gray-700 font-medium focus:ring-2 focus:ring-[#D4A017]/30 outline-none resize-none"
           value={formData.txnDescription}
           onChange={(e) => setFormData({ ...formData, txnDescription: e.target.value })}
         />

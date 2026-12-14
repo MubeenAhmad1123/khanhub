@@ -26,7 +26,7 @@ export type SuperadminTxCard = {
 function deptBadge(dept: TxDepartment) {
   if (dept === 'rehab') return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400 border-emerald-100 dark:border-emerald-500/20';
   if (dept === 'spims') return 'bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400 border-blue-100 dark:border-blue-500/20';
-  return 'bg-purple-50 text-purple-700 dark:bg-purple-500/10 dark:text-purple-400 border-purple-100 dark:border-purple-500/20';
+  return 'bg-[#F7F7F5] text-[#0B0B0B] dark:bg-[#D4A017]/10 dark:text-[#D4A017] border-[#D4A017]/30 dark:border-[#D4A017]/20';
 }
 
 function statusBadge(status: TxStatus) {

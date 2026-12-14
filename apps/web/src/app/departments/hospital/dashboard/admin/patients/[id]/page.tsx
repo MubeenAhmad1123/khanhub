@@ -1467,7 +1467,7 @@ export default function PatientDetailPage() {
                             <p className="text-xs text-gray-500">
                               {formatDateDMY(vid.createdAt)}
                             </p>
-                            <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${isVideo ? 'bg-purple-50 text-purple-600' : isPdf ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600'
+                            <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${isVideo ? 'bg-[#F7F7F5] text-[#8A6608]' : isPdf ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600'
                               }`}>
                               {isVideo ? 'Video' : isPdf ? 'Document' : 'Image'}
                             </span>

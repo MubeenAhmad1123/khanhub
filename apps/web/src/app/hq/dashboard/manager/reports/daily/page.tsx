@@ -1167,7 +1167,7 @@ export default function DailyReportPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FDFDFD]">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#8A6608]" />
           <p className="text-gray-500 text-xs font-semibold">Generating Reports...</p>
         </div>
       </div>
@@ -1190,14 +1190,14 @@ export default function DailyReportPage() {
             <div>
               <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-gray-900 leading-snug">Daily Performance Report</h1>
               <p className="text-gray-500 text-sm font-medium mt-0.5 flex items-center gap-2">
-                <Shield size={16} className="text-indigo-500" /> Operational Assessment & Audit Log
+                <Shield size={16} className="text-[#8A6608]" /> Operational Assessment & Audit Log
               </p>
               <div className="flex flex-wrap items-center gap-2 mt-1.5 text-xs">
-                <Link href="/hq/dashboard/manager/reports" className="text-indigo-600 font-bold hover:underline">
+                <Link href="/hq/dashboard/manager/reports" className="text-[#8A6608] font-bold hover:underline">
                   Monthly Report
                 </Link>
                 <span className="text-gray-300">•</span>
-                <Link href="/hq/dashboard/manager/reports/fine-letter" className="text-indigo-600 font-bold hover:underline">
+                <Link href="/hq/dashboard/manager/reports/fine-letter" className="text-[#8A6608] font-bold hover:underline">
                   Fine Letter
                 </Link>
                 <span className="text-gray-300">•</span>
@@ -1214,15 +1214,15 @@ export default function DailyReportPage() {
               onClick={() => setShowVacancies(!showVacancies)}
               className={`px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider border flex items-center justify-center gap-2 shadow-sm transition-all hover:scale-[1.02] duration-200 w-full sm:w-auto ${
                 showVacancies
-                  ? "bg-indigo-650 text-white border-indigo-600 shadow-md shadow-indigo-600/10"
+                  ? "bg-[#0B0B0B] text-white border-[#D4A017] shadow-md shadow-black/10"
                   : "bg-white text-gray-500 border-gray-100 hover:border-gray-300"
               }`}
             >
-              <div className={`w-2 h-2 rounded-full ${showVacancies ? "bg-white animate-pulse" : "bg-indigo-500"}`} />
+              <div className={`w-2 h-2 rounded-full ${showVacancies ? "bg-white animate-pulse" : "bg-[#0B0B0B]"}`} />
               <span>Active Vacancies Only</span>
             </button>
             <div className="flex items-center gap-3 px-4 py-3 rounded-2xl border border-gray-100 bg-white shadow-sm transition-all hover:border-gray-200 w-full sm:w-auto">
-              <Calendar size={18} className="text-indigo-500" />
+              <Calendar size={18} className="text-[#8A6608]" />
               <input
                 type="date"
                 value={reportDate}
@@ -1237,8 +1237,8 @@ export default function DailyReportPage() {
                   disabled={saving || dirtyCount === 0}
                   className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all shadow-sm duration-200 ${
                     dirtyCount > 0 
-                      ? 'bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white ring-4 ring-indigo-500/20 shadow-indigo-600/30 animate-pulse'
-                      : 'bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40'
+                      ? 'bg-gradient-to-r from-[#0B0B0B] to-neutral-950 hover:from-[#0B0B0B] hover:to-neutral-950 text-white ring-4 ring-[#D4A017]/40 shadow-black/10 animate-pulse'
+                      : 'bg-[#0B0B0B] text-white hover:bg-neutral-800 disabled:opacity-40'
                   }`}
                 >
                   {saving ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle size={16} />}
@@ -1250,7 +1250,7 @@ export default function DailyReportPage() {
                   className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-3.5 bg-white border border-gray-100 text-gray-700 rounded-2xl text-xs font-bold uppercase tracking-wider hover:bg-gray-50 hover:shadow-sm hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {downloading ? (
-                    <Loader2 size={16} className="animate-spin text-indigo-600" />
+                    <Loader2 size={16} className="animate-spin text-[#8A6608]" />
                   ) : (
                     <Download size={16} />
                   )}
@@ -1262,7 +1262,7 @@ export default function DailyReportPage() {
                   className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-3.5 bg-white border border-gray-100 text-gray-700 rounded-2xl text-xs font-bold uppercase tracking-wider hover:bg-gray-50 hover:shadow-sm hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
                   title="Generate Monthly Duty & Performance Proforma"
                 >
-                  <FileText size={16} className="text-indigo-600" />
+                  <FileText size={16} className="text-[#8A6608]" />
                   <span>Duty Proforma</span>
                 </button>
               </>
@@ -1277,7 +1277,7 @@ export default function DailyReportPage() {
               onClick={() => setActiveStep('departments')}
               className="max-w-md w-full p-8 rounded-3xl bg-white border border-gray-100 text-gray-900 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex flex-col items-center text-center group"
             >
-              <div className="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center mb-6 text-indigo-600 group-hover:scale-105 transition-transform duration-300">
+              <div className="w-12 h-12 bg-[#F7F7F5] rounded-2xl flex items-center justify-center mb-6 text-[#8A6608] group-hover:scale-105 transition-transform duration-300">
                 <TrendingUp size={24} />
               </div>
               
@@ -1301,7 +1301,7 @@ export default function DailyReportPage() {
                 </div>
               </div>
 
-              <div className="mt-8 w-full flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider bg-indigo-600 text-white py-3.5 rounded-2xl hover:bg-indigo-700 transition-all select-none">
+              <div className="mt-8 w-full flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider bg-[#0B0B0B] text-white py-3.5 rounded-2xl hover:bg-neutral-800 transition-all select-none">
                 Enter System Flow
               </div>
             </button>
@@ -1330,7 +1330,7 @@ export default function DailyReportPage() {
                 { id: 'rehab', label: 'Rehab', color: 'hover:border-rose-300 hover:shadow-sm', badge: 'bg-rose-50 text-rose-650 border border-rose-100', dot: 'bg-rose-400' },
                 { id: 'spims', label: 'SPIMS / College', color: 'hover:border-emerald-300 hover:shadow-sm', badge: 'bg-emerald-50 text-emerald-650 border border-emerald-100', dot: 'bg-emerald-400' },
                 { id: 'hospital', label: 'Hospital', color: 'hover:border-blue-300 hover:shadow-sm', badge: 'bg-blue-50 text-blue-650 border border-blue-100', dot: 'bg-blue-400' },
-                { id: 'sukoon', label: 'Sukoon', color: 'hover:border-purple-300 hover:shadow-sm', badge: 'bg-purple-50 text-purple-650 border border-purple-100', dot: 'bg-purple-400' },
+                { id: 'sukoon', label: 'Sukoon', color: 'hover:border-[#D4A017]/50 hover:shadow-sm', badge: 'bg-[#F7F7F5] text-[#8A6608] border border-[#D4A017]/30', dot: 'bg-purple-400' },
                 { id: 'welfare', label: 'Welfare', color: 'hover:border-green-300 hover:shadow-sm', badge: 'bg-green-50 text-green-650 border border-green-100', dot: 'bg-green-400' },
                 { id: 'job-center', label: 'Job Center', color: 'hover:border-amber-300 hover:shadow-sm', badge: 'bg-amber-50 text-amber-650 border border-amber-100', dot: 'bg-amber-400' },
                 { id: 'social-media', label: 'Social Media', color: 'hover:border-pink-300 hover:shadow-sm', badge: 'bg-pink-50 text-pink-650 border border-pink-100', dot: 'bg-pink-400' },
@@ -1372,19 +1372,19 @@ export default function DailyReportPage() {
                   setSelectedDesignation('all');
                   setActiveStep('roster');
                 }}
-                className="p-5 rounded-2xl border border-dashed border-indigo-200 bg-indigo-50/10 text-indigo-700 hover:border-indigo-400 hover:bg-indigo-50/20 hover:-translate-y-0.5 hover:shadow-md text-left flex flex-col justify-between h-28 transition-all duration-300"
+                className="p-5 rounded-2xl border border-dashed border-[#D4A017]/30 bg-[#F7F7F5] text-[#0B0B0B] hover:border-[#D4A017]/50 hover:bg-[#EFECE4] hover:-translate-y-0.5 hover:shadow-md text-left flex flex-col justify-between h-28 transition-all duration-300"
               >
                 <div className="flex justify-between items-center w-full">
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-indigo-500 flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
+                  <span className="text-[9px] font-bold uppercase tracking-wider text-[#8A6608] flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#0B0B0B]" />
                     Global
                   </span>
-                  <span className="text-[9px] px-2 py-0.5 rounded-md font-bold bg-indigo-50 text-indigo-650 border border-indigo-100">
+                  <span className="text-[9px] px-2 py-0.5 rounded-md font-bold bg-[#F7F7F5] text-[#8A6608] border border-[#D4A017]/30">
                     {reportData.length} Total
                   </span>
                 </div>
                 <div className="flex flex-col mt-4">
-                  <span className="text-sm font-bold tracking-tight text-indigo-850 leading-snug">All Departments</span>
+                  <span className="text-sm font-bold tracking-tight text-[#0B0B0B] leading-snug">All Departments</span>
                 </div>
               </button>
             </div>
@@ -1417,15 +1417,15 @@ export default function DailyReportPage() {
                   setSelectedDesignation('all');
                   setActiveStep('roster');
                 }}
-                className="p-5 rounded-2xl border border-indigo-100 bg-indigo-50/20 hover:border-indigo-300 hover:-translate-y-0.5 hover:shadow-md text-left flex flex-col justify-between h-24 transition-all duration-300 text-indigo-900"
+                className="p-5 rounded-2xl border border-[#D4A017]/30 bg-[#F7F7F5] hover:border-[#D4A017]/50 hover:-translate-y-0.5 hover:shadow-md text-left flex flex-col justify-between h-24 transition-all duration-300 text-[#0B0B0B]"
               >
-                <span className="text-[9px] font-bold uppercase tracking-wider text-indigo-500 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
+                <span className="text-[9px] font-bold uppercase tracking-wider text-[#8A6608] flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0B0B0B]" />
                   HQ Audit
                 </span>
                 <div className="flex items-baseline justify-between w-full mt-2">
-                  <span className="text-sm font-bold tracking-tight text-indigo-850 leading-snug">All Designations</span>
-                  <span className="text-[9px] px-2 py-0.5 rounded-md font-bold bg-indigo-50 text-indigo-600 border border-indigo-100 shrink-0">
+                  <span className="text-sm font-bold tracking-tight text-[#0B0B0B] leading-snug">All Designations</span>
+                  <span className="text-[9px] px-2 py-0.5 rounded-md font-bold bg-[#F7F7F5] text-[#8A6608] border border-[#D4A017]/30 shrink-0">
                     {reportData.filter(r => r.department === deptFilter).length} Staff
                   </span>
                 </div>
@@ -1475,14 +1475,14 @@ export default function DailyReportPage() {
             <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-gray-400 select-none pb-4 border-b border-gray-100 flex-wrap">
               <button 
                 onClick={() => { setActiveStep('overview'); setDeptFilter('all'); setSelectedDesignation('all'); }}
-                className="hover:text-indigo-600 transition-colors cursor-pointer"
+                className="hover:text-[#8A6608] transition-colors cursor-pointer"
               >
                 Overview
               </button>
               <span>/</span>
               <button 
                 onClick={() => { setActiveStep('departments'); setSelectedDesignation('all'); }}
-                className="hover:text-indigo-600 transition-colors cursor-pointer"
+                className="hover:text-[#8A6608] transition-colors cursor-pointer"
               >
                 Departments
               </button>
@@ -1491,7 +1491,7 @@ export default function DailyReportPage() {
                   <span>/</span>
                   <button 
                     onClick={() => { setActiveStep('designations'); }}
-                    className="hover:text-indigo-600 transition-colors cursor-pointer"
+                    className="hover:text-[#8A6608] transition-colors cursor-pointer"
                   >
                     {deptFilter.toUpperCase()}
                   </button>
@@ -1537,18 +1537,18 @@ export default function DailyReportPage() {
                   <span className="text-3xl font-bold text-gray-900">
                     {filteredData.length > 0 ? (filteredData.reduce((acc, curr) => acc + curr.dailyScore, 0) / (filteredData.length * 3) * 100).toFixed(0) : 0}%
                   </span>
-                  <div className="p-2 bg-indigo-50 rounded-xl">
-                    <CheckCircle size={20} className="text-indigo-500" />
+                  <div className="p-2 bg-[#F7F7F5] rounded-xl">
+                    <CheckCircle size={20} className="text-[#8A6608]" />
                   </div>
                 </div>
               </div>
             </div>
 
             {/* QUICK BULK MARKING TOOLBAR (Speed Bar) */}
-            <div className="p-4 rounded-3xl bg-gradient-to-r from-indigo-50 via-slate-50 to-indigo-50/70 border border-indigo-150/70 shadow-sm space-y-3 animate-fadeIn print:hidden">
+            <div className="p-4 rounded-3xl bg-gradient-to-r from-[#F7F7F5] via-slate-50 to-white/70 border border-[#D4A017]/30 shadow-sm space-y-3 animate-fadeIn print:hidden">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-600/20 shrink-0">
+                  <div className="w-9 h-9 rounded-2xl bg-[#0B0B0B] text-white flex items-center justify-center shadow-md shadow-black/10 shrink-0">
                     <Zap size={18} className="text-amber-300 fill-amber-300" />
                   </div>
                   <div>
@@ -1564,7 +1564,7 @@ export default function DailyReportPage() {
                         </span>
                       )}
                       {dirtyCount > 0 && (
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-indigo-100 text-indigo-800 border border-indigo-200">
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-[#F7F7F5] text-[#0B0B0B] border border-[#D4A017]/30">
                           {dirtyCount} Unsaved
                         </span>
                       )}
@@ -1593,7 +1593,7 @@ export default function DailyReportPage() {
                     <button
                       type="button"
                       onClick={() => handleBulkMarkUnmarked('present')}
-                      className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl text-xs font-black uppercase tracking-wider shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98]"
+                      className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-[#0B0B0B] hover:bg-neutral-800 text-white rounded-2xl text-xs font-black uppercase tracking-wider shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98]"
                       title="Mark only remaining unmarked staff as Present"
                     >
                       <CheckCheck size={14} />
@@ -1643,14 +1643,14 @@ export default function DailyReportPage() {
                       <button
                         type="button"
                         onClick={() => handleBulkUniform('yes')}
-                        className="w-full text-left px-3 py-2 text-xs font-bold text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 rounded-xl transition-all"
+                        className="w-full text-left px-3 py-2 text-xs font-bold text-gray-700 hover:bg-[#EFECE4] hover:text-[#8A6608] rounded-xl transition-all"
                       >
                         Mark All Uniform: Yes
                       </button>
                       <button
                         type="button"
                         onClick={() => handleBulkDuty('yes')}
-                        className="w-full text-left px-3 py-2 text-xs font-bold text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 rounded-xl transition-all"
+                        className="w-full text-left px-3 py-2 text-xs font-bold text-gray-700 hover:bg-[#EFECE4] hover:text-[#8A6608] rounded-xl transition-all"
                       >
                         Mark All Duties: Done (Yes)
                       </button>
@@ -1673,13 +1673,13 @@ export default function DailyReportPage() {
             <div className="space-y-4 print:hidden">
               <div className="flex flex-col sm:flex-row gap-3 animate-fadeIn">
                 <div className="flex-1 relative group">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 transition-colors group-focus-within:text-indigo-600" size={18} />
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 transition-colors group-focus-within:text-[#8A6608]" size={18} />
                   <input
                     type="text"
                     placeholder={`Search ${deptFilter === 'all' ? 'global' : deptFilter.replace('-', ' ')} staff by name or role...`}
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="w-full pl-11 pr-4 py-3 rounded-2xl border border-gray-100 bg-white font-semibold text-sm transition-all focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none placeholder:text-gray-300"
+                    className="w-full pl-11 pr-4 py-3 rounded-2xl border border-gray-100 bg-white font-semibold text-sm transition-all focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] outline-none placeholder:text-gray-300"
                   />
                 </div>
                 
@@ -1689,7 +1689,7 @@ export default function DailyReportPage() {
                   onClick={() => setSortBySeniority(!sortBySeniority)}
                   className={`flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-bold text-xs uppercase tracking-wider border transition-all duration-200 select-none ${
                     sortBySeniority
-                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-600/25 ring-2 ring-indigo-500/30 hover:bg-indigo-700'
+                      ? 'bg-[#0B0B0B] text-white border-[#D4A017] shadow-md shadow-black/10 ring-2 ring-[#D4A017]/40 hover:bg-neutral-800'
                       : 'bg-white text-gray-700 border-gray-100 hover:bg-gray-50'
                   }`}
                 >
@@ -1701,7 +1701,7 @@ export default function DailyReportPage() {
               {/* Status Filters */}
               <div className="flex flex-wrap items-center gap-2 pb-2 animate-fadeIn">
                 {[
-                  { id: 'all', label: 'All Statuses', colorClass: 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-500/15' },
+                  { id: 'all', label: 'All Statuses', colorClass: 'bg-[#0B0B0B] text-white border-[#D4A017] shadow-md shadow-black/10' },
                   { id: 'present', label: 'Present', colorClass: 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-500/15' },
                   { id: 'leave', label: 'On Leave', colorClass: 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-500/15' },
                   { id: 'absent', label: 'Absent', colorClass: 'bg-rose-500 text-white border-rose-500 shadow-md shadow-rose-500/15' },
@@ -1738,11 +1738,11 @@ export default function DailyReportPage() {
                       <button
                         type="button"
                         onClick={handleToggleSelectAllVisible}
-                        className="text-gray-400 hover:text-indigo-600 transition-colors p-1"
+                        className="text-gray-400 hover:text-[#8A6608] transition-colors p-1"
                         title={isAllVisibleSelected ? "Deselect All" : "Select All Visible"}
                       >
                         {isAllVisibleSelected ? (
-                          <CheckSquare size={18} className="text-indigo-600" />
+                          <CheckSquare size={18} className="text-[#8A6608]" />
                         ) : (
                           <Square size={18} />
                         )}
@@ -1864,17 +1864,17 @@ export default function DailyReportPage() {
                       <tr 
                         key={row.id} 
                         className={`group transition-all ${
-                          isSelected ? 'bg-indigo-50/50' : row.isDirty ? 'bg-indigo-50/20' : 'hover:bg-gray-50/30'
+                          isSelected ? 'bg-[#F7F7F5]' : row.isDirty ? 'bg-[#F7F7F5]' : 'hover:bg-gray-50/30'
                         }`}
                       >
                         <td className="px-4 py-4 text-center">
                           <button
                             type="button"
                             onClick={() => handleToggleSelectRow(row.id)}
-                            className="text-gray-400 hover:text-indigo-600 transition-colors p-1"
+                            className="text-gray-400 hover:text-[#8A6608] transition-colors p-1"
                           >
                             {isSelected ? (
-                              <CheckSquare size={18} className="text-indigo-600" />
+                              <CheckSquare size={18} className="text-[#8A6608]" />
                             ) : (
                               <Square size={18} />
                             )}
@@ -1883,11 +1883,11 @@ export default function DailyReportPage() {
 
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="min-w-10 h-10 px-2 rounded-xl flex items-center justify-center font-bold text-[10px] bg-indigo-50 text-indigo-600 border border-indigo-100 shrink-0 group-hover:scale-105 transition-transform uppercase tracking-wider">
+                            <div className="min-w-10 h-10 px-2 rounded-xl flex items-center justify-center font-bold text-[10px] bg-[#F7F7F5] text-[#8A6608] border border-[#D4A017]/30 shrink-0 group-hover:scale-105 transition-transform uppercase tracking-wider">
                               {row.employeeId}
                             </div>
                             <div className="flex flex-col">
-                              <span className="text-xs font-black uppercase tracking-wider text-indigo-600 select-none leading-normal">
+                              <span className="text-xs font-black uppercase tracking-wider text-[#8A6608] select-none leading-normal">
                                 {row.designation || 'Staff Member'}
                               </span>
                               {session?.isEditOnly ? (
@@ -1902,7 +1902,7 @@ export default function DailyReportPage() {
                                       e.preventDefault();
                                       router.push(`/hq/dashboard/manager/staff/${row.id.includes('_') ? row.id : `${row.department}_${row.id}`}`);
                                     }}
-                                    className="text-[11px] font-medium text-gray-500 hover:text-indigo-600 transition-colors leading-tight hover:underline cursor-pointer select-none mt-0.5"
+                                    className="text-[11px] font-medium text-gray-500 hover:text-[#8A6608] transition-colors leading-tight hover:underline cursor-pointer select-none mt-0.5"
                                   >
                                     {row.name}
                                   </a>
@@ -1920,7 +1920,7 @@ export default function DailyReportPage() {
                                       });
                                       setIsProformaModalOpen(true);
                                     }}
-                                    className="inline-flex items-center gap-1 mt-1 text-[9px] font-bold text-indigo-600 hover:text-indigo-700 underline uppercase tracking-wider"
+                                    className="inline-flex items-center gap-1 mt-1 text-[9px] font-bold text-[#8A6608] hover:text-[#8A6608] underline uppercase tracking-wider"
                                     title="View Monthly Duty Proforma"
                                   >
                                     <FileText size={11} /> Proforma Sheet
@@ -2093,7 +2093,7 @@ export default function DailyReportPage() {
                                 }
                               }}
                               placeholder="Reason for fine"
-                              className="w-28 px-2 py-1 text-[10px] border border-gray-200 rounded-lg focus:border-indigo-500 font-medium text-center outline-none bg-white transition-all select-none"
+                              className="w-28 px-2 py-1 text-[10px] border border-gray-200 rounded-lg focus:border-[#D4A017] font-medium text-center outline-none bg-white transition-all select-none"
                             />
                             {row.fineReason ? (
                               <div className="flex items-center gap-1.5 mt-1">
@@ -2105,14 +2105,14 @@ export default function DailyReportPage() {
                                     handleInlineUpdate(row.id, 'fines', val);
                                   }}
                                   placeholder="Amount"
-                                  className="w-20 px-2 py-1.5 text-xs text-center border border-gray-200 rounded-xl focus:border-indigo-500 font-bold outline-none bg-white select-none transition-all duration-200"
+                                  className="w-20 px-2 py-1.5 text-xs text-center border border-gray-200 rounded-xl focus:border-[#D4A017] font-bold outline-none bg-white select-none transition-all duration-200"
                                 />
                                 {row.fines > 0 && (
                                   <div className="flex items-center gap-1.5">
                                     <Link
                                       href={`/hq/dashboard/manager/reports/fine-letter?staffId=${encodeURIComponent(row.id)}&amount=${row.fines}&reason=${encodeURIComponent(row.fineReason || '')}`}
                                       target="_blank"
-                                      className="text-[9px] font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-1.5 py-0.5 rounded transition-all"
+                                      className="text-[9px] font-bold text-[#8A6608] hover:text-[#8A6608] bg-[#F7F7F5] hover:bg-[#EFECE4] px-1.5 py-0.5 rounded transition-all"
                                       title="Generate Fine Disciplinary Letter"
                                     >
                                       Letter ↗
@@ -2152,14 +2152,14 @@ export default function DailyReportPage() {
                   className="flex items-center gap-2 font-bold text-gray-700"
                 >
                   {isAllVisibleSelected ? (
-                    <CheckSquare size={16} className="text-indigo-600" />
+                    <CheckSquare size={16} className="text-[#8A6608]" />
                   ) : (
                     <Square size={16} className="text-gray-400" />
                   )}
                   <span>Select All Visible ({currentVisibleRows.length})</span>
                 </button>
                 {selectedIds.length > 0 && (
-                  <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg">
+                  <span className="text-[10px] font-bold text-[#8A6608] bg-[#F7F7F5] px-2 py-0.5 rounded-lg">
                     {selectedIds.length} Selected
                   </span>
                 )}
@@ -2171,7 +2171,7 @@ export default function DailyReportPage() {
                   <div 
                     key={row.id} 
                     className={`p-4 rounded-2xl bg-white border border-gray-100 shadow-sm flex flex-col gap-3.5 transition-all ${
-                      isSelected ? 'ring-2 ring-indigo-600 border-indigo-200 bg-indigo-50/10' : row.isDirty ? 'ring-2 ring-indigo-500/20 border-indigo-200' : 'hover:shadow-md'
+                      isSelected ? 'ring-2 ring-[#D4A017]/40 border-[#D4A017]/30 bg-[#F7F7F5]' : row.isDirty ? 'ring-2 ring-[#D4A017]/40 border-[#D4A017]/30' : 'hover:shadow-md'
                     }`}
                   >
                     {/* Mobile Header */}
@@ -2180,15 +2180,15 @@ export default function DailyReportPage() {
                         <button
                           type="button"
                           onClick={() => handleToggleSelectRow(row.id)}
-                          className="text-gray-400 hover:text-indigo-600 shrink-0"
+                          className="text-gray-400 hover:text-[#8A6608] shrink-0"
                         >
                           {isSelected ? (
-                            <CheckSquare size={18} className="text-indigo-600" />
+                            <CheckSquare size={18} className="text-[#8A6608]" />
                           ) : (
                             <Square size={18} />
                           )}
                         </button>
-                        <div className="w-10 h-10 px-2 rounded-xl flex items-center justify-center font-bold text-[10px] bg-indigo-50 text-indigo-600 border border-indigo-100 shrink-0 uppercase tracking-wider">
+                        <div className="w-10 h-10 px-2 rounded-xl flex items-center justify-center font-bold text-[10px] bg-[#F7F7F5] text-[#8A6608] border border-[#D4A017]/30 shrink-0 uppercase tracking-wider">
                           {row.employeeId}
                         </div>
                         <div className="flex flex-col min-w-0">
@@ -2206,7 +2206,7 @@ export default function DailyReportPage() {
                                 e.preventDefault();
                                 router.push(`/hq/dashboard/manager/staff/${row.id.includes('_') ? row.id : `${row.department}_${row.id}`}`);
                               }}
-                              className="text-[11px] font-medium text-gray-500 hover:text-indigo-600 transition-colors leading-tight hover:underline cursor-pointer select-none mt-0.5 truncate"
+                              className="text-[11px] font-medium text-gray-500 hover:text-[#8A6608] transition-colors leading-tight hover:underline cursor-pointer select-none mt-0.5 truncate"
                             >
                               {row.name}
                             </a>
@@ -2267,7 +2267,7 @@ export default function DailyReportPage() {
                                   lateMinutes: calculateLateMinutes(start, defaultArrival)
                                 });
                               }}
-                              className="inline-block font-mono text-[9px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg border border-indigo-100 hover:bg-indigo-100 cursor-pointer select-none"
+                              className="inline-block font-mono text-[9px] font-bold text-[#8A6608] bg-[#F7F7F5] px-2 py-0.5 rounded-lg border border-[#D4A017]/30 hover:bg-[#EFECE4] cursor-pointer select-none"
                             >
                               Arrived @ {(row as any).arrivalTime || 'Set Time'}
                             </span>
@@ -2408,7 +2408,7 @@ export default function DailyReportPage() {
                               }
                             }}
                             placeholder="Deduction reason..."
-                            className="w-full px-3 py-1.5 border border-gray-200 rounded-xl text-xs font-semibold placeholder:text-gray-300 outline-none focus:border-indigo-500 bg-white"
+                            className="w-full px-3 py-1.5 border border-gray-200 rounded-xl text-xs font-semibold placeholder:text-gray-300 outline-none focus:border-[#D4A017] bg-white"
                           />
                           {row.fineReason ? (
                             <div className="flex items-center gap-2">
@@ -2420,14 +2420,14 @@ export default function DailyReportPage() {
                                   handleInlineUpdate(row.id, 'fines', val);
                                 }}
                                 placeholder="Fine amount"
-                                className="flex-1 px-3 py-1.5 border border-gray-200 rounded-xl text-xs font-bold outline-none focus:border-indigo-500 bg-white"
+                                className="flex-1 px-3 py-1.5 border border-gray-200 rounded-xl text-xs font-bold outline-none focus:border-[#D4A017] bg-white"
                               />
                               {row.fines > 0 && (
                                 <div className="flex items-center gap-2 shrink-0">
                                   <Link
                                     href={`/hq/dashboard/manager/reports/fine-letter?staffId=${encodeURIComponent(row.id)}&amount=${row.fines}&reason=${encodeURIComponent(row.fineReason || '')}`}
                                     target="_blank"
-                                    className="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-xl text-xs font-bold transition-colors flex items-center gap-1"
+                                    className="px-2.5 py-1.5 bg-[#F7F7F5] hover:bg-[#EFECE4] text-[#8A6608] rounded-xl text-xs font-bold transition-colors flex items-center gap-1"
                                     title="Generate Fine Disciplinary Letter"
                                   >
                                     Letter ↗
@@ -2487,7 +2487,7 @@ export default function DailyReportPage() {
         {selectedIds.length > 0 && (
           <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-5xl w-[95%] sm:w-auto bg-gray-900/95 backdrop-blur-md text-white px-4 sm:px-6 py-3.5 rounded-3xl shadow-2xl border border-white/10 flex flex-wrap items-center justify-between gap-3 animate-in fade-in slide-in-from-bottom-5 duration-200">
             <div className="flex items-center gap-2.5 shrink-0">
-              <div className="w-7 h-7 rounded-xl bg-indigo-500 text-white flex items-center justify-center text-xs font-black shadow-inner">
+              <div className="w-7 h-7 rounded-xl bg-[#0B0B0B] text-white flex items-center justify-center text-xs font-black shadow-inner">
                 {selectedIds.length}
               </div>
               <span className="text-xs font-bold uppercase tracking-wider text-gray-200">Selected</span>
@@ -2583,7 +2583,7 @@ export default function DailyReportPage() {
                     <label
                       key={item.key}
                       className={`flex items-center justify-between p-3 rounded-2xl border transition-all cursor-pointer ${
-                        isChecked ? 'bg-indigo-50/40 border-indigo-100 text-indigo-900 font-bold' : 'bg-gray-50/30 border-gray-100 text-gray-600 hover:bg-gray-50'
+                        isChecked ? 'bg-[#F7F7F5] border-[#D4A017]/30 text-[#0B0B0B] font-bold' : 'bg-gray-50/30 border-gray-100 text-gray-600 hover:bg-gray-50'
                       }`}
                     >
                       <span className="text-xs font-bold uppercase tracking-wider select-none">{item.label}</span>
@@ -2600,7 +2600,7 @@ export default function DailyReportPage() {
                             return { ...prev, checkedKeys: newChecked };
                           });
                         }}
-                        className="w-4 h-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                        className="w-4 h-4 rounded border-gray-300 text-[#8A6608] focus:ring-[#D4A017]/30 cursor-pointer"
                       />
                     </label>
                   );
@@ -2617,7 +2617,7 @@ export default function DailyReportPage() {
                     value={newCustomItemText}
                     onChange={(e) => setNewCustomItemText(e.target.value)}
                     placeholder={activeChecklist.type === 'uniform' ? 'e.g. Socks, Apron, Lab Coat...' : 'e.g. Reception, Gate Duty, Data Entry...'}
-                    className="flex-1 px-3 py-2 border border-gray-200 rounded-xl text-xs font-semibold placeholder:text-gray-300 outline-none focus:border-indigo-500 bg-white"
+                    className="flex-1 px-3 py-2 border border-gray-200 rounded-xl text-xs font-semibold placeholder:text-gray-300 outline-none focus:border-[#D4A017] bg-white"
                   />
                   <datalist id="common-uniform-items">
                     <option value="Uniform" />
@@ -2664,7 +2664,7 @@ export default function DailyReportPage() {
                       setNewCustomItemText('');
                       toast.success(`Added "${label}" to checklist`);
                     }}
-                    className="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 font-bold text-xs uppercase tracking-wider rounded-xl transition-all select-none"
+                    className="px-4 py-2 bg-[#F7F7F5] hover:bg-[#EFECE4] text-[#8A6608] font-bold text-xs uppercase tracking-wider rounded-xl transition-all select-none"
                   >
                     + Add
                   </button>
@@ -2686,7 +2686,7 @@ export default function DailyReportPage() {
                 <button
                   type="button"
                   onClick={() => handleSaveChecklist(activeChecklist.id, activeChecklist.type, activeChecklist.checkedKeys, activeChecklist.items)}
-                  className="flex-1 px-4 py-2.5 bg-indigo-600 text-white font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-indigo-700 transition-all select-none shadow-sm"
+                  className="flex-1 px-4 py-2.5 bg-[#0B0B0B] text-white font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-neutral-800 transition-all select-none shadow-sm"
                 >
                   Save Changes
                 </button>
@@ -2727,7 +2727,7 @@ export default function DailyReportPage() {
                         return { ...prev, arrivalTime: arrival, lateMinutes: lateMins };
                       });
                     }}
-                    className="w-full bg-white border border-gray-200 text-gray-700 rounded-xl px-3 py-2 text-sm font-mono font-bold outline-none focus:border-indigo-500 cursor-pointer select-none"
+                    className="w-full bg-white border border-gray-200 text-gray-700 rounded-xl px-3 py-2 text-sm font-mono font-bold outline-none focus:border-[#D4A017] cursor-pointer select-none"
                   />
                 </div>
 
@@ -2761,7 +2761,7 @@ export default function DailyReportPage() {
                     }));
                     setLatePicker(null);
                   }}
-                  className="flex-1 px-4 py-2.5 bg-indigo-600 text-white font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-indigo-700 transition-all select-none shadow-sm"
+                  className="flex-1 px-4 py-2.5 bg-[#0B0B0B] text-white font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-neutral-800 transition-all select-none shadow-sm"
                 >
                   Confirm
                 </button>
@@ -2778,7 +2778,7 @@ export default function DailyReportPage() {
             <div className="flex justify-between items-end mb-8 pb-6 border-b border-gray-100">
               <div>
                 <h1 className="text-3xl font-bold text-gray-900 leading-none">Khan Hub HQ</h1>
-                <p className="text-xs font-bold text-indigo-600 uppercase tracking-widest mt-2">Performance Intelligence Ledger</p>
+                <p className="text-xs font-bold text-[#8A6608] uppercase tracking-widest mt-2">Performance Intelligence Ledger</p>
                 <p className="text-sm text-gray-600 mt-2 font-medium">{new Date(reportDate).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
               </div>
               <div className="text-right">
@@ -2819,8 +2819,8 @@ export default function DailyReportPage() {
                   <span className="text-3xl font-bold text-gray-900">
                     {filteredData.length > 0 ? (filteredData.reduce((acc, curr) => acc + curr.dailyScore, 0) / (filteredData.length * 3) * 100).toFixed(0) : 0}%
                   </span>
-                  <div className="p-2 bg-indigo-50 rounded-xl">
-                    <CheckCircle size={20} className="text-indigo-500" />
+                  <div className="p-2 bg-[#F7F7F5] rounded-xl">
+                    <CheckCircle size={20} className="text-[#8A6608]" />
                   </div>
                 </div>
               </div>
@@ -2844,7 +2844,7 @@ export default function DailyReportPage() {
                     <tr key={row.id} className="transition-all">
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="min-w-10 h-10 px-2 rounded-xl flex items-center justify-center font-bold text-[10px] bg-indigo-50 text-indigo-600 border border-indigo-100 uppercase tracking-wider">
+                          <div className="min-w-10 h-10 px-2 rounded-xl flex items-center justify-center font-bold text-[10px] bg-[#F7F7F5] text-[#8A6608] border border-[#D4A017]/30 uppercase tracking-wider">
                             {row.employeeId}
                           </div>
                           <div>
@@ -3010,7 +3010,7 @@ export default function DailyReportPage() {
                     value={proformaSearch}
                     onChange={(e) => setProformaSearch(e.target.value)}
                     placeholder="Search staff by name, role or department..."
-                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs font-medium focus:outline-none focus:border-indigo-500"
+                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs font-medium focus:outline-none focus:border-[#D4A017]"
                   />
                 </div>
               </div>
@@ -3043,13 +3043,13 @@ export default function DailyReportPage() {
                         setIsProformaPickerOpen(false);
                         setIsProformaModalOpen(true);
                       }}
-                      className="w-full text-left py-2.5 px-3 hover:bg-indigo-50/60 rounded-xl flex items-center justify-between transition-colors group"
+                      className="w-full text-left py-2.5 px-3 hover:bg-[#EFECE4] rounded-xl flex items-center justify-between transition-colors group"
                     >
                       <div>
-                        <p className="text-xs font-bold text-gray-900 group-hover:text-indigo-600">{m.name}</p>
+                        <p className="text-xs font-bold text-gray-900 group-hover:text-[#8A6608]">{m.name}</p>
                         <p className="text-[10px] text-gray-400 font-medium">{m.designation || 'Staff'} · <span className="uppercase">{m.department}</span></p>
                       </div>
-                      <FileText size={14} className="text-gray-300 group-hover:text-indigo-600" />
+                      <FileText size={14} className="text-gray-300 group-hover:text-[#8A6608]" />
                     </button>
                   ))}
               </div>

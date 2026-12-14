@@ -64,15 +64,15 @@ export default function ITStudentPortalDetailPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/5 pb-10">
           <div>
             <h1 className="text-4xl md:text-6xl font-black text-black tracking-tighter leading-tight">
-              Hello, <span className="text-indigo-600">{student.name.split(' ')[0]}</span>! 👋
+              Hello, <span className="text-[#8A6608]">{student.name.split(' ')[0]}</span>! 👋
             </h1>
             <p className="text-xs text-gray-400 font-black uppercase tracking-[0.3em] mt-4 flex items-center gap-2">
-              <GraduationCap size={14} className="text-indigo-500" />
+              <GraduationCap size={14} className="text-[#8A6608]" />
               IT Learning Portal • {student.course || 'Technology Intern'}
             </p>
           </div>
           <div className="bg-white border border-black/5 rounded-2xl px-6 py-4 shadow-sm flex items-center gap-4">
-            <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 font-black">
+            <div className="w-10 h-10 rounded-xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608] font-black">
               {student.id.slice(-2)}
             </div>
             <div>
@@ -84,9 +84,9 @@ export default function ITStudentPortalDetailPage() {
 
         {/* Overview Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white rounded-[3rem] p-8 border border-black/5 shadow-sm group hover:border-indigo-500/20 transition-all">
+          <div className="bg-white rounded-[3rem] p-8 border border-black/5 shadow-sm group hover:border-[#D4A017]/50 transition-all">
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600"><BookOpen size={20} /></div>
+              <div className="w-10 h-10 rounded-xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]"><BookOpen size={20} /></div>
               <h3 className="text-sm font-black uppercase tracking-tight">Curriculum</h3>
             </div>
             <p className="text-2xl font-black text-black">{student.course}</p>
@@ -104,7 +104,7 @@ export default function ITStudentPortalDetailPage() {
 
           <div className="bg-white rounded-[3rem] p-8 border border-black/5 shadow-sm">
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600"><Award size={20} /></div>
+              <div className="w-10 h-10 rounded-xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]"><Award size={20} /></div>
               <h3 className="text-sm font-black uppercase tracking-tight">Status</h3>
             </div>
             <div className="flex items-center gap-2">
@@ -122,7 +122,7 @@ export default function ITStudentPortalDetailPage() {
               <div className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm space-y-8">
                  <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-100">
+                      <div className="w-12 h-12 rounded-2xl bg-[#0B0B0B] flex items-center justify-center text-white shadow-lg shadow-black/10">
                         <DollarSign size={24} />
                       </div>
                       <h2 className="text-xl font-black text-black uppercase tracking-tight">Financial Summary</h2>
@@ -139,7 +139,7 @@ export default function ITStudentPortalDetailPage() {
                     </div>
                     <div className="w-full h-4 bg-gray-100 rounded-full overflow-hidden border border-black/5">
                        <div 
-                         className="h-full bg-indigo-600 transition-all duration-1000 shadow-[0_0_15px_rgba(79,70,229,0.3)]" 
+                         className="h-full bg-[#0B0B0B] transition-all duration-1000 shadow-[0_0_15px_rgba(79,70,229,0.3)]" 
                          style={{ width: `${feeStatus}%` }}
                        />
                     </div>
@@ -150,7 +150,7 @@ export default function ITStudentPortalDetailPage() {
                        <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Balance Due</p>
                        <p className="text-lg font-black text-black">PKR {(student.totalFee - student.feePaid).toLocaleString()}</p>
                     </div>
-                    <button className="bg-black text-white rounded-2xl p-6 font-black text-xs uppercase tracking-widest hover:bg-indigo-600 transition-all flex items-center justify-center gap-3 active:scale-95 shadow-xl">
+                    <button className="bg-black text-white rounded-2xl p-6 font-black text-xs uppercase tracking-widest hover:bg-neutral-800 transition-all flex items-center justify-center gap-3 active:scale-95 shadow-xl">
                        Get Invoice <FileText size={16} />
                     </button>
                  </div>
@@ -166,9 +166,9 @@ export default function ITStudentPortalDetailPage() {
                 </div>
                 
                 <div className="space-y-4">
-                   <div className="p-6 bg-gray-50 rounded-2xl border border-black/5 flex items-center justify-between group hover:bg-white hover:border-indigo-200 transition-all">
+                   <div className="p-6 bg-gray-50 rounded-2xl border border-black/5 flex items-center justify-between group hover:bg-white hover:border-[#D4A017]/50 transition-all">
                       <div className="flex items-center gap-4">
-                         <div className="w-10 h-10 rounded-xl bg-white border border-black/5 flex items-center justify-center text-indigo-600 font-black text-xs">01</div>
+                         <div className="w-10 h-10 rounded-xl bg-white border border-black/5 flex items-center justify-center text-[#8A6608] font-black text-xs">01</div>
                          <div>
                             <p className="text-sm font-black text-black uppercase">Initial Tech Assessment</p>
                             <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">Foundations & Logic</p>
@@ -176,7 +176,7 @@ export default function ITStudentPortalDetailPage() {
                       </div>
                       <CheckCircle size={20} className="text-green-500" />
                    </div>
-                   <div className="p-6 bg-gray-50 rounded-2xl border border-black/5 flex items-center justify-between group hover:bg-white hover:border-indigo-200 transition-all opacity-50">
+                   <div className="p-6 bg-gray-50 rounded-2xl border border-black/5 flex items-center justify-between group hover:bg-white hover:border-[#D4A017]/50 transition-all opacity-50">
                       <div className="flex items-center gap-4">
                          <div className="w-10 h-10 rounded-xl bg-white border border-black/5 flex items-center justify-center text-gray-400 font-black text-xs">02</div>
                          <div>
@@ -192,11 +192,11 @@ export default function ITStudentPortalDetailPage() {
 
            {/* Sidebar Info */}
            <div className="space-y-10">
-              <div className="bg-indigo-600 rounded-[3rem] p-10 text-white shadow-2xl shadow-indigo-200 relative overflow-hidden group">
+              <div className="bg-[#0B0B0B] rounded-[3rem] p-10 text-white shadow-2xl shadow-black/10 relative overflow-hidden group">
                  <div className="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-1000" />
                  <h3 className="text-2xl font-black uppercase tracking-tighter mb-4">Support Hub</h3>
                  <p className="text-xs text-indigo-100 font-bold leading-relaxed mb-10 uppercase tracking-tight">Need technical assistance or have queries regarding your course track?</p>
-                 <button className="w-full bg-white text-indigo-600 rounded-[1.5rem] py-5 font-black text-[10px] uppercase tracking-[0.2em] shadow-xl hover:shadow-2xl transition-all active:scale-95">
+                 <button className="w-full bg-white text-[#8A6608] rounded-[1.5rem] py-5 font-black text-[10px] uppercase tracking-[0.2em] shadow-xl hover:shadow-2xl transition-all active:scale-95">
                     Contact Mentor
                  </button>
               </div>
@@ -205,11 +205,11 @@ export default function ITStudentPortalDetailPage() {
                  <h4 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em]">Personal Profile</h4>
                  <div className="space-y-6">
                     <div className="flex items-center gap-4">
-                       <User size={18} className="text-indigo-600" />
+                       <User size={18} className="text-[#8A6608]" />
                        <p className="text-xs font-black text-black">{student.name}</p>
                     </div>
                     <div className="flex items-center gap-4">
-                       <Calendar size={18} className="text-indigo-600" />
+                       <Calendar size={18} className="text-[#8A6608]" />
                        <p className="text-xs font-black text-black">Member since {formatDateDMY(student.joiningDate)}</p>
                     </div>
                  </div>

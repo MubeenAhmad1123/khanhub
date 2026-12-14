@@ -85,19 +85,19 @@ export default function CareerProgressTab({ seekerId, session }: { seekerId: str
   }));
 
   if (loading) {
-    return <div className="py-12 flex justify-center"><Loader2 className="animate-spin text-orange-600" /></div>;
+    return <div className="py-12 flex justify-center"><Loader2 className="animate-spin text-[#D4A017]" /></div>;
   }
 
   return (
     <div className="space-y-6 animate-in fade-in duration-500 overflow-x-hidden w-full max-full">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 border-b border-gray-100 pb-4">
         <h2 className="text-xl font-black text-gray-900 flex items-center gap-2">
-          <Target className="text-orange-600" size={24} />
+          <Target className="text-[#D4A017]" size={24} />
           Career Growth Tracking
         </h2>
         <button
           onClick={() => setShowAddModal(true)}
-          className="w-full sm:w-auto bg-orange-600 hover:bg-orange-700 text-white px-5 py-2.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-900/10 active:scale-95 transition-all"
+          className="w-full sm:w-auto bg-[#D4A017] hover:bg-[#c29114] text-[#0B0B0B] px-5 py-2.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all cursor-pointer"
         >
           <Plus size={16} /> Log Growth
         </button>
@@ -114,20 +114,20 @@ export default function CareerProgressTab({ seekerId, session }: { seekerId: str
           <div className="h-64 w-full bg-white border border-gray-100 rounded-[2rem] p-6 shadow-sm">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#9ca3af' }} />
-                <YAxis domain={[1, 4]} ticks={[1,2,3,4]} axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#9ca3af' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#4B5563', fontWeight: 600 }} />
+                <YAxis domain={[1, 4]} ticks={[1,2,3,4]} axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#4B5563', fontWeight: 600 }} />
                 <Tooltip 
-                  contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                  contentStyle={{ borderRadius: '12px', border: '1px solid #D4A017', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)', backgroundColor: '#fff', color: '#0B0B0B' }}
                   formatter={(value: number, name: string, props: any) => [props.payload.label, 'Level']}
                 />
                 <Line 
                   type="monotone" 
                   dataKey="score" 
-                  stroke="#f97316" 
+                  stroke="#0B0B0B" 
                   strokeWidth={3} 
-                  dot={{ r: 6, fill: '#f97316', strokeWidth: 2, stroke: '#fff' }} 
-                  activeDot={{ r: 8 }} 
+                  dot={{ r: 6, fill: '#D4A017', strokeWidth: 2, stroke: '#0B0B0B' }} 
+                  activeDot={{ r: 8, fill: '#D4A017', stroke: '#0B0B0B' }} 
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -135,7 +135,7 @@ export default function CareerProgressTab({ seekerId, session }: { seekerId: str
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {progress.map(p => (
-              <div key={p.id} className="bg-white border border-gray-100 p-6 rounded-2xl shadow-sm hover:border-orange-200 transition-colors">
+              <div key={p.id} className="bg-white border border-gray-100 p-6 rounded-2xl shadow-sm hover:border-[#D4A017]/60 transition-colors">
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-3">
                   <h3 className="font-black text-gray-900">Week {p.weekNumber} Review</h3>
                   <div className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${
@@ -219,7 +219,7 @@ export default function CareerProgressTab({ seekerId, session }: { seekerId: str
                 <textarea rows={3} value={notes} onChange={e => setNotes(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-orange-500 outline-none resize-none" placeholder="Enter weekly performance feedback..."></textarea>
               </div>
 
-              <button type="submit" disabled={saving} className="w-full bg-orange-600 hover:bg-orange-700 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-2 transition shadow-lg shadow-orange-100 disabled:opacity-70 mt-4">
+              <button type="submit" disabled={saving} className="w-full bg-[#D4A017] hover:bg-[#c29114] text-[#0B0B0B] font-black py-4 rounded-2xl flex items-center justify-center gap-2 transition shadow-sm disabled:opacity-70 mt-4 cursor-pointer">
                 {saving ? <Loader2 className="w-5 h-5 animate-spin" /> : <Plus size={18} />}
                 {saving ? 'Saving...' : 'Save Weekly Review'}
               </button>

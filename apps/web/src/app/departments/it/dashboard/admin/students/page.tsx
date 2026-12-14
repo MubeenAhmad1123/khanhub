@@ -81,14 +81,14 @@ export default function ITStudentsListPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-b border-black/5 pb-8">
           <div>
             <h1 className="text-3xl md:text-5xl font-black text-black flex items-center gap-4 tracking-tighter">
-              <GraduationCap className="w-10 h-10 text-indigo-600" />
+              <GraduationCap className="w-10 h-10 text-[#8A6608]" />
               IT Intern Registry
             </h1>
             <p className="text-sm text-gray-400 font-bold uppercase tracking-widest mt-2">Managing the next generation of tech talent</p>
           </div>
           <Link 
             href="/departments/it/dashboard/admin/students/new"
-            className="bg-indigo-600 hover:bg-black text-white px-8 py-4 rounded-[2rem] font-black text-sm flex items-center justify-center gap-3 shadow-2xl shadow-indigo-200 active:scale-95 transition-all"
+            className="bg-[#0B0B0B] hover:bg-black text-white px-8 py-4 rounded-[2rem] font-black text-sm flex items-center justify-center gap-3 shadow-2xl shadow-black/10 active:scale-95 transition-all"
           >
             <Plus className="w-5 h-5" />
             Enrol New Student
@@ -98,7 +98,7 @@ export default function ITStudentsListPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-white rounded-[2.5rem] p-8 shadow-sm border border-black/5">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600"><Laptop className="w-6 h-6" /></div>
+              <div className="w-12 h-12 rounded-2xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]"><Laptop className="w-6 h-6" /></div>
               <div><p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Active Interns</p><p className="text-2xl font-black text-black">{students.filter(s => s.status === 'active').length}</p></div>
             </div>
           </div>
@@ -130,7 +130,7 @@ export default function ITStudentsListPage() {
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search interns by name or course..."
-              className="w-full bg-white border border-black/5 rounded-[2rem] pl-14 pr-6 py-5 text-sm font-bold outline-none focus:border-indigo-500/50 focus:ring-4 focus:ring-indigo-500/5 transition-all shadow-sm"
+              className="w-full bg-white border border-black/5 rounded-[2rem] pl-14 pr-6 py-5 text-sm font-bold outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all shadow-sm"
             />
           </div>
           <div className="flex gap-2 w-full sm:w-auto overflow-x-auto pb-2 sm:pb-0">
@@ -162,15 +162,15 @@ export default function ITStudentsListPage() {
               <Link 
                 href={`/departments/it/dashboard/admin/students/${student.id}`} 
                 key={student.id}
-                className="bg-white rounded-[2.5rem] p-8 border border-black/5 hover:border-indigo-500 shadow-sm hover:shadow-2xl transition-all group active:scale-[0.98] relative overflow-hidden"
+                className="bg-white rounded-[2.5rem] p-8 border border-black/5 hover:border-[#D4A017]/50 shadow-sm hover:shadow-2xl transition-all group active:scale-[0.98] relative overflow-hidden"
               >
                 <div className="flex items-center gap-6 mb-8">
-                  <div className="w-20 h-20 rounded-[1.5rem] bg-indigo-50 text-indigo-600 flex items-center justify-center font-black text-3xl">
+                  <div className="w-20 h-20 rounded-[1.5rem] bg-[#F7F7F5] text-[#8A6608] flex items-center justify-center font-black text-3xl">
                     {student.name.charAt(0).toUpperCase()}
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="text-xl font-black text-black truncate leading-tight">{student.name}</h3>
-                    <p className="text-[10px] font-black text-indigo-500 uppercase tracking-widest mt-2">{student.id}</p>
+                    <p className="text-[10px] font-black text-[#8A6608] uppercase tracking-widest mt-2">{student.id}</p>
                   </div>
                 </div>
 
@@ -191,10 +191,10 @@ export default function ITStudentsListPage() {
 
                   <div className="pt-6 border-t border-black/5 flex items-center justify-between">
                     <div className="flex items-center gap-2 text-[10px] font-black text-gray-400 uppercase tracking-widest">
-                      <Calendar size={14} className="text-indigo-400" />
+                      <Calendar size={14} className="text-[#D4A017]" />
                       {formatDateDMY(student.joiningDate)}
                     </div>
-                    <div className="w-10 h-10 rounded-2xl bg-black text-white flex items-center justify-center group-hover:bg-indigo-600 transition-colors">
+                    <div className="w-10 h-10 rounded-2xl bg-black text-white flex items-center justify-center group-hover:bg-neutral-800 transition-colors">
                       <ChevronRight size={18} />
                     </div>
                   </div>

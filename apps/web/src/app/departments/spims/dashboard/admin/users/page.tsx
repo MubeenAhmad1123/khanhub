@@ -141,7 +141,7 @@ export default function UserManagementPage() {
       case 'staff': return <span className="flex items-center gap-1 bg-teal-50 text-teal-700 font-medium px-2.5 py-1 rounded text-xs tracking-wider uppercase border border-teal-200"><UserCog className="w-3 h-3" /> Staff</span>;
       case 'admin': return <span className="flex items-center gap-1 bg-blue-50 text-blue-700 font-medium px-2.5 py-1 rounded text-xs tracking-wider uppercase border border-blue-200"><Shield className="w-3 h-3" /> Admin</span>;
       case 'cashier': return <span className="flex items-center gap-1 bg-amber-50 text-amber-700 font-medium px-2.5 py-1 rounded text-xs tracking-wider uppercase border border-amber-200"><CreditCard className="w-3 h-3" /> Cashier</span>;
-      case 'superadmin': return <span className="flex items-center gap-1 bg-purple-50 text-purple-700 font-medium px-2.5 py-1 rounded text-xs tracking-wider uppercase border border-purple-200"><Shield className="w-3 h-3" /> Super Admin</span>;
+      case 'superadmin': return <span className="flex items-center gap-1 bg-[#F7F7F5] text-[#0B0B0B] font-medium px-2.5 py-1 rounded text-xs tracking-wider uppercase border border-[#D4A017]/30"><Shield className="w-3 h-3" /> Super Admin</span>;
       default: return <span className="bg-gray-100 text-gray-700 px-2.5 py-1 rounded text-xs uppercase">{role}</span>;
     }
   };

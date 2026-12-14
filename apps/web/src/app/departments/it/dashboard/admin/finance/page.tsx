@@ -147,16 +147,16 @@ export default function ITFinancePage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/5 pb-10">
           <div>
             <h1 className="text-4xl md:text-6xl font-black text-black tracking-tighter leading-tight">
-              Tech <span className="text-indigo-600">Treasury</span> 💸
+              Tech <span className="text-[#8A6608]">Treasury</span> 💸
             </h1>
             <p className="text-xs text-gray-400 font-black uppercase tracking-[0.3em] mt-4 flex items-center gap-2">
-              <TrendingUp size={14} className="text-indigo-500" />
+              <TrendingUp size={14} className="text-[#8A6608]" />
               IT Financial Ledger • Revenue Tracking
             </p>
           </div>
           <button 
             onClick={() => setShowAddModal(true)}
-            className="flex items-center gap-3 px-10 py-5 bg-black text-white rounded-[2.5rem] text-[13px] font-black hover:bg-indigo-600 transition-all active:scale-95 shadow-2xl shadow-black/10 group"
+            className="flex items-center gap-3 px-10 py-5 bg-black text-white rounded-[2.5rem] text-[13px] font-black hover:bg-neutral-800 transition-all active:scale-95 shadow-2xl shadow-black/10 group"
           >
             <Plus size={20} className="group-hover:rotate-90 transition-transform" /> 
             Record Entry
@@ -165,10 +165,10 @@ export default function ITFinancePage() {
 
         {/* Stats Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm group hover:border-indigo-500/20 transition-all">
+          <div className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm group hover:border-[#D4A017]/50 transition-all">
             <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Current Balance</p>
             <p className="text-3xl font-black text-black tracking-tight">PKR {stats.balance.toLocaleString()}</p>
-            <div className="mt-4 flex items-center gap-2 text-[10px] font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full w-fit">
+            <div className="mt-4 flex items-center gap-2 text-[10px] font-bold text-[#8A6608] bg-[#F7F7F5] px-3 py-1 rounded-full w-fit">
               <ArrowUpRight size={12} /> Net Liquidity
             </div>
           </div>
@@ -198,7 +198,7 @@ export default function ITFinancePage() {
         <div className="bg-white rounded-[3rem] border border-black/5 shadow-sm overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-700">
           <div className="p-10 border-b border-black/5 flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-200">
+              <div className="w-12 h-12 rounded-2xl bg-[#0B0B0B] flex items-center justify-center text-white shadow-lg shadow-black/10">
                 <Banknote size={24} />
               </div>
               <h2 className="text-xl font-black text-black tracking-tight uppercase">Recent Transactions</h2>
@@ -273,7 +273,7 @@ export default function ITFinancePage() {
                       <select 
                         value={formData.type}
                         onChange={(e) => setFormData({...formData, type: e.target.value})}
-                        className="w-full bg-gray-50 border-none rounded-2xl px-5 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                        className="w-full bg-gray-50 border-none rounded-2xl px-5 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                       >
                         <option value="income">INCOME (+)</option>
                         <option value="expense">EXPENSE (-)</option>
@@ -284,7 +284,7 @@ export default function ITFinancePage() {
                       <select 
                         value={formData.category}
                         onChange={(e) => setFormData({...formData, category: e.target.value})}
-                        className="w-full bg-gray-50 border-none rounded-2xl px-5 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                        className="w-full bg-gray-50 border-none rounded-2xl px-5 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                       >
                         <option value="tuition">TUITION FEE</option>
                         <option value="project">PROJECT PAYMENT</option>
@@ -303,7 +303,7 @@ export default function ITFinancePage() {
                       required
                       value={formData.amount}
                       onChange={(e) => setFormData({...formData, amount: e.target.value})}
-                      className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 text-lg font-black outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                      className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 text-lg font-black outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                       placeholder="0.00"
                     />
                   </div>
@@ -315,7 +315,7 @@ export default function ITFinancePage() {
                       required
                       value={formData.description}
                       onChange={(e) => setFormData({...formData, description: e.target.value})}
-                      className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                      className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                       placeholder="e.g. Web Project for Client X"
                     />
                   </div>
@@ -327,7 +327,7 @@ export default function ITFinancePage() {
                         type="date"
                         value={formData.date}
                         onChange={(e) => setFormData({...formData, date: e.target.value})}
-                        className="w-full bg-gray-50 border-none rounded-2xl px-5 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                        className="w-full bg-gray-50 border-none rounded-2xl px-5 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                       />
                     </div>
                     <div className="space-y-3">
@@ -336,7 +336,7 @@ export default function ITFinancePage() {
                         type="text"
                         value={formData.entityName}
                         onChange={(e) => setFormData({...formData, entityName: e.target.value})}
-                        className="w-full bg-gray-50 border-none rounded-2xl px-5 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                        className="w-full bg-gray-50 border-none rounded-2xl px-5 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                         placeholder="Student/Client"
                       />
                     </div>
@@ -354,7 +354,7 @@ export default function ITFinancePage() {
                   <button 
                     type="submit"
                     disabled={isSaving}
-                    className="px-10 py-4 bg-black text-white rounded-[1.5rem] text-[11px] font-black uppercase tracking-widest hover:bg-indigo-600 transition-all flex items-center gap-3 shadow-xl active:scale-95"
+                    className="px-10 py-4 bg-black text-white rounded-[1.5rem] text-[11px] font-black uppercase tracking-widest hover:bg-neutral-800 transition-all flex items-center gap-3 shadow-xl active:scale-95"
                   >
                     {isSaving ? <Loader2 size={16} className="animate-spin" /> : 'Commit Entry'}
                   </button>

@@ -40,7 +40,7 @@ export default function VoiceDisambiguationCard() {
 
         {/* Header */}
         <div className="flex items-center gap-3 mb-6">
-          <div className="p-3 bg-indigo-50 border border-indigo-100 text-indigo-600 rounded-2xl">
+          <div className="p-3 bg-[#F7F7F5] border border-[#D4A017]/30 text-[#8A6608] rounded-2xl">
             <ShieldAlert size={22} />
           </div>
           <div>
@@ -63,10 +63,10 @@ export default function VoiceDisambiguationCard() {
             <button
               key={match.id}
               onClick={() => resolveDisambiguation(match)}
-              className="w-full text-left p-4 border border-gray-100 bg-white hover:bg-indigo-50/30 hover:border-indigo-100 rounded-2xl flex items-center gap-4 transition-all duration-200 active:scale-[0.99] group"
+              className="w-full text-left p-4 border border-gray-100 bg-white hover:bg-[#EFECE4] hover:border-[#D4A017]/50 rounded-2xl flex items-center gap-4 transition-all duration-200 active:scale-[0.99] group"
             >
               {/* Profile Icon */}
-              <div className="w-10 h-10 rounded-xl bg-gray-50 border border-gray-100 text-gray-500 flex items-center justify-center flex-shrink-0 group-hover:bg-indigo-50 group-hover:text-indigo-600 transition-colors">
+              <div className="w-10 h-10 rounded-xl bg-gray-50 border border-gray-100 text-gray-500 flex items-center justify-center flex-shrink-0 group-hover:bg-[#EFECE4] group-hover:text-[#8A6608] transition-colors">
                 <User size={18} />
               </div>
 

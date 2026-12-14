@@ -115,7 +115,7 @@ export default function ITUserManagementPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FDFCFB]">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#8A6608]" />
       </div>
     );
   }
@@ -138,11 +138,11 @@ export default function ITUserManagementPage() {
 
   const getRoleBadge = (role: string) => {
     switch(role) {
-      case 'student': return <span className="flex items-center gap-1 bg-indigo-50 text-indigo-700 font-medium px-2.5 py-1 rounded text-xs tracking-wider uppercase border border-indigo-200"><GraduationCap className="w-3 h-3"/> Student</span>;
+      case 'student': return <span className="flex items-center gap-1 bg-[#F7F7F5] text-[#0B0B0B] font-medium px-2.5 py-1 rounded text-xs tracking-wider uppercase border border-[#D4A017]/30"><GraduationCap className="w-3 h-3"/> Student</span>;
       case 'staff': return <span className="flex items-center gap-1 bg-orange-50 text-orange-700 font-medium px-2.5 py-1 rounded text-xs tracking-wider uppercase border border-orange-200"><UserCog className="w-3 h-3"/> Staff</span>;
       case 'admin': return <span className="flex items-center gap-1 bg-blue-50 text-blue-700 font-medium px-2.5 py-1 rounded text-xs tracking-wider uppercase border border-blue-200"><Shield className="w-3 h-3"/> Admin</span>;
       case 'cashier': return <span className="flex items-center gap-1 bg-amber-50 text-amber-700 font-medium px-2.5 py-1 rounded text-xs tracking-wider uppercase border border-amber-200"><CreditCard className="w-3 h-3"/> Cashier</span>;
-      case 'superadmin': return <span className="flex items-center gap-1 bg-purple-50 text-purple-700 font-medium px-2.5 py-1 rounded text-xs tracking-wider uppercase border border-purple-200"><Shield className="w-3 h-3"/> Super Admin</span>;
+      case 'superadmin': return <span className="flex items-center gap-1 bg-[#F7F7F5] text-[#0B0B0B] font-medium px-2.5 py-1 rounded text-xs tracking-wider uppercase border border-[#D4A017]/30"><Shield className="w-3 h-3"/> Super Admin</span>;
       default: return <span className="bg-gray-100 text-gray-700 px-2.5 py-1 rounded text-xs uppercase">{role}</span>;
     }
   };
@@ -155,14 +155,14 @@ export default function ITUserManagementPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-black text-gray-900 flex items-center gap-2 tracking-tight">
-              <Users className="w-6 h-6 text-indigo-600" />
+              <Users className="w-6 h-6 text-[#8A6608]" />
               IT User Management
             </h1>
             <p className="text-xs text-gray-500 font-bold uppercase tracking-widest mt-1">Manage portal access for students and staff</p>
           </div>
           <button 
             onClick={() => setIsModalOpen(true)}
-            className="bg-indigo-600 hover:bg-black text-white px-8 py-4 rounded-[2rem] font-black text-sm shadow-2xl shadow-indigo-100 transition-all flex items-center justify-center gap-2 active:scale-95"
+            className="bg-[#0B0B0B] hover:bg-black text-white px-8 py-4 rounded-[2rem] font-black text-sm shadow-2xl shadow-black/10 transition-all flex items-center justify-center gap-2 active:scale-95"
           >
             <UserPlus className="w-5 h-5" />
             Create Student User
@@ -172,7 +172,7 @@ export default function ITUserManagementPage() {
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div className="bg-white rounded-[2.5rem] p-6 shadow-sm border border-black/5 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center flex-shrink-0"><GraduationCap className="w-6 h-6"/></div>
+            <div className="w-12 h-12 rounded-2xl bg-[#F7F7F5] text-[#8A6608] flex items-center justify-center flex-shrink-0"><GraduationCap className="w-6 h-6"/></div>
             <div><div className="text-[10px] font-black text-gray-400 uppercase tracking-widest leading-none mb-1">Students</div><div className="text-2xl font-black text-black">{studentCount}</div></div>
           </div>
           <div className="bg-white rounded-[2.5rem] p-6 shadow-sm border border-black/5 flex items-center gap-4">
@@ -209,7 +209,7 @@ export default function ITUserManagementPage() {
               placeholder="Search name or ID..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-6 py-4 bg-gray-50 border border-black/5 rounded-[2rem] text-sm font-bold outline-none focus:border-indigo-500/50 focus:ring-4 focus:ring-indigo-500/5 transition-all shadow-sm"
+              className="w-full pl-10 pr-6 py-4 bg-gray-50 border border-black/5 rounded-[2rem] text-sm font-bold outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all shadow-sm"
             />
           </div>
         </div>
@@ -227,7 +227,7 @@ export default function ITUserManagementPage() {
               {filteredUsers.map(user => (
                 <div key={user.id} className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 hover:bg-gray-50/50 transition-colors">
                   <div className="flex items-center gap-6">
-                    <div className="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-black text-xl flex-shrink-0 border border-indigo-100 shadow-sm">
+                    <div className="w-14 h-14 rounded-2xl bg-[#F7F7F5] text-[#8A6608] flex items-center justify-center font-black text-xl flex-shrink-0 border border-[#D4A017]/30 shadow-sm">
                       {(user.displayName || user.customId || 'U').charAt(0).toUpperCase()}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -267,7 +267,7 @@ export default function ITUserManagementPage() {
             <div className="bg-white rounded-[3rem] shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-300 border border-black/10">
               <div className="p-8 border-b border-black/5 flex items-center justify-between bg-gray-50/50">
                 <h2 className="text-xl font-black text-black flex items-center gap-3">
-                  <UserPlus className="w-6 h-6 text-indigo-600" />
+                  <UserPlus className="w-6 h-6 text-[#8A6608]" />
                   New Student User
                 </h2>
                 <button onClick={() => setIsModalOpen(false)} className="bg-white text-gray-400 hover:text-black p-2 rounded-2xl border border-black/5 transition-all shadow-sm">
@@ -289,7 +289,7 @@ export default function ITUserManagementPage() {
                     type="text"
                     value={fullName}
                     onChange={e => setFullName(e.target.value)}
-                    className="w-full bg-gray-50 border border-black/5 rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 focus:border-indigo-500/50 transition-all"
+                    className="w-full bg-gray-50 border border-black/5 rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all"
                     placeholder="Ali Khan"
                     required
                   />
@@ -301,7 +301,7 @@ export default function ITUserManagementPage() {
                     type="text"
                     value={customId}
                     onChange={e => setCustomId(e.target.value.toUpperCase())}
-                    className="w-full bg-gray-50 border border-black/5 rounded-2xl px-6 py-4 text-sm font-black outline-none focus:ring-4 focus:ring-indigo-500/5 focus:border-indigo-500/50 transition-all font-mono uppercase"
+                    className="w-full bg-gray-50 border border-black/5 rounded-2xl px-6 py-4 text-sm font-black outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all font-mono uppercase"
                     placeholder="IT-STD-001"
                     required
                   />
@@ -314,7 +314,7 @@ export default function ITUserManagementPage() {
                       type={showPassword ? 'text' : 'password'}
                       value={password}
                       onChange={e => setPassword(e.target.value)}
-                      className="w-full bg-gray-50 border border-black/5 rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 focus:border-indigo-500/50 transition-all"
+                      className="w-full bg-gray-50 border border-black/5 rounded-2xl px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all"
                       placeholder="Min 6 characters"
                       required
                     />
@@ -334,7 +334,7 @@ export default function ITUserManagementPage() {
                     type="text"
                     value={studentId}
                     onChange={e => setStudentId(e.target.value)}
-                    className="w-full bg-gray-50 border border-black/5 rounded-2xl px-6 py-4 text-sm font-black outline-none focus:ring-4 focus:ring-indigo-500/5 focus:border-indigo-500/50 transition-all font-mono"
+                    className="w-full bg-gray-50 border border-black/5 rounded-2xl px-6 py-4 text-sm font-black outline-none focus:ring-4 focus:ring-[#D4A017]/30 focus:border-[#D4A017] transition-all font-mono"
                     placeholder="Get from Intern Registry"
                     required
                   />
@@ -351,7 +351,7 @@ export default function ITUserManagementPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="flex-1 bg-indigo-600 hover:bg-black text-white text-[10px] font-black uppercase tracking-widest py-4 rounded-2xl transition-all shadow-xl shadow-indigo-100 disabled:opacity-50 flex items-center justify-center gap-3 active:scale-95"
+                    className="flex-1 bg-[#0B0B0B] hover:bg-black text-white text-[10px] font-black uppercase tracking-widest py-4 rounded-2xl transition-all shadow-xl shadow-black/10 disabled:opacity-50 flex items-center justify-center gap-3 active:scale-95"
                   >
                     {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle className="w-4 h-4" />}
                     Create

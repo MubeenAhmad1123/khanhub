@@ -163,7 +163,7 @@ export default function StaffSalaryHistoryPage() {
         <div className="bg-white rounded-2xl p-8 shadow-sm border border-red-100 text-center max-w-md w-full">
           <Shield className="text-red-400 mx-auto mb-4" size={40} />
           <p className="text-red-600 font-semibold text-sm mb-4">{error}</p>
-          <Link href="/hq/dashboard/staff" className="text-sm text-indigo-600 font-bold hover:underline">
+          <Link href="/hq/dashboard/staff" className="text-sm text-[#8A6608] font-bold hover:underline">
             Back to Profile
           </Link>
         </div>
@@ -193,8 +193,8 @@ export default function StaffSalaryHistoryPage() {
               <p className="text-[10px] font-black text-emerald-600 uppercase tracking-wider">Base Salary</p>
               <p className="text-base font-black">₨{(profile?.monthlySalary || 0).toLocaleString()}</p>
             </div>
-            <div className="bg-indigo-50 text-indigo-800 border border-indigo-100 px-4 py-2 rounded-xl text-center">
-              <p className="text-[10px] font-black text-indigo-600 uppercase tracking-wider">Advance Taken</p>
+            <div className="bg-[#F7F7F5] text-[#0B0B0B] border border-[#D4A017]/30 px-4 py-2 rounded-xl text-center">
+              <p className="text-[10px] font-black text-[#8A6608] uppercase tracking-wider">Advance Taken</p>
               <p className="text-base font-black">₨{advanceTxns.filter(t => t.status === 'approved').reduce((s, t) => s + Number(t.amount || 0), 0).toLocaleString()}</p>
             </div>
           </div>
@@ -205,7 +205,7 @@ export default function StaffSalaryHistoryPage() {
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-black text-gray-900 uppercase tracking-tight flex items-center gap-2">
-                <DollarSign size={16} className="text-indigo-600" /> Advance Salary History ({advanceTxns.length})
+                <DollarSign size={16} className="text-[#8A6608]" /> Advance Salary History ({advanceTxns.length})
               </h3>
               <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
                 Approved: ₨{advanceTxns.filter(t => t.status === 'approved').reduce((s, t) => s + Number(t.amount || 0), 0).toLocaleString()}
@@ -320,12 +320,12 @@ export default function StaffSalaryHistoryPage() {
                         href={record.slipFileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 flex items-center gap-2 p-3 bg-indigo-50/50 hover:bg-indigo-50 border border-indigo-100/50 rounded-xl transition-colors min-w-0"
+                        className="flex-1 flex items-center gap-2 p-3 bg-[#F7F7F5] hover:bg-[#EFECE4] border border-[#D4A017]/30 rounded-xl transition-colors min-w-0"
                       >
-                        <FileText size={16} className="text-indigo-500 shrink-0" />
+                        <FileText size={16} className="text-[#8A6608] shrink-0" />
                         <div className="min-w-0">
-                          <p className="text-[10px] font-black text-indigo-700 uppercase tracking-wider">Salary Slip Document</p>
-                          <p className="text-xs text-indigo-800 font-bold truncate">
+                          <p className="text-[10px] font-black text-[#0B0B0B] uppercase tracking-wider">Salary Slip Document</p>
+                          <p className="text-xs text-[#0B0B0B] font-bold truncate">
                             {record.slipFileName || 'View Salary Slip PDF/Image'}
                           </p>
                         </div>

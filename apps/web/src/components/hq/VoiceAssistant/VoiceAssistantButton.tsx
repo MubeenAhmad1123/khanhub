@@ -57,7 +57,7 @@ export default function VoiceAssistantButton() {
     buttonClasses += 'border-emerald-200 bg-emerald-50 text-emerald-600 shadow-md shadow-emerald-100';
     icon = <Volume2 size={18} className="animate-bounce" />;
   } else if (capturingCommand) {
-    buttonClasses += 'border-indigo-300 bg-indigo-500 text-white shadow-lg shadow-indigo-200 animate-pulse';
+    buttonClasses += 'border-[#D4A017]/30 bg-[#0B0B0B] text-white shadow-lg shadow-black/10 animate-pulse';
     icon = <Mic size={18} />;
   } else if (listening) {
     buttonClasses += 'border-rose-200 bg-rose-50 text-rose-600 shadow-lg shadow-rose-100 animate-pulse';
@@ -125,7 +125,7 @@ export default function VoiceAssistantButton() {
                 }}
                 className={`w-full text-left px-3 py-2.5 rounded-xl border text-xs font-black transition-all ${
                   mode === 'push_to_talk'
-                    ? 'border-indigo-100 bg-indigo-50 text-indigo-600 shadow-sm'
+                    ? 'border-[#D4A017]/30 bg-[#F7F7F5] text-[#8A6608] shadow-sm'
                     : 'border-transparent text-gray-600 hover:bg-gray-50'
                 }`}
               >
@@ -142,7 +142,7 @@ export default function VoiceAssistantButton() {
                 }}
                 className={`w-full text-left px-3 py-2.5 rounded-xl border text-xs font-black transition-all ${
                   mode === 'always_on'
-                    ? 'border-indigo-100 bg-indigo-50 text-indigo-600 shadow-sm'
+                    ? 'border-[#D4A017]/30 bg-[#F7F7F5] text-[#8A6608] shadow-sm'
                     : 'border-transparent text-gray-600 hover:bg-gray-50'
                 }`}
               >

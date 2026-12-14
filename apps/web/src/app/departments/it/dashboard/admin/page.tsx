@@ -97,10 +97,10 @@ export default function ITAdminDashboardPage() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 border-b border-black/5 pb-10">
         <div>
           <h1 className="text-4xl md:text-6xl font-black text-black tracking-tighter leading-tight">
-            {getGreeting()}, <span className="text-indigo-600">{session?.displayName?.split(' ')?.[0] || session?.name?.split(' ')?.[0] || 'Admin'}</span> 💻
+            {getGreeting()}, <span className="text-[#8A6608]">{session?.displayName?.split(' ')?.[0] || session?.name?.split(' ')?.[0] || 'Admin'}</span> 💻
           </h1>
           <p className="text-xs text-gray-400 font-black uppercase tracking-[0.3em] mt-4 flex items-center gap-2">
-            <Calendar size={14} className="text-indigo-500" />
+            <Calendar size={14} className="text-[#8A6608]" />
             {formatDateDMY(new Date())} • Khan Hub IT Admin
           </p>
         </div>
@@ -114,14 +114,14 @@ export default function ITAdminDashboardPage() {
           </Link>
           <Link 
             href="/departments/it/dashboard/admin/students/new"
-            className="flex items-center gap-3 px-8 py-4 bg-black text-white rounded-2xl text-[13px] font-black hover:bg-indigo-600 transition-all active:scale-95 shadow-2xl shadow-black/10 group"
+            className="flex items-center gap-3 px-8 py-4 bg-black text-white rounded-2xl text-[13px] font-black hover:bg-neutral-800 transition-all active:scale-95 shadow-2xl shadow-black/10 group"
           >
             <GraduationCap size={20} className="group-hover:scale-110 transition-transform" /> 
             New Student
           </Link>
           <Link 
             href="/departments/it/dashboard/admin/clients/new"
-            className="flex items-center gap-3 px-8 py-4 bg-indigo-600 text-white rounded-2xl text-[13px] font-black hover:bg-black transition-all active:scale-95 shadow-2xl shadow-indigo-200 group"
+            className="flex items-center gap-3 px-8 py-4 bg-[#0B0B0B] text-white rounded-2xl text-[13px] font-black hover:bg-black transition-all active:scale-95 shadow-2xl shadow-black/10 group"
           >
             <Building2 size={20} className="group-hover:scale-110 transition-transform" /> 
             New Client
@@ -132,8 +132,8 @@ export default function ITAdminDashboardPage() {
       {/* High-Level Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {/* Student Stat */}
-        <div className="bg-white rounded-[3rem] border border-black/5 shadow-sm p-10 flex items-center gap-8 group hover:border-indigo-200 transition-all duration-500">
-          <div className="w-20 h-20 rounded-[2rem] bg-indigo-50 text-indigo-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:bg-black group-hover:text-white transition-all duration-500 shadow-xl shadow-indigo-100 group-hover:shadow-black/20">
+        <div className="bg-white rounded-[3rem] border border-black/5 shadow-sm p-10 flex items-center gap-8 group hover:border-[#D4A017]/50 transition-all duration-500">
+          <div className="w-20 h-20 rounded-[2rem] bg-[#F7F7F5] text-[#8A6608] flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:bg-black group-hover:text-white transition-all duration-500 shadow-xl shadow-black/10 group-hover:shadow-black/20">
             <GraduationCap size={32} strokeWidth={2.5} />
           </div>
           <div>
@@ -143,8 +143,8 @@ export default function ITAdminDashboardPage() {
         </div>
 
         {/* Client Stat */}
-        <div className="bg-white rounded-[3rem] border border-black/5 shadow-sm p-10 flex items-center gap-8 group hover:border-purple-200 transition-all duration-500">
-          <div className="w-20 h-20 rounded-[2rem] bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition-all duration-500 shadow-xl shadow-purple-100 group-hover:shadow-purple-200">
+        <div className="bg-white rounded-[3rem] border border-black/5 shadow-sm p-10 flex items-center gap-8 group hover:border-[#D4A017]/50 transition-all duration-500">
+          <div className="w-20 h-20 rounded-[2rem] bg-[#F7F7F5] text-[#8A6608] flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:bg-neutral-800 group-hover:text-white transition-all duration-500 shadow-xl shadow-black/10 group-hover:shadow-black/10">
             <Building2 size={32} strokeWidth={2.5} />
           </div>
           <div>
@@ -155,7 +155,7 @@ export default function ITAdminDashboardPage() {
 
         {/* System Health */}
         <div className="bg-black rounded-[3rem] shadow-2xl shadow-black/20 p-10 flex items-center gap-8 group transition-all duration-500 sm:col-span-2 lg:col-span-1">
-          <div className="w-20 h-20 rounded-[2rem] bg-white/10 text-indigo-400 flex items-center justify-center flex-shrink-0 group-hover:rotate-12 transition-all duration-500">
+          <div className="w-20 h-20 rounded-[2rem] bg-white/10 text-[#D4A017] flex items-center justify-center flex-shrink-0 group-hover:rotate-12 transition-all duration-500">
             <Monitor size={32} strokeWidth={2.5} />
           </div>
           <div>
@@ -175,7 +175,7 @@ export default function ITAdminDashboardPage() {
               </div>
               <h2 className="text-xl font-black text-black tracking-tight">Recent Interns</h2>
             </div>
-            <Link href="/departments/it/dashboard/admin/students" className="text-[11px] font-black text-indigo-600 uppercase tracking-[0.2em] flex items-center gap-2 hover:translate-x-2 transition-transform">
+            <Link href="/departments/it/dashboard/admin/students" className="text-[11px] font-black text-[#8A6608] uppercase tracking-[0.2em] flex items-center gap-2 hover:translate-x-2 transition-transform">
               View All <ChevronRight size={16} />
             </Link>
           </div>
@@ -191,12 +191,12 @@ export default function ITAdminDashboardPage() {
                   className="flex items-center justify-between p-6 rounded-[2rem] bg-white border border-black/5 shadow-sm"
                 >
                   <div className="flex items-center gap-5">
-                    <div className="w-14 h-14 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600 font-black">
+                    <div className="w-14 h-14 rounded-2xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608] font-black">
                       {student.name?.[0]?.toUpperCase()}
                     </div>
                     <div>
                       <p className="font-black text-lg text-black leading-none">{student.name}</p>
-                      <p className="text-[10px] font-black text-indigo-500 uppercase tracking-widest mt-2">{student.course || 'GENERAL IT'}</p>
+                      <p className="text-[10px] font-black text-[#8A6608] uppercase tracking-widest mt-2">{student.course || 'GENERAL IT'}</p>
                     </div>
                   </div>
                 </div>
@@ -209,7 +209,7 @@ export default function ITAdminDashboardPage() {
         <div className="bg-white rounded-[3rem] border border-black/5 shadow-sm overflow-hidden flex flex-col group hover:shadow-2xl transition-all duration-700">
           <div className="p-10 border-b border-black/5 flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-100">
+              <div className="w-12 h-12 rounded-2xl bg-[#0B0B0B] flex items-center justify-center text-white shadow-lg shadow-black/10">
                 <Building2 size={24} />
               </div>
               <h2 className="text-xl font-black text-black tracking-tight">Recent Clients</h2>
@@ -218,7 +218,7 @@ export default function ITAdminDashboardPage() {
               View All <ChevronRight size={16} />
             </Link>
           </div>
-          <div className="p-6 space-y-3 flex-grow bg-indigo-50/20">
+          <div className="p-6 space-y-3 flex-grow bg-[#F7F7F5]">
             {recentClients.length === 0 ? (
               <div className="text-center py-16 opacity-30">
                 <p className="text-sm font-black uppercase tracking-widest">No clients found</p>
@@ -252,7 +252,7 @@ export default function ITAdminDashboardPage() {
             <UserPlus size={28} className="group-hover:scale-110 transition-transform" />
             <span className="text-[11px] font-black uppercase tracking-[0.2em]">Add Student</span>
           </Link>
-          <Link href="/departments/it/dashboard/admin/clients/new" className="bg-indigo-50 border border-indigo-100 p-8 rounded-[2.5rem] flex flex-col items-center justify-center gap-4 hover:bg-indigo-600 hover:text-white transition-all group shadow-sm hover:shadow-2xl text-indigo-600">
+          <Link href="/departments/it/dashboard/admin/clients/new" className="bg-[#F7F7F5] border border-[#D4A017]/30 p-8 rounded-[2.5rem] flex flex-col items-center justify-center gap-4 hover:bg-neutral-800 hover:text-white transition-all group shadow-sm hover:shadow-2xl text-[#8A6608]">
             <Building2 size={28} className="group-hover:scale-110 transition-transform" />
             <span className="text-[11px] font-black uppercase tracking-[0.2em]">Add Client</span>
           </Link>
@@ -267,14 +267,14 @@ export default function ITAdminDashboardPage() {
         </div>
         
         <div className="bg-gradient-to-br from-black to-gray-900 p-10 rounded-[3rem] text-white flex flex-col justify-between group relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 blur-[80px]" />
+          <div className="absolute top-0 right-0 w-32 h-32 bg-[#D4A017]/10 blur-[80px]" />
           <div className="relative z-10">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-3 h-3 rounded-full bg-indigo-500 animate-pulse" />
+              <div className="w-3 h-3 rounded-full bg-[#0B0B0B] animate-pulse" />
               <h3 className="text-[11px] font-black uppercase tracking-[0.3em] text-white/50">Tech Bulletin</h3>
             </div>
             <p className="text-base leading-relaxed text-gray-300 font-bold italic tracking-tight">
-              IT Node is officially live. Management of <span className="text-indigo-400">Students</span> and <span className="text-white">Project Clients</span> is now centralized.
+              IT Node is officially live. Management of <span className="text-[#D4A017]">Students</span> and <span className="text-white">Project Clients</span> is now centralized.
             </p>
           </div>
           <div className="mt-10 flex items-center justify-between opacity-40 group-hover:opacity-100 transition-opacity relative z-10">

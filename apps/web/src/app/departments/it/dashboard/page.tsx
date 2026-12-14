@@ -232,7 +232,7 @@ export default function ItOverviewPage() {
         {[
           { label: 'Total Personnel', value: stats.totalStaff, icon: Users, color: 'bg-blue-50 text-blue-600' },
           { label: 'Active Services', value: stats.activeSystems, icon: Activity, color: 'bg-emerald-50 text-emerald-600' },
-          { label: 'Network Uptime', value: stats.uptime, icon: Shield, color: 'bg-purple-50 text-purple-600' },
+          { label: 'Network Uptime', value: stats.uptime, icon: Shield, color: 'bg-[#F7F7F5] text-[#8A6608]' },
           { label: 'Server Load', value: '12%', icon: Cpu, color: 'bg-orange-50 text-orange-600' },
         ].map((stat, i) => (
           <div key={i} className="bg-white border border-gray-100 p-8 rounded-[2rem] hover:border-black transition-colors group">

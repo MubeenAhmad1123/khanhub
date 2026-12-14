@@ -170,7 +170,7 @@ export default function CashierHistoryPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FCFBF8]">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-10 h-10 animate-spin text-indigo-600" />
+          <Loader2 className="w-10 h-10 animate-spin text-[#8A6608]" />
           <p className="text-zinc-400 font-bold animate-pulse text-xs uppercase tracking-[0.2em]">Accessing Archives...</p>
         </div>
       </div>
@@ -178,7 +178,7 @@ export default function CashierHistoryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FCFBF8] text-zinc-900 font-sans selection:bg-indigo-100 selection:text-indigo-900">
+    <div className="min-h-screen bg-[#FCFBF8] text-zinc-900 font-sans selection:bg-[#F7F7F5] selection:text-[#0B0B0B]">
       <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-zinc-100 px-4 py-4 md:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="flex items-center gap-5 w-full sm:w-auto">
@@ -190,7 +190,7 @@ export default function CashierHistoryPage() {
             </button>
             <div className="min-w-0">
               <h1 className="text-2xl font-black text-zinc-900 tracking-tight flex items-center gap-3 truncate">
-                 <History className="w-6 h-6 text-indigo-600 flex-shrink-0" />
+                 <History className="w-6 h-6 text-[#8A6608] flex-shrink-0" />
                  Transaction History
               </h1>
               <p className="text-[10px] font-black text-zinc-400 uppercase tracking-[0.2em] mt-0.5 truncate">All transactions across all departments</p>
@@ -200,13 +200,13 @@ export default function CashierHistoryPage() {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
              <div className="flex items-center gap-2 w-full sm:w-auto">
                <div className="relative group w-full sm:w-64">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 group-focus-within:text-indigo-600 transition-colors" />
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 group-focus-within:text-[#8A6608] transition-colors" />
                   <input 
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search transactions..."
-                    className="w-full bg-zinc-50 border border-zinc-100 rounded-2xl pl-11 pr-4 py-2.5 text-sm font-bold placeholder:text-zinc-400 outline-none focus:border-indigo-500/50 focus:bg-white transition-all"
+                    className="w-full bg-zinc-50 border border-zinc-100 rounded-2xl pl-11 pr-4 py-2.5 text-sm font-bold placeholder:text-zinc-400 outline-none focus:border-[#D4A017] focus:bg-white transition-all"
                   />
                </div>
                <button 
@@ -218,7 +218,7 @@ export default function CashierHistoryPage() {
              </div>
              <button 
                onClick={() => window.print()}
-               className="px-6 py-3 bg-indigo-600 text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-zinc-900 transition-all active:scale-95 flex items-center justify-center gap-2 shadow-xl shadow-indigo-600/10 w-full sm:w-auto"
+               className="px-6 py-3 bg-[#0B0B0B] text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-zinc-900 transition-all active:scale-95 flex items-center justify-center gap-2 shadow-xl shadow-black/10 w-full sm:w-auto"
              >
                 <Printer className="w-4 h-4" />
                 Print
@@ -233,7 +233,7 @@ export default function CashierHistoryPage() {
               { label: 'Total Income', val: stats.income, color: 'text-emerald-600', border: 'border-emerald-100', bg: 'bg-emerald-50' },
               { label: 'Total Expense', val: stats.expense, color: 'text-rose-600', border: 'border-rose-100', bg: 'bg-rose-50' },
               { label: 'Pending', val: stats.pending, color: 'text-amber-600', border: 'border-amber-100', bg: 'bg-amber-50', raw: true },
-              { label: 'Net Balance', val: stats.net, color: 'text-indigo-600', border: 'border-indigo-100', bg: 'bg-indigo-50' }
+              { label: 'Net Balance', val: stats.net, color: 'text-[#8A6608]', border: 'border-[#D4A017]/30', bg: 'bg-[#F7F7F5]' }
             ].map((s, idx) => (
               <div key={idx} className={cn("bg-white border rounded-[2.5rem] p-6 transition-all hover:shadow-xl hover:shadow-zinc-200 hover:translate-y-[-2px]", s.border)}>
                  <p className="text-[10px] font-black uppercase tracking-widest text-zinc-400 mb-1">{s.label}</p>
@@ -288,7 +288,7 @@ export default function CashierHistoryPage() {
                          onClick={() => setDeptFilter(d.code as any)}
                          className={cn(
                            "px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest border transition-all whitespace-nowrap shrink-0",
-                           deptFilter === d.code ? "bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-600/10" : "bg-zinc-50 border-zinc-100 text-zinc-400 hover:text-zinc-900"
+                           deptFilter === d.code ? "bg-[#0B0B0B] text-white border-[#D4A017] shadow-md shadow-black/10" : "bg-zinc-50 border-zinc-100 text-zinc-400 hover:text-zinc-900"
                          )}
                        >
                          {labels[d.code] || d.code}
@@ -316,7 +316,7 @@ export default function CashierHistoryPage() {
                         onClick={() => setStatusFilter(s)}
                         className={cn(
                           "px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest border transition-all text-center whitespace-nowrap flex-1 sm:flex-initial",
-                          statusFilter === s ? "bg-indigo-600 text-white border-indigo-600 shadow-lg shadow-indigo-600/10" : "bg-zinc-50 border-zinc-100 text-zinc-400 hover:text-zinc-900"
+                          statusFilter === s ? "bg-[#0B0B0B] text-white border-[#D4A017] shadow-lg shadow-black/10" : "bg-zinc-50 border-zinc-100 text-zinc-400 hover:text-zinc-900"
                         )}
                       >
                         {labels[s]}
@@ -328,7 +328,7 @@ export default function CashierHistoryPage() {
               {dateMode === 'range' && (
                 <div className="flex items-center justify-between sm:justify-end gap-3 animate-in fade-in slide-in-from-left-2 duration-300 w-full sm:w-auto">
                    <div className="relative group flex-1 sm:flex-initial">
-                      <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-zinc-400 group-within:text-indigo-600 transition-colors" />
+                      <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-zinc-400 group-within:text-[#8A6608] transition-colors" />
                       <input
                         type="text"
                         placeholder="DD MM YYYY"
@@ -338,12 +338,12 @@ export default function CashierHistoryPage() {
                           const parsed = parseDateDMY(e.target.value);
                           if (parsed) setDateFrom(parsed.toISOString().split('T')[0]);
                         }}
-                        className="bg-zinc-50 border border-zinc-100 rounded-xl pl-9 pr-4 py-2 text-[10px] font-bold text-zinc-900 outline-none focus:border-indigo-500/40 w-full"
+                        className="bg-zinc-50 border border-zinc-100 rounded-xl pl-9 pr-4 py-2 text-[10px] font-bold text-zinc-900 outline-none focus:border-[#D4A017] w-full"
                       />
                    </div>
                    <span className="text-zinc-300 font-black uppercase text-[10px] shrink-0">to</span>
                    <div className="relative group flex-1 sm:flex-initial">
-                      <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-zinc-400 group-within:text-indigo-600 transition-colors" />
+                      <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-zinc-400 group-within:text-[#8A6608] transition-colors" />
                       <input
                         type="text"
                         placeholder="DD MM YYYY"
@@ -353,7 +353,7 @@ export default function CashierHistoryPage() {
                           const parsed = parseDateDMY(e.target.value);
                           if (parsed) setDateTo(parsed.toISOString().split('T')[0]);
                         }}
-                        className="bg-zinc-50 border border-zinc-100 rounded-xl pl-9 pr-4 py-2 text-[10px] font-bold text-zinc-900 outline-none focus:border-indigo-500/40 w-full"
+                        className="bg-zinc-50 border border-zinc-100 rounded-xl pl-9 pr-4 py-2 text-[10px] font-bold text-zinc-900 outline-none focus:border-[#D4A017] w-full"
                       />
                    </div>
                 </div>
@@ -386,7 +386,7 @@ export default function CashierHistoryPage() {
                     <td className="px-8 py-6">
                        <span className={cn(
                          "px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest border",
-                         tx.dept === 'rehab' ? "bg-indigo-50 text-indigo-600 border-indigo-100" :
+                         tx.dept === 'rehab' ? "bg-[#F7F7F5] text-[#8A6608] border-[#D4A017]/30" :
                          tx.dept === 'spims' ? "bg-emerald-50 text-emerald-600 border-emerald-100" :
                          tx.dept === 'hospital' ? "bg-rose-50 text-rose-600 border-rose-100" :
                          "bg-zinc-50 text-zinc-600 border-zinc-100"
@@ -488,7 +488,7 @@ export default function CashierHistoryPage() {
                   <div className="flex flex-col items-end gap-1.5 shrink-0 ml-4">
                     <span className={cn(
                       "px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest border",
-                      tx.dept === 'rehab' ? "bg-indigo-50 text-indigo-600 border-indigo-100" :
+                      tx.dept === 'rehab' ? "bg-[#F7F7F5] text-[#8A6608] border-[#D4A017]/30" :
                       tx.dept === 'spims' ? "bg-emerald-50 text-emerald-600 border-emerald-100" :
                       tx.dept === 'hospital' ? "bg-rose-50 text-rose-600 border-rose-100" :
                       "bg-zinc-50 text-zinc-600 border-zinc-100"

@@ -77,7 +77,7 @@ export default function NewITStudentPage() {
               <ArrowLeft size={12} /> Back to Registry
             </button>
             <h1 className="text-4xl md:text-5xl font-black text-black tracking-tighter flex items-center gap-4">
-              <GraduationCap className="w-10 h-10 text-indigo-600" />
+              <GraduationCap className="w-10 h-10 text-[#8A6608]" />
               Enrol Student
             </h1>
             <p className="text-xs text-gray-400 font-bold uppercase tracking-widest mt-2">Create a new IT intern profile</p>
@@ -90,7 +90,7 @@ export default function NewITStudentPage() {
             <div className="space-y-6">
               <div className="bg-white rounded-[2.5rem] p-8 border border-black/5 shadow-sm space-y-6">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-8 h-8 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600"><User size={16} /></div>
+                  <div className="w-8 h-8 rounded-xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]"><User size={16} /></div>
                   <h3 className="text-[11px] font-black uppercase tracking-widest">Personal Details</h3>
                 </div>
                 
@@ -103,7 +103,7 @@ export default function NewITStudentPage() {
                       value={formData.name}
                       onChange={e => setFormData({...formData, name: e.target.value})}
                       placeholder="e.g. Abdullah Khan"
-                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
@@ -113,7 +113,7 @@ export default function NewITStudentPage() {
                       value={formData.email}
                       onChange={e => setFormData({...formData, email: e.target.value})}
                       placeholder="abdullah@example.com"
-                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
@@ -124,7 +124,7 @@ export default function NewITStudentPage() {
                       value={formData.phone}
                       onChange={e => setFormData({...formData, phone: e.target.value})}
                       placeholder="03xx-xxxxxxx"
-                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                     />
                   </div>
                 </div>
@@ -135,7 +135,7 @@ export default function NewITStudentPage() {
             <div className="space-y-6">
               <div className="bg-white rounded-[2.5rem] p-8 border border-black/5 shadow-sm space-y-6">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-8 h-8 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600"><BookOpen size={16} /></div>
+                  <div className="w-8 h-8 rounded-xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]"><BookOpen size={16} /></div>
                   <h3 className="text-[11px] font-black uppercase tracking-widest">Training Program</h3>
                 </div>
                 
@@ -146,7 +146,7 @@ export default function NewITStudentPage() {
                       required
                       value={formData.course}
                       onChange={e => setFormData({...formData, course: e.target.value})}
-                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all appearance-none"
+                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all appearance-none"
                     >
                       <option value="">Select Course</option>
                       <option value="Web Development">Web Development</option>
@@ -164,7 +164,7 @@ export default function NewITStudentPage() {
                       value={formData.totalFee}
                       onChange={e => setFormData({...formData, totalFee: e.target.value})}
                       placeholder="e.g. 25000"
-                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
@@ -174,7 +174,7 @@ export default function NewITStudentPage() {
                       type="date"
                       value={formData.joiningDate}
                       onChange={e => setFormData({...formData, joiningDate: e.target.value})}
-                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                     />
                   </div>
                 </div>
@@ -189,7 +189,7 @@ export default function NewITStudentPage() {
               className={`flex items-center gap-3 px-12 py-5 rounded-[2.5rem] font-black text-lg transition-all active:scale-95 shadow-2xl disabled:opacity-50 ${
                 submitStatus === 'success' ? 'bg-emerald-600 text-white shadow-emerald-500/20' :
                 submitStatus === 'error' ? 'bg-rose-600 text-white shadow-rose-500/20' :
-                'bg-black text-white hover:bg-indigo-600 shadow-black/20'
+                'bg-black text-white hover:bg-neutral-800 shadow-black/20'
               }`}
             >
               {submitting ? (

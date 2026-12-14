@@ -48,17 +48,17 @@ export function StatCard({
     },
     hq: {
       bg: 'bg-white',
-      border: 'border-purple-100',
-      iconBg: 'bg-purple-500 text-white shadow-lg shadow-purple-500/30',
-      gradient: 'from-purple-500/5 to-transparent',
-      text: 'text-purple-600'
+      border: 'border-[#D4A017]/30',
+      iconBg: 'bg-[#0B0B0B] text-white shadow-lg shadow-black/10',
+      gradient: 'from-[#F7F7F5] to-transparent',
+      text: 'text-[#8A6608]'
     },
     primary: {
       bg: 'bg-white',
       border: 'border-gray-200',
-      iconBg: 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30',
-      gradient: 'from-indigo-500/5 to-transparent',
-      text: 'text-indigo-600'
+      iconBg: 'bg-[#0B0B0B] text-white shadow-lg shadow-black/10',
+      gradient: 'from-[#F7F7F5] to-transparent',
+      text: 'text-[#8A6608]'
     },
     warning: {
       bg: 'bg-white',

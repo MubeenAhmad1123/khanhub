@@ -48,7 +48,7 @@ export default function ITClientDetailPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm space-y-8">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600"><Briefcase size={20} /></div>
+              <div className="w-10 h-10 rounded-xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]"><Briefcase size={20} /></div>
               <h2 className="text-lg font-black text-black uppercase">Engagement Profile</h2>
             </div>
             <div className="space-y-4">
@@ -59,7 +59,7 @@ export default function ITClientDetailPage() {
           </div>
           <div className="bg-white rounded-[3rem] p-10 border border-black/5 shadow-sm space-y-8">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600"><Globe size={20} /></div>
+              <div className="w-10 h-10 rounded-xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]"><Globe size={20} /></div>
               <h2 className="text-lg font-black text-black uppercase">Account Status</h2>
             </div>
             <div className="flex items-center justify-between">

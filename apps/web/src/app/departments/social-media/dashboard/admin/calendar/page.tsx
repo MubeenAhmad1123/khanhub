@@ -39,7 +39,7 @@ export default function MediaCalendarPage() {
           onClick={() => handleTabChange('creation')}
           className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-2xl text-xs font-black transition-all duration-200 select-none ${
             activeTab === 'creation'
-              ? 'bg-indigo-600 text-white shadow-xs scale-100'
+              ? 'bg-[#0B0B0B] text-white shadow-xs scale-100'
               : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
           }`}
         >
@@ -52,7 +52,7 @@ export default function MediaCalendarPage() {
           onClick={() => handleTabChange('uploading')}
           className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-2xl text-xs font-black transition-all duration-200 select-none ${
             activeTab === 'uploading'
-              ? 'bg-indigo-600 text-white shadow-xs scale-100'
+              ? 'bg-[#0B0B0B] text-white shadow-xs scale-100'
               : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
           }`}
         >

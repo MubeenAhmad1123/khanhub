@@ -34,11 +34,11 @@ const DEPT_LABELS: Record<string, string> = {
 };
 
 const DEPT_COLORS: Record<string, string> = {
-  hq: 'bg-indigo-100 text-indigo-700 border-indigo-200',
+  hq: 'bg-[#F7F7F5] text-[#0B0B0B] border-[#D4A017]/30',
   rehab: 'bg-rose-100 text-rose-700 border-rose-200',
   spims: 'bg-teal-100 text-teal-700 border-teal-200',
   hospital: 'bg-blue-100 text-blue-700 border-blue-200',
-  sukoon: 'bg-purple-100 text-purple-700 border-purple-200',
+  sukoon: 'bg-[#F7F7F5] text-[#0B0B0B] border-[#D4A017]/30',
   welfare: 'bg-amber-100 text-amber-700 border-amber-200',
   'job-center': 'bg-orange-100 text-orange-700 border-orange-200',
   'social-media': 'bg-pink-100 text-pink-700 border-pink-200',
@@ -2538,7 +2538,7 @@ export default function ManagerPayrollPage() {
             </div>
 
             {/* Quick Paid Leave Announcement Banner */}
-            <div className="bg-gradient-to-r from-teal-900 via-emerald-800 to-indigo-900 text-white rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm no-print">
+            <div className="bg-gradient-to-r from-teal-900 via-emerald-800 to-neutral-950 text-white rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm no-print">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 bg-white/10 rounded-xl backdrop-blur-sm shrink-0">
                   <Sun className="w-5 h-5 text-amber-300" />
@@ -2924,7 +2924,7 @@ export default function ManagerPayrollPage() {
 
                               <button
                                 onClick={(e) => { e.stopPropagation(); setSlipPaidDate(todayStr); setSlipStaffModal(r); }}
-                                className="p-1.5 bg-indigo-100 hover:bg-indigo-600 hover:text-white rounded-lg text-indigo-700 transition-colors flex items-center gap-1 text-xs font-bold px-2 py-1 cursor-pointer"
+                                className="p-1.5 bg-[#F7F7F5] hover:bg-neutral-800 hover:text-white rounded-lg text-[#0B0B0B] transition-colors flex items-center gap-1 text-xs font-bold px-2 py-1 cursor-pointer"
                                 title="View / Print Official SECP Letterhead Salary Slip"
                               >
                                 <FileText className="w-3.5 h-3.5" /> Slip
@@ -3080,7 +3080,7 @@ export default function ManagerPayrollPage() {
                                     ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                     : h.scope === 'department'
                                     ? 'bg-blue-50 text-blue-700 border-blue-200'
-                                    : 'bg-purple-50 text-purple-700 border-purple-200'
+                                    : 'bg-[#F7F7F5] text-[#0B0B0B] border-[#D4A017]/30'
                                 }`}>
                                   {h.scope === 'all' ? 'All Staff (Org)' : h.scope === 'department' ? 'Department(s)' : 'Specific Staff'}
                                 </span>
@@ -3097,7 +3097,7 @@ export default function ManagerPayrollPage() {
                                   </div>
                                 )}
                                 {h.scope === 'staff' && (
-                                  <span className="font-bold text-purple-700">{h.staffIds?.length || 0} Staff Member(s)</span>
+                                  <span className="font-bold text-[#0B0B0B]">{h.staffIds?.length || 0} Staff Member(s)</span>
                                 )}
                               </td>
                               <td className="px-4 py-3 text-xs text-gray-500">{h.createdBy || 'Manager'}</td>
@@ -4201,7 +4201,7 @@ export default function ManagerPayrollPage() {
                     </p>
                   </div>
                 ) : (
-                  <div className="border border-gray-200 rounded-2xl overflow-hidden">
+                  <div tabIndex={0} role="region" aria-label="Itemized salary breakdown table" className="border border-gray-200 rounded-2xl table-responsive">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead className="bg-gray-50 border-b border-gray-200">
                         <tr>
@@ -4459,7 +4459,7 @@ export default function ManagerPayrollPage() {
 
                 <button
                   onClick={handlePrintSingleSlip}
-                  className="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer"
+                  className="flex items-center gap-1.5 bg-[#0B0B0B] hover:bg-neutral-800 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer"
                 >
                   <Printer className="w-4 h-4" /> Print Slip
                 </button>

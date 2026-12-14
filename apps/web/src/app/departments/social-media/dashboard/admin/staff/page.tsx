@@ -204,7 +204,7 @@ export default function MediaStaffManagement() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-12 h-12 text-indigo-600 animate-spin" />
+          <Loader2 className="w-12 h-12 text-[#8A6608] animate-spin" />
           <p className="text-sm font-black uppercase tracking-widest text-slate-400">Loading Grid...</p>
         </div>
       </div>
@@ -218,11 +218,11 @@ export default function MediaStaffManagement() {
       {/* Title Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <span className="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-[10px] font-black uppercase tracking-wider border border-indigo-500/20">
+          <span className="px-3 py-1 rounded-full bg-[#D4A017]/10 text-[#D4A017] text-[10px] font-black uppercase tracking-wider border border-[#D4A017]/20">
             Administrative Control Node
           </span>
           <h1 className="text-3xl md:text-5xl font-[1000] text-gray-900 dark:text-white tracking-tighter mt-4 uppercase">
-            Staff <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-cyan-400">Management</span>
+            Staff <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0B0B0B] to-cyan-400">Management</span>
           </h1>
           <p className="text-slate-400 text-xs md:text-sm font-semibold mt-2 leading-relaxed">
             Monitor attendance, evaluate dress compliance, assign special branding tasks, and impose fines.
@@ -237,7 +237,7 @@ export default function MediaStaffManagement() {
           <div className={`p-6 rounded-[2rem] ${glassStyle} space-y-6`}>
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-black text-gray-900 dark:text-white uppercase tracking-tight">Staff Directories</h2>
-              <span className="px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-500 text-[10px] font-black uppercase">
+              <span className="px-2.5 py-1 rounded-full bg-[#D4A017]/10 text-[#8A6608] text-[10px] font-black uppercase">
                 {filteredStaff.length} Creators
               </span>
             </div>
@@ -250,7 +250,7 @@ export default function MediaStaffManagement() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by name, email, role..."
-                className="w-full pl-11 pr-4 py-3.5 bg-slate-50 dark:bg-white/5 border border-gray-200/50 dark:border-white/5 rounded-2xl text-xs font-bold text-gray-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full pl-11 pr-4 py-3.5 bg-slate-50 dark:bg-white/5 border border-gray-200/50 dark:border-white/5 rounded-2xl text-xs font-bold text-gray-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30"
               />
             </div>
 
@@ -269,7 +269,7 @@ export default function MediaStaffManagement() {
                       onClick={() => setSelectedStaff(staff)}
                       className={`w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between gap-4 ${
                         isSelected
-                          ? 'bg-indigo-600 border-indigo-600 text-white shadow-lg shadow-indigo-600/10 scale-[1.02]'
+                          ? 'bg-[#0B0B0B] border-[#D4A017] text-white shadow-lg shadow-black/10 scale-[1.02]'
                           : 'bg-slate-50/50 dark:bg-white/5 border-gray-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/10 text-slate-900 dark:text-white'
                       }`}
                     >
@@ -287,13 +287,13 @@ export default function MediaStaffManagement() {
                           <p className={`text-xs font-black uppercase truncate ${isSelected ? 'text-white' : 'text-gray-900 dark:text-white'}`}>
                             {staff.displayName || 'Unknown Name'}
                           </p>
-                          <p className={`text-[10px] truncate mt-0.5 font-bold ${isSelected ? 'text-indigo-200' : 'text-slate-400'}`}>
+                          <p className={`text-[10px] truncate mt-0.5 font-bold ${isSelected ? 'text-[#D4A017]' : 'text-slate-400'}`}>
                             {staff.designation || 'Content Specialist'}
                           </p>
                         </div>
                       </div>
                       <div className={`px-2.5 py-1 rounded-xl text-[10px] font-black flex items-center gap-1 flex-shrink-0 ${
-                        isSelected ? 'bg-white/20 text-white' : 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-500'
+                        isSelected ? 'bg-white/20 text-white' : 'bg-[#F7F7F5] dark:bg-[#D4A017]/10 text-[#8A6608]'
                       }`}>
                         <Award size={12} />
                         {staff.totalGrowthPoints || 0}
@@ -312,7 +312,7 @@ export default function MediaStaffManagement() {
             <div className="space-y-6">
               {/* Selected Staff Profile Header */}
               <div className={`p-8 rounded-[2rem] ${glassStyle} relative overflow-hidden flex flex-col md:flex-row items-center md:justify-between gap-6`}>
-                <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-indigo-500/5 to-cyan-500/5 rounded-full blur-3xl" />
+                <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-[#F7F7F5] to-cyan-500/5 rounded-full blur-3xl" />
                 <div className="flex flex-col md:flex-row items-center gap-6 relative z-10 text-center md:text-left">
                   <div className="w-20 h-20 rounded-[1.5rem] overflow-hidden bg-slate-200 border-4 border-white dark:border-white/5 shadow-md flex-shrink-0">
                     {selectedStaff.photoUrl ? (
@@ -325,7 +325,7 @@ export default function MediaStaffManagement() {
                   </div>
                   <div>
                     <h2 className="text-2xl font-black text-gray-900 dark:text-white uppercase tracking-tight">{selectedStaff.displayName}</h2>
-                    <p className="text-xs text-indigo-500 dark:text-indigo-400 font-black uppercase tracking-wider mt-1">{selectedStaff.designation || 'Content Specialist'}</p>
+                    <p className="text-xs text-[#8A6608] dark:text-[#D4A017] font-black uppercase tracking-wider mt-1">{selectedStaff.designation || 'Content Specialist'}</p>
                     <div className="flex flex-wrap justify-center md:justify-start gap-4 mt-3 text-slate-400 text-xs">
                       <span className="flex items-center gap-1.5"><Mail size={14} /> {selectedStaff.email}</span>
                       <span className="flex items-center gap-1.5"><Phone size={14} /> {selectedStaff.phone || 'No phone'}</span>
@@ -336,7 +336,7 @@ export default function MediaStaffManagement() {
                 <div className="flex items-center gap-4 relative z-10">
                   <div className={`px-6 py-4 rounded-2xl ${glassStyle} text-center min-w-[100px]`}>
                     <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Growth points</p>
-                    <p className="text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-1">{selectedStaff.totalGrowthPoints || 0}</p>
+                    <p className="text-2xl font-black text-[#8A6608] dark:text-[#D4A017] mt-1">{selectedStaff.totalGrowthPoints || 0}</p>
                   </div>
                 </div>
               </div>
@@ -354,8 +354,8 @@ export default function MediaStaffManagement() {
                     onClick={() => setActiveTab(tab.id as any)}
                     className={`flex items-center gap-2 px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${
                       activeTab === tab.id
-                        ? 'bg-indigo-600 text-white shadow-md'
-                        : 'text-slate-400 hover:text-indigo-500 hover:bg-slate-50 dark:hover:bg-white/5'
+                        ? 'bg-[#0B0B0B] text-white shadow-md'
+                        : 'text-slate-400 hover:text-[#8A6608] hover:bg-slate-50 dark:hover:bg-white/5'
                     }`}
                   >
                     {tab.icon}
@@ -402,7 +402,7 @@ export default function MediaStaffManagement() {
                         <button
                           type="submit"
                           disabled={actionLoading}
-                          className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2"
+                          className="w-full py-3 bg-[#0B0B0B] hover:bg-neutral-800 text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2"
                         >
                           {actionLoading ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
                           Assign
@@ -428,7 +428,7 @@ export default function MediaStaffManagement() {
                                 }`}>
                                   {t.status}
                                 </span>
-                                <span className="text-[10px] font-black text-indigo-500">+{t.points} GP</span>
+                                <span className="text-[10px] font-black text-[#8A6608]">+{t.points} GP</span>
                               </div>
                             </div>
                           ))}
@@ -538,7 +538,7 @@ export default function MediaStaffManagement() {
                         <button
                           type="submit"
                           disabled={actionLoading}
-                          className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2"
+                          className="w-full py-3 bg-[#0B0B0B] hover:bg-neutral-800 text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2"
                         >
                           {actionLoading ? <Loader2 size={14} className="animate-spin" /> : <Shirt size={14} />}
                           Log Compliance
@@ -566,7 +566,7 @@ export default function MediaStaffManagement() {
                                 </div>
                               </div>
                               {d.status === 'yes' && (
-                                <span className="text-[10px] font-black text-indigo-500">+{d.points || 5} GP</span>
+                                <span className="text-[10px] font-black text-[#8A6608]">+{d.points || 5} GP</span>
                               )}
                             </div>
                           ))}
@@ -612,7 +612,7 @@ export default function MediaStaffManagement() {
             </div>
           ) : (
             <div className={`p-16 rounded-[2.5rem] ${glassStyle} text-center flex flex-col items-center justify-center min-h-[500px]`}>
-              <Users className="w-16 h-16 text-indigo-500 bg-indigo-50 dark:bg-indigo-500/10 p-4 rounded-full mb-6 animate-pulse" />
+              <Users className="w-16 h-16 text-[#8A6608] bg-[#F7F7F5] dark:bg-[#D4A017]/10 p-4 rounded-full mb-6 animate-pulse" />
               <h3 className="text-lg font-black text-gray-900 dark:text-white uppercase tracking-tight">Select a Creator Profile</h3>
               <p className="text-xs text-slate-400 mt-1 max-w-[280px] leading-relaxed">
                 Click on any staff member from the left directory list to manage duties, compliance, fines, and logs.

@@ -75,7 +75,7 @@ export default function NewITClientPage() {
               <ArrowLeft size={12} /> Back to Directory
             </button>
             <h1 className="text-4xl md:text-5xl font-black text-black tracking-tighter flex items-center gap-4">
-              <Building2 className="w-10 h-10 text-indigo-600" />
+              <Building2 className="w-10 h-10 text-[#8A6608]" />
               Onboard Client
             </h1>
             <p className="text-xs text-gray-400 font-bold uppercase tracking-widest mt-2">Add a new partner or project owner</p>
@@ -88,7 +88,7 @@ export default function NewITClientPage() {
             <div className="space-y-6">
               <div className="bg-white rounded-[2.5rem] p-8 border border-black/5 shadow-sm space-y-6">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-8 h-8 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600"><Building2 size={16} /></div>
+                  <div className="w-8 h-8 rounded-xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]"><Building2 size={16} /></div>
                   <h3 className="text-[11px] font-black uppercase tracking-widest">Company Info</h3>
                 </div>
                 
@@ -101,7 +101,7 @@ export default function NewITClientPage() {
                       value={formData.companyName}
                       onChange={e => setFormData({...formData, companyName: e.target.value})}
                       placeholder="e.g. Acme Tech Solutions"
-                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
@@ -112,7 +112,7 @@ export default function NewITClientPage() {
                       value={formData.industry}
                       onChange={e => setFormData({...formData, industry: e.target.value})}
                       placeholder="e.g. Healthcare, Finance"
-                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
@@ -122,7 +122,7 @@ export default function NewITClientPage() {
                       value={formData.website}
                       onChange={e => setFormData({...formData, website: e.target.value})}
                       placeholder="https://example.com"
-                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                     />
                   </div>
                 </div>
@@ -133,7 +133,7 @@ export default function NewITClientPage() {
             <div className="space-y-6">
               <div className="bg-white rounded-[2.5rem] p-8 border border-black/5 shadow-sm space-y-6">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-8 h-8 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600"><User size={16} /></div>
+                  <div className="w-8 h-8 rounded-xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]"><User size={16} /></div>
                   <h3 className="text-[11px] font-black uppercase tracking-widest">Contact Person</h3>
                 </div>
                 
@@ -146,7 +146,7 @@ export default function NewITClientPage() {
                       value={formData.contactPerson}
                       onChange={e => setFormData({...formData, contactPerson: e.target.value})}
                       placeholder="e.g. John Doe"
-                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
@@ -157,7 +157,7 @@ export default function NewITClientPage() {
                       value={formData.email}
                       onChange={e => setFormData({...formData, email: e.target.value})}
                       placeholder="john@example.com"
-                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
@@ -168,7 +168,7 @@ export default function NewITClientPage() {
                       value={formData.phone}
                       onChange={e => setFormData({...formData, phone: e.target.value})}
                       placeholder="+92 3xx xxxxxxx"
-                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all"
+                      className="w-full bg-gray-50 border-none rounded-[1.5rem] px-6 py-4 text-sm font-bold outline-none focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                     />
                   </div>
                 </div>
@@ -183,7 +183,7 @@ export default function NewITClientPage() {
               className={`flex items-center gap-3 px-12 py-5 rounded-[2.5rem] font-black text-lg transition-all active:scale-95 shadow-2xl disabled:opacity-50 ${
                 submitStatus === 'success' ? 'bg-emerald-600 text-white shadow-emerald-500/20' :
                 submitStatus === 'error' ? 'bg-rose-600 text-white shadow-rose-500/20' :
-                'bg-black text-white hover:bg-indigo-600 shadow-black/20'
+                'bg-black text-white hover:bg-neutral-800 shadow-black/20'
               }`}
             >
               {submitting ? (

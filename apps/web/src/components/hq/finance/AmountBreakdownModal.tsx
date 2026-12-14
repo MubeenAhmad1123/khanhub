@@ -30,7 +30,7 @@ export default function AmountBreakdownModal({ isOpen, onClose, departments }: A
             {/* Header */}
             <div className="flex justify-between items-center mb-8 pb-4 border-b border-gray-100">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-600 mb-1 block">
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#8A6608] mb-1 block">
                   Consolidated Ledger Summary
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-gray-900 uppercase">
@@ -55,11 +55,11 @@ export default function AmountBreakdownModal({ isOpen, onClose, departments }: A
                     key={dept.deptId} 
                     className="p-6 sm:p-8 border border-gray-100 bg-gray-50/50 rounded-2xl sm:rounded-[2rem] shadow-sm hover:shadow-md transition-all relative overflow-hidden group"
                   >
-                    <div className="absolute top-0 right-0 w-24 h-24 bg-indigo-500/5 rounded-full -mr-12 -mt-12 group-hover:scale-150 transition-transform duration-700" />
+                    <div className="absolute top-0 right-0 w-24 h-24 bg-[#D4A017]/5 rounded-full -mr-12 -mt-12 group-hover:scale-150 transition-transform duration-700" />
                     
                     <div className="flex justify-between items-start mb-6">
                       <div>
-                        <span className="text-[8px] font-black text-indigo-500 uppercase tracking-widest block mb-0.5">
+                        <span className="text-[8px] font-black text-[#8A6608] uppercase tracking-widest block mb-0.5">
                           Terminal code: {dept.deptId}
                         </span>
                         <h3 className="font-black text-xl text-gray-900 uppercase tracking-tight">

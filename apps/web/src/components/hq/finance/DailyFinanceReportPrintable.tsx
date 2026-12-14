@@ -337,24 +337,12 @@ export function DailyFinanceReportPrintable({ date, transactions, onClose, gener
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
           }
-          /* Force dark background cards to retain dark background and white/light text */
-          .bg-zinc-900, .bg-zinc-900 * {
-            background-color: #111827 !important;
-            color: #ffffff !important;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
+          /* Ink-saving high-contrast print rules */
+          .text-gold-ink {
+            color: #0B0B0B !important;
           }
-          .bg-zinc-900 .text-zinc-400, .bg-zinc-900 .text-zinc-300, .bg-zinc-900 .text-zinc-450 {
-            color: #e5e7eb !important;
-          }
-          .bg-zinc-900 .text-white, .bg-zinc-900 span.text-white {
-            color: #ffffff !important;
-          }
-          .text-indigo-600 {
-            color: #4f46e5 !important;
-          }
-          .bg-indigo-50 {
-            background-color: #e0e7ff !important;
+          .border-gold-hairline {
+            border-color: #D4A017 !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
           }
@@ -377,13 +365,13 @@ export function DailyFinanceReportPrintable({ date, transactions, onClose, gener
           <div className="flex items-center gap-3">
             <button
               onClick={handleDownload}
-              className="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-black uppercase tracking-widest flex items-center gap-2 hover:bg-indigo-700 transition-all cursor-pointer shadow-md shadow-indigo-600/10"
+              className="px-5 py-2.5 rounded-xl bg-[#D4A017] text-[#0B0B0B] text-xs font-black uppercase tracking-widest flex items-center gap-2 hover:bg-[#c29114] transition-all cursor-pointer shadow-sm"
             >
               <Download size={14} /> Download PNG
             </button>
             <button
               onClick={() => window.print()}
-              className="px-5 py-2.5 rounded-xl bg-gray-900 text-white text-xs font-black uppercase tracking-widest flex items-center gap-2 hover:bg-black transition-all cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#0B0B0B] text-white text-xs font-black uppercase tracking-widest flex items-center gap-2 hover:bg-neutral-800 transition-all cursor-pointer"
             >
               <Printer size={14} /> Print Report
             </button>
@@ -429,18 +417,18 @@ export function DailyFinanceReportPrintable({ date, transactions, onClose, gener
               </div>
               
               <div className="text-right">
-                <span className="text-[9px] font-black text-indigo-600 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full uppercase tracking-wider">
+                <span className="text-[9px] font-black text-[#0B0B0B] bg-[#F7F7F5] border border-[#D4A017] px-3 py-1 rounded-full uppercase tracking-wider">
                   Audit Summary Sheet
                 </span>
-                <p className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest mt-2">
+                <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest mt-2">
                   System Date: {dateStr}
                 </p>
               </div>
             </div>
 
-            {/* Title Banner */}
-            <div className="bg-zinc-900 text-white font-black text-xs uppercase tracking-[0.2em] text-center py-2.5 rounded-lg my-6 leading-none">
-              DAILY TRANSACTION & RECONCILIATION REPORT
+            {/* Title Banner (ink-saving white paper + gold hairline) */}
+            <div className="bg-white text-[#0B0B0B] border-y-2 border-[#D4A017] font-black text-xs uppercase tracking-[0.2em] text-center py-2.5 my-6 leading-none">
+              DAILY TRANSACTION &amp; RECONCILIATION REPORT
             </div>
 
             {/* 2. STATS SCORECARD */}
@@ -459,12 +447,12 @@ export function DailyFinanceReportPrintable({ date, transactions, onClose, gener
                 </div>
                 <TrendingDown size={20} className="text-rose-500 opacity-60" />
               </div>
-              <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-900 text-white flex justify-between items-center">
+              <div className="p-4 rounded-xl border-2 border-[#D4A017] bg-white text-[#0B0B0B] flex justify-between items-center">
                 <div>
-                  <span className="text-[8px] font-black text-zinc-300 uppercase tracking-widest block mb-1">Net Balance</span>
-                  <span className="text-lg font-black text-white">Rs {stats.netBalance.toLocaleString()}</span>
+                  <span className="text-[8px] font-black text-zinc-500 uppercase tracking-widest block mb-1">Net Balance</span>
+                  <span className={`text-lg font-black ${stats.netBalance >= 0 ? 'text-[#0B0B0B]' : 'text-rose-600'}`}>Rs {stats.netBalance.toLocaleString()}</span>
                 </div>
-                <div className="bg-white/10 p-1.5 rounded-lg text-white">
+                <div className="bg-[#F7F7F5] border border-[#D4A017]/50 p-1.5 rounded-lg text-[#0B0B0B]">
                   <Building2 size={16} />
                 </div>
               </div>

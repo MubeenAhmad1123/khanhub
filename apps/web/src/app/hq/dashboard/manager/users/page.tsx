@@ -664,7 +664,7 @@ export default function ManagerUsersPage() {
   if (sessionLoading || loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50/50">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#8A6608]" />
       </div>
     );
   }
@@ -676,12 +676,12 @@ export default function ManagerUsersPage() {
         {/* Header Section */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 bg-white border border-gray-100 rounded-3xl p-6 sm:p-8 shadow-sm">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F7F7F5] border border-[#D4A017]/30 text-[#0B0B0B] text-xs font-semibold mb-3">
               <Activity size={14} />
               <span>Identity Provisioning Center</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold flex items-center gap-3 tracking-tight text-gray-900">
-              <Users className="w-8 h-8 text-indigo-500" />
+              <Users className="w-8 h-8 text-[#8A6608]" />
               Account Management
             </h1>
             <p className="mt-1 text-sm text-gray-500">
@@ -692,13 +692,13 @@ export default function ManagerUsersPage() {
           <div className="flex items-center gap-4 px-5 py-3 rounded-2xl border border-gray-100 bg-gray-50/50 w-full sm:w-auto">
             <div className="flex -space-x-2">
               {[1, 2, 3].map(i => (
-                <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-indigo-50 flex items-center justify-center">
-                  <Users className="w-4 h-4 text-indigo-500" />
+                <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-[#F7F7F5] flex items-center justify-center">
+                  <Users className="w-4 h-4 text-[#8A6608]" />
                 </div>
               ))}
             </div>
             <div className="text-right">
-              <p className="text-xs font-bold uppercase tracking-tight text-indigo-600 leading-none">Global Access</p>
+              <p className="text-xs font-bold uppercase tracking-tight text-[#8A6608] leading-none">Global Access</p>
               <p className="text-[11px] font-medium text-gray-500">Unified Account Hub</p>
             </div>
           </div>
@@ -715,7 +715,7 @@ export default function ManagerUsersPage() {
               key={tab.id}
               onClick={() => { setActiveTab(tab.id as TabType); setMessage(null); }}
               className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold tracking-wide transition-all duration-300 ${activeTab === tab.id
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
+                  ? 'bg-[#0B0B0B] text-white shadow-md shadow-black/10'
                   : 'hover:bg-gray-100/80 text-gray-600 hover:text-gray-900'
                 }`}
             >
@@ -739,15 +739,15 @@ export default function ManagerUsersPage() {
                     key={dept.id}
                     onClick={() => { setFormData({ ...formData, department: dept.id }); fetchCounts(); }}
                     className={`flex items-center gap-3 px-4 py-3 rounded-2xl border transition-all cursor-pointer ${formData.department === dept.id
-                        ? 'border-indigo-600 bg-indigo-50/50 shadow-sm ring-2 ring-indigo-600/10'
+                        ? 'border-[#D4A017] bg-[#F7F7F5] shadow-sm ring-2 ring-[#D4A017]/40'
                         : 'border-gray-100 bg-white hover:border-gray-200 hover:bg-gray-50/50 shadow-sm'
                       }`}
                   >
-                    <div className={formData.department === dept.id ? 'text-indigo-600' : 'text-gray-400'}>
+                    <div className={formData.department === dept.id ? 'text-[#8A6608]' : 'text-gray-400'}>
                       <dept.icon size={20} />
                     </div>
                     <div className="text-left">
-                      <p className={`text-sm font-semibold tracking-tight ${formData.department === dept.id ? 'text-indigo-700' : 'text-gray-800'}`}>{dept.name}</p>
+                      <p className={`text-sm font-semibold tracking-tight ${formData.department === dept.id ? 'text-[#0B0B0B]' : 'text-gray-800'}`}>{dept.name}</p>
                       <p className="text-[10px] font-medium text-gray-400 uppercase tracking-wider">{dept.prefix}</p>
                     </div>
                   </button>
@@ -758,8 +758,8 @@ export default function ManagerUsersPage() {
             {/* Form Box */}
             <div className="rounded-3xl border border-gray-100 p-6 md:p-8 bg-white shadow-sm transition-all duration-300">
               <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6 pb-6 border-b border-gray-50">
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${activeTab === 'admin' ? 'bg-indigo-50 text-indigo-600' :
-                    activeTab === 'staff' ? 'bg-indigo-50 text-indigo-600' : 'bg-emerald-50 text-emerald-600'
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${activeTab === 'admin' ? 'bg-[#F7F7F5] text-[#8A6608]' :
+                    activeTab === 'staff' ? 'bg-[#F7F7F5] text-[#8A6608]' : 'bg-emerald-50 text-emerald-600'
                   }`}>
                   {activeTab === 'admin' ? <ShieldCheck className="w-6 h-6" /> :
                     activeTab === 'staff' ? <UserPlus className="w-6 h-6" /> : <Home className="w-6 h-6" />}
@@ -777,7 +777,7 @@ export default function ManagerUsersPage() {
               </div>
 
               {lastCreated && (
-                <div className="mb-8 p-6 rounded-2xl bg-indigo-600 text-white shadow-md relative overflow-hidden animate-in zoom-in-95 duration-500">
+                <div className="mb-8 p-6 rounded-2xl bg-[#0B0B0B] text-white shadow-md relative overflow-hidden animate-in zoom-in-95 duration-500">
                   <div className="relative z-10">
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-3">
@@ -793,11 +793,11 @@ export default function ManagerUsersPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white/10 p-4 rounded-xl border border-white/10">
                       <div>
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-indigo-200 mb-1">Access Identity</p>
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-[#D4A017] mb-1">Access Identity</p>
                         <p className="text-base font-mono font-bold tracking-tight">{lastCreated.customId}</p>
                       </div>
                       <div>
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-indigo-200 mb-1">Secure Password</p>
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-[#D4A017] mb-1">Secure Password</p>
                         <p className="text-base font-mono font-bold tracking-tight">{lastCreated.password}</p>
                       </div>
                     </div>
@@ -827,13 +827,13 @@ export default function ManagerUsersPage() {
                     <div className="space-y-1.5">
                       <label className="text-xs font-bold text-gray-700 ml-1 uppercase tracking-wider">Custom User ID</label>
                       <div className="relative group">
-                        <Users className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-indigo-500 transition-colors" />
+                        <Users className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-[#8A6608] transition-colors" />
                         <input
                           type="text"
                           placeholder="e.g. jdoe_001"
                           value={formData.customId}
                           onChange={e => setFormData({ ...formData, customId: e.target.value.toLowerCase().replace(/\s/g, '') })}
-                          className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200/80 bg-gray-50/50 hover:bg-white focus:bg-white text-sm font-semibold transition-all outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                          className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200/80 bg-gray-50/50 hover:bg-white focus:bg-white text-sm font-semibold transition-all outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30"
                         />
                       </div>
                     </div>
@@ -841,13 +841,13 @@ export default function ManagerUsersPage() {
                     <div className="space-y-1.5">
                       <label className="text-xs font-bold text-gray-700 ml-1 uppercase tracking-wider">Full Display Name</label>
                       <div className="relative group">
-                        <UserPlus className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-indigo-500 transition-colors" />
+                        <UserPlus className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-[#8A6608] transition-colors" />
                         <input
                           type="text"
                           placeholder="e.g. Johnathan Doe"
                           value={formData.displayName}
                           onChange={e => setFormData({ ...formData, displayName: e.target.value })}
-                          className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200/80 bg-gray-50/50 hover:bg-white focus:bg-white text-sm font-semibold transition-all outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                          className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200/80 bg-gray-50/50 hover:bg-white focus:bg-white text-sm font-semibold transition-all outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30"
                         />
                       </div>
                     </div>
@@ -855,17 +855,17 @@ export default function ManagerUsersPage() {
                     <div className="space-y-1.5">
                       <label className="text-xs font-bold text-gray-700 ml-1 uppercase tracking-wider">Secure Password</label>
                       <div className="relative group">
-                        <ShieldCheck className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-indigo-500 transition-colors" />
+                        <ShieldCheck className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-[#8A6608] transition-colors" />
                         <input
                           type={showPassword ? 'text' : 'password'}
                           placeholder="Min 6 characters"
                           value={formData.password}
                           onChange={e => setFormData({ ...formData, password: e.target.value })}
-                          className="w-full pl-11 pr-12 py-3 rounded-xl border border-gray-200/80 bg-gray-50/50 hover:bg-white focus:bg-white text-sm font-semibold transition-all outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                          className="w-full pl-11 pr-12 py-3 rounded-xl border border-gray-200/80 bg-gray-50/50 hover:bg-white focus:bg-white text-sm font-semibold transition-all outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30"
                         />
                         <button
                           onClick={() => setShowPassword(!showPassword)}
-                          className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-indigo-600 transition-colors"
+                          className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#8A6608] transition-colors"
                         >
                           {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
@@ -878,13 +878,13 @@ export default function ManagerUsersPage() {
                           {DEPARTMENTS.find(d => d.id === formData.department)?.clientLabel || 'Patient'} ID Link
                         </label>
                         <div className="relative group">
-                          <TrendingUp className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-indigo-500 transition-colors" />
+                          <TrendingUp className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-[#8A6608] transition-colors" />
                           <input
                             type="text"
                             placeholder="e.g. P001, P002"
                             value={formData.patientId}
                             onChange={e => setFormData({ ...formData, patientId: e.target.value.toUpperCase() })}
-                            className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200/80 bg-gray-50/50 hover:bg-white focus:bg-white text-sm font-semibold transition-all outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                            className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200/80 bg-gray-50/50 hover:bg-white focus:bg-white text-sm font-semibold transition-all outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30"
                           />
                         </div>
                       </div>
@@ -897,7 +897,7 @@ export default function ManagerUsersPage() {
                             type="button"
                             onClick={handleAdminSubmit}
                             disabled={submitting}
-                            className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 hover:shadow active:scale-[0.98] transition-all disabled:opacity-50"
+                            className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm bg-[#0B0B0B] text-white shadow-sm hover:bg-neutral-800 hover:shadow active:scale-[0.98] transition-all disabled:opacity-50"
                           >
                             {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4" />}
                             <span>{submitting ? 'Creating...' : 'Initialize Admin'}</span>
@@ -944,7 +944,7 @@ export default function ManagerUsersPage() {
                     <div className="p-5 rounded-2xl border border-gray-100 bg-white hover:border-gray-200 transition-all duration-300">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 pb-3 border-b border-gray-50">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600">
+                          <div className="w-10 h-10 rounded-xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]">
                             <User size={20} />
                           </div>
                           <div>
@@ -961,7 +961,7 @@ export default function ManagerUsersPage() {
                               checked={formData.isOpenVacancy}
                               onChange={(e) => setFormData({ ...formData, isOpenVacancy: e.target.checked })}
                             />
-                            <div className="w-10 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                            <div className="w-10 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0B0B0B]"></div>
                           </div>
                           <span className="text-xs font-bold uppercase tracking-wider text-gray-700">Create as Open Vacancy</span>
                         </label>
@@ -970,13 +970,13 @@ export default function ManagerUsersPage() {
                       {!formData.isOpenVacancy ? (
                         <>
                           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                            <div className="sm:col-span-2 lg:col-span-1 flex flex-col items-center justify-center border-2 border-dashed border-gray-200/80 rounded-2xl p-4 aspect-square relative hover:border-indigo-500 hover:bg-indigo-50/10 transition-colors cursor-pointer group bg-gray-50/40">
+                            <div className="sm:col-span-2 lg:col-span-1 flex flex-col items-center justify-center border-2 border-dashed border-gray-200/80 rounded-2xl p-4 aspect-square relative hover:border-[#D4A017]/50 hover:bg-[#EFECE4] transition-colors cursor-pointer group bg-gray-50/40">
                               {formData.photoUrl ? (
                                 <img src={formData.photoUrl} alt="Profile" className="w-full h-full object-cover rounded-xl" />
                               ) : (
                                 <div className="text-center">
-                                  <Camera size={26} className="mx-auto mb-2 text-gray-300 group-hover:text-indigo-500 transition-colors" />
-                                  <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-indigo-600 transition-colors">Upload WebP Photo</span>
+                                  <Camera size={26} className="mx-auto mb-2 text-gray-300 group-hover:text-[#8A6608] transition-colors" />
+                                  <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-[#8A6608] transition-colors">Upload WebP Photo</span>
                                 </div>
                               )}
                               <input
@@ -987,7 +987,7 @@ export default function ManagerUsersPage() {
                               />
                               {uploading === 'photoUrl' && (
                                 <div className="absolute inset-0 bg-white/70 backdrop-blur-sm rounded-xl flex items-center justify-center">
-                                  <Loader2 className="w-5 h-5 text-indigo-600 animate-spin" />
+                                  <Loader2 className="w-5 h-5 text-[#8A6608] animate-spin" />
                                 </div>
                               )}
                             </div>
@@ -1000,7 +1000,7 @@ export default function ManagerUsersPage() {
                                   placeholder="First name"
                                   value={formData.firstName}
                                   onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                                  className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all font-semibold text-sm"
+                                  className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all font-semibold text-sm"
                                 />
                               </div>
                               <div className="space-y-1.5">
@@ -1010,7 +1010,7 @@ export default function ManagerUsersPage() {
                                   placeholder="Last name"
                                   value={formData.lastName}
                                   onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                                  className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all font-semibold text-sm"
+                                  className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all font-semibold text-sm"
                                 />
                               </div>
                               <div className="space-y-1.5">
@@ -1020,7 +1020,7 @@ export default function ManagerUsersPage() {
                                   placeholder="Father's name"
                                   value={formData.fatherName}
                                   onChange={(e) => setFormData({ ...formData, fatherName: e.target.value })}
-                                  className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all font-semibold text-sm"
+                                  className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all font-semibold text-sm"
                                 />
                               </div>
                               <div className="space-y-1.5">
@@ -1031,7 +1031,7 @@ export default function ManagerUsersPage() {
                                       key={g}
                                       onClick={() => setFormData({ ...formData, gender: g })}
                                       className={`flex-1 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-200 ${formData.gender === g
-                                          ? 'bg-indigo-600 text-white shadow-sm'
+                                          ? 'bg-[#0B0B0B] text-white shadow-sm'
                                           : 'text-gray-500 hover:text-gray-900 hover:bg-white/60'
                                         }`}
                                     >
@@ -1060,19 +1060,19 @@ export default function ManagerUsersPage() {
                                     if (val.length > 12) formatted = formatted + '-' + val.substring(12, 13);
                                     setFormData({ ...formData, cnic: formatted });
                                   }}
-                                  className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all font-semibold text-sm"
+                                  className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all font-semibold text-sm"
                                 />
                               </div>
                               <div className="space-y-1.5">
                                 <label className="text-[11px] font-bold uppercase tracking-wider text-gray-600 ml-1">Phone / WhatsApp*</label>
                                 <div className="relative">
-                                  <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-indigo-500 transition-colors" />
+                                  <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-[#8A6608] transition-colors" />
                                   <input
                                     type="tel"
                                     placeholder="+92 3XX XXXXXXX"
                                     value={formData.phone}
                                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                                    className="w-full pl-11 pr-4 h-12 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all font-semibold text-sm"
+                                    className="w-full pl-11 pr-4 h-12 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all font-semibold text-sm"
                                   />
                                 </div>
                               </div>
@@ -1087,7 +1087,7 @@ export default function ManagerUsersPage() {
                                 placeholder="John Doe"
                                 value={formData.emergencyContact.name}
                                 onChange={(e) => setFormData({ ...formData, emergencyContact: { ...formData.emergencyContact, name: e.target.value } })}
-                                className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all font-semibold text-sm"
+                                className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all font-semibold text-sm"
                               />
                             </div>
                             <div className="space-y-1.5">
@@ -1097,7 +1097,7 @@ export default function ManagerUsersPage() {
                                 placeholder="+92 3XX XXXXXXX"
                                 value={formData.emergencyContact.phone}
                                 onChange={(e) => setFormData({ ...formData, emergencyContact: { ...formData.emergencyContact, phone: e.target.value } })}
-                                className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all font-semibold text-sm"
+                                className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all font-semibold text-sm"
                               />
                             </div>
                           </div>
@@ -1133,7 +1133,7 @@ export default function ManagerUsersPage() {
                                 placeholder={generateEmployeeId()}
                                 value={formData.employeeId}
                                 onChange={e => setFormData({ ...formData, employeeId: e.target.value.toUpperCase() })}
-                                className="flex-1 h-12 px-4 rounded-xl font-mono text-sm border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all"
+                                className="flex-1 h-12 px-4 rounded-xl font-mono text-sm border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                               />
                               <button
                                 onClick={() => setFormData({ ...formData, employeeId: generateEmployeeId() })}
@@ -1160,7 +1160,7 @@ export default function ManagerUsersPage() {
                               placeholder="e.g. Senior Doctor"
                               value={formData.designation}
                               onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
-                              className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all font-semibold text-sm"
+                              className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all font-semibold text-sm"
                             />
                           </div>
                           <div className="space-y-1.5">
@@ -1168,7 +1168,7 @@ export default function ManagerUsersPage() {
                             <select
                               value={formData.staffRole}
                               onChange={(e) => setFormData({ ...formData, staffRole: e.target.value })}
-                              className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all font-semibold text-sm"
+                              className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all font-semibold text-sm"
                             >
                               <option value="Worker">Worker / Junior</option>
                               <option value="Internee Staff">Internee Staff</option>
@@ -1187,13 +1187,13 @@ export default function ManagerUsersPage() {
                         <div className="space-y-1.5">
                           <label className="text-[11px] font-bold uppercase tracking-wider text-gray-600 ml-1">Starting Basic Salary (PKR)*</label>
                           <div className="relative">
-                            <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-indigo-500 transition-colors" />
+                            <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-[#8A6608] transition-colors" />
                             <input
                               type="number"
                               placeholder="50000"
                               value={formData.salary}
                               onChange={(e) => setFormData({ ...formData, salary: e.target.value })}
-                              className="w-full pl-11 pr-4 h-12 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all font-semibold text-sm"
+                              className="w-full pl-11 pr-4 h-12 rounded-xl border border-gray-200/80 bg-gray-50/50 focus:bg-white outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all font-semibold text-sm"
                             />
                           </div>
                         </div>
@@ -1203,7 +1203,7 @@ export default function ManagerUsersPage() {
                     {/* SECTION 3: DUTIES ASSIGNMENT */}
                     <div className="p-5 rounded-2xl border border-gray-100 bg-white hover:border-gray-200 transition-all duration-300">
                       <div className="flex items-center gap-3 mb-5 pb-3 border-b border-gray-50">
-                        <div className="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600">
+                        <div className="w-10 h-10 rounded-xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]">
                           <ClipboardList size={20} />
                         </div>
                         <div>
@@ -1222,7 +1222,7 @@ export default function ManagerUsersPage() {
                                 type="time"
                                 value={formData.dutyStartTime}
                                 onChange={(e) => setFormData({ ...formData, dutyStartTime: e.target.value })}
-                                className="w-full h-11 px-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white outline-none focus:border-indigo-500 transition-all font-semibold text-xs"
+                                className="w-full h-11 px-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white outline-none focus:border-[#D4A017] transition-all font-semibold text-xs"
                               />
                             </div>
                             <div className="space-y-1">
@@ -1231,13 +1231,13 @@ export default function ManagerUsersPage() {
                                 type="time"
                                 value={formData.dutyEndTime}
                                 onChange={(e) => setFormData({ ...formData, dutyEndTime: e.target.value })}
-                                className="w-full h-11 px-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white outline-none focus:border-indigo-500 transition-all font-semibold text-xs"
+                                className="w-full h-11 px-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white outline-none focus:border-[#D4A017] transition-all font-semibold text-xs"
                               />
                             </div>
                           </div>
-                          <div className="p-3.5 rounded-xl bg-indigo-50/40 border border-indigo-100 flex items-start gap-2.5">
-                            <AlertCircle size={14} className="text-indigo-500 flex-shrink-0 mt-0.5" />
-                            <p className="text-[10px] font-medium text-indigo-700/80 leading-relaxed">
+                          <div className="p-3.5 rounded-xl bg-[#F7F7F5] border border-[#D4A017]/30 flex items-start gap-2.5">
+                            <AlertCircle size={14} className="text-[#8A6608] flex-shrink-0 mt-0.5" />
+                            <p className="text-[10px] font-medium text-[#0B0B0B]/80 leading-relaxed">
                               Shift times are pre-populated based on the department default.
                             </p>
                           </div>
@@ -1248,13 +1248,13 @@ export default function ManagerUsersPage() {
                           <div className="flex flex-wrap gap-2">
                              <button 
                                onClick={() => setAddingConfig({ type: 'duty', mode: 'select' })}
-                               className="p-2.5 rounded-xl bg-purple-600 text-white hover:bg-purple-700 transition-all hover:scale-105"
+                               className="p-2.5 rounded-xl bg-[#0B0B0B] text-white hover:bg-neutral-800 transition-all hover:scale-105"
                              >
                                 <Plus size={14} />
                              </button>
 
                              {addingConfig?.type === 'duty' && (
-                               <div className="p-4 rounded-xl border border-purple-100 bg-purple-50/30 w-full mb-3 transition-all animate-in fade-in slide-in-from-top-2">
+                               <div className="p-4 rounded-xl border border-[#D4A017]/30 bg-[#F7F7F5] w-full mb-3 transition-all animate-in fade-in slide-in-from-top-2">
                                  <div className="flex flex-col gap-3">
                                    {addingConfig.mode === 'select' ? (
                                      <select 
@@ -1277,7 +1277,7 @@ export default function ManagerUsersPage() {
                                        type="text" 
                                        placeholder="Type new duty name..." 
                                        autoFocus
-                                       className="w-full p-2.5 rounded-xl text-xs font-bold outline-none border border-gray-200 focus:border-purple-500 transition-all bg-white"
+                                       className="w-full p-2.5 rounded-xl text-xs font-bold outline-none border border-gray-200 focus:border-[#D4A017] transition-all bg-white"
                                        value={addingConfigCustom}
                                        onChange={e => setAddingConfigCustom(e.target.value)}
                                      />
@@ -1286,7 +1286,7 @@ export default function ManagerUsersPage() {
                                      <button 
                                        onClick={handleAddConfig} 
                                        disabled={processingConfig || (addingConfig.mode === 'select' && !addingConfigSelection) || (addingConfig.mode === 'custom' && !addingConfigCustom.trim())}
-                                       className="flex-1 py-2 text-[10px] font-bold uppercase tracking-wider bg-purple-600 text-white rounded-xl shadow transition-all disabled:opacity-50"
+                                       className="flex-1 py-2 text-[10px] font-bold uppercase tracking-wider bg-[#0B0B0B] text-white rounded-xl shadow transition-all disabled:opacity-50"
                                      >
                                        {processingConfig ? 'Processing...' : 'Save & Add'}
                                      </button>
@@ -1305,7 +1305,7 @@ export default function ManagerUsersPage() {
                                     dutyConfig: formData.dutyConfig.filter(d => d.key !== duty.key)
                                   });
                                 }}
-                                className="px-3.5 py-2 rounded-xl text-xs font-bold uppercase bg-purple-600 text-white shadow-sm hover:bg-purple-700 transition-all flex items-center gap-1.5"
+                                className="px-3.5 py-2 rounded-xl text-xs font-bold uppercase bg-[#0B0B0B] text-white shadow-sm hover:bg-neutral-800 transition-all flex items-center gap-1.5"
                               >
                                 {duty.label}
                                 <X size={12} className="opacity-80" />
@@ -1401,7 +1401,7 @@ export default function ManagerUsersPage() {
                     {/* SECTION 5: EDUCATION & EXPERIENCE */}
                     <div className="p-5 rounded-2xl border border-gray-100 bg-white hover:border-gray-200 transition-all duration-300">
                       <div className="flex items-center gap-3 mb-5 pb-3 border-b border-gray-50">
-                        <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600">
+                        <div className="w-10 h-10 rounded-xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]">
                           <BookOpen size={20} />
                         </div>
                         <div>
@@ -1420,14 +1420,14 @@ export default function ManagerUsersPage() {
                               placeholder="Degree (e.g. BS IT)"
                               value={newEdu.degree}
                               onChange={(e) => setNewEdu({ ...newEdu, degree: e.target.value })}
-                              className="h-11 px-3.5 rounded-xl outline-none font-semibold text-xs border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-indigo-500 transition-all"
+                              className="h-11 px-3.5 rounded-xl outline-none font-semibold text-xs border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#D4A017] transition-all"
                             />
                             <input
                               type="text"
                               placeholder="Institution"
                               value={newEdu.institution}
                               onChange={(e) => setNewEdu({ ...newEdu, institution: e.target.value })}
-                              className="h-11 px-3.5 rounded-xl outline-none font-semibold text-xs border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-indigo-500 transition-all"
+                              className="h-11 px-3.5 rounded-xl outline-none font-semibold text-xs border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#D4A017] transition-all"
                             />
                             <div className="flex gap-2">
                               <input
@@ -1435,15 +1435,15 @@ export default function ManagerUsersPage() {
                                 placeholder="Year"
                                 value={newEdu.year}
                                 onChange={(e) => setNewEdu({ ...newEdu, year: e.target.value })}
-                                className="flex-1 h-11 px-3.5 rounded-xl outline-none font-semibold text-xs border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-indigo-500 transition-all"
+                                className="flex-1 h-11 px-3.5 rounded-xl outline-none font-semibold text-xs border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#D4A017] transition-all"
                               />
-                              <button onClick={addEdu} className="px-4 bg-indigo-600 text-white rounded-xl font-bold text-xs shadow-sm hover:bg-indigo-700 transition-all">Add</button>
+                              <button onClick={addEdu} className="px-4 bg-[#0B0B0B] text-white rounded-xl font-bold text-xs shadow-sm hover:bg-neutral-800 transition-all">Add</button>
                             </div>
                           </div>
                           
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
                             {(formData.education || []).map((edu, idx) => (
-                              <div key={idx} className="p-3.5 rounded-xl bg-indigo-50/30 border border-indigo-100 flex items-center justify-between group">
+                              <div key={idx} className="p-3.5 rounded-xl bg-[#F7F7F5] border border-[#D4A017]/30 flex items-center justify-between group">
                                 <div>
                                   <p className="text-xs font-bold uppercase tracking-wider text-gray-800">{edu.degree}</p>
                                   <p className="text-[10px] font-medium text-gray-500 uppercase">{edu.institution} • {edu.year}</p>
@@ -1531,10 +1531,10 @@ export default function ManagerUsersPage() {
 
                     {/* SECTION 6: LOGIN ACCOUNT */}
                     {!formData.isOpenVacancy && (
-                    <div className={`p-6 rounded-2xl border transition-all duration-300 ${formData.createAccount ? 'border-indigo-100 bg-indigo-50/30' : 'border-gray-100 bg-white'}`}>
+                    <div className={`p-6 rounded-2xl border transition-all duration-300 ${formData.createAccount ? 'border-[#D4A017]/30 bg-[#F7F7F5]' : 'border-gray-100 bg-white'}`}>
                       <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                         <div className="flex items-center gap-4">
-                          <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 ${formData.createAccount ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-400'}`}>
+                          <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 ${formData.createAccount ? 'bg-[#0B0B0B] text-white' : 'bg-gray-100 text-gray-400'}`}>
                             {formData.createAccount ? <Unlock size={22} /> : <Lock size={22} />}
                           </div>
                           <div>
@@ -1546,7 +1546,7 @@ export default function ManagerUsersPage() {
                         <div className="flex flex-wrap items-center bg-gray-50 border border-gray-200/80 p-1 rounded-xl">
                           <button
                             onClick={() => setFormData({ ...formData, createAccount: true })}
-                            className={`px-4 py-2 rounded-lg text-xs font-bold tracking-wider transition-all duration-300 ${formData.createAccount ? 'bg-indigo-600 text-white shadow-sm' : 'text-gray-500 hover:text-gray-900'}`}
+                            className={`px-4 py-2 rounded-lg text-xs font-bold tracking-wider transition-all duration-300 ${formData.createAccount ? 'bg-[#0B0B0B] text-white shadow-sm' : 'text-gray-500 hover:text-gray-900'}`}
                           >
                             AUTHORIZED
                           </button>
@@ -1566,7 +1566,7 @@ export default function ManagerUsersPage() {
                               User ID (Login Username)*
                             </label>
                             <div className="relative group">
-                              <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-500 transition-colors" />
+                              <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#8A6608] transition-colors" />
                               <input
                                 type="text"
                                 placeholder="e.g. kamran_001"
@@ -1582,11 +1582,11 @@ export default function ManagerUsersPage() {
                                     email: val ? `${val}${domain}` : ''
                                   });
                                 }}
-                                className="w-full h-12 pl-11 pr-4 rounded-xl border border-gray-200/80 bg-gray-50/50 hover:bg-white focus:bg-white text-sm font-semibold transition-all outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                                className="w-full h-12 pl-11 pr-4 rounded-xl border border-gray-200/80 bg-gray-50/50 hover:bg-white focus:bg-white text-sm font-semibold transition-all outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30"
                               />
                             </div>
-                            <p className="text-[10px] text-indigo-600/80 font-bold ml-1 uppercase tracking-wider">
-                              Login email: <span className="text-indigo-800">{formData.userId || '...'}{DEPARTMENTS.find(d => d.id === formData.department)?.emailDomain || '@rehab.Khan Hub'}</span>
+                            <p className="text-[10px] text-[#8A6608]/80 font-bold ml-1 uppercase tracking-wider">
+                              Login email: <span className="text-[#0B0B0B]">{formData.userId || '...'}{DEPARTMENTS.find(d => d.id === formData.department)?.emailDomain || '@rehab.Khan Hub'}</span>
                             </p>
                           </div>
 
@@ -1598,11 +1598,11 @@ export default function ManagerUsersPage() {
                                 placeholder="Enter secure password"
                                 value={formData.password}
                                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                                className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 hover:bg-white focus:bg-white font-mono text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all"
+                                className="w-full h-12 px-4 rounded-xl border border-gray-200/80 bg-gray-50/50 hover:bg-white focus:bg-white font-mono text-sm outline-none focus:border-[#D4A017] focus:ring-4 focus:ring-[#D4A017]/30 transition-all"
                               />
                               <button
                                 onClick={() => setShowPassword(!showPassword)}
-                                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-indigo-600 transition-colors"
+                                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#8A6608] transition-colors"
                               >
                                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                               </button>
@@ -1714,7 +1714,7 @@ export default function ManagerUsersPage() {
                         type="button"
                         onClick={handleStaffSubmit}
                         disabled={submitting}
-                        className="w-full h-16 sm:h-20 rounded-2xl bg-indigo-600 text-white font-bold text-base hover:bg-indigo-700 shadow-md hover:shadow-lg transition-all active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-4"
+                        className="w-full h-16 sm:h-20 rounded-2xl bg-[#0B0B0B] text-white font-bold text-base hover:bg-neutral-800 shadow-md hover:shadow-lg transition-all active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-4"
                       >
                         {submitting ? (
                           <Loader2 className="w-6 h-6 animate-spin" />
@@ -1741,7 +1741,7 @@ export default function ManagerUsersPage() {
             <div className="p-6 rounded-3xl border border-gray-100 bg-white sticky top-8 transition-all duration-300 shadow-sm hover:shadow-md">
               <div className="flex items-center justify-between mb-8 border-b border-gray-50 pb-4">
                 <h3 className="text-lg font-bold tracking-tight text-gray-900">Live Profile Staging</h3>
-                <div className="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 text-[10px] font-bold tracking-widest uppercase">
+                <div className="px-3 py-1 rounded-full bg-[#F7F7F5] border border-[#D4A017]/30 text-[#8A6608] text-[10px] font-bold tracking-widest uppercase">
                   STAGING
                 </div>
               </div>
@@ -1752,8 +1752,8 @@ export default function ManagerUsersPage() {
                     label: 'Authentication ID',
                     value: formData.firstName ? `${formData.firstName.toLowerCase()}.${formData.lastName.toLowerCase() || 'stf'}@rehab.Khan Hub` : 'Awaiting Details',
                     icon: Fingerprint,
-                    color: 'text-indigo-600',
-                    bg: 'bg-indigo-50/60'
+                    color: 'text-[#8A6608]',
+                    bg: 'bg-[#F7F7F5]'
                   },
                   {
                     label: 'Security Clearance',
@@ -1792,25 +1792,25 @@ export default function ManagerUsersPage() {
               <div className="mt-8 p-4 bg-gray-50/60 border border-gray-100 rounded-2xl">
                 <div className="flex items-center justify-between mb-2">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">System Readiness</p>
-                  <p className="text-[10px] font-bold text-indigo-600 tracking-widest">100%</p>
+                  <p className="text-[10px] font-bold text-[#8A6608] tracking-widest">100%</p>
                 </div>
                 <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                  <div className="h-full bg-indigo-600 w-full rounded-full" />
+                  <div className="h-full bg-[#0B0B0B] w-full rounded-full" />
                 </div>
               </div>
             </div>
 
-            <div className="p-6 rounded-3xl border border-indigo-100/40 bg-indigo-50/10 hover:border-indigo-100/80 transition-all duration-300 relative overflow-hidden group">
+            <div className="p-6 rounded-3xl border border-[#D4A017]/30 bg-[#F7F7F5] hover:border-[#D4A017]/50 transition-all duration-300 relative overflow-hidden group">
               <div className="relative z-10">
-                <div className="w-10 h-10 rounded-xl bg-indigo-600/10 flex items-center justify-center mb-4 group-hover:rotate-6 transition-transform text-indigo-600">
+                <div className="w-10 h-10 rounded-xl bg-[#D4A017]/10 flex items-center justify-center mb-4 group-hover:rotate-6 transition-transform text-[#8A6608]">
                   <BookOpen size={20} />
                 </div>
-                <h3 className="text-xl font-bold tracking-tight text-indigo-900 mb-1.5">Initialization Protocol</h3>
-                <p className="text-xs text-indigo-700/80 leading-relaxed mb-5 font-medium">
+                <h3 className="text-xl font-bold tracking-tight text-[#0B0B0B] mb-1.5">Initialization Protocol</h3>
+                <p className="text-xs text-[#0B0B0B]/80 leading-relaxed mb-5 font-medium">
                   Every account deployment requires full verification, correct CNIC format, and designated job classification.
                 </p>
               </div>
-              <Activity className="absolute -right-8 -bottom-8 w-32 h-32 opacity-5 text-indigo-500 transition-transform duration-700 group-hover:scale-110" />
+              <Activity className="absolute -right-8 -bottom-8 w-32 h-32 opacity-5 text-[#8A6608] transition-transform duration-700 group-hover:scale-110" />
             </div>
           </div>
 
@@ -1821,7 +1821,7 @@ export default function ManagerUsersPage() {
           <div className="rounded-3xl border border-gray-100 overflow-hidden bg-white shadow-sm transition-all duration-300">
             <div className="px-6 py-5 border-b border-gray-50 bg-gray-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <History className="w-5 h-5 text-indigo-500" />
+                <History className="w-5 h-5 text-[#8A6608]" />
                 <h2 className="text-base sm:text-lg font-bold tracking-tight text-gray-900">Recent Account Provision Records</h2>
               </div>
               <div>
@@ -1840,8 +1840,8 @@ export default function ManagerUsersPage() {
                 users.map((u) => (
                   <div key={u.id} className="p-4 space-y-3 bg-white">
                     <div className="flex items-center gap-3">
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 ${u.role === 'admin' ? 'bg-indigo-600 text-white' :
-                          u.role === 'staff' ? 'bg-indigo-50 text-indigo-600' : 'bg-emerald-50 text-emerald-600'
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 ${u.role === 'admin' ? 'bg-[#0B0B0B] text-white' :
+                          u.role === 'staff' ? 'bg-[#F7F7F5] text-[#8A6608]' : 'bg-emerald-50 text-emerald-600'
                         }`}>
                         {u.displayName?.substring(0, 2).toUpperCase()}
                       </div>
@@ -1854,7 +1854,7 @@ export default function ManagerUsersPage() {
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <span className={`px-2.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider border text-center ${u.role === 'manager' || u.role === 'admin'
-                          ? 'bg-indigo-50 text-indigo-600 border-indigo-100'
+                          ? 'bg-[#F7F7F5] text-[#8A6608] border-[#D4A017]/30'
                           : 'bg-emerald-50 text-emerald-600 border-emerald-100'
                         }`}>
                         {u.role}
@@ -1876,7 +1876,7 @@ export default function ManagerUsersPage() {
                         const col = u.department === 'rehab' || u._origin === 'rehab' || !u.department ? 'rehab' : u.department;
                         router.push(`/hq/dashboard/manager/staff/${u.id}?collection=${col}`);
                       }}
-                      className="w-full px-4 py-2.5 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 text-xs font-bold transition-all hover:bg-indigo-100/50"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#F7F7F5] border border-[#D4A017]/30 text-[#8A6608] text-xs font-bold transition-all hover:bg-[#EFECE4]"
                     >
                       Edit
                     </button>
@@ -1908,13 +1908,13 @@ export default function ManagerUsersPage() {
                       <tr key={u.id} className="group hover:bg-gray-50/40 transition-all">
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
-                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 transition-all ${u.role === 'admin' ? 'bg-indigo-600 text-white' :
-                                u.role === 'staff' ? 'bg-indigo-50 text-indigo-600' : 'bg-emerald-50 text-emerald-600'
+                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 transition-all ${u.role === 'admin' ? 'bg-[#0B0B0B] text-white' :
+                                u.role === 'staff' ? 'bg-[#F7F7F5] text-[#8A6608]' : 'bg-emerald-50 text-emerald-600'
                               }`}>
                               {u.displayName?.substring(0, 2).toUpperCase()}
                             </div>
                             <div className="min-w-0">
-                              <p className="text-sm font-bold text-gray-900 group-hover:text-indigo-600 transition-colors">{u.displayName}</p>
+                              <p className="text-sm font-bold text-gray-900 group-hover:text-[#8A6608] transition-colors">{u.displayName}</p>
                               <p className="text-[11px] font-medium text-gray-400 truncate mt-0.5">
                                 {u.customId}{DEPARTMENTS.find(d => d.id === formData.department)?.emailDomain || '@rehab.Khan Hub'}
                               </p>
@@ -1923,7 +1923,7 @@ export default function ManagerUsersPage() {
                         </td>
                         <td className="px-6 py-4 capitalize">
                           <span className={`px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-wider border ${u.role === 'manager' || u.role === 'admin'
-                              ? 'bg-indigo-50 text-indigo-600 border-indigo-100'
+                              ? 'bg-[#F7F7F5] text-[#8A6608] border-[#D4A017]/30'
                               : 'bg-emerald-50 text-emerald-600 border-emerald-100'
                             }`}>
                             {u.role}
@@ -1961,7 +1961,7 @@ export default function ManagerUsersPage() {
                                 : u.department;
                               router.push(`/hq/dashboard/manager/staff/${u.id}?collection=${col}`);
                             }}
-                            className="px-4 py-2 rounded-xl bg-gray-50 border border-gray-200 font-bold text-xs text-gray-700 hover:bg-gray-100 hover:text-indigo-600 transition-all hover:shadow-sm"
+                            className="px-4 py-2 rounded-xl bg-gray-50 border border-gray-200 font-bold text-xs text-gray-700 hover:bg-gray-100 hover:text-[#8A6608] transition-all hover:shadow-sm"
                           >
                             Edit Profile
                           </button>

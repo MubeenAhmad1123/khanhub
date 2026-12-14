@@ -172,7 +172,7 @@ export default function ManagerGrowthIdeasPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
           <div>
-            <div className="flex items-center gap-2 text-indigo-600 mb-1">
+            <div className="flex items-center gap-2 text-[#8A6608] mb-1">
               <Lightbulb size={20} className="text-amber-500 fill-amber-100 animate-pulse" />
               <span className="text-xs font-black uppercase tracking-wider">Growth ideas registry</span>
             </div>
@@ -181,7 +181,7 @@ export default function ManagerGrowthIdeasPage() {
           </div>
           <button 
             onClick={fetchData} 
-            className="px-4 py-2 border-2 border-indigo-600 text-indigo-600 rounded-xl text-xs font-black uppercase tracking-wider hover:bg-indigo-50 transition-all cursor-pointer"
+            className="px-4 py-2 border-2 border-[#D4A017] text-[#8A6608] rounded-xl text-xs font-black uppercase tracking-wider hover:bg-[#EFECE4] transition-all cursor-pointer"
           >
             Refresh List
           </button>
@@ -222,7 +222,7 @@ export default function ManagerGrowthIdeasPage() {
               <select
                 value={selectedStaffId}
                 onChange={(e) => setSelectedStaffId(e.target.value)}
-                className="w-full p-3 rounded-xl border border-gray-200 text-sm font-bold text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full p-3 rounded-xl border border-gray-200 text-sm font-bold text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30"
               >
                 <option value="all">All Staff Members</option>
                 {staffList.map(s => (
@@ -237,7 +237,7 @@ export default function ManagerGrowthIdeasPage() {
               <select
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
-                className="w-full p-3 rounded-xl border border-gray-200 text-sm font-bold text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full p-3 rounded-xl border border-gray-200 text-sm font-bold text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30"
               >
                 <option value="all">All Statuses</option>
                 <option value="pending">Pending</option>
@@ -253,7 +253,7 @@ export default function ManagerGrowthIdeasPage() {
                 type="date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="w-full p-3 rounded-xl border border-gray-200 text-sm font-bold text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full p-3 rounded-xl border border-gray-200 text-sm font-bold text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-[#D4A017]/30"
               />
             </div>
 
@@ -299,7 +299,7 @@ export default function ManagerGrowthIdeasPage() {
                           <div className="flex-1 space-y-3">
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="flex items-center gap-1.5 text-xs font-bold text-gray-800 bg-gray-50 border border-gray-100 px-2.5 py-1 rounded-xl">
-                                <User size={12} className="text-indigo-500" />
+                                <User size={12} className="text-[#8A6608]" />
                                 {idea.staffName}
                               </span>
                               
@@ -343,7 +343,7 @@ export default function ManagerGrowthIdeasPage() {
                               <button
                                 onClick={() => handleAwardPoint(idea)}
                                 disabled={actionLoading !== null}
-                                className="flex-1 md:w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-black uppercase tracking-wider shadow-lg shadow-indigo-100 transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5"
+                                className="flex-1 md:w-full py-2.5 rounded-xl bg-[#0B0B0B] hover:bg-neutral-800 text-white text-[10px] font-black uppercase tracking-wider shadow-lg shadow-black/10 transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5"
                               >
                                 {actionLoading === idea.id ? (
                                   <Loader2 size={12} className="animate-spin" />

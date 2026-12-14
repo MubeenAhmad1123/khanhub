@@ -57,7 +57,7 @@ export default function CashierProfilePage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FCFBF8]">
         <div className="flex flex-col items-center gap-4 animate-pulse">
-          <Loader2 className="w-12 h-12 animate-spin text-indigo-600" />
+          <Loader2 className="w-12 h-12 animate-spin text-[#8A6608]" />
           <p className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400">Loading...</p>
         </div>
       </div>
@@ -65,7 +65,7 @@ export default function CashierProfilePage() {
   }
 
   return (
-    <div className="bg-[#FCFBF8] pb-16 font-sans selection:bg-indigo-100 selection:text-indigo-900 px-2 sm:px-0">
+    <div className="bg-[#FCFBF8] pb-16 font-sans selection:bg-[#F7F7F5] selection:text-[#0B0B0B] px-2 sm:px-0">
       <div className="max-w-xl mx-auto space-y-12">
         <header className="flex items-center justify-between px-2 sm:px-0">
           <div className="flex items-center gap-6">
@@ -83,10 +83,10 @@ export default function CashierProfilePage() {
         </header>
 
         <div className="relative group w-full">
-            <div className="absolute inset-0 bg-indigo-600/5 rounded-[2rem] sm:rounded-[3rem] md:rounded-[4rem] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+            <div className="absolute inset-0 bg-[#D4A017]/5 rounded-[2rem] sm:rounded-[3rem] md:rounded-[4rem] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
             <div className="relative flex flex-col items-center gap-6 py-8 px-6 sm:py-12 bg-white rounded-[2rem] sm:rounded-[3rem] md:rounded-[4rem] border border-zinc-100 shadow-2xl shadow-zinc-200/50 overflow-hidden w-full">
                 <div className="w-32 h-32 rounded-full bg-zinc-50 border-8 border-white shadow-2xl flex items-center justify-center relative overflow-hidden group/avatar mx-auto">
-                    <div className="absolute inset-0 bg-indigo-600 opacity-0 group-hover/avatar:opacity-10 transition-opacity" />
+                    <div className="absolute inset-0 bg-[#0B0B0B] opacity-0 group-hover/avatar:opacity-10 transition-opacity" />
                     <span className="text-zinc-900 font-black text-4xl">
                     {(name || session?.name || 'C')[0].toUpperCase()}
                     </span>
@@ -94,8 +94,8 @@ export default function CashierProfilePage() {
                 <div className="text-center space-y-2">
                     <p className="text-zinc-900 font-black text-2xl sm:text-3xl tracking-tighter">{name || session?.name}</p>
                     <div className="flex items-center gap-3 justify-center">
-                        <div className="px-3 py-1 bg-indigo-50 border border-indigo-100 rounded-lg">
-                            <p className="text-indigo-600 text-[10px] font-black uppercase tracking-widest">
+                        <div className="px-3 py-1 bg-[#F7F7F5] border border-[#D4A017]/30 rounded-lg">
+                            <p className="text-[#8A6608] text-[10px] font-black uppercase tracking-widest">
                               {session?.role ? (session.role.charAt(0).toUpperCase() + session.role.slice(1).toLowerCase()) : 'Cashier'}
                             </p>
                         </div>
@@ -109,12 +109,12 @@ export default function CashierProfilePage() {
             <div className="space-y-4 w-full">
               <label className="text-zinc-900 text-[11px] font-black uppercase tracking-[0.2em] block px-1">Full Name</label>
               <div className="relative group w-full">
-                <User className="absolute left-5 top-1/2 -translate-y-1/2 text-zinc-300 group-focus-within:text-indigo-600 transition-colors" size={20} />
+                <User className="absolute left-5 top-1/2 -translate-y-1/2 text-zinc-300 group-focus-within:text-[#8A6608] transition-colors" size={20} />
                 <input
                   value={name}
                   onChange={e => setName(e.target.value)}
                   placeholder="Enter your name"
-                  className="w-full bg-zinc-50 border border-zinc-100 rounded-[1.5rem] sm:rounded-[2rem] pl-14 pr-6 py-4 sm:py-5 min-h-[48px] text-zinc-900 text-sm font-bold outline-none focus:bg-white focus:border-indigo-500 focus:shadow-xl focus:shadow-indigo-100/50 transition-all"
+                  className="w-full bg-zinc-50 border border-zinc-100 rounded-[1.5rem] sm:rounded-[2rem] pl-14 pr-6 py-4 sm:py-5 min-h-[48px] text-zinc-900 text-sm font-bold outline-none focus:bg-white focus:border-[#D4A017] focus:shadow-xl focus:shadow-black/10 transition-all"
                 />
               </div>
             </div>
@@ -122,12 +122,12 @@ export default function CashierProfilePage() {
             <div className="space-y-4 w-full">
               <label className="text-zinc-900 text-[11px] font-black uppercase tracking-[0.2em] block px-1">Phone Number</label>
               <div className="relative group w-full">
-                <Phone className="absolute left-5 top-1/2 -translate-y-1/2 text-zinc-300 group-focus-within:text-indigo-600 transition-colors" size={20} />
+                <Phone className="absolute left-5 top-1/2 -translate-y-1/2 text-zinc-300 group-focus-within:text-[#8A6608] transition-colors" size={20} />
                 <input
                   value={phone}
                   onChange={e => setPhone(e.target.value)}
                   placeholder="Enter your phone number"
-                  className="w-full bg-zinc-50 border border-zinc-100 rounded-[1.5rem] sm:rounded-[2rem] pl-14 pr-6 py-4 sm:py-5 min-h-[48px] text-zinc-900 text-sm font-bold outline-none focus:bg-white focus:border-indigo-500 focus:shadow-xl focus:shadow-indigo-100/50 transition-all"
+                  className="w-full bg-zinc-50 border border-zinc-100 rounded-[1.5rem] sm:rounded-[2rem] pl-14 pr-6 py-4 sm:py-5 min-h-[48px] text-zinc-900 text-sm font-bold outline-none focus:bg-white focus:border-[#D4A017] focus:shadow-xl focus:shadow-black/10 transition-all"
                 />
               </div>
             </div>
@@ -153,7 +153,7 @@ export default function CashierProfilePage() {
               "w-full font-black text-xs uppercase tracking-[0.2em] py-5 sm:py-6 rounded-[1.5rem] sm:rounded-[2rem] transition-all duration-500 active:scale-95 flex items-center justify-center gap-4 shadow-2xl mb-4",
               saved 
                 ? "bg-emerald-500 text-white shadow-emerald-200" 
-                : "bg-indigo-600 hover:bg-zinc-900 text-white shadow-indigo-200 disabled:opacity-50"
+                : "bg-[#0B0B0B] hover:bg-zinc-900 text-white shadow-black/10 disabled:opacity-50"
             )}
           >
             {saving ? <Loader2 className="animate-spin" size={20} /> : saved ? 'Profile Updated' : <><Save size={20} /> Save</>}

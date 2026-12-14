@@ -140,8 +140,8 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl md:rounded-[2.5rem] border border-gray-100 shadow-sm p-4 md:p-8 flex items-center gap-4 md:gap-6 group hover:border-purple-100 transition-colors sm:col-span-2 lg:col-span-1">
-          <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl md:rounded-3xl bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+        <div className="bg-white rounded-2xl md:rounded-[2.5rem] border border-gray-100 shadow-sm p-4 md:p-8 flex items-center gap-4 md:gap-6 group hover:border-[#D4A017]/50 transition-colors sm:col-span-2 lg:col-span-1">
+          <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl md:rounded-3xl bg-[#F7F7F5] text-[#8A6608] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
             <Activity className="w-6 h-6 md:w-8 md:h-8" />
           </div>
           <div>
@@ -156,7 +156,7 @@ export default function AdminDashboardPage() {
         <div className="lg:col-span-2 bg-white rounded-2xl md:rounded-[2.5rem] border border-gray-100 shadow-sm overflow-hidden">
           <div className="p-4 md:p-8 border-b border-gray-100 flex items-center justify-between">
             <h2 className="font-black text-gray-900 flex items-center gap-3 text-sm md:text-base">
-              <Activity className="w-5 h-5 text-teal-500" />               Recent students
+              <Activity className="w-5 h-5 text-teal-500" /> Recent students
             </h2>
             <Link href="/departments/spims/dashboard/admin/students" className="text-[9px] md:text-xs font-black text-teal-600 uppercase tracking-widest flex items-center gap-1 hover:translate-x-1 transition-transform whitespace-nowrap">
               View All <ChevronRight size={12} />

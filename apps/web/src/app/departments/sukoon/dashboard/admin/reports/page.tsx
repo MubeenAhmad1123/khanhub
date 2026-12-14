@@ -157,7 +157,7 @@ export default function AdminReportsPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-              <FileBarChart className="w-6 h-6 text-purple-650" /> Financial Reports
+              <FileBarChart className="w-6 h-6 text-[#8A6608]" /> Financial Reports
             </h1>
             <p className="text-sm text-gray-500 mt-1">Generate approved transaction reports for any day, week, or month</p>
           </div>
@@ -173,7 +173,7 @@ export default function AdminReportsPage() {
         {/* Controls */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-6">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <h2 className="font-bold text-gray-800 flex items-center gap-2"><Calendar className="w-5 h-5 text-purple-500" /> Select Period</h2>
+            <h2 className="font-bold text-gray-800 flex items-center gap-2"><Calendar className="w-5 h-5 text-[#8A6608]" /> Select Period</h2>
             {/* View Toggle */}
             <div className="flex bg-gray-100 p-1 rounded-xl w-full sm:w-auto">
               {(['daily', 'weekly', 'monthly'] as const).map(t => (
@@ -181,7 +181,7 @@ export default function AdminReportsPage() {
                   key={t}
                   onClick={() => setReportType(t)}
                   className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
-                    reportType === t ? 'bg-white shadow-sm text-purple-600 font-bold' : 'text-gray-400 hover:text-gray-700'
+                    reportType === t ? 'bg-white shadow-sm text-[#8A6608] font-bold' : 'text-gray-400 hover:text-gray-700'
                   }`}
                 >
                   {t}
@@ -198,7 +198,7 @@ export default function AdminReportsPage() {
                   type="date"
                   value={selectedDate}
                   onChange={e => setSelectedDate(e.target.value)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-550 text-black font-bold"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                 />
               </div>
             )}
@@ -209,7 +209,7 @@ export default function AdminReportsPage() {
                 <select
                   value={selectedWeek}
                   onChange={e => setSelectedWeek(Number(e.target.value))}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-550 text-black font-bold"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                 >
                   <option value={1}>Week 1 (1st - 7th)</option>
                   <option value={2}>Week 2 (8th - 14th)</option>
@@ -227,7 +227,7 @@ export default function AdminReportsPage() {
                   <select
                     value={selectedMonth}
                     onChange={e => setSelectedMonth(Number(e.target.value))}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-550 text-black font-bold"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                   >
                     {MONTHS.map((m, i) => <option key={i} value={i}>{m}</option>)}
                   </select>
@@ -240,7 +240,7 @@ export default function AdminReportsPage() {
                     onChange={e => setSelectedYear(Number(e.target.value))}
                     min={2020}
                     max={2100}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-550 text-black font-bold"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                   />
                 </div>
               </>
@@ -249,7 +249,7 @@ export default function AdminReportsPage() {
             <button
               onClick={handleGenerate}
               disabled={generating}
-              className="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 text-white px-8 py-2.5 rounded-xl font-medium text-sm transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+              className="w-full sm:w-auto bg-[#0B0B0B] hover:bg-neutral-800 text-white px-8 py-2.5 rounded-xl font-medium text-sm transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
             >
               {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <BarChart3 className="w-4 h-4" />}
               Generate Report
@@ -264,16 +264,16 @@ export default function AdminReportsPage() {
             {/* Report Header */}
             <div className="text-center border-b border-gray-200 pb-6">
               <h2 className="text-2xl font-black text-gray-900">Khan Hub Sukoon Center</h2>
-              <p className="text-lg font-bold text-purple-700 mt-1">{reportData.reportLabel}</p>
+              <p className="text-lg font-bold text-[#0B0B0B] mt-1">{reportData.reportLabel}</p>
               <p className="text-sm text-gray-400 mt-1">Generated: {reportData.generatedAt}</p>
             </div>
 
             {/* Summary Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-purple-50 border border-purple-100 p-5 rounded-2xl text-center">
-                <TrendingUp className="w-6 h-6 text-purple-600 mx-auto mb-2" />
-                <div className="text-xs font-bold text-purple-600 uppercase tracking-wider mb-1">Total Income</div>
-                <div className="text-2xl font-black text-purple-800">{formatPKR(reportData.totalIncome)}</div>
+              <div className="bg-[#F7F7F5] border border-[#D4A017]/30 p-5 rounded-2xl text-center">
+                <TrendingUp className="w-6 h-6 text-[#8A6608] mx-auto mb-2" />
+                <div className="text-xs font-bold text-[#8A6608] uppercase tracking-wider mb-1">Total Income</div>
+                <div className="text-2xl font-black text-[#0B0B0B]">{formatPKR(reportData.totalIncome)}</div>
               </div>
               <div className="bg-red-50 border border-red-100 p-5 rounded-2xl text-center">
                 <TrendingDown className="w-6 h-6 text-red-500 mx-auto mb-2" />
@@ -296,13 +296,13 @@ export default function AdminReportsPage() {
                 {/* Income Breakdown */}
                 {Object.keys(reportData.incomeByCategory).length > 0 && (
                   <div>
-                    <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2"><TrendingUp className="w-5 h-5 text-purple-500" /> Income Breakdown</h3>
+                    <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2"><TrendingUp className="w-5 h-5 text-[#8A6608]" /> Income Breakdown</h3>
                     <div className="overflow-x-auto rounded-xl border border-gray-200">
                       <table className="w-full text-sm border-collapse">
-                        <thead className="bg-purple-50">
+                        <thead className="bg-[#F7F7F5]">
                           <tr>
-                            <th className="border-b border-gray-200 px-4 py-3 text-left font-bold text-purple-800">Category</th>
-                            <th className="border-b border-gray-200 px-4 py-3 text-right font-bold text-purple-800">Amount (PKR)</th>
+                            <th className="border-b border-gray-200 px-4 py-3 text-left font-bold text-[#0B0B0B]">Category</th>
+                            <th className="border-b border-gray-200 px-4 py-3 text-right font-bold text-[#0B0B0B]">Amount (PKR)</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -312,9 +312,9 @@ export default function AdminReportsPage() {
                               <td className="px-4 py-3 text-right text-gray-900 font-bold">{formatPKR(amt)}</td>
                             </tr>
                           ))}
-                          <tr className="bg-purple-50 font-bold">
-                            <td className="px-4 py-3 text-purple-800">Total Income</td>
-                            <td className="px-4 py-3 text-right text-purple-800">{formatPKR(reportData.totalIncome)}</td>
+                          <tr className="bg-[#F7F7F5] font-bold">
+                            <td className="px-4 py-3 text-[#0B0B0B]">Total Income</td>
+                            <td className="px-4 py-3 text-right text-[#0B0B0B]">{formatPKR(reportData.totalIncome)}</td>
                           </tr>
                         </tbody>
                       </table>
@@ -371,7 +371,7 @@ export default function AdminReportsPage() {
                           <tr key={t.id} className="hover:bg-gray-50 border-b border-gray-100">
                             <td className="px-3 py-2.5 text-gray-600 whitespace-nowrap">{formatDateDMY(t.date?.toDate?.() ? t.date.toDate() : t.date)}</td>
                             <td className="px-3 py-2.5">
-                              <span className={`font-bold uppercase text-[9px] px-2 py-0.5 rounded-full ${t.type === 'income' ? 'bg-purple-50 text-purple-700' : 'bg-red-50 text-red-700'}`}>{t.type}</span>
+                              <span className={`font-bold uppercase text-[9px] px-2 py-0.5 rounded-full ${t.type === 'income' ? 'bg-[#F7F7F5] text-[#0B0B0B]' : 'bg-red-50 text-red-700'}`}>{t.type}</span>
                             </td>
                             <td className="px-3 py-2.5 text-gray-700 font-medium">{formatCat(t.category)}</td>
                             <td className="px-3 py-2.5 text-gray-500 max-w-[200px] truncate" title={t.description}>{t.description || '—'}</td>

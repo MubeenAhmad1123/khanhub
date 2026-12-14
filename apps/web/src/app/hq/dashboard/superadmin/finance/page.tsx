@@ -80,11 +80,11 @@ const DEPT_ACCENT: Record<string, { bg: string; border: string; text: string; do
     gradient: "from-sky-500/10 to-transparent",
   },
   "job-center": {
-    bg: "bg-indigo-500/5",
-    border: "border-indigo-500/10",
-    text: "text-indigo-600",
-    dot: "bg-indigo-500",
-    gradient: "from-indigo-500/10 to-transparent",
+    bg: "bg-[#D4A017]/5",
+    border: "border-[#D4A017]/10",
+    text: "text-[#8A6608]",
+    dot: "bg-[#0B0B0B]",
+    gradient: "from-[#F7F7F5] to-transparent",
   },
   hospital: {
     bg: "bg-rose-500/5",
@@ -413,20 +413,20 @@ export default function SuperadminFinancePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FCFBF8] font-sans selection:bg-indigo-600 selection:text-white transition-colors duration-500 overflow-x-hidden">
+    <div className="min-h-screen bg-[#FCFBF8] font-sans selection:bg-[#0B0B0B] selection:text-white transition-colors duration-500 overflow-x-hidden">
       {/* ── Header ──────────────────────────────────────────────────────────── */}
       <header className="sticky top-0 z-[60] px-6 lg:px-10 py-10 backdrop-blur-3xl border-b border-gray-100 flex flex-wrap items-center justify-between gap-10">
-        <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/5 via-transparent to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F7F7F5] via-transparent to-transparent pointer-events-none" />
 
         <div className="relative group">
-          <div className="flex items-center gap-4 text-[10px] text-indigo-600 font-black uppercase tracking-[0.3em] mb-2 group-hover:translate-x-1 transition-transform">
-            <div className="p-2 rounded-lg bg-indigo-50">
+          <div className="flex items-center gap-4 text-[10px] text-[#8A6608] font-black uppercase tracking-[0.3em] mb-2 group-hover:translate-x-1 transition-transform">
+            <div className="p-2 rounded-lg bg-[#F7F7F5]">
               <TrendingUp className="w-4 h-4" />
             </div>
             Oversight Protocol
           </div>
           <h1 className="text-5xl font-black text-gray-900 tracking-tighter uppercase leading-none">
-            Financial <span className="text-indigo-600 italic font-[1000]">Overview</span>
+            Financial <span className="text-[#8A6608] italic font-[1000]">Overview</span>
           </h1>
         </div>
 
@@ -523,30 +523,30 @@ export default function SuperadminFinancePage() {
 
         {/* 4. Need Approval */}
         <div className="p-10 rounded-[3rem] bg-white border border-gray-100 relative overflow-hidden group hover:scale-[1.02] transition-all duration-500 shadow-2xl shadow-gray-200/50">
-          <div className="absolute -top-10 -right-10 w-40 h-40 bg-indigo-500/5 rounded-full blur-3xl" />
+          <div className="absolute -top-10 -right-10 w-40 h-40 bg-[#D4A017]/10 rounded-full blur-3xl" />
           <div className="flex items-center justify-between mb-8">
-             <div className="p-4 rounded-2xl bg-indigo-500 text-white shadow-xl shadow-indigo-500/20">
+             <div className="p-4 rounded-2xl bg-[#0B0B0B] text-[#D4A017] shadow-xl">
                <Layers size={24} />
              </div>
-             <div className="px-4 py-2 rounded-full text-[10px] font-black text-indigo-600 uppercase tracking-widest bg-gray-50 border border-indigo-500/10 animate-pulse">
+             <div className="px-4 py-2 rounded-full text-[10px] font-black text-[#8A6608] uppercase tracking-widest bg-[#F7F7F5] border border-[#D4A017]/30 animate-pulse">
                ACTION REQUIRED
              </div>
           </div>
-          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-600 mb-2 block">Audit Queue</span>
+          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#8A6608] mb-2 block">Audit Queue</span>
           <div className="text-4xl font-black tracking-tighter text-gray-900 leading-none">
             {summary?.pendingApprovals} TASKS
           </div>
         </div>
 
         {/* 5. Monthly Total */}
-        <div className="p-10 rounded-[3rem] bg-indigo-600 text-white relative overflow-hidden group hover:scale-[1.02] transition-all duration-500 shadow-2xl shadow-indigo-600/30">
-          <div className="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl" />
+        <div className="p-10 rounded-[3rem] bg-[#0B0B0B] border border-[#D4A017]/30 text-white relative overflow-hidden group hover:scale-[1.02] transition-all duration-500 shadow-2xl">
+          <div className="absolute -top-10 -right-10 w-40 h-40 bg-[#D4A017]/15 rounded-full blur-3xl" />
           <div className="flex items-center justify-between mb-8">
-             <div className="p-4 rounded-2xl bg-white/10">
+             <div className="p-4 rounded-2xl bg-[#D4A017]/15 text-[#D4A017]">
                <Sparkles size={24} />
              </div>
           </div>
-          <span className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 mb-2 block">Monthly Revenue</span>
+          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#D4A017] mb-2 block">Monthly Revenue</span>
           <div className="text-4xl font-black tracking-tighter leading-none">
             Rs. {summary?.collectedThisMonth.toLocaleString()}
           </div>
@@ -559,11 +559,11 @@ export default function SuperadminFinancePage() {
           <div className="flex flex-col lg:flex-row lg:items-center gap-10">
             {/* Label */}
             <div className="flex items-center gap-6 flex-shrink-0">
-              <div className="w-16 h-16 rounded-[2rem] bg-primary/10 flex items-center justify-center shadow-xl">
-                <CalendarDays className="w-8 h-8 text-primary" />
+              <div className="w-16 h-16 rounded-[2rem] bg-[#F7F7F5] border border-[#D4A017]/30 flex items-center justify-center shadow-sm">
+                <CalendarDays className="w-8 h-8 text-[#D4A017]" />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-600 mb-1">
+                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#8A6608] mb-1">
                   Temporal Audit Filter
                 </p>
                 <p className="text-xl font-black text-gray-900 uppercase tracking-tight">
@@ -581,7 +581,7 @@ export default function SuperadminFinancePage() {
                   onChange={handleDateChange}
                   className={cn(
                     "w-full px-8 py-5 rounded-[2rem] bg-gray-50 border border-gray-100 text-sm font-black text-gray-900 uppercase tracking-widest",
-                    "focus:outline-none focus:ring-4 focus:ring-indigo-500/10 transition-all",
+                    "focus:outline-none focus:ring-4 focus:ring-[#D4A017]/20 transition-all",
                     "hover:bg-gray-100 cursor-pointer shadow-inner"
                   )}
                 />
@@ -599,7 +599,7 @@ export default function SuperadminFinancePage() {
                 </button>
               )}
               {filterLoading && (
-                <div className="flex items-center gap-3 px-6 py-4 rounded-[1.5rem] bg-primary/5 text-[10px] font-black uppercase tracking-widest text-primary animate-pulse">
+                <div className="flex items-center gap-3 px-6 py-4 rounded-[1.5rem] bg-[#F7F7F5] border border-[#D4A017]/30 text-[10px] font-black uppercase tracking-widest text-[#0B0B0B] animate-pulse">
                   <RefreshCw className="w-4 h-4 animate-spin" />
                   Querying Archive...
                 </div>
@@ -657,7 +657,7 @@ export default function SuperadminFinancePage() {
             <div className="rounded-[4rem] bg-gray-900 p-12 mb-8 flex flex-wrap items-center gap-16 shadow-2xl">
               <div>
                 <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40 mb-3 flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
+                  <div className="w-2 h-2 rounded-full bg-[#D4A017] animate-pulse" />
                   {isFilteringToday ? "OPERATIONAL PERIOD: TODAY" : `ARCHIVE: ${formatDateDisplay(dailyResult.date)}`}
                 </p>
                 <button className="text-6xl font-black text-white tracking-tighter leading-none mb-3 hover:underline" onClick={() => setBreakdownOpen(true)}>
@@ -685,7 +685,7 @@ export default function SuperadminFinancePage() {
                     setReportTransactions(allTxs);
                     setReportOpen(true);
                   }}
-                  className="px-8 py-4.5 rounded-[2rem] bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-3 cursor-pointer shadow-lg shadow-indigo-600/20 active:scale-95 group"
+                  className="px-8 py-4.5 rounded-[2rem] bg-[#D4A017] hover:bg-[#c29114] text-[#0B0B0B] text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-3 cursor-pointer shadow-lg active:scale-95 group"
                 >
                   <FileText size={16} className="group-hover:scale-110 transition-transform" />
                   Generate Report
@@ -765,20 +765,20 @@ export default function SuperadminFinancePage() {
                 <div className="space-y-10">
                   <div className="relative">
                     <h2 className="text-4xl font-black uppercase tracking-tighter text-gray-900 leading-none mb-4">
-                      Pulse Velocity <span className="text-indigo-600 italic">Overview</span>
+                      Pulse Velocity <span className="text-[#D4A017] italic">Overview</span>
                     </h2>
                     <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.4em]">Departmental Stream Analysis</p>
                   </div>
                   
                   <div className="space-y-4">
                     {data.map((dept) => (
-                      <div key={dept.deptId} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:p-8 rounded-2xl sm:rounded-[2.5rem] bg-gray-50 dark:bg-white/[0.03] border border-black/5 hover:border-primary/20 transition-all group hover:shadow-2xl shadow-black/5 gap-4 sm:gap-6">
+                      <div key={dept.deptId} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:p-8 rounded-2xl sm:rounded-[2.5rem] bg-gray-50 dark:bg-white/[0.03] border border-black/5 hover:border-[#D4A017]/40 transition-all group hover:shadow-2xl shadow-black/5 gap-4 sm:gap-6">
                         <div className="flex items-center gap-4 sm:gap-6">
                           <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform shrink-0">
                             <Database size={20} className="sm:w-6 sm:h-6" />
                           </div>
                           <div>
-                            <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-primary mb-1">Terminal: {dept.deptId}</p>
+                            <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-[#8A6608] mb-1">Terminal: {dept.deptId}</p>
                             <p className="text-base sm:text-xl font-black text-black dark:text-white uppercase tracking-tight">{dept.deptName}</p>
                           </div>
                         </div>
@@ -792,7 +792,7 @@ export default function SuperadminFinancePage() {
                 </div>
 
                 <div className="rounded-[4rem] bg-gray-50 border border-gray-100 p-16 flex flex-col justify-center items-center text-center group overflow-hidden relative">
-                  <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#D4A017]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                   <div className="w-24 h-24 rounded-[2.5rem] bg-gray-900 text-white flex items-center justify-center shadow-2xl mb-10 group-hover:scale-110 transition-transform duration-700 relative z-10">
                     <CheckCircle2 size={48} strokeWidth={2.5} />
                   </div>
@@ -805,9 +805,9 @@ export default function SuperadminFinancePage() {
               </div>
 
               {/* Drill Down CTA */}
-              <div className="relative p-20 border-2 border-dashed border-gray-200 rounded-[4rem] group hover:border-indigo-600 transition-all duration-1000 bg-gray-50 flex flex-col items-center justify-center overflow-hidden">
-                <div className="absolute top-0 left-0 w-full h-full bg-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
-                <Sparkles className="w-32 h-32 text-gray-200 group-hover:text-indigo-600 transition-all duration-1000 mb-10 scale-90 group-hover:scale-110 relative z-10" />
+              <div className="relative p-20 border-2 border-dashed border-gray-200 rounded-[4rem] group hover:border-[#D4A017] transition-all duration-1000 bg-gray-50 flex flex-col items-center justify-center overflow-hidden">
+                <div className="absolute top-0 left-0 w-full h-full bg-[#D4A017]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+                <Sparkles className="w-32 h-32 text-gray-200 group-hover:text-[#D4A017] transition-all duration-1000 mb-10 scale-90 group-hover:scale-110 relative z-10" />
                 <h3 className="text-4xl font-black text-gray-900 uppercase tracking-tighter mb-4 relative z-10">Low-Level Overview Access</h3>
                 <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.5em] mb-16 relative z-10">Deep Operational Data Drilling</p>
                 <button

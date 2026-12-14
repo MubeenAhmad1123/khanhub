@@ -115,7 +115,7 @@ export default function BankStatementTab({
   if (loading) {
     return (
       <div className="flex justify-center py-16">
-        <Loader2 className="animate-spin text-[#1D9E75] w-8 h-8" />
+        <Loader2 className="animate-spin text-[#8A6608] w-8 h-8" />
       </div>
     );
   }
@@ -148,7 +148,7 @@ export default function BankStatementTab({
         </div>
         <div className="border border-gray-300 p-5 rounded-2xl bg-[#FCFCFC]">
           <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest block mb-1">Consolidated Deposited</span>
-          <span className="text-2xl font-black text-[#1D9E75]">Rs {totalPaid.toLocaleString()}</span>
+          <span className="text-2xl font-black text-[#8A6608]">Rs {totalPaid.toLocaleString()}</span>
         </div>
         <div className="border border-gray-300 p-5 rounded-2xl bg-[#FCFCFC]">
           <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest block mb-1">Ending Balance / Due</span>

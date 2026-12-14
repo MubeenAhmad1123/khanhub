@@ -124,7 +124,7 @@ export default function FinanceSummaryTab({
   if (loading) {
     return (
       <div className="flex justify-center py-16">
-        <Loader2 className="animate-spin text-[#1D9E75] w-8 h-8" />
+        <Loader2 className="animate-spin text-[#8A6608] w-8 h-8" />
       </div>
     );
   }
@@ -139,7 +139,7 @@ export default function FinanceSummaryTab({
         <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
           <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Total package</div>
           <div className="text-xl font-black text-gray-900 flex items-center gap-2">
-            <Wallet className="text-[#1D9E75]" size={20} />
+            <Wallet className="text-[#8A6608]" size={20} />
             Rs {(Number(student.totalPackage) || 0).toLocaleString()}
           </div>
           <div className="text-[10px] text-gray-400 font-bold mt-1">Duration: {courseDuration}</div>
@@ -157,7 +157,7 @@ export default function FinanceSummaryTab({
 
         <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
           <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Total paid</div>
-          <div className="text-xl font-black text-[#1D9E75] flex items-center gap-2">
+          <div className="text-xl font-black text-[#8A6608] flex items-center gap-2">
             <TrendingUp size={20} />
             Rs {totalPaid.toLocaleString()}
           </div>

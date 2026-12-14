@@ -30,7 +30,7 @@ function getActionIcon(action: string) {
     case 'transaction_approved': return <CheckCircle className={`${cls} text-green-500`} />;
     case 'transaction_rejected': return <XCircle className={`${cls} text-red-500`} />;
     case 'attendance_overridden': return <Calendar className={`${cls} text-amber-500`} />;
-    case 'password_reset': return <Shield className={`${cls} text-purple-500`} />;
+    case 'password_reset': return <Shield className={`${cls} text-[#8A6608]`} />;
     case 'user_deactivated': return <UserCog className={`${cls} text-gray-400`} />;
     default: return <Activity className={`${cls} text-gray-400`} />;
   }
@@ -44,7 +44,7 @@ function getActionColor(action: string) {
     case 'transaction_approved': return 'bg-green-50 border-green-200';
     case 'transaction_rejected': return 'bg-red-50 border-red-200';
     case 'attendance_overridden': return 'bg-amber-50 border-amber-200';
-    case 'password_reset': return 'bg-purple-50 border-purple-200';
+    case 'password_reset': return 'bg-[#F7F7F5] border-[#D4A017]/30';
     case 'user_deactivated': return 'bg-gray-50 border-gray-200';
     default: return 'bg-gray-50 border-gray-200';
   }
@@ -117,7 +117,7 @@ export default function AuditLogPage() {
         {/* Header */}
         <div>
           <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-            <Activity className="w-6 h-6 text-purple-600" /> Audit Log
+            <Activity className="w-6 h-6 text-[#8A6608]" /> Audit Log
           </h1>
           <p className="text-sm text-gray-500 mt-1">Full activity history — last 50 entries</p>
         </div>
@@ -131,7 +131,7 @@ export default function AuditLogPage() {
           <select
             value={filter}
             onChange={e => handleFilterChange(e.target.value)}
-            className="w-full sm:w-64 bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500"
+            className="w-full sm:w-64 bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30"
           >
             {ACTION_TYPES.map(a => <option key={a.value} value={a.value}>{a.label}</option>)}
           </select>
@@ -140,7 +140,7 @@ export default function AuditLogPage() {
         {/* Timeline */}
         {loading ? (
           <div className="flex justify-center py-16">
-            <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#8A6608]" />
           </div>
         ) : entries.length === 0 ? (
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-16 text-center">

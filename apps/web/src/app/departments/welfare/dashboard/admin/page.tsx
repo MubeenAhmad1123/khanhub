@@ -139,7 +139,7 @@ export default function AdminDashboardPage() {
         <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-[0_2px_8px_-3px_rgba(0,0,0,0.05)] sm:col-span-2 lg:col-span-1">
           <div className="flex items-center justify-between mb-4">
             <span className="text-xs font-medium uppercase tracking-wider text-slate-400">System Status</span>
-            <div className="p-2 bg-violet-50 rounded-xl text-violet-600">
+            <div className="p-2 bg-[#F7F7F5] rounded-xl text-[#8A6608]">
               <Activity className="w-5 h-5" />
             </div>
           </div>

@@ -8,7 +8,7 @@
   "display_override": ["window-controls-overlay", "tabbed", "standalone"],
   "orientation": "portrait-primary",
   "background_color": "#ffffff",
-  "theme_color": "#005EB8",
+  "theme_color": "#0B0B0B",
   "scope": "/",
   "lang": "en",
   "dir": "ltr",

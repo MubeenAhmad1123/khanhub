@@ -85,7 +85,7 @@ export default function SuperadminSettingsPage() {
     <div className="min-h-screen bg-[#FCFBF8] text-gray-900 py-20 px-8">
       <div className="mx-auto max-w-4xl space-y-12">
         <div className="flex items-center gap-6 mb-16">
-          <div className="w-20 h-20 bg-indigo-600 rounded-[2.5rem] flex items-center justify-center shadow-2xl shadow-indigo-100 transition-transform hover:scale-105 duration-500">
+          <div className="w-20 h-20 bg-[#0B0B0B] rounded-[2.5rem] flex items-center justify-center shadow-2xl shadow-black/10 transition-transform hover:scale-105 duration-500">
             <div className="w-10 h-10 border-4 border-white/30 rounded-full border-t-white animate-[spin_3s_linear_infinite]" />
           </div>
           <div>
@@ -96,7 +96,7 @@ export default function SuperadminSettingsPage() {
 
         <div className="rounded-[3rem] border border-gray-100 bg-white p-12 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] transition-all hover:shadow-[0_50px_100px_-20px_rgba(0,0,0,0.12)]">
           <h2 className="text-[12px] font-black text-gray-900 uppercase tracking-[0.3em] mb-10 flex items-center gap-4">
-            <span className="w-2 h-2 rounded-full bg-indigo-600" />
+            <span className="w-2 h-2 rounded-full bg-[#0B0B0B]" />
             Department Access Matrix
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -107,14 +107,14 @@ export default function SuperadminSettingsPage() {
                 onClick={() => toggleDept(k)}
                 className={`group h-16 rounded-2xl border px-8 text-left text-[11px] font-black uppercase tracking-[0.2em] transition-all relative overflow-hidden ${
                   v
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-xl shadow-indigo-100 scale-[1.02]'
-                    : 'bg-gray-50 text-gray-400 border-gray-100 hover:border-indigo-200 hover:text-indigo-600'
+                    ? 'bg-[#0B0B0B] text-white border-[#D4A017] shadow-xl shadow-black/10 scale-[1.02]'
+                    : 'bg-gray-50 text-gray-400 border-gray-100 hover:border-[#D4A017]/50 hover:text-[#8A6608]'
                 }`}
               >
                 <div className="flex items-center justify-between relative z-10">
                   <span>{k}</span>
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${v ? 'bg-white/20' : 'bg-gray-200 group-hover:bg-indigo-100'}`}>
-                    <div className={`w-2 h-2 rounded-full ${v ? 'bg-white animate-pulse' : 'bg-gray-400 group-hover:bg-indigo-600'}`} />
+                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${v ? 'bg-white/20' : 'bg-gray-200 group-hover:bg-[#EFECE4]'}`}>
+                    <div className={`w-2 h-2 rounded-full ${v ? 'bg-white animate-pulse' : 'bg-gray-400 group-hover:bg-neutral-800'}`} />
                   </div>
                 </div>
               </button>
@@ -124,7 +124,7 @@ export default function SuperadminSettingsPage() {
 
         <div className="rounded-[3rem] border border-gray-100 bg-white p-12 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] transition-all hover:shadow-[0_50px_100px_-20px_rgba(0,0,0,0.12)]">
           <h2 className="text-[12px] font-black text-gray-900 uppercase tracking-[0.3em] mb-10 flex items-center gap-4">
-            <span className="w-2 h-2 rounded-full bg-indigo-600" />
+            <span className="w-2 h-2 rounded-full bg-[#0B0B0B]" />
             Governance Thresholds
           </h2>
           <div className="space-y-6">
@@ -142,7 +142,7 @@ export default function SuperadminSettingsPage() {
                     approvalThresholds: { ...(s.approvalThresholds || { requireProofOverPkr: 5000 }), requireProofOverPkr: Number(e.target.value || 0) },
                   }))
                 }
-                className="w-full h-20 pl-16 pr-8 rounded-[2rem] bg-gray-50 border border-gray-100 text-2xl font-black text-gray-900 outline-none focus:ring-8 focus:ring-indigo-600/5 transition-all"
+                className="w-full h-20 pl-16 pr-8 rounded-[2rem] bg-gray-50 border border-gray-100 text-2xl font-black text-gray-900 outline-none focus:ring-8 focus:ring-[#D4A017]/30 transition-all"
               />
             </div>
           </div>
@@ -150,7 +150,7 @@ export default function SuperadminSettingsPage() {
 
         <div className="rounded-[3rem] border border-gray-100 bg-white p-12 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] transition-all hover:shadow-[0_50px_100px_-20px_rgba(0,0,0,0.12)]">
           <h2 className="text-[12px] font-black text-gray-900 uppercase tracking-[0.3em] mb-10 flex items-center gap-4">
-            <span className="w-2 h-2 rounded-full bg-indigo-600" />
+            <span className="w-2 h-2 rounded-full bg-[#0B0B0B]" />
             Surveillance & Intel Alerts
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -168,8 +168,8 @@ export default function SuperadminSettingsPage() {
                 }
                 className={`h-16 rounded-2xl border px-8 text-left text-[10px] font-black uppercase tracking-[0.2em] transition-all ${
                   v
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-xl shadow-indigo-100'
-                    : 'bg-gray-50 text-gray-400 border-gray-100 hover:border-indigo-200 hover:text-indigo-600'
+                    ? 'bg-[#0B0B0B] text-white border-[#D4A017] shadow-xl shadow-black/10'
+                    : 'bg-gray-50 text-gray-400 border-gray-100 hover:border-[#D4A017]/50 hover:text-[#8A6608]'
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -182,24 +182,24 @@ export default function SuperadminSettingsPage() {
         </div>
 
         <div className="rounded-[3.5rem] bg-gray-900 p-12 md:p-16 shadow-2xl relative overflow-hidden group">
-          <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#F7F7F5] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
           <div className="relative z-10">
             <h2 className="text-3xl font-black text-white uppercase tracking-tighter mb-4">Commit Vector</h2>
-            <p className="text-[10px] font-black text-indigo-400 uppercase tracking-[0.4em] italic mb-10">Verification note required for audit synchronization</p>
+            <p className="text-[10px] font-black text-[#D4A017] uppercase tracking-[0.4em] italic mb-10">Verification note required for audit synchronization</p>
             
             <div className="space-y-8">
               <input
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="ENTER AUTHORIZED CHANGE NOTE..."
-                className="w-full h-20 px-10 rounded-[2rem] bg-white/5 border border-white/10 text-[11px] font-black text-white uppercase tracking-[0.3em] outline-none focus:ring-8 focus:ring-indigo-500/20 transition-all placeholder:text-white/20"
+                className="w-full h-20 px-10 rounded-[2rem] bg-white/5 border border-white/10 text-[11px] font-black text-white uppercase tracking-[0.3em] outline-none focus:ring-8 focus:ring-[#D4A017]/30 transition-all placeholder:text-white/20"
               />
               
               <button
                 type="button"
                 disabled={saving || !note.trim()}
                 onClick={save}
-                className="w-full h-20 rounded-[2rem] bg-indigo-600 text-white text-[12px] font-black uppercase tracking-[0.5em] hover:scale-[1.02] active:scale-95 transition-all shadow-2xl shadow-indigo-500/20 disabled:opacity-20 flex items-center justify-center gap-6 group/btn"
+                className="w-full h-20 rounded-[2rem] bg-[#0B0B0B] text-white text-[12px] font-black uppercase tracking-[0.5em] hover:scale-[1.02] active:scale-95 transition-all shadow-2xl shadow-black/10 disabled:opacity-20 flex items-center justify-center gap-6 group/btn"
               >
                 {saving ? 'Synchronizing Core...' : 'Push Configuration Changes'}
                 <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center group-hover/btn:rotate-12 transition-all">

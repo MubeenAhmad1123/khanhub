@@ -1265,13 +1265,13 @@ export default function AdminReportsPage() {
                                 )}
                               </div>
                             </th>
-                            <th className="px-3 py-3 text-right font-bold text-indigo-800 cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => handleSort('amountPaidThisMonth')}>
+                            <th className="px-3 py-3 text-right font-bold text-[#0B0B0B] cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => handleSort('amountPaidThisMonth')}>
                               <div className="flex items-center justify-end gap-1">
                                 Paid in Month Total
                                 {sortField === 'amountPaidThisMonth' ? (
                                   sortDirection === 'asc' ? <ArrowUp className="w-3.5 h-3.5" /> : <ArrowDown className="w-3.5 h-3.5" />
                                 ) : (
-                                  <ArrowUpDown className="w-3.5 h-3.5 text-indigo-400" />
+                                  <ArrowUpDown className="w-3.5 h-3.5 text-[#D4A017]" />
                                 )}
                               </div>
                             </th>
@@ -1294,7 +1294,7 @@ export default function AdminReportsPage() {
                               <td className="px-3 py-2.5 text-gray-500 font-mono">{p.inpatientNumber}</td>
                               <td className="px-3 py-2.5 text-right text-gray-800">{formatPKR(p.expectedFee)}</td>
                               <td className="px-3 py-2.5 text-right text-teal-800 font-bold bg-teal-50/20">{formatPKR(p.paidInPeriod)}</td>
-                              <td className="px-3 py-2.5 text-right text-indigo-700 font-black bg-indigo-50/30">{formatPKR(p.amountPaidThisMonth)}</td>
+                              <td className="px-3 py-2.5 text-right text-[#0B0B0B] font-black bg-[#F7F7F5]">{formatPKR(p.amountPaidThisMonth)}</td>
                               <td className={`px-3 py-2.5 text-right font-black ${p.overallRemaining > 0 ? 'text-rose-600 bg-rose-50/20' : 'text-blue-700 bg-blue-50/20'}`}>{formatPKR(p.overallRemaining)}</td>
                             </tr>
                           ))}

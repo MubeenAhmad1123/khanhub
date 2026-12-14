@@ -268,7 +268,7 @@ function NewSpimsStudentForm() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-9 h-9 animate-spin text-[#1D9E75]" />
+        <Loader2 className="w-9 h-9 animate-spin text-[#8A6608]" />
       </div>
     );
   }
@@ -276,7 +276,7 @@ function NewSpimsStudentForm() {
   const StepBadge = ({ n, label }: { n: number; label: string }) => (
     <div className="flex items-center gap-2">
       <span
-        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black ${step === n ? 'bg-[#1D9E75] text-white' : step > n ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-400'
+        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black ${step === n ? 'bg-[#0B0B0B] text-white' : step > n ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-400'
           }`}
       >
         {n}
@@ -291,7 +291,7 @@ function NewSpimsStudentForm() {
     <div className="p-6 md:p-10 max-w-3xl mx-auto space-y-8 pb-24">
       <Link
         href="/departments/spims/dashboard/admin/students"
-        className="inline-flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-[#1D9E75]"
+        className="inline-flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-[#8A6608]"
       >
         <ArrowLeft size={16} /> Students
       </Link>
@@ -461,7 +461,7 @@ function NewSpimsStudentForm() {
               disabled={submitting}
               className={`inline-flex items-center gap-2 px-8 py-4 rounded-2xl font-black text-sm transition-all active:scale-95 shadow-2xl disabled:opacity-50 ${submitStatus === 'success' ? 'bg-emerald-600 text-white shadow-emerald-500/20' :
                   submitStatus === 'error' ? 'bg-rose-600 text-white shadow-rose-500/20' :
-                    'bg-[#1D9E75] text-white shadow-emerald-900/10'
+                    'bg-[#0B0B0B] text-white shadow-emerald-900/10'
                 }`}
               onClick={submit}
             >
@@ -604,7 +604,7 @@ export default function NewSpimsStudentPage() {
   return (
     <Suspense fallback={
       <div className="min-h-[50vh] flex items-center justify-center">
-        <Loader2 className="w-9 h-9 animate-spin text-[#1D9E75]" />
+        <Loader2 className="w-9 h-9 animate-spin text-[#8A6608]" />
       </div>
     }>
       <NewSpimsStudentForm />

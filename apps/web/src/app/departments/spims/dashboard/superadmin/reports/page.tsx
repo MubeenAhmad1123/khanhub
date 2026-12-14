@@ -748,13 +748,13 @@ export default function SuperAdminReportsPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
           <div>
             <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-              <FileBarChart className="w-6 h-6 text-purple-600" /> Super Admin Reports
+              <FileBarChart className="w-6 h-6 text-[#8A6608]" /> Super Admin Reports
             </h1>
             <p className="text-sm text-gray-500 mt-1">Comprehensive reports including student summaries, course/session filters, and staff payroll</p>
           </div>
           {generated && (
             <div className="flex gap-3">
-              <button onClick={handleDownloadImage} className="flex items-center gap-2 bg-purple-600 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-purple-700 transition-colors">
+              <button onClick={handleDownloadImage} className="flex items-center gap-2 bg-[#0B0B0B] text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-neutral-800 transition-colors">
                 <Download className="w-4 h-4" /> Download as Image
               </button>
               <button onClick={handlePrint} className="flex items-center gap-2 bg-gray-800 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-gray-900 transition-colors">
@@ -767,7 +767,7 @@ export default function SuperAdminReportsPage() {
         {/* Controls */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-6 no-print">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <h2 className="font-bold text-gray-800 flex items-center gap-2"><Calendar className="w-5 h-5 text-purple-500" /> Select Period</h2>
+            <h2 className="font-bold text-gray-800 flex items-center gap-2"><Calendar className="w-5 h-5 text-[#8A6608]" /> Select Period</h2>
             {/* View Toggle */}
             <div className="flex bg-gray-100 p-1 rounded-xl w-full sm:w-auto">
               {(['daily', 'weekly', 'monthly'] as const).map(t => (
@@ -775,7 +775,7 @@ export default function SuperAdminReportsPage() {
                   key={t}
                   onClick={() => setReportType(t)}
                   className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
-                    reportType === t ? 'bg-white shadow-sm text-purple-600 font-bold' : 'text-gray-400 hover:text-gray-700'
+                    reportType === t ? 'bg-white shadow-sm text-[#8A6608] font-bold' : 'text-gray-400 hover:text-gray-700'
                   }`}
                 >
                   {t}
@@ -794,7 +794,7 @@ export default function SuperAdminReportsPage() {
               <button
                 onClick={() => setReportFocus('income')}
                 className={`flex-1 sm:flex-none px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
-                  reportFocus === 'income' ? 'bg-white shadow-sm text-purple-600 font-bold' : 'text-gray-400 hover:text-gray-700'
+                  reportFocus === 'income' ? 'bg-white shadow-sm text-[#8A6608] font-bold' : 'text-gray-400 hover:text-gray-700'
                 }`}
               >
                 Income Report
@@ -802,7 +802,7 @@ export default function SuperAdminReportsPage() {
               <button
                 onClick={() => setReportFocus('remaining')}
                 className={`flex-1 sm:flex-none px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
-                  reportFocus === 'remaining' ? 'bg-white shadow-sm text-purple-600 font-bold' : 'text-gray-400 hover:text-gray-700'
+                  reportFocus === 'remaining' ? 'bg-white shadow-sm text-[#8A6608] font-bold' : 'text-gray-400 hover:text-gray-700'
                 }`}
               >
                 Remaining Dues
@@ -810,7 +810,7 @@ export default function SuperAdminReportsPage() {
               <button
                 onClick={() => setReportFocus('students')}
                 className={`flex-1 sm:flex-none px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
-                  reportFocus === 'students' ? 'bg-white shadow-sm text-purple-600 font-bold' : 'text-gray-400 hover:text-gray-700'
+                  reportFocus === 'students' ? 'bg-white shadow-sm text-[#8A6608] font-bold' : 'text-gray-400 hover:text-gray-700'
                 }`}
               >
                 Student List
@@ -823,7 +823,7 @@ export default function SuperAdminReportsPage() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
               <div>
                 <h3 className="font-bold text-gray-800 text-sm flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-purple-600" /> Filter by Course & Session
+                  <GraduationCap className="w-4 h-4 text-[#8A6608]" /> Filter by Course & Session
                 </h3>
                 <p className="text-xs text-gray-400">Generate report for a specific course or batch / session (e.g. 25-27)</p>
               </div>
@@ -831,7 +831,7 @@ export default function SuperAdminReportsPage() {
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="flex items-center gap-1 text-xs font-bold text-purple-600 hover:text-purple-800 transition-colors"
+                  className="flex items-center gap-1 text-xs font-bold text-[#8A6608] hover:text-[#8A6608] transition-colors"
                 >
                   <X className="w-3.5 h-3.5" /> Clear Filters
                 </button>
@@ -844,7 +844,7 @@ export default function SuperAdminReportsPage() {
                 <select
                   value={selectedCourse}
                   onChange={e => setSelectedCourse(e.target.value)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-gray-800 font-semibold cursor-pointer"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-gray-800 font-semibold cursor-pointer"
                 >
                   <option value="all">All Courses</option>
                   {availableCourses.map(c => (
@@ -859,7 +859,7 @@ export default function SuperAdminReportsPage() {
                   <select
                     value={selectedSession}
                     onChange={e => setSelectedSession(e.target.value)}
-                    className="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-gray-800 font-semibold cursor-pointer"
+                    className="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-gray-800 font-semibold cursor-pointer"
                   >
                     <option value="all">All Sessions</option>
                     {availableSessions.map(s => (
@@ -873,7 +873,7 @@ export default function SuperAdminReportsPage() {
                       placeholder="e.g. 25-27"
                       value={customSessionInput}
                       onChange={e => setCustomSessionInput(e.target.value)}
-                      className="w-full sm:w-36 bg-gray-50 border-2 border-purple-400 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-gray-800 font-bold"
+                      className="w-full sm:w-36 bg-gray-50 border-2 border-[#D4A017] rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-gray-800 font-bold"
                       autoFocus
                     />
                   )}
@@ -894,7 +894,7 @@ export default function SuperAdminReportsPage() {
                         type="checkbox"
                         checked={selectedStatuses.active}
                         onChange={e => setSelectedStatuses(prev => ({ ...prev, active: e.target.checked }))}
-                        className="rounded border-gray-300 text-purple-600 focus:ring-purple-500 w-4 h-4 cursor-pointer"
+                        className="rounded border-gray-300 text-[#8A6608] focus:ring-[#D4A017]/30 w-4 h-4 cursor-pointer"
                       />
                       Active
                     </label>
@@ -903,7 +903,7 @@ export default function SuperAdminReportsPage() {
                         type="checkbox"
                         checked={selectedStatuses.inactive}
                         onChange={e => setSelectedStatuses(prev => ({ ...prev, inactive: e.target.checked }))}
-                        className="rounded border-gray-300 text-purple-600 focus:ring-purple-500 w-4 h-4 cursor-pointer"
+                        className="rounded border-gray-300 text-[#8A6608] focus:ring-[#D4A017]/30 w-4 h-4 cursor-pointer"
                       />
                       Inactive
                     </label>
@@ -912,7 +912,7 @@ export default function SuperAdminReportsPage() {
                         type="checkbox"
                         checked={selectedStatuses.completed}
                         onChange={e => setSelectedStatuses(prev => ({ ...prev, completed: e.target.checked }))}
-                        className="rounded border-gray-300 text-purple-600 focus:ring-purple-500 w-4 h-4 cursor-pointer"
+                        className="rounded border-gray-300 text-[#8A6608] focus:ring-[#D4A017]/30 w-4 h-4 cursor-pointer"
                       />
                       Passed
                     </label>
@@ -921,7 +921,7 @@ export default function SuperAdminReportsPage() {
                         type="checkbox"
                         checked={selectedStatuses.failed}
                         onChange={e => setSelectedStatuses(prev => ({ ...prev, failed: e.target.checked }))}
-                        className="rounded border-gray-300 text-purple-600 focus:ring-purple-500 w-4 h-4 cursor-pointer"
+                        className="rounded border-gray-300 text-[#8A6608] focus:ring-[#D4A017]/30 w-4 h-4 cursor-pointer"
                       />
                       Failed
                     </label>
@@ -930,7 +930,7 @@ export default function SuperAdminReportsPage() {
                         type="checkbox"
                         checked={selectedStatuses.left}
                         onChange={e => setSelectedStatuses(prev => ({ ...prev, left: e.target.checked }))}
-                        className="rounded border-gray-300 text-purple-600 focus:ring-purple-500 w-4 h-4 cursor-pointer"
+                        className="rounded border-gray-300 text-[#8A6608] focus:ring-[#D4A017]/30 w-4 h-4 cursor-pointer"
                       />
                       Left
                     </label>
@@ -939,7 +939,7 @@ export default function SuperAdminReportsPage() {
                         type="checkbox"
                         checked={selectedStatuses.no_status}
                         onChange={e => setSelectedStatuses(prev => ({ ...prev, no_status: e.target.checked }))}
-                        className="rounded border-gray-300 text-purple-600 focus:ring-purple-500 w-4 h-4 cursor-pointer"
+                        className="rounded border-gray-300 text-[#8A6608] focus:ring-[#D4A017]/30 w-4 h-4 cursor-pointer"
                       />
                       No Status
                     </label>
@@ -950,7 +950,7 @@ export default function SuperAdminReportsPage() {
                   <select
                     value={filterByDateType}
                     onChange={e => setFilterByDateType(e.target.value as any)}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                   >
                     <option value="none">Show All Matching Students (No Date Filter)</option>
                     <option value="admission">Filter by Admission Date falling in Selected Period</option>
@@ -968,7 +968,7 @@ export default function SuperAdminReportsPage() {
                         type="checkbox"
                         checked={selectedColumns[col.key] || false}
                         onChange={e => setSelectedColumns(prev => ({ ...prev, [col.key]: e.target.checked }))}
-                        className="rounded border-gray-300 text-purple-600 focus:ring-purple-500 w-4 h-4 cursor-pointer"
+                        className="rounded border-gray-300 text-[#8A6608] focus:ring-[#D4A017]/30 w-4 h-4 cursor-pointer"
                       />
                       {col.label}
                     </label>
@@ -986,7 +986,7 @@ export default function SuperAdminReportsPage() {
                   type="date"
                   value={selectedDate}
                   onChange={e => setSelectedDate(e.target.value)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                 />
               </div>
             )}
@@ -997,7 +997,7 @@ export default function SuperAdminReportsPage() {
                 <select
                   value={selectedWeek}
                   onChange={e => setSelectedWeek(Number(e.target.value))}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                 >
                   <option value={1}>Week 1 (1st - 7th)</option>
                   <option value={2}>Week 2 (8th - 14th)</option>
@@ -1015,7 +1015,7 @@ export default function SuperAdminReportsPage() {
                   <select
                     value={selectedMonth}
                     onChange={e => setSelectedMonth(Number(e.target.value))}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                   >
                     {MONTHS.map((m, i) => <option key={i} value={i}>{m}</option>)}
                   </select>
@@ -1028,7 +1028,7 @@ export default function SuperAdminReportsPage() {
                     onChange={e => setSelectedYear(Number(e.target.value))}
                     min={2020}
                     max={2100}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                   />
                 </div>
               </>
@@ -1037,7 +1037,7 @@ export default function SuperAdminReportsPage() {
             <button
               onClick={handleGenerate}
               disabled={generating}
-              className="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 text-white px-8 py-2.5 rounded-xl font-medium text-sm transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+              className="w-full sm:w-auto bg-[#0B0B0B] hover:bg-neutral-800 text-white px-8 py-2.5 rounded-xl font-medium text-sm transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
             >
               {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <BarChart3 className="w-4 h-4" />}
               Generate Report
@@ -1052,7 +1052,7 @@ export default function SuperAdminReportsPage() {
             {/* Report Header */}
             <div className="text-center border-b border-gray-200 pb-6">
               <h2 className="text-2xl font-black text-gray-900">SPIMS Medical Institute — Super Admin Report</h2>
-              <p className="text-lg font-bold text-purple-700 mt-1">
+              <p className="text-lg font-bold text-[#0B0B0B] mt-1">
                 {reportData.reportLabel} — {
                   reportData.reportFocus === 'income' 
                     ? 'Income Report' 
@@ -1066,12 +1066,12 @@ export default function SuperAdminReportsPage() {
               {(reportData.appliedCourse !== 'all' || (reportData.appliedSession && reportData.appliedSession !== 'all')) && (
                 <div className="flex flex-wrap items-center justify-center gap-2 mt-3">
                   {reportData.appliedCourse !== 'all' && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800 border border-purple-200">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#F7F7F5] text-[#0B0B0B] border border-[#D4A017]/30">
                       <GraduationCap className="w-3.5 h-3.5" /> Course: {reportData.appliedCourse}
                     </span>
                   )}
                   {reportData.appliedSession && reportData.appliedSession !== 'all' && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#F7F7F5] text-[#0B0B0B] border border-[#D4A017]/30">
                       <Calendar className="w-3.5 h-3.5" /> Session: {reportData.appliedSession}
                     </span>
                   )}
@@ -1094,10 +1094,10 @@ export default function SuperAdminReportsPage() {
             {/* Students List Summary Cards */}
             {reportData.reportFocus === 'students' ? (
               <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
-                <div className="bg-purple-50 border border-purple-100 p-5 rounded-2xl text-center">
-                  <Users className="w-6 h-6 text-purple-600 mx-auto mb-2" />
-                  <div className="text-xs font-bold text-purple-600 uppercase tracking-wider mb-1">Total Matching</div>
-                  <div className="text-2xl font-black text-purple-800">{reportData.totalStudentsCount}</div>
+                <div className="bg-[#F7F7F5] border border-[#D4A017]/30 p-5 rounded-2xl text-center">
+                  <Users className="w-6 h-6 text-[#8A6608] mx-auto mb-2" />
+                  <div className="text-xs font-bold text-[#8A6608] uppercase tracking-wider mb-1">Total Matching</div>
+                  <div className="text-2xl font-black text-[#0B0B0B]">{reportData.totalStudentsCount}</div>
                 </div>
                 <div className="bg-green-50 border border-green-100 p-5 rounded-2xl text-center">
                   <TrendingUp className="w-6 h-6 text-green-600 mx-auto mb-2" />
@@ -1182,7 +1182,7 @@ export default function SuperAdminReportsPage() {
               <div className="space-y-6">
                 <div>
                   <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
-                    <Users className="w-5 h-5 text-purple-600" /> Student List Details
+                    <Users className="w-5 h-5 text-[#8A6608]" /> Student List Details
                   </h3>
                   <div className="overflow-x-auto rounded-xl border border-gray-200">
                     <table className="w-full text-xs border-collapse min-w-[300px]">
@@ -1468,7 +1468,7 @@ export default function SuperAdminReportsPage() {
                 {reportData.studentFeesBreakdown && reportData.studentFeesBreakdown.length > 0 && (
                   <div>
                     <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
-                      <TrendingUp className="w-5 h-5 text-purple-605" /> {reportData.reportFocus === 'income' ? 'Student Fee Collections' : 'Outstanding Student Dues'}
+                      <TrendingUp className="w-5 h-5 text-[#0B0B0B]" /> {reportData.reportFocus === 'income' ? 'Student Fee Collections' : 'Outstanding Student Dues'}
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                       <div className="bg-teal-50 border border-teal-100 p-4 rounded-xl text-center">
@@ -1524,13 +1524,13 @@ export default function SuperAdminReportsPage() {
                                 )}
                               </div>
                             </th>
-                            <th className="px-3 py-3 text-right font-bold text-indigo-800 cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => handleSort('amountPaidThisMonth')}>
+                            <th className="px-3 py-3 text-right font-bold text-[#0B0B0B] cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => handleSort('amountPaidThisMonth')}>
                               <div className="flex items-center justify-end gap-1">
                                 Paid in Month
                                 {sortField === 'amountPaidThisMonth' ? (
                                   sortDirection === 'asc' ? <ArrowUp className="w-3.5 h-3.5" /> : <ArrowDown className="w-3.5 h-3.5" />
                                 ) : (
-                                  <ArrowUpDown className="w-3.5 h-3.5 text-indigo-400" />
+                                  <ArrowUpDown className="w-3.5 h-3.5 text-[#D4A017]" />
                                 )}
                               </div>
                             </th>
@@ -1558,7 +1558,7 @@ export default function SuperAdminReportsPage() {
                               </td>
                               <td className="px-3 py-2.5 text-right text-gray-900">{formatPKR(s.totalPackage)}</td>
                               <td className="px-3 py-2.5 text-right text-teal-700 font-black bg-teal-50/20">{formatPKR(s.paidInPeriod)}</td>
-                              <td className="px-3 py-2.5 text-right text-indigo-700 font-black bg-indigo-50/30">{formatPKR(s.amountPaidThisMonth)}</td>
+                              <td className="px-3 py-2.5 text-right text-[#0B0B0B] font-black bg-[#F7F7F5]">{formatPKR(s.amountPaidThisMonth)}</td>
                               <td className={`px-3 py-2.5 text-right font-black ${s.overallRemaining > 0 ? 'text-rose-600 bg-rose-50/20' : 'text-blue-700 bg-blue-50/20'}`}>{formatPKR(s.overallRemaining)}</td>
                             </tr>
                           ))}
@@ -1610,16 +1610,16 @@ export default function SuperAdminReportsPage() {
             {/* Staff Salary Summary */}
             {reportData.reportFocus !== 'students' && reportData.staffSalaries.length > 0 && (
               <div>
-                <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2"><UserCog className="w-5 h-5 text-purple-500" /> Staff Payroll Summary ({reportData.reportLabel.split('—')[1]?.trim() || reportData.reportLabel})</h3>
+                <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2"><UserCog className="w-5 h-5 text-[#8A6608]" /> Staff Payroll Summary ({reportData.reportLabel.split('—')[1]?.trim() || reportData.reportLabel})</h3>
                 <div className="overflow-x-auto rounded-xl border border-gray-200">
                   <table className="w-full text-sm border-collapse min-w-[600px]">
-                    <thead className="bg-purple-50">
+                    <thead className="bg-[#F7F7F5]">
                       <tr>
-                        <th className="border-b border-gray-200 px-4 py-3 text-left font-bold text-purple-800">Staff Member</th>
-                        <th className="border-b border-gray-200 px-4 py-3 text-right font-bold text-purple-800">Gross</th>
-                        <th className="border-b border-gray-200 px-4 py-3 text-center font-bold text-purple-800">Absent</th>
-                        <th className="border-b border-gray-200 px-4 py-3 text-right font-bold text-purple-800">Fines</th>
-                        <th className="border-b border-gray-200 px-4 py-3 text-right font-bold text-purple-800">Net Payable</th>
+                        <th className="border-b border-gray-200 px-4 py-3 text-left font-bold text-[#0B0B0B]">Staff Member</th>
+                        <th className="border-b border-gray-200 px-4 py-3 text-right font-bold text-[#0B0B0B]">Gross</th>
+                        <th className="border-b border-gray-200 px-4 py-3 text-center font-bold text-[#0B0B0B]">Absent</th>
+                        <th className="border-b border-gray-200 px-4 py-3 text-right font-bold text-[#0B0B0B]">Fines</th>
+                        <th className="border-b border-gray-200 px-4 py-3 text-right font-bold text-[#0B0B0B]">Net Payable</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1632,9 +1632,9 @@ export default function SuperAdminReportsPage() {
                           <td className="px-4 py-3 text-right font-black text-green-800">{formatPKR(s.netPayable)}</td>
                         </tr>
                       ))}
-                      <tr className="bg-purple-50/50 font-black">
-                        <td colSpan={4} className="px-4 py-3 text-purple-800">Total Payroll</td>
-                        <td className="px-4 py-3 text-right text-purple-800">{formatPKR(reportData.totalPayroll)}</td>
+                      <tr className="bg-[#F7F7F5] font-black">
+                        <td colSpan={4} className="px-4 py-3 text-[#0B0B0B]">Total Payroll</td>
+                        <td className="px-4 py-3 text-right text-[#0B0B0B]">{formatPKR(reportData.totalPayroll)}</td>
                       </tr>
                     </tbody>
                   </table>

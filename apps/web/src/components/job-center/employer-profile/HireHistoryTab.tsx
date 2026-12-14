@@ -43,7 +43,7 @@ export default function HireHistoryTab({ employerId }: HireHistoryTabProps) {
   if (loading) {
     return (
       <div className="h-64 flex flex-col items-center justify-center gap-3">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-600 opacity-20" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#8A6608] opacity-20" />
         <p className="text-[10px] font-black text-gray-300 uppercase tracking-widest">Loading Hire History...</p>
       </div>
     );
@@ -70,14 +70,14 @@ export default function HireHistoryTab({ employerId }: HireHistoryTabProps) {
             <Link 
               href={`/departments/job-center/dashboard/admin/seekers/${seeker.id}`}
               key={seeker.id} 
-              className="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 hover:border-indigo-200 transition-all group relative overflow-hidden flex flex-col"
+              className="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 hover:border-[#D4A017]/50 transition-all group relative overflow-hidden flex flex-col"
             >
               <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                <ChevronRight className="text-indigo-500" size={18} />
+                <ChevronRight className="text-[#8A6608]" size={18} />
               </div>
 
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 font-black text-lg">
+                <div className="w-12 h-12 rounded-xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608] font-black text-lg">
                   {seeker.photoUrl ? (
                     <img src={seeker.photoUrl} alt={seeker.name} className="w-full h-full object-cover rounded-xl" />
                   ) : (
@@ -86,7 +86,7 @@ export default function HireHistoryTab({ employerId }: HireHistoryTabProps) {
                 </div>
                 <div>
                   <h4 className="font-black text-gray-900 text-sm truncate max-w-[150px]">{seeker.name}</h4>
-                  <p className="text-[10px] font-mono text-indigo-600 font-black">{seeker.seekerNumber}</p>
+                  <p className="text-[10px] font-mono text-[#8A6608] font-black">{seeker.seekerNumber}</p>
                 </div>
               </div>
 

@@ -228,7 +228,7 @@ export default function StaffSelfPage() {
     return (
       <div className="min-h-screen bg-[#FCFBF8] flex items-center justify-center p-8">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-12 h-12 text-indigo-600 animate-spin" />
+          <Loader2 className="w-12 h-12 text-[#8A6608] animate-spin" />
           <p className="text-sm font-black uppercase tracking-widest text-gray-400">Loading Portal...</p>
         </div>
       </div>
@@ -247,13 +247,13 @@ export default function StaffSelfPage() {
           <div>
             <h1 className="text-4xl font-[1000] tracking-tighter text-black uppercase">
               {new Date().getHours() < 12 ? 'Morning' : new Date().getHours() < 17 ? 'Afternoon' : 'Evening'},
-              <span className="block text-indigo-600">{user?.displayName?.split?.(' ')?.[0] || 'User'}</span>
+              <span className="block text-[#8A6608]">{user?.displayName?.split?.(' ')?.[0] || 'User'}</span>
             </h1>
             <p className="text-slate-400 text-xs font-black uppercase tracking-[0.2em] mt-2">
               {formatDateDMY(new Date())}
             </p>
           </div>
-          <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-indigo-600 ${glassStyle}`}>
+          <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-[#8A6608] ${glassStyle}`}>
             <UserIcon size={24} strokeWidth={2.5} />
           </div>
         </div>
@@ -266,7 +266,7 @@ export default function StaffSelfPage() {
             {sections.growthPoints !== false && (
               <div className={`p-5 ${glassStyle}`}>
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="p-2 bg-indigo-50 rounded-xl text-indigo-600">
+                  <div className="p-2 bg-[#F7F7F5] rounded-xl text-[#8A6608]">
                     <Trophy size={16} />
                   </div>
                   <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Growth Points</p>
@@ -290,16 +290,16 @@ export default function StaffSelfPage() {
 
         {/* Special Tasks Override Card */}
         {sections.reports !== false && specialTasks.length > 0 && (
-          <div className={`p-8 rounded-[2.5rem] border-2 border-indigo-100 bg-indigo-50/30 ${glassStyle}`}>
+          <div className={`p-8 rounded-[2.5rem] border-2 border-[#D4A017]/30 bg-[#F7F7F5] ${glassStyle}`}>
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-200">
+              <div className="w-10 h-10 rounded-xl bg-[#0B0B0B] flex items-center justify-center text-white shadow-lg shadow-black/10">
                 <Sparkles size={20} />
               </div>
               <h2 className="text-xl font-black text-gray-900">Special Tasks</h2>
             </div>
             <div className="space-y-4">
               {specialTasks.map(task => (
-                <div key={task.id} className="bg-white p-6 rounded-3xl border border-indigo-100 shadow-sm relative overflow-hidden group">
+                <div key={task.id} className="bg-white p-6 rounded-3xl border border-[#D4A017]/30 shadow-sm relative overflow-hidden group">
                   <div className="absolute top-0 right-0 p-4 opacity-[0.03] rotate-12 group-hover:rotate-45 transition-all">
                     <Sparkles size={40} />
                   </div>
@@ -308,7 +308,7 @@ export default function StaffSelfPage() {
                     {task.status === 'assigned' ? (
                       <button 
                          onClick={() => handleTaskUpdate(task.id, 'acknowledged')}
-                         className="flex-1 py-3 rounded-xl bg-indigo-100 text-indigo-600 text-[10px] font-black uppercase tracking-widest hover:bg-indigo-600 hover:text-white transition-all"
+                         className="flex-1 py-3 rounded-xl bg-[#F7F7F5] text-[#8A6608] text-[10px] font-black uppercase tracking-widest hover:bg-neutral-800 hover:text-white transition-all"
                       >
                         Acknowledge
                       </button>
@@ -346,7 +346,7 @@ export default function StaffSelfPage() {
                 return (
                   <div key={idx} className={`flex items-center justify-between p-4 rounded-2xl border transition-all ${isDone ? 'bg-emerald-50 border-emerald-100' : 'bg-white/50 border-white'}`}>
                     <div className="flex items-center gap-4">
-                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-black ${isDone ? 'bg-emerald-100 text-emerald-600' : 'bg-indigo-50 text-indigo-600'}`}>
+                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-black ${isDone ? 'bg-emerald-100 text-emerald-600' : 'bg-[#F7F7F5] text-[#8A6608]'}`}>
                         {idx + 1}
                       </div>
                       <p className={`text-sm font-bold ${isDone ? 'text-emerald-900' : 'text-slate-700'}`}>{label}</p>
@@ -419,7 +419,7 @@ export default function StaffSelfPage() {
             <button
               type="submit"
               disabled={submittingIdea || !ideaText.trim()}
-              className="w-full py-4 border-4 border-black bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs uppercase tracking-widest transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full py-4 border-4 border-black bg-[#0B0B0B] hover:bg-neutral-800 text-white font-black text-xs uppercase tracking-widest transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {submittingIdea ? (
                 <>

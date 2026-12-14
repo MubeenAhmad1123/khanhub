@@ -661,13 +661,13 @@ export default function SuperAdminReportsPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
           <div>
             <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-              <FileBarChart className="w-6 h-6 text-purple-600" /> Super Admin Reports
+              <FileBarChart className="w-6 h-6 text-[#8A6608]" /> Super Admin Reports
             </h1>
             <p className="text-sm text-gray-500 mt-1">Generate approved transaction reports and patient lists for any date range, day, week, or month</p>
           </div>
           {generated && (
             <div className="flex flex-wrap items-center gap-3">
-              <button onClick={handleDownloadImage} className="flex items-center gap-2 bg-purple-600 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-purple-700 transition-colors">
+              <button onClick={handleDownloadImage} className="flex items-center gap-2 bg-[#0B0B0B] text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-neutral-800 transition-colors">
                 <Download className="w-4 h-4" /> Download as Image
               </button>
               <button onClick={handlePrint} className="flex items-center gap-2 bg-gray-800 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-gray-900 transition-colors">
@@ -680,7 +680,7 @@ export default function SuperAdminReportsPage() {
         {/* Controls */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-6 no-print">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <h2 className="font-bold text-gray-800 flex items-center gap-2"><Calendar className="w-5 h-5 text-purple-500" /> Select Period</h2>
+            <h2 className="font-bold text-gray-800 flex items-center gap-2"><Calendar className="w-5 h-5 text-[#8A6608]" /> Select Period</h2>
             {/* View Toggle */}
             <div className="flex flex-wrap bg-gray-100 p-1 rounded-xl w-full sm:w-auto">
               {[
@@ -694,7 +694,7 @@ export default function SuperAdminReportsPage() {
                   type="button"
                   onClick={() => setReportType(t.key as any)}
                   className={`flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
-                    reportType === t.key ? 'bg-white shadow-sm text-purple-600 font-bold' : 'text-gray-400 hover:text-gray-700'
+                    reportType === t.key ? 'bg-white shadow-sm text-[#8A6608] font-bold' : 'text-gray-400 hover:text-gray-700'
                   }`}
                 >
                   {t.label}
@@ -714,7 +714,7 @@ export default function SuperAdminReportsPage() {
                 type="button"
                 onClick={() => setReportFocus('income')}
                 className={`flex-1 sm:flex-none px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
-                  reportFocus === 'income' ? 'bg-white shadow-sm text-purple-600 font-bold' : 'text-gray-400 hover:text-gray-700'
+                  reportFocus === 'income' ? 'bg-white shadow-sm text-[#8A6608] font-bold' : 'text-gray-400 hover:text-gray-700'
                 }`}
               >
                 Income Report
@@ -723,7 +723,7 @@ export default function SuperAdminReportsPage() {
                 type="button"
                 onClick={() => setReportFocus('remaining')}
                 className={`flex-1 sm:flex-none px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
-                  reportFocus === 'remaining' ? 'bg-white shadow-sm text-purple-600 font-bold' : 'text-gray-400 hover:text-gray-700'
+                  reportFocus === 'remaining' ? 'bg-white shadow-sm text-[#8A6608] font-bold' : 'text-gray-400 hover:text-gray-700'
                 }`}
               >
                 Remaining Dues Report
@@ -732,7 +732,7 @@ export default function SuperAdminReportsPage() {
                 type="button"
                 onClick={() => setReportFocus('patients')}
                 className={`flex-1 sm:flex-none px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
-                  reportFocus === 'patients' ? 'bg-white shadow-sm text-purple-600 font-bold' : 'text-gray-400 hover:text-gray-700'
+                  reportFocus === 'patients' ? 'bg-white shadow-sm text-[#8A6608] font-bold' : 'text-gray-400 hover:text-gray-700'
                 }`}
               >
                 Patient List Report
@@ -753,7 +753,7 @@ export default function SuperAdminReportsPage() {
                         type="button"
                         onClick={() => setPatientGroup(group)}
                         className={`flex-1 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
-                          patientGroup === group ? 'bg-white shadow-sm text-purple-600 font-bold' : 'text-gray-400 hover:text-gray-700'
+                          patientGroup === group ? 'bg-white shadow-sm text-[#8A6608] font-bold' : 'text-gray-400 hover:text-gray-700'
                         }`}
                       >
                         {group}
@@ -768,7 +768,7 @@ export default function SuperAdminReportsPage() {
                   <select
                     value={filterByDateType}
                     onChange={e => setFilterByDateType(e.target.value as any)}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                   >
                     <option value="admission">Admitted in Selected Period (Admission Date)</option>
                     <option value="active_in_range">Active / Stayed in Selected Period (Admitted on or before End Date)</option>
@@ -798,7 +798,7 @@ export default function SuperAdminReportsPage() {
                         type="checkbox"
                         checked={selectedColumns[col.key] || false}
                         onChange={e => setSelectedColumns(prev => ({ ...prev, [col.key]: e.target.checked }))}
-                        className="rounded border-gray-300 text-purple-600 focus:ring-purple-500 w-4 h-4 cursor-pointer"
+                        className="rounded border-gray-300 text-[#8A6608] focus:ring-[#D4A017]/30 w-4 h-4 cursor-pointer"
                       />
                       {col.label}
                     </label>
@@ -811,7 +811,7 @@ export default function SuperAdminReportsPage() {
           {/* Date Period Inputs */}
           <div className="space-y-4">
             {reportType === 'custom' && (
-              <div className="space-y-3 bg-purple-50/50 p-4 rounded-xl border border-purple-100">
+              <div className="space-y-3 bg-[#F7F7F5] p-4 rounded-xl border border-[#D4A017]/30">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="w-full">
                     <label className="text-xs font-bold text-gray-600 uppercase tracking-wider block mb-1.5">
@@ -821,7 +821,7 @@ export default function SuperAdminReportsPage() {
                       type="date"
                       value={startDate}
                       onChange={e => setStartDate(e.target.value)}
-                      className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                      className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                     />
                   </div>
                   <div className="w-full">
@@ -832,7 +832,7 @@ export default function SuperAdminReportsPage() {
                       type="date"
                       value={endDate}
                       onChange={e => setEndDate(e.target.value)}
-                      className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                      className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                     />
                   </div>
                 </div>
@@ -845,7 +845,7 @@ export default function SuperAdminReportsPage() {
                       setStartDate('2026-01-01');
                       setEndDate('2026-08-31');
                     }}
-                    className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-purple-100 text-purple-700 hover:bg-purple-200 transition-colors border border-purple-200"
+                    className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-[#F7F7F5] text-[#0B0B0B] hover:bg-[#EFECE4] transition-colors border border-[#D4A017]/30"
                   >
                     Jan – Aug 2026
                   </button>
@@ -855,7 +855,7 @@ export default function SuperAdminReportsPage() {
                       setStartDate('2026-01-01');
                       setEndDate('2026-09-30');
                     }}
-                    className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-purple-100 text-purple-700 hover:bg-purple-200 transition-colors border border-purple-200"
+                    className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-[#F7F7F5] text-[#0B0B0B] hover:bg-[#EFECE4] transition-colors border border-[#D4A017]/30"
                   >
                     Jan – Sep 2026
                   </button>
@@ -906,7 +906,7 @@ export default function SuperAdminReportsPage() {
                     type="date"
                     value={selectedDate}
                     onChange={e => setSelectedDate(e.target.value)}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                   />
                 </div>
               )}
@@ -917,7 +917,7 @@ export default function SuperAdminReportsPage() {
                   <select
                     value={selectedWeek}
                     onChange={e => setSelectedWeek(Number(e.target.value))}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                   >
                     <option value={1}>Week 1 (1st - 7th)</option>
                     <option value={2}>Week 2 (8th - 14th)</option>
@@ -935,7 +935,7 @@ export default function SuperAdminReportsPage() {
                     <select
                       value={selectedMonth}
                       onChange={e => setSelectedMonth(Number(e.target.value))}
-                      className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                      className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                     >
                       {MONTHS.map((m, i) => <option key={i} value={i}>{m}</option>)}
                     </select>
@@ -948,7 +948,7 @@ export default function SuperAdminReportsPage() {
                       onChange={e => setSelectedYear(Number(e.target.value))}
                       min={2020}
                       max={2100}
-                      className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 text-black font-bold"
+                      className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black font-bold"
                     />
                   </div>
                 </>
@@ -958,7 +958,7 @@ export default function SuperAdminReportsPage() {
                 type="button"
                 onClick={handleGenerate}
                 disabled={generating}
-                className="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 text-white px-8 py-2.5 rounded-xl font-medium text-sm transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+                className="w-full sm:w-auto bg-[#0B0B0B] hover:bg-neutral-800 text-white px-8 py-2.5 rounded-xl font-medium text-sm transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
               >
                 {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <BarChart3 className="w-4 h-4" />}
                 Generate Report
@@ -974,7 +974,7 @@ export default function SuperAdminReportsPage() {
             {/* Report Header */}
             <div className="text-center border-b border-gray-200 pb-6">
               <h2 className="text-2xl font-black text-gray-900">Khan Hub Rehab Center — Super Admin</h2>
-              <p className="text-lg font-bold text-purple-700 mt-1">
+              <p className="text-lg font-bold text-[#0B0B0B] mt-1">
                 {reportData.reportLabel} — {
                   reportData.reportFocus === 'income' 
                     ? 'Income Report' 
@@ -1040,10 +1040,10 @@ export default function SuperAdminReportsPage() {
             {/* Patients Report Summary (Only when reportFocus === 'patients') */}
             {reportData.reportFocus === 'patients' && (
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-purple-50 border border-purple-100 p-5 rounded-2xl text-center">
-                  <Users className="w-6 h-6 text-purple-600 mx-auto mb-2" />
-                  <div className="text-xs font-bold text-purple-600 uppercase tracking-wider mb-1">Total Matching</div>
-                  <div className="text-2xl font-black text-purple-800">{reportData.totalPatientsCount}</div>
+                <div className="bg-[#F7F7F5] border border-[#D4A017]/30 p-5 rounded-2xl text-center">
+                  <Users className="w-6 h-6 text-[#8A6608] mx-auto mb-2" />
+                  <div className="text-xs font-bold text-[#8A6608] uppercase tracking-wider mb-1">Total Matching</div>
+                  <div className="text-2xl font-black text-[#0B0B0B]">{reportData.totalPatientsCount}</div>
                 </div>
                 <div className="bg-green-50 border border-green-100 p-5 rounded-2xl text-center">
                   <TrendingUp className="w-6 h-6 text-green-600 mx-auto mb-2" />
@@ -1068,7 +1068,7 @@ export default function SuperAdminReportsPage() {
                 <div>
                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-3">
                     <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2">
-                      <Users className="w-5 h-5 text-purple-600" /> Patient List Details ({getSortedPatients().length} patients)
+                      <Users className="w-5 h-5 text-[#8A6608]" /> Patient List Details ({getSortedPatients().length} patients)
                     </h3>
                     <div className="relative w-full sm:w-72 no-print">
                       <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -1077,7 +1077,7 @@ export default function SuperAdminReportsPage() {
                         placeholder="Search name, inpatient #, phone..."
                         value={patientSearch}
                         onChange={e => setPatientSearch(e.target.value)}
-                        className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-9 pr-3 py-2 text-xs outline-none focus:ring-2 focus:ring-purple-500 text-black"
+                        className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-9 pr-3 py-2 text-xs outline-none focus:ring-2 focus:ring-[#D4A017]/30 text-black"
                       />
                     </div>
                   </div>
@@ -1300,7 +1300,7 @@ export default function SuperAdminReportsPage() {
                 {reportData.patientFeesBreakdown && reportData.patientFeesBreakdown.length > 0 && (
                   <div>
                     <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
-                      <TrendingUp className="w-5 h-5 text-purple-600" /> {reportData.reportFocus === 'income' ? 'Patient Fee Collections' : 'Outstanding Patient Dues'}
+                      <TrendingUp className="w-5 h-5 text-[#8A6608]" /> {reportData.reportFocus === 'income' ? 'Patient Fee Collections' : 'Outstanding Patient Dues'}
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                       <div className="bg-teal-50 border border-teal-100 p-4 rounded-xl text-center">
@@ -1356,13 +1356,13 @@ export default function SuperAdminReportsPage() {
                                 )}
                               </div>
                             </th>
-                            <th className="px-3 py-3 text-right font-bold text-indigo-800 cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => handleSort('amountPaidThisMonth')}>
+                            <th className="px-3 py-3 text-right font-bold text-[#0B0B0B] cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => handleSort('amountPaidThisMonth')}>
                               <div className="flex items-center justify-end gap-1">
                                 Paid in Month Total
                                 {sortField === 'amountPaidThisMonth' ? (
                                   sortDirection === 'asc' ? <ArrowUp className="w-3.5 h-3.5" /> : <ArrowDown className="w-3.5 h-3.5" />
                                 ) : (
-                                  <ArrowUpDown className="w-3.5 h-3.5 text-indigo-400" />
+                                  <ArrowUpDown className="w-3.5 h-3.5 text-[#D4A017]" />
                                 )}
                               </div>
                             </th>
@@ -1385,7 +1385,7 @@ export default function SuperAdminReportsPage() {
                               <td className="px-3 py-2.5 text-gray-550 font-mono">{p.inpatientNumber}</td>
                               <td className="px-3 py-2.5 text-right text-gray-800">{formatPKR(p.expectedFee)}</td>
                               <td className="px-3 py-2.5 text-right text-teal-800 font-bold bg-teal-50/20">{formatPKR(p.paidInPeriod)}</td>
-                              <td className="px-3 py-2.5 text-right text-indigo-700 font-black bg-indigo-50/30">{formatPKR(p.amountPaidThisMonth)}</td>
+                              <td className="px-3 py-2.5 text-right text-[#0B0B0B] font-black bg-[#F7F7F5]">{formatPKR(p.amountPaidThisMonth)}</td>
                               <td className={`px-3 py-2.5 text-right font-black ${p.overallRemaining > 0 ? 'text-rose-600 bg-rose-50/20' : 'text-blue-700 bg-blue-50/20'}`}>{formatPKR(p.overallRemaining)}</td>
                             </tr>
                           ))}
@@ -1444,16 +1444,16 @@ export default function SuperAdminReportsPage() {
             {/* Staff Salary Summary */}
             {reportData.reportFocus !== 'patients' && reportData.staffSalaries && reportData.staffSalaries.length > 0 && (
               <div>
-                <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2"><UserCog className="w-5 h-5 text-purple-500" /> Staff Payroll Summary ({reportData.monthLabel})</h3>
+                <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2"><UserCog className="w-5 h-5 text-[#8A6608]" /> Staff Payroll Summary ({reportData.monthLabel})</h3>
                 <div className="overflow-x-auto w-full rounded-xl border border-gray-200">
                   <table className="w-full text-sm border-collapse min-w-[600px]">
-                    <thead className="bg-purple-50">
+                    <thead className="bg-[#F7F7F5]">
                       <tr>
-                        <th className="border-b border-gray-200 px-4 py-3 text-left font-bold text-purple-800">Staff Member</th>
-                        <th className="border-b border-gray-200 px-4 py-3 text-right font-bold text-purple-800">Gross</th>
-                        <th className="border-b border-gray-200 px-4 py-3 text-center font-bold text-purple-800">Absent Days</th>
-                        <th className="border-b border-gray-200 px-4 py-3 text-right font-bold text-purple-800">Fines</th>
-                        <th className="border-b border-gray-200 px-4 py-3 text-right font-bold text-purple-800">Net Payable</th>
+                        <th className="border-b border-gray-200 px-4 py-3 text-left font-bold text-[#0B0B0B]">Staff Member</th>
+                        <th className="border-b border-gray-200 px-4 py-3 text-right font-bold text-[#0B0B0B]">Gross</th>
+                        <th className="border-b border-gray-200 px-4 py-3 text-center font-bold text-[#0B0B0B]">Absent Days</th>
+                        <th className="border-b border-gray-200 px-4 py-3 text-right font-bold text-[#0B0B0B]">Fines</th>
+                        <th className="border-b border-gray-200 px-4 py-3 text-right font-bold text-[#0B0B0B]">Net Payable</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1466,9 +1466,9 @@ export default function SuperAdminReportsPage() {
                           <td className="px-4 py-3 text-right font-black text-green-800">{formatPKR(s.netPayable)}</td>
                         </tr>
                       ))}
-                      <tr className="bg-purple-50/50 font-black">
-                        <td colSpan={4} className="px-4 py-3 text-purple-800">Total Payroll</td>
-                        <td className="px-4 py-3 text-right text-purple-800">{formatPKR(reportData.totalPayroll)}</td>
+                      <tr className="bg-[#F7F7F5] font-black">
+                        <td colSpan={4} className="px-4 py-3 text-[#0B0B0B]">Total Payroll</td>
+                        <td className="px-4 py-3 text-right text-[#0B0B0B]">{formatPKR(reportData.totalPayroll)}</td>
                       </tr>
                     </tbody>
                   </table>

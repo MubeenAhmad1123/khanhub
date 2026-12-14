@@ -152,7 +152,7 @@ export default function SuperAdminUserManagement() {
         {/* SECTION B: Cashier Management */}
         <section className="bg-white p-10 rounded-[3rem] border border-gray-100 shadow-sm space-y-8">
           <div className="flex items-center gap-4 border-b border-gray-50 pb-6">
-            <div className="w-12 h-12 bg-[#1D9E75]/10 text-[#1D9E75] rounded-2xl flex items-center justify-center text-xl shadow-sm">💰</div>
+            <div className="w-12 h-12 bg-[#F7F7F5] text-[#8A6608] rounded-2xl flex items-center justify-center text-xl shadow-sm">💰</div>
             <div>
               <h2 className="text-xl font-black text-gray-900 uppercase tracking-tight">Cashier Control</h2>
               <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Financial Operatives</p>
@@ -160,13 +160,13 @@ export default function SuperAdminUserManagement() {
           </div>
           
           {cashier ? (
-            <div className="bg-[#1D9E75]/5 p-8 rounded-3xl border border-[#1D9E75]/10 flex flex-col gap-6">
+            <div className="bg-[#F7F7F5] p-8 rounded-3xl border border-[#D4A017]/40 flex flex-col gap-6">
                <div className="flex justify-between items-start">
                   <div>
                     <p className="text-2xl font-black text-gray-900">{cashier.displayName}</p>
-                    <p className="text-[10px] font-black text-[#1D9E75] uppercase tracking-widest mt-1">ID: {cashier.customId}</p>
+                    <p className="text-[10px] font-black text-[#8A6608] uppercase tracking-widest mt-1">ID: {cashier.customId}</p>
                   </div>
-                  <span className="bg-[#1D9E75] text-white px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest">Active</span>
+                  <span className="bg-[#0B0B0B] text-white px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest">Active</span>
                </div>
                <div className="flex gap-4">
                   <button onClick={() => handleResetPass(cashier.uid)} className="flex-1 bg-white border border-gray-100 text-gray-600 py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-gray-50 transition-all">Password</button>
@@ -178,13 +178,13 @@ export default function SuperAdminUserManagement() {
                <div className="space-y-4">
                  <div className="space-y-1">
                    <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-4">Cashier ID</label>
-                   <input required className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 font-bold text-gray-700 outline-none focus:ring-4 focus:ring-[#1D9E75]/10" value={cashierForm.id} onChange={e => setCashierForm({...cashierForm, id: e.target.value})} />
+                   <input required className="w-full bg-gray-50 border-none rounded-2xl px-6 py-4 font-bold text-gray-700 outline-none focus:ring-4 focus:ring-[#D4A017]/30" value={cashierForm.id} onChange={e => setCashierForm({...cashierForm, id: e.target.value})} />
                  </div>
                  <div className="space-y-1">
                    <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-4">Initial Secret</label>
                    <EyePasswordInput 
                      required 
-                     className="bg-gray-50 border-none rounded-2xl px-6 py-4 font-bold text-gray-700 outline-none focus:ring-4 focus:ring-[#1D9E75]/10" 
+                     className="bg-gray-50 border-none rounded-2xl px-6 py-4 font-bold text-gray-700 outline-none focus:ring-4 focus:ring-[#D4A017]/30" 
                      value={cashierForm.pass} 
                      onChange={e => setCashierForm({...cashierForm, pass: e.target.value})} 
                    />

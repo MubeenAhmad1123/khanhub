@@ -169,7 +169,7 @@ export default function SuperadminUsersPage() {
                 'job-center': 'border-amber-200 bg-amber-50 text-amber-700',
                 welfare: 'border-emerald-200 bg-emerald-50 text-emerald-700',
                 'social-media': 'border-fuchsia-200 bg-fuchsia-50 text-fuchsia-700',
-                hq: 'border-indigo-200 bg-indigo-50 text-indigo-700',
+                hq: 'border-[#D4A017]/30 bg-[#F7F7F5] text-[#0B0B0B]',
                 it: 'border-slate-200 bg-slate-50 text-slate-700',
               }[u.portal as string] || 'border-gray-200 bg-gray-50 text-gray-700';
 
@@ -193,7 +193,7 @@ export default function SuperadminUsersPage() {
                   <div className="p-6 flex-1 flex flex-col">
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex-1 min-w-0 pr-4">
-                        <h3 className="text-lg font-bold text-gray-900 truncate group-hover:text-indigo-600 transition-colors">
+                        <h3 className="text-lg font-bold text-gray-900 truncate group-hover:text-[#8A6608] transition-colors">
                           {u.name}
                         </h3>
                         <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mt-1 truncate">

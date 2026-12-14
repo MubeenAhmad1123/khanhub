@@ -664,7 +664,7 @@ export default function ClientDetailPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#8A6608]" />
       </div>
     );
   }
@@ -684,7 +684,7 @@ export default function ClientDetailPage() {
         {/* Top Link */}
         <Link 
           href="/departments/sukoon/dashboard/admin/clients" 
-          className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-purple-600 transition-colors w-fit"
+          className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#8A6608] transition-colors w-fit"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Clients
@@ -692,13 +692,13 @@ export default function ClientDetailPage() {
         
         {/* Header Profile Summary */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 w-full p-4 md:p-8 flex flex-col items-center gap-4 sm:gap-6 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-purple-50 rounded-bl-full opacity-50 -z-0"></div>
+          <div className="absolute top-0 right-0 w-32 h-32 bg-[#F7F7F5] rounded-bl-full opacity-50 -z-0"></div>
           
           <div className="relative z-10">
             {patient?.photoUrl ? (
               <img src={patient?.photoUrl} alt={patient?.name} className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover border-4 border-white shadow-md bg-gray-100" />
             ) : (
-              <div className="w-24 h-24 md:w-32 md:h-32 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-4xl border-4 border-white shadow-md">
+              <div className="w-24 h-24 md:w-32 md:h-32 rounded-full bg-[#F7F7F5] text-[#0B0B0B] flex items-center justify-center font-bold text-4xl border-4 border-white shadow-md">
                 {patient?.name.charAt(0).toUpperCase()}
               </div>
             )}
@@ -711,7 +711,7 @@ export default function ClientDetailPage() {
                 <Calendar className="w-4 h-4" /> 
                 Admitted: {formatDateDMY(patient.admissionDate?.toDate?.() || patient.admissionDate)}
               </span>
-              <span className="flex items-center justify-center gap-1 text-purple-700 font-medium bg-purple-50 px-2 py-0.5 rounded-full">
+              <span className="flex items-center justify-center gap-1 text-[#0B0B0B] font-medium bg-[#F7F7F5] px-2 py-0.5 rounded-full">
                 PKR {patient.packageAmount?.toLocaleString()} / m
               </span>
               <span className="flex items-center justify-center gap-1 text-orange-700 font-bold bg-orange-50 px-2 py-0.5 rounded-full animate-pulse shadow-sm border border-orange-100">
@@ -733,7 +733,7 @@ export default function ClientDetailPage() {
           <button
             onClick={() => setActiveTab('profile')}
             className={`px-3 py-2.5 text-xs whitespace-nowrap font-medium flex items-center gap-1.5 transition-colors border-b-2 rounded-lg ${
-              activeTab === 'profile' ? 'border-purple-500 text-purple-700' : 'border-transparent text-gray-500 hover:text-gray-700'
+              activeTab === 'profile' ? 'border-[#D4A017] text-[#0B0B0B]' : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
           >
             <User className="w-4 h-4" /> Overview
@@ -741,7 +741,7 @@ export default function ClientDetailPage() {
           <button
             onClick={() => setActiveTab('admission')}
             className={`px-3 py-2.5 text-xs whitespace-nowrap font-medium flex items-center gap-1.5 transition-colors border-b-2 rounded-lg ${
-              activeTab === 'admission' ? 'border-purple-500 text-purple-700' : 'border-transparent text-gray-500 hover:text-gray-700'
+              activeTab === 'admission' ? 'border-[#D4A017] text-[#0B0B0B]' : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
           >
             <ClipboardList className="w-4 h-4" /> Admission
@@ -749,7 +749,7 @@ export default function ClientDetailPage() {
           <button
             onClick={() => setActiveTab('daily')}
             className={`px-3 py-2.5 text-xs whitespace-nowrap font-medium flex items-center gap-1.5 transition-colors border-b-2 rounded-lg ${
-              activeTab === 'daily' ? 'border-purple-500 text-purple-700' : 'border-transparent text-gray-500 hover:text-gray-700'
+              activeTab === 'daily' ? 'border-[#D4A017] text-[#0B0B0B]' : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
           >
             <Activity className="w-4 h-4" /> Daily Sheet
@@ -757,7 +757,7 @@ export default function ClientDetailPage() {
           <button
             onClick={() => setActiveTab('progress')}
             className={`px-3 py-2.5 text-xs whitespace-nowrap font-medium flex items-center gap-1.5 transition-colors border-b-2 rounded-lg ${
-              activeTab === 'progress' ? 'border-purple-500 text-purple-700' : 'border-transparent text-gray-500 hover:text-gray-700'
+              activeTab === 'progress' ? 'border-[#D4A017] text-[#0B0B0B]' : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
           >
             <TrendingUp className="w-4 h-4" /> Progress
@@ -765,7 +765,7 @@ export default function ClientDetailPage() {
           <button
             onClick={() => setActiveTab('therapy')}
             className={`px-3 py-2.5 text-xs whitespace-nowrap font-medium flex items-center gap-1.5 transition-colors border-b-2 rounded-lg ${
-              activeTab === 'therapy' ? 'border-purple-500 text-purple-700' : 'border-transparent text-gray-500 hover:text-gray-700'
+              activeTab === 'therapy' ? 'border-[#D4A017] text-[#0B0B0B]' : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
           >
             <Brain className="w-4 h-4" /> Therapy
@@ -773,7 +773,7 @@ export default function ClientDetailPage() {
           <button
             onClick={() => setActiveTab('meds')}
             className={`px-3 py-2.5 text-xs whitespace-nowrap font-medium flex items-center gap-1.5 transition-colors border-b-2 rounded-lg ${
-              activeTab === 'meds' ? 'border-purple-500 text-purple-700' : 'border-transparent text-gray-500 hover:text-gray-700'
+              activeTab === 'meds' ? 'border-[#D4A017] text-[#0B0B0B]' : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
           >
             <Pill className="w-4 h-4" /> Medication
@@ -781,7 +781,7 @@ export default function ClientDetailPage() {
           <button
             onClick={() => setActiveTab('fees')}
             className={`px-3 py-2.5 text-xs whitespace-nowrap font-medium flex items-center gap-1.5 transition-colors border-b-2 rounded-lg ${
-              activeTab === 'fees' ? 'border-purple-500 text-purple-700' : 'border-transparent text-gray-500 hover:text-gray-700'
+              activeTab === 'fees' ? 'border-[#D4A017] text-[#0B0B0B]' : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
           >
             <DollarSign className="w-4 h-4" /> Fees
@@ -789,7 +789,7 @@ export default function ClientDetailPage() {
           <button
             onClick={() => setActiveTab('canteen')}
             className={`px-3 py-2.5 text-xs whitespace-nowrap font-medium flex items-center gap-1.5 transition-colors border-b-2 rounded-lg ${
-              activeTab === 'canteen' ? 'border-purple-500 text-purple-700' : 'border-transparent text-gray-500 hover:text-gray-700'
+              activeTab === 'canteen' ? 'border-[#D4A017] text-[#0B0B0B]' : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
           >
             <ShoppingCart className="w-4 h-4" /> Canteen
@@ -797,7 +797,7 @@ export default function ClientDetailPage() {
           <button
             onClick={() => setActiveTab('videos')}
             className={`px-3 py-2.5 text-xs whitespace-nowrap font-medium flex items-center gap-1.5 transition-colors border-b-2 rounded-lg ${
-              activeTab === 'videos' ? 'border-purple-500 text-purple-700' : 'border-transparent text-gray-500 hover:text-gray-700'
+              activeTab === 'videos' ? 'border-[#D4A017] text-[#0B0B0B]' : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
           >
             <Video className="w-4 h-4" /> Videos ({videos.length})
@@ -805,7 +805,7 @@ export default function ClientDetailPage() {
           <button
             onClick={() => setActiveTab('visits')}
             className={`px-3 py-2.5 text-xs whitespace-nowrap font-medium flex items-center gap-1.5 transition-colors border-b-2 rounded-lg ${
-              activeTab === 'visits' ? 'border-purple-500 text-purple-700' : 'border-transparent text-gray-500 hover:text-gray-700'
+              activeTab === 'visits' ? 'border-[#D4A017] text-[#0B0B0B]' : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
           >
             <Users className="w-4 h-4" /> Family Visits
@@ -834,7 +834,7 @@ export default function ClientDetailPage() {
               <div className="flex items-center justify-between w-full border-b border-gray-100 pb-4">
                 <h3 className="text-lg font-bold text-gray-800">Basic Details</h3>
                 {!isEditing ? (
-                  <button onClick={() => setIsEditing(true)} className="text-purple-600 hover:bg-purple-50 p-2 rounded-lg flex items-center gap-2 text-sm font-medium transition-colors">
+                  <button onClick={() => setIsEditing(true)} className="text-[#8A6608] hover:bg-[#EFECE4] p-2 rounded-lg flex items-center gap-2 text-sm font-medium transition-colors">
                     <Edit3 className="w-4 h-4" /> Edit
                   </button>
                 ) : (
@@ -842,7 +842,7 @@ export default function ClientDetailPage() {
                     <button onClick={() => setIsEditing(false)} className="text-gray-500 hover:bg-gray-100 p-2 rounded-lg text-sm font-medium transition-colors">
                       Cancel
                     </button>
-                    <button onClick={handleSaveEdit} disabled={savingEdit} className="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 disabled:opacity-50 transition-colors shadow-sm">
+                    <button onClick={handleSaveEdit} disabled={savingEdit} className="bg-[#0B0B0B] text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 disabled:opacity-50 transition-colors shadow-sm">
                       {savingEdit ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Save
                     </button>
                   </div>
@@ -853,7 +853,7 @@ export default function ClientDetailPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="md:col-span-2">
                     <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
-                    <input type="text" value={editForm.name} onChange={e => setEditForm({...editForm, name: e.target.value})} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 outline-none" />
+                    <input type="text" value={editForm.name} onChange={e => setEditForm({...editForm, name: e.target.value})} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" />
                   </div>
                   <div className="md:col-span-2">
                     <label className="block text-sm font-semibold text-gray-700 mb-2">
@@ -862,7 +862,7 @@ export default function ClientDetailPage() {
                     <div className="flex items-center gap-4">
                       <div
                         onClick={() => photoInputRef.current?.click()}
-                        className="w-20 h-20 rounded-2xl bg-gray-100 border-2 border-dashed border-gray-300 flex flex-col items-center justify-center cursor-pointer hover:border-teal-400 hover:bg-purple-50 transition-all overflow-hidden flex-shrink-0"
+                        className="w-20 h-20 rounded-2xl bg-gray-100 border-2 border-dashed border-gray-300 flex flex-col items-center justify-center cursor-pointer hover:border-teal-400 hover:bg-[#EFECE4] transition-all overflow-hidden flex-shrink-0"
                       >
                         {photoPreview ? (
                           <img 
@@ -901,7 +901,7 @@ export default function ClientDetailPage() {
                             ✓ New photo selected
                           </p>
                         ) : photoPreview ? (
-                          <p className="text-xs text-purple-600 font-medium">
+                          <p className="text-xs text-[#8A6608] font-medium">
                             Current photo
                           </p>
                         ) : (
@@ -928,7 +928,7 @@ export default function ClientDetailPage() {
                   </div>
                   <div className="md:col-span-2">
                     <label className="block text-sm font-medium text-gray-700 mb-1">Diagnosis / Notes</label>
-                    <textarea value={editForm.diagnosis} onChange={e => setEditForm({...editForm, diagnosis: e.target.value})} rows={3} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 outline-none resize-none" />
+                    <textarea value={editForm.diagnosis} onChange={e => setEditForm({...editForm, diagnosis: e.target.value})} rows={3} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none resize-none" />
                   </div>
                 </div>
               ) : (
@@ -1043,7 +1043,7 @@ export default function ClientDetailPage() {
                       setPayNote('');
                       setShowAddPaymentModal(true);
                     }}
-                    className="flex items-center gap-2 bg-purple-500 text-white px-4 py-2.5 rounded-xl font-bold text-sm hover:bg-purple-600 shadow-sm transition-all active:scale-95"
+                    className="flex items-center gap-2 bg-[#0B0B0B] text-white px-4 py-2.5 rounded-xl font-bold text-sm hover:bg-neutral-800 shadow-sm transition-all active:scale-95"
                   >
                     <Plus size={14} /> Add Payment
                   </button>
@@ -1067,7 +1067,7 @@ export default function ClientDetailPage() {
                       setPaymentNote('');
                       setShowAddFeeModal(true);
                     }}
-                    className="inline-flex items-center gap-2 bg-purple-500 text-white px-6 py-3 rounded-xl font-bold text-sm hover:bg-purple-600 transition shadow-lg shadow-purple-100"
+                    className="inline-flex items-center gap-2 bg-[#0B0B0B] text-white px-6 py-3 rounded-xl font-bold text-sm hover:bg-neutral-800 transition shadow-lg shadow-black/10"
                   >
                     <Plus size={16} /> Initialize Fee Record
                   </button>
@@ -1092,7 +1092,7 @@ export default function ClientDetailPage() {
 
                   <div className="bg-gray-100 h-3 rounded-full overflow-hidden">
                     <div 
-                      className="bg-purple-500 h-full transition-all duration-700 ease-out"
+                      className="bg-[#0B0B0B] h-full transition-all duration-700 ease-out"
                       style={{ width: `${Math.min(100, Math.max(0, (feeRecord.amountPaid / feeRecord.packageAmount) * 100))}%` }}
                     />
                   </div>
@@ -1196,7 +1196,7 @@ export default function ClientDetailPage() {
                   {/* Balance Card */}
                   <div className="text-center p-8 bg-gradient-to-br from-teal-50 to-teal-100 rounded-[2rem] border border-teal-200/50 shadow-sm">
                     <p className="text-[10px] font-black text-teal-500 uppercase tracking-widest mb-1">Available Balance</p>
-                    <p className={`text-5xl font-black ${canteenRecord.balance >= 0 ? 'text-purple-700' : 'text-red-600'}`}>
+                    <p className={`text-5xl font-black ${canteenRecord.balance >= 0 ? 'text-[#0B0B0B]' : 'text-red-600'}`}>
                       PKR {Number(canteenRecord.balance).toLocaleString('en-PK')}
                     </p>
                     <div className="flex justify-center gap-8 mt-6">
@@ -1260,12 +1260,12 @@ export default function ClientDetailPage() {
             <div className="space-y-6">
               <div className="flex items-center justify-between mb-2 border-b border-gray-100 pb-4">
                 <div className="flex items-center gap-3">
-                  <Video className="w-6 h-6 text-purple-600" />
+                  <Video className="w-6 h-6 text-[#8A6608]" />
                   <h2 className="text-xl font-bold text-gray-800">Files & Progress</h2>
                 </div>
                 <button
                   onClick={() => setIsUploadModalOpen(true)}
-                  className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl text-sm font-medium transition-colors flex items-center gap-2"
+                  className="bg-[#0B0B0B] hover:bg-neutral-800 text-white px-4 py-2 rounded-xl text-sm font-medium transition-colors flex items-center gap-2"
                 >
                   <Upload className="w-4 h-4" /> Upload
                 </button>
@@ -1304,7 +1304,7 @@ export default function ClientDetailPage() {
                           )}
                           
                           <a href={vid.url} target="_blank" rel="noreferrer" className="absolute inset-0 z-10 flex items-center justify-center bg-black/30 group-hover:bg-black/50 transition-colors">
-                            <div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center text-purple-600 transform scale-90 group-hover:scale-100 transition-transform">
+                            <div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center text-[#8A6608] transform scale-90 group-hover:scale-100 transition-transform">
                               <Play className="w-5 h-5 ml-1" />
                             </div>
                           </a>
@@ -1316,7 +1316,7 @@ export default function ClientDetailPage() {
                               {formatDateDMY(vid.createdAt)}
                             </p>
                             <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
-                              isVideo ? 'bg-purple-50 text-purple-600' : isPdf ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600'
+                              isVideo ? 'bg-[#F7F7F5] text-[#8A6608]' : isPdf ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600'
                             }`}>
                               {isVideo ? 'Video' : isPdf ? 'Document' : 'Image'}
                             </span>
@@ -1336,14 +1336,14 @@ export default function ClientDetailPage() {
             <div className="space-y-6 animate-in fade-in duration-500">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 border-b border-gray-100 pb-4 gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600">
+                  <div className="w-10 h-10 rounded-xl bg-[#F7F7F5] flex items-center justify-center text-[#8A6608]">
                     <Users size={20} />
                   </div>
                   <h2 className="text-xl font-black text-gray-900">Family Visit Log</h2>
                 </div>
                 <button
                   onClick={() => setShowAddVisitModal(true)}
-                  className="bg-purple-600 hover:bg-purple-700 text-white px-5 py-2.5 rounded-xl font-black text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-teal-900/10 active:scale-95 w-full sm:w-auto"
+                  className="bg-[#0B0B0B] hover:bg-neutral-800 text-white px-5 py-2.5 rounded-xl font-black text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-teal-900/10 active:scale-95 w-full sm:w-auto"
                 >
                   <Plus size={16} /> Log New Visit
                 </button>
@@ -1368,7 +1368,7 @@ export default function ClientDetailPage() {
                         <div className="space-y-1 pr-16">
                           <div className="flex items-center gap-2">
                              <h4 className="font-black text-gray-900 text-xl tracking-tight">{visit.visitorName}</h4>
-                             <span className="text-[10px] font-black bg-purple-100 text-purple-700 px-2.5 py-1 rounded-full uppercase tracking-widest shadow-inner">{visit.relation}</span>
+                             <span className="text-[10px] font-black bg-[#F7F7F5] text-[#0B0B0B] px-2.5 py-1 rounded-full uppercase tracking-widest shadow-inner">{visit.relation}</span>
                           </div>
                           <div className="flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-gray-500 font-medium">
                             <span className="flex items-center gap-1.5"><Phone size={14} className="text-teal-500" /> {visit.phone}</span>
@@ -1389,7 +1389,7 @@ export default function ClientDetailPage() {
                               <button
                                 type="button"
                                 onClick={() => openEditVisit(visit)}
-                                className="text-[10px] font-black uppercase tracking-widest text-purple-600 hover:text-purple-700 hover:bg-purple-50 px-3 py-2 rounded-xl transition"
+                                className="text-[10px] font-black uppercase tracking-widest text-[#8A6608] hover:text-[#8A6608] hover:bg-[#EFECE4] px-3 py-2 rounded-xl transition"
                               >
                                 Edit
                               </button>
@@ -1413,7 +1413,7 @@ export default function ClientDetailPage() {
           <div className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="p-6 border-b border-gray-100 flex items-center justify-between">
               <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-                <Upload className="w-5 h-5 text-purple-600" />
+                <Upload className="w-5 h-5 text-[#8A6608]" />
                 Upload File
               </h2>
               <button onClick={() => setIsUploadModalOpen(false)} className="text-gray-400 hover:bg-gray-100 p-2 rounded-lg transition-colors">
@@ -1428,7 +1428,7 @@ export default function ClientDetailPage() {
                   type="text"
                   value={videoTitle}
                   onChange={e => setVideoTitle(e.target.value)}
-                  className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500 bg-gray-50 focus:bg-white"
+                  className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#D4A017]/30 bg-gray-50 focus:bg-white"
                   placeholder="e.g. Weekly Progress Video"
                   required
                 />
@@ -1447,7 +1447,7 @@ export default function ClientDetailPage() {
                       }
                       setSelectedFile(file || null);
                     }}
-                    className="w-full text-sm text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100 outline-none"
+                    className="w-full text-sm text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-[#F7F7F5] file:text-[#0B0B0B] hover:file:bg-[#F7F7F5] outline-none"
                     required
                   />
                 <p className="text-xs text-gray-500 mt-2">Supported: Images, Videos, PDFs.</p>
@@ -1464,7 +1464,7 @@ export default function ClientDetailPage() {
                 <button
                   type="submit"
                   disabled={isUploading}
-                  className="flex-1 bg-purple-600 hover:bg-purple-700 text-white text-sm font-medium py-2.5 rounded-xl transition-colors shadow-sm disabled:opacity-70 flex items-center justify-center gap-2"
+                  className="flex-1 bg-[#0B0B0B] hover:bg-neutral-800 text-white text-sm font-medium py-2.5 rounded-xl transition-colors shadow-sm disabled:opacity-70 flex items-center justify-center gap-2"
                 >
                   {isUploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                   {isUploading ? 'Uploading...' : 'Upload'}
@@ -1487,12 +1487,12 @@ export default function ClientDetailPage() {
             <form onSubmit={handleInitializeFee} className="p-6 space-y-4">
               <div>
                 <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Package Amount (PKR) *</label>
-                <input required type="number" value={packageAmt} onChange={e => setPackageAmt(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="e.g. 50000" />
+                <input required type="number" value={packageAmt} onChange={e => setPackageAmt(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="e.g. 50000" />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Initial Payment</label>
-                  <input type="number" value={initialPayment} onChange={e => setInitialPayment(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="0" />
+                  <input type="number" value={initialPayment} onChange={e => setInitialPayment(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="0" />
                 </div>
                 <div>
                   <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Payment Date</label>
@@ -1505,15 +1505,15 @@ export default function ClientDetailPage() {
                       const parsed = parseDateDMY(e.target.value);
                       if (parsed) setPaymentDate(parsed.toISOString().split('T')[0]);
                     }}
-                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none"
                   />
                 </div>
               </div>
               <div>
                 <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Note (Optional)</label>
-                <input value={paymentNote} onChange={e => setPaymentNote(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="e.g. Received by hand" />
+                <input value={paymentNote} onChange={e => setPaymentNote(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="e.g. Received by hand" />
               </div>
-              <button type="submit" className="w-full bg-purple-500 hover:bg-purple-600 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-2 transition shadow-lg shadow-purple-100">
+              <button type="submit" className="w-full bg-[#0B0B0B] hover:bg-neutral-800 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-2 transition shadow-lg shadow-black/10">
                 <Plus size={18} /> Create Fee Record
               </button>
             </form>
@@ -1535,7 +1535,7 @@ export default function ClientDetailPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Amount (PKR) *</label>
-                  <input required type="number" value={payAmt} onChange={e => setPayAmt(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="Amount" />
+                  <input required type="number" value={payAmt} onChange={e => setPayAmt(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="Amount" />
                 </div>
                 <div>
                   <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Payment Date *</label>
@@ -1549,15 +1549,15 @@ export default function ClientDetailPage() {
                       const parsed = parseDateDMY(e.target.value);
                       if (parsed) setPayDate(parsed.toISOString().split('T')[0]);
                     }}
-                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none"
                   />
                 </div>
               </div>
               <div>
                 <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Note (Optional)</label>
-                <input value={payNote} onChange={e => setPayNote(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="e.g. Received via bank" />
+                <input value={payNote} onChange={e => setPayNote(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="e.g. Received via bank" />
               </div>
-              <button type="submit" className="w-full bg-purple-500 hover:bg-purple-600 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-2 transition shadow-lg shadow-purple-100">
+              <button type="submit" className="w-full bg-[#0B0B0B] hover:bg-neutral-800 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-2 transition shadow-lg shadow-black/10">
                 <Plus size={18} /> Record Payment
               </button>
             </form>
@@ -1579,7 +1579,7 @@ export default function ClientDetailPage() {
             <form onSubmit={handleCanteenEntry} className="p-6 space-y-4">
               <div>
                 <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Amount (PKR) *</label>
-                <input required type="number" value={canteenAmt} onChange={e => setCanteenAmt(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="Amount" />
+                <input required type="number" value={canteenAmt} onChange={e => setCanteenAmt(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="Amount" />
               </div>
               <div>
                 <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-1.5">Description *</label>
@@ -1587,7 +1587,7 @@ export default function ClientDetailPage() {
                   required 
                   value={canteenDesc} 
                   onChange={e => setCanteenDesc(e.target.value)} 
-                  className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" 
+                  className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" 
                   placeholder={canteenModal === 'deposit' ? 'e.g. Cash deposit by family' : 'e.g. Snacks and drinks'} 
                 />
               </div>
@@ -1603,7 +1603,7 @@ export default function ClientDetailPage() {
                     const parsed = parseDateDMY(e.target.value);
                     if (parsed) setCanteenDate(parsed.toISOString().split('T')[0]);
                   }}
-                  className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                  className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none"
                 />
               </div>
               <button 
@@ -1625,7 +1625,7 @@ export default function ClientDetailPage() {
           <div className="bg-white rounded-3xl shadow-xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="p-6 border-b border-gray-100 flex items-center justify-between">
               <h2 className="text-xl font-black text-gray-900 flex items-center gap-2">
-                <Users className="w-6 h-6 text-purple-600" /> Log Family Visit
+                <Users className="w-6 h-6 text-[#8A6608]" /> Log Family Visit
               </h2>
               <button onClick={() => setShowAddVisitModal(false)} className="text-gray-400 hover:bg-gray-100 p-2 rounded-xl">
                 <X className="w-5 h-5" />
@@ -1635,21 +1635,21 @@ export default function ClientDetailPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="block text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Visitor Name *</label>
-                  <input required value={vName} onChange={e => setVName(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="Full Name" />
+                  <input required value={vName} onChange={e => setVName(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="Full Name" />
                 </div>
                 <div className="space-y-1">
                   <label className="block text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Relation *</label>
-                  <input required value={vRelation} onChange={e => setVRelation(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="e.g. Father" />
+                  <input required value={vRelation} onChange={e => setVRelation(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="e.g. Father" />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="block text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Phone *</label>
-                  <input required value={vPhone} onChange={e => setVPhone(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="+92..." />
+                  <input required value={vPhone} onChange={e => setVPhone(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="+92..." />
                 </div>
                 <div className="space-y-1">
                   <label className="block text-xs font-black text-gray-400 uppercase tracking-widest ml-1">CNIC (Optional)</label>
-                  <input value={vCnic} onChange={e => setVCnic(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="XXXXX-XXXXXXX-X" />
+                  <input value={vCnic} onChange={e => setVCnic(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="XXXXX-XXXXXXX-X" />
                 </div>
               </div>
               <div className="space-y-1">
@@ -1664,14 +1664,14 @@ export default function ClientDetailPage() {
                     const parsed = parseDateDMY(e.target.value);
                     if (parsed) setVDate(parsed.toISOString().split('T')[0]);
                   }}
-                  className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                  className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none"
                 />
               </div>
               <div className="space-y-1">
                 <label className="block text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Notes</label>
-                <textarea rows={2} value={vNotes} onChange={e => setVNotes(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none resize-none" placeholder="What was discussed? items brought?"></textarea>
+                <textarea rows={2} value={vNotes} onChange={e => setVNotes(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none resize-none" placeholder="What was discussed? items brought?"></textarea>
               </div>
-              <button type="submit" disabled={isSavingVisit} className="w-full bg-purple-600 hover:bg-purple-700 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-2 transition shadow-lg shadow-purple-100 disabled:opacity-70">
+              <button type="submit" disabled={isSavingVisit} className="w-full bg-[#0B0B0B] hover:bg-neutral-800 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-2 transition shadow-lg shadow-black/10 disabled:opacity-70">
                 {isSavingVisit ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save size={18} />}
                 {isSavingVisit ? 'Saving...' : 'Log Visit'}
               </button>
@@ -1686,7 +1686,7 @@ export default function ClientDetailPage() {
           <div className="bg-white rounded-3xl shadow-xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="p-6 border-b border-gray-100 flex items-center justify-between">
               <h2 className="text-xl font-black text-gray-900 flex items-center gap-2">
-                <Users className="w-6 h-6 text-purple-600" /> Edit Visit
+                <Users className="w-6 h-6 text-[#8A6608]" /> Edit Visit
               </h2>
               <button onClick={() => setEditVisitModal(null)} className="text-gray-400 hover:bg-gray-100 p-2 rounded-xl">
                 <X className="w-5 h-5" />
@@ -1696,21 +1696,21 @@ export default function ClientDetailPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="block text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Visitor Name *</label>
-                  <input required value={vName} onChange={e => setVName(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="Full Name" />
+                  <input required value={vName} onChange={e => setVName(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="Full Name" />
                 </div>
                 <div className="space-y-1">
                   <label className="block text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Relation *</label>
-                  <input required value={vRelation} onChange={e => setVRelation(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="e.g. Father" />
+                  <input required value={vRelation} onChange={e => setVRelation(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="e.g. Father" />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="block text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Phone *</label>
-                  <input required value={vPhone} onChange={e => setVPhone(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="+92..." />
+                  <input required value={vPhone} onChange={e => setVPhone(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="+92..." />
                 </div>
                 <div className="space-y-1">
                   <label className="block text-xs font-black text-gray-400 uppercase tracking-widest ml-1">CNIC (Optional)</label>
-                  <input value={vCnic} onChange={e => setVCnic(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none" placeholder="XXXXX-XXXXXXX-X" />
+                  <input value={vCnic} onChange={e => setVCnic(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none" placeholder="XXXXX-XXXXXXX-X" />
                 </div>
               </div>
               <div className="space-y-1">
@@ -1725,14 +1725,14 @@ export default function ClientDetailPage() {
                     const parsed = parseDateDMY(e.target.value);
                     if (parsed) setVDate(parsed.toISOString().split('T')[0]);
                   }}
-                  className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                  className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none"
                 />
               </div>
               <div className="space-y-1">
                 <label className="block text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Notes</label>
-                <textarea rows={2} value={vNotes} onChange={e => setVNotes(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 outline-none resize-none" placeholder="What was discussed? items brought?"></textarea>
+                <textarea rows={2} value={vNotes} onChange={e => setVNotes(e.target.value)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4A017]/30 outline-none resize-none" placeholder="What was discussed? items brought?"></textarea>
               </div>
-              <button type="submit" disabled={isUpdatingVisit} className="w-full bg-purple-600 hover:bg-purple-700 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-2 transition shadow-lg shadow-purple-100 disabled:opacity-70">
+              <button type="submit" disabled={isUpdatingVisit} className="w-full bg-[#0B0B0B] hover:bg-neutral-800 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-2 transition shadow-lg shadow-black/10 disabled:opacity-70">
                 {isUpdatingVisit ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save size={18} />}
                 {isUpdatingVisit ? 'Saving...' : 'Save Changes'}
               </button>

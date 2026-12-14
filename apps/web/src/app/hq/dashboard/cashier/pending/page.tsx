@@ -192,7 +192,7 @@ export default function CashierPendingPage() {
 
         {loading ? (
           <div className="py-32 flex flex-col items-center justify-center gap-6">
-            <Loader2 size={48} className="animate-spin text-indigo-600" />
+            <Loader2 size={48} className="animate-spin text-[#8A6608]" />
             <p className="text-xs font-black uppercase tracking-widest text-zinc-400">Loading Queue...</p>
           </div>
         ) : incomingReqs.length === 0 ? (
@@ -210,7 +210,7 @@ export default function CashierPendingPage() {
             {incomingReqs.map((req) => (
               <div 
                 key={req.id} 
-                className="bg-white rounded-[2rem] p-6 sm:p-8 border-2 border-zinc-100 shadow-xl shadow-zinc-200/40 hover:border-indigo-200 hover:shadow-2xl hover:shadow-indigo-600/10 transition-all flex flex-col h-full"
+                className="bg-white rounded-[2rem] p-6 sm:p-8 border-2 border-zinc-100 shadow-xl shadow-zinc-200/40 hover:border-[#D4A017]/50 hover:shadow-2xl hover:shadow-black/10 transition-all flex flex-col h-full"
               >
                 <div className="flex justify-between items-start mb-6">
                   <div className="flex items-center gap-4">
@@ -237,7 +237,7 @@ export default function CashierPendingPage() {
                     type="button"
                     disabled={actionId === req.id}
                     onClick={() => handleApprove(req)}
-                    className="flex-1 h-12 rounded-[1.2rem] bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-black uppercase tracking-widest transition-all shadow-lg shadow-indigo-600/20 active:scale-95 flex items-center justify-center gap-2"
+                    className="flex-1 h-12 rounded-[1.2rem] bg-[#0B0B0B] hover:bg-neutral-800 text-white text-[10px] font-black uppercase tracking-widest transition-all shadow-lg shadow-black/10 active:scale-95 flex items-center justify-center gap-2"
                   >
                     {actionId === req.id ? <Loader2 size={16} className="animate-spin" /> : (
                       <>

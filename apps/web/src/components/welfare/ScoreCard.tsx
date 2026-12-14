@@ -25,14 +25,14 @@ const ICONS: Record<string, React.ReactNode> = {
 
 const COLORS: Record<string, string> = {
   blue: 'bg-blue-500',
-  purple: 'bg-purple-500',
+  purple: 'bg-[#0B0B0B]',
   teal: 'bg-teal-500',
   amber: 'bg-amber-500',
 };
 
 const TEXT_COLORS: Record<string, string> = {
   blue: 'text-blue-500',
-  purple: 'text-purple-500',
+  purple: 'text-[#8A6608]',
   teal: 'text-teal-500',
   amber: 'text-amber-500',
 };
@@ -145,7 +145,7 @@ export default function ScoreCard({ staffName, month, scores, darkMode = false }
         </div>
 
         {weeklyEligible && (
-          <div className={`w-full py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 border bg-indigo-500/10 border-indigo-500/20 text-indigo-500`}>
+          <div className={`w-full py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 border bg-[#D4A017]/10 border-[#D4A017]/20 text-[#8A6608]`}>
             <Gift size={14} />
             <span className="text-[10px] font-black uppercase tracking-widest">{WEEKLY_RULE.reward}</span>
           </div>

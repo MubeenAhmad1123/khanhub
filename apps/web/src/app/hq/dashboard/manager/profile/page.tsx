@@ -70,13 +70,13 @@ export default function ManagerProfilePage() {
 
         <div className="flex flex-col items-center gap-4 py-6">
           <div className="w-24 h-24 rounded-full bg-gray-50 border-2 border-gray-100 flex items-center justify-center">
-            <span className="text-indigo-600 font-black text-3xl">
+            <span className="text-[#8A6608] font-black text-3xl">
               {(name || session?.name || 'M')[0].toUpperCase()}
             </span>
           </div>
           <div className="text-center">
             <p className="text-gray-900 font-black text-xl">{session?.name}</p>
-            <p className="text-indigo-600 text-[10px] font-black uppercase tracking-widest mt-1">Manager · {session?.customId}</p>
+            <p className="text-[#8A6608] text-[10px] font-black uppercase tracking-widest mt-1">Manager · {session?.customId}</p>
           </div>
         </div>
 
@@ -88,7 +88,7 @@ export default function ManagerProfilePage() {
               <input
                 value={name}
                 onChange={e => setName(e.target.value)}
-                className="w-full bg-gray-50 border border-gray-100 rounded-2xl pl-10 pr-4 py-3.5 text-gray-800 text-sm font-bold outline-none focus:border-indigo-500/30 transition-all"
+                className="w-full bg-gray-50 border border-gray-100 rounded-2xl pl-10 pr-4 py-3.5 text-gray-800 text-sm font-bold outline-none focus:border-[#D4A017] transition-all"
               />
             </div>
           </div>
@@ -99,7 +99,7 @@ export default function ManagerProfilePage() {
               <input
                 value={phone}
                 onChange={e => setPhone(e.target.value)}
-                className="w-full bg-gray-50 border border-gray-100 rounded-2xl pl-10 pr-4 py-3.5 text-gray-800 text-sm font-bold outline-none focus:border-indigo-500/30 transition-all"
+                className="w-full bg-gray-50 border border-gray-100 rounded-2xl pl-10 pr-4 py-3.5 text-gray-800 text-sm font-bold outline-none focus:border-[#D4A017] transition-all"
               />
             </div>
           </div>
@@ -125,7 +125,7 @@ export default function ManagerProfilePage() {
           <button
             disabled={saving || !name.trim()}
             onClick={() => { void handleSave(); }}
-            className={`w-full font-black text-xs uppercase tracking-widest py-4 rounded-2xl transition-all duration-200 active:scale-95 flex items-center justify-center gap-2 border border-transparent ${saved ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm' : 'bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white shadow-sm'}`}
+            className={`w-full font-black text-xs uppercase tracking-widest py-4 rounded-2xl transition-all duration-200 active:scale-95 flex items-center justify-center gap-2 border border-transparent ${saved ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm' : 'bg-[#0B0B0B] hover:bg-neutral-800 disabled:opacity-40 text-white shadow-sm'}`}
           >
             {saving ? <Loader2 className="animate-spin" size={16} /> : saved ? '✓ Saved!' : <><Save size={14} /> Save Changes</>}
           </button>

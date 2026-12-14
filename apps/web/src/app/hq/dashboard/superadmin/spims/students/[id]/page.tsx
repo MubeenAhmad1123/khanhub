@@ -230,7 +230,7 @@ export default function SuperadminSpimsStudentProfilePage({ params }: { params: 
           {/* Header */}
           <div className="flex flex-col lg:flex-row items-start justify-between gap-8 mb-12">
             <div className="flex items-center gap-6">
-              <div className="w-20 h-20 rounded-[1.5rem] bg-indigo-600 text-white flex items-center justify-center shadow-xl">
+              <div className="w-20 h-20 rounded-[1.5rem] bg-[#0B0B0B] text-white flex items-center justify-center shadow-xl">
                 <User size={40} />
               </div>
               <div className="min-w-0">
@@ -249,9 +249,9 @@ export default function SuperadminSpimsStudentProfilePage({ params }: { params: 
 
           {/* Stats Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
-            <div className="rounded-3xl border border-indigo-100 bg-indigo-50 p-6 shadow-sm">
-              <div className="text-[9px] font-black uppercase tracking-[0.2em] text-indigo-400 mb-2">Total Fee Package</div>
-              <div className="text-xl font-black text-indigo-700 tracking-tighter">
+            <div className="rounded-3xl border border-[#D4A017]/30 bg-[#F7F7F5] p-6 shadow-sm">
+              <div className="text-[9px] font-black uppercase tracking-[0.2em] text-[#D4A017] mb-2">Total Fee Package</div>
+              <div className="text-xl font-black text-[#0B0B0B] tracking-tighter">
                 {formatPKR(Number(student.totalPackage) || 0)}
               </div>
             </div>
@@ -276,7 +276,7 @@ export default function SuperadminSpimsStudentProfilePage({ params }: { params: 
             {/* Identity */}
             <div className="bg-[#FCFBF8] border border-gray-100 rounded-[2rem] p-8 shadow-sm">
               <div className="flex items-center gap-3 mb-8">
-                <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                <div className="p-2 rounded-xl bg-[#F7F7F5] text-[#8A6608]">
                   <Info size={16} />
                 </div>
                 <p className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500">Identity</p>
@@ -308,7 +308,7 @@ export default function SuperadminSpimsStudentProfilePage({ params }: { params: 
             {/* Contact & Academic */}
             <div className="bg-[#FCFBF8] border border-gray-100 rounded-[2rem] p-8 shadow-sm">
               <div className="flex items-center gap-3 mb-8">
-                <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                <div className="p-2 rounded-xl bg-[#F7F7F5] text-[#8A6608]">
                   <User size={16} />
                 </div>
                 <p className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500">Contact & Academic</p>
@@ -358,7 +358,7 @@ export default function SuperadminSpimsStudentProfilePage({ params }: { params: 
             {(student.notes || student.remarks) && (
               <div className="md:col-span-2 bg-[#FCFBF8] border border-gray-100 rounded-[2rem] p-8 shadow-sm">
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                  <div className="p-2 rounded-xl bg-[#F7F7F5] text-[#8A6608]">
                     <Heart size={16} />
                   </div>
                   <p className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500">Remarks & Observations</p>
@@ -373,7 +373,7 @@ export default function SuperadminSpimsStudentProfilePage({ params }: { params: 
             {additionalFields.length > 0 && (
               <div className="md:col-span-2 bg-[#FCFBF8] border border-gray-100 rounded-[2.5rem] p-8 shadow-sm">
                 <div className="flex items-center gap-3 mb-8">
-                  <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                  <div className="p-2 rounded-xl bg-[#F7F7F5] text-[#8A6608]">
                     <Database size={16} />
                   </div>
                   <p className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500">Additional Record Fields</p>
@@ -393,7 +393,7 @@ export default function SuperadminSpimsStudentProfilePage({ params }: { params: 
           {/* ── BANK STATEMENT SECTION ──────────────────────────────────────── */}
           <div className="mt-10">
             <div className="flex items-center gap-4 mb-8">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-200">
+              <div className="w-12 h-12 rounded-2xl bg-[#0B0B0B] text-white flex items-center justify-center shadow-lg shadow-black/10">
                 <Banknote size={24} />
               </div>
               <div>
@@ -456,7 +456,7 @@ export default function SuperadminSpimsStudentProfilePage({ params }: { params: 
                     return (
                       <div
                         key={f.id}
-                        className={`grid grid-cols-12 gap-2 px-6 py-4 border-b border-gray-50 last:border-0 transition-colors hover:bg-indigo-50/30 ${
+                        className={`grid grid-cols-12 gap-2 px-6 py-4 border-b border-gray-50 last:border-0 transition-colors hover:bg-[#EFECE4] ${
                           isPending ? 'bg-amber-50/40' : ''
                         }`}
                       >
@@ -479,7 +479,7 @@ export default function SuperadminSpimsStudentProfilePage({ params }: { params: 
                             <span className="text-[9px] text-gray-400 font-bold mt-0.5 line-clamp-1">{f.note || f.description}</span>
                           )}
                           {f._source === 'spims_transactions' && (
-                            <span className="text-[8px] font-black text-indigo-400 uppercase tracking-widest mt-0.5">via transactions</span>
+                            <span className="text-[8px] font-black text-[#D4A017] uppercase tracking-widest mt-0.5">via transactions</span>
                           )}
                         </div>
                         <div className="col-span-2 flex items-center justify-end">

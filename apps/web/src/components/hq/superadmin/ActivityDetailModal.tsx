@@ -44,7 +44,7 @@ const ACTION_COLOR_MAP: Record<string, string> = {
   rejected:  'text-rose-500',
   deleted:   'text-rose-600',
   updated:   'text-amber-500',
-  login:     'text-indigo-500',
+  login:     'text-[#8A6608]',
 };
 
 function formatTimestamp(ms: number) {
@@ -314,13 +314,13 @@ export function ActivityDetailModal({ audit, onClose }: ActivityDetailModalProps
 
             {/* Dynamic Profile Sync */}
             <section className="pt-2">
-              <div className="rounded-[2.5rem] border border-indigo-500/10 dark:border-indigo-500/20 bg-indigo-500/[0.02] dark:bg-indigo-500/[0.03] overflow-hidden group">
-                <div className="px-6 py-4 border-b border-indigo-500/10 bg-indigo-500/[0.05] flex items-center justify-between">
+              <div className="rounded-[2.5rem] border border-[#D4A017]/10 dark:border-[#D4A017]/20 bg-[#0B0B0B]/[0.02] dark:bg-[#0B0B0B]/[0.03] overflow-hidden group">
+                <div className="px-6 py-4 border-b border-[#D4A017]/10 bg-[#0B0B0B]/[0.05] flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Search className="w-3 h-3 text-indigo-500" />
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-500">Database Synchronization</p>
+                    <Search className="w-3 h-3 text-[#8A6608]" />
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#8A6608]">Database Synchronization</p>
                   </div>
-                  {profileLoading && <span className="w-3 h-3 border-2 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin"></span>}
+                  {profileLoading && <span className="w-3 h-3 border-2 border-[#D4A017]/30 border-t-[#D4A017] rounded-full animate-spin"></span>}
                 </div>
                 
                 <div className="p-2">
@@ -329,10 +329,10 @@ export function ActivityDetailModal({ audit, onClose }: ActivityDetailModalProps
                       <div className="px-6 py-12 text-center">
                         <div className="flex justify-center gap-1 mb-3">
                           {[0, 1, 2].map(i => (
-                            <div key={i} className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-bounce" style={{ animationDelay: `${i * 0.1}s` }} />
+                            <div key={i} className="w-1.5 h-1.5 rounded-full bg-[#0B0B0B] animate-bounce" style={{ animationDelay: `${i * 0.1}s` }} />
                           ))}
                         </div>
-                        <p className="text-[10px] font-black text-indigo-400 uppercase tracking-widest italic">Deep-scanning cloud matrix...</p>
+                        <p className="text-[10px] font-black text-[#D4A017] uppercase tracking-widest italic">Deep-scanning cloud matrix...</p>
                       </div>
                     ) : profileData === 'not_found' ? (
                       <div className="px-6 py-10 text-center">
@@ -353,7 +353,7 @@ export function ActivityDetailModal({ audit, onClose }: ActivityDetailModalProps
                               else display = String(val);
                               
                               return (
-                                <div key={key} className="p-3 rounded-2xl bg-gray-50 dark:bg-white/5 border border-transparent hover:border-indigo-500/10 transition-colors">
+                                <div key={key} className="p-3 rounded-2xl bg-gray-50 dark:bg-white/5 border border-transparent hover:border-[#D4A017]/50 transition-colors">
                                   <p className="text-[8px] font-black uppercase tracking-widest text-gray-400 mb-1">{label}</p>
                                   <p className="text-[10px] font-bold text-black dark:text-white truncate">{display}</p>
                                 </div>

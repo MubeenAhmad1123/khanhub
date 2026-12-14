@@ -190,7 +190,7 @@ export default function JobCenterFinancePage() {
 
         <div className="bg-white rounded-[2.5rem] p-8 border border-black/5 shadow-sm">
           <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Placment Commissions</p>
-          <p className="text-3xl font-black text-indigo-600 tracking-tight">PKR {stats.commissions.toLocaleString()}</p>
+          <p className="text-3xl font-black text-[#8A6608] tracking-tight">PKR {stats.commissions.toLocaleString()}</p>
           <p className="mt-4 text-[10px] text-gray-400 font-black uppercase tracking-tight">30% First Salary Shares</p>
         </div>
 

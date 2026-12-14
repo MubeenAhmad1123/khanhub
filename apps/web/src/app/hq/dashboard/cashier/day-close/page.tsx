@@ -226,7 +226,7 @@ export default function DayClosePage() {
     return (
       <div className="min-h-screen bg-[#FCFBF8] flex items-center justify-center">
         <div className="text-center animate-pulse">
-           <Loader2 className="w-12 h-12 text-indigo-600 animate-spin mx-auto mb-4" />
+           <Loader2 className="w-12 h-12 text-[#8A6608] animate-spin mx-auto mb-4" />
            <p className="text-zinc-400 font-black uppercase tracking-[0.2em] text-[10px]">Loading...</p>
         </div>
       </div>
@@ -234,7 +234,7 @@ export default function DayClosePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FCFBF8] pb-20 font-sans selection:bg-indigo-100 selection:text-indigo-900">
+    <div className="min-h-screen bg-[#FCFBF8] pb-20 font-sans selection:bg-[#F7F7F5] selection:text-[#0B0B0B]">
       <header className="sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-zinc-100 px-4 py-4 md:px-8">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
            <div className="flex items-center gap-5">
@@ -247,7 +247,7 @@ export default function DayClosePage() {
             <div>
               <h1 className="text-2xl font-black text-zinc-900 tracking-tight leading-tight">End of Day</h1>
               <div className="flex items-center gap-2 mt-0.5">
-                <div className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />
+                <div className="w-1.5 h-1.5 rounded-full bg-[#0B0B0B] animate-pulse" />
                 <p className="text-[11px] font-black text-zinc-400 uppercase tracking-widest">Verify today's cash before closing</p>
               </div>
             </div>
@@ -255,7 +255,7 @@ export default function DayClosePage() {
           
           <div className="flex items-center gap-3">
              <div className="bg-white px-5 py-2.5 rounded-2xl border border-zinc-100 shadow-sm flex items-center gap-2.5">
-                <Calendar className="w-4 h-4 text-indigo-600" />
+                <Calendar className="w-4 h-4 text-[#8A6608]" />
                 <span className="text-sm font-black text-zinc-900">{formatDateDMY(new Date())}</span>
              </div>
           </div>
@@ -264,7 +264,7 @@ export default function DayClosePage() {
 
       <main className="max-w-5xl mx-auto px-4 py-6 md:py-10 md:px-8">
         {isDayClosed ? (
-          <div className="bg-white p-6 sm:p-12 md:p-16 rounded-[2rem] sm:rounded-[3rem] border border-zinc-100 shadow-2xl shadow-indigo-100/30 text-center animate-in zoom-in-95 duration-700">
+          <div className="bg-white p-6 sm:p-12 md:p-16 rounded-[2rem] sm:rounded-[3rem] border border-zinc-100 shadow-2xl shadow-black/10 text-center animate-in zoom-in-95 duration-700">
              <div className="w-24 h-24 bg-emerald-50 rounded-[2.5rem] flex items-center justify-center mx-auto mb-10 shadow-inner group">
                 <Lock className="w-10 h-10 text-emerald-600 transition-transform group-hover:scale-110" />
              </div>
@@ -274,7 +274,7 @@ export default function DayClosePage() {
              </p>
              <button 
                 onClick={() => router.push('/hq/dashboard/cashier/daily-report')}
-                className="px-6 py-4 sm:px-10 sm:py-5 bg-indigo-600 text-white rounded-[1.5rem] sm:rounded-[2rem] font-black text-sm uppercase tracking-[0.2em] hover:bg-zinc-900 transition-all active:scale-95 shadow-2xl shadow-indigo-600/20"
+                className="px-6 py-4 sm:px-10 sm:py-5 bg-[#0B0B0B] text-white rounded-[1.5rem] sm:rounded-[2rem] font-black text-sm uppercase tracking-[0.2em] hover:bg-zinc-900 transition-all active:scale-95 shadow-2xl shadow-black/10"
              >
                 View Report
              </button>
@@ -289,11 +289,11 @@ export default function DayClosePage() {
                 <div className="relative z-10">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
                     <div className="flex items-center gap-4">
-                       <div className="w-2 h-8 sm:h-10 bg-indigo-600 rounded-full" />
+                       <div className="w-2 h-8 sm:h-10 bg-[#0B0B0B] rounded-full" />
                        <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-zinc-900 tracking-tight">Verify Cash</h2>
                     </div>
                     <div className="flex items-center gap-2 px-4 py-2 bg-zinc-50 rounded-xl border border-zinc-100 self-start sm:self-auto">
-                       <ShieldCheck className="w-4 h-4 text-indigo-600" />
+                       <ShieldCheck className="w-4 h-4 text-[#8A6608]" />
                        <span className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Secure</span>
                     </div>
                   </div>
@@ -305,15 +305,15 @@ export default function DayClosePage() {
                           <p className="text-xl sm:text-2xl font-black text-zinc-900 tracking-tight">PKR {openingBalance.toLocaleString()}</p>
                         </div>
                         <div className="mt-6 flex items-center gap-2">
-                           <History className="w-4 h-4 text-zinc-300 group-hover:text-indigo-500 transition-colors" />
+                           <History className="w-4 h-4 text-zinc-300 group-hover:text-[#8A6608] transition-colors" />
                            <span className="text-[9px] font-black text-zinc-300 uppercase">From Last Closing</span>
                         </div>
                      </div>
                      
-                     <div className="p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] bg-indigo-50/30 border border-indigo-100/30 flex flex-col justify-between hover:bg-white hover:shadow-xl hover:shadow-indigo-100/30 transition-all duration-500">
+                     <div className="p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] bg-[#F7F7F5] border border-[#D4A017]/30 flex flex-col justify-between hover:bg-white hover:shadow-xl hover:shadow-black/10 transition-all duration-500">
                         <div>
-                          <p className="text-[10px] font-black text-indigo-400 tracking-widest uppercase mb-2 italic">Net Income</p>
-                          <p className="text-xl sm:text-2xl font-black text-indigo-900 tracking-tight">PKR {stats.cashExpected.toLocaleString()}</p>
+                          <p className="text-[10px] font-black text-[#D4A017] tracking-widest uppercase mb-2 italic">Net Income</p>
+                          <p className="text-xl sm:text-2xl font-black text-[#0B0B0B] tracking-tight">PKR {stats.cashExpected.toLocaleString()}</p>
                         </div>
                         <div className="flex items-center gap-2 mt-6">
                            <TrendingUp className="w-4 h-4 text-emerald-500" />
@@ -321,8 +321,8 @@ export default function DayClosePage() {
                         </div>
                      </div>
 
-                     <div className="p-6 sm:p-10 rounded-[2rem] sm:rounded-[3rem] bg-indigo-600 text-white shadow-2xl shadow-indigo-600/20 flex flex-col items-center justify-center md:scale-105 transition-transform hover:scale-[1.08] duration-500">
-                        <p className="text-[10px] font-black text-indigo-200 tracking-widest uppercase mb-2">Expected Cash</p>
+                     <div className="p-6 sm:p-10 rounded-[2rem] sm:rounded-[3rem] bg-[#0B0B0B] text-white shadow-2xl shadow-black/10 flex flex-col items-center justify-center md:scale-105 transition-transform hover:scale-[1.08] duration-500">
+                        <p className="text-[10px] font-black text-[#D4A017] tracking-widest uppercase mb-2">Expected Cash</p>
                         <p className="text-3xl sm:text-4xl font-black text-white tracking-tighter">PKR {expectedClosing.toLocaleString()}</p>
                      </div>
                   </div>
@@ -337,13 +337,13 @@ export default function DayClosePage() {
                              Cash in Hand
                           </label>
                           <div className="relative group">
-                             <div className="absolute left-6 sm:left-8 top-1/2 -translate-y-1/2 text-xl sm:text-3xl font-black text-zinc-200 group-focus-within:text-indigo-600 transition-colors duration-500">PKR</div>
+                             <div className="absolute left-6 sm:left-8 top-1/2 -translate-y-1/2 text-xl sm:text-3xl font-black text-zinc-200 group-focus-within:text-[#8A6608] transition-colors duration-500">PKR</div>
                              <input 
                                type="number"
                                value={actualCash}
                                onChange={(e) => setActualCash(e.target.value)}
                                placeholder="00"
-                               className="w-full pl-20 sm:pl-24 pr-6 sm:pr-10 py-6 sm:py-10 bg-zinc-50 border-2 border-zinc-100 rounded-[1.5rem] sm:rounded-[2.5rem] font-black text-3xl sm:text-5xl text-zinc-900 outline-none focus:bg-white focus:border-indigo-600 transition-all duration-500 placeholder:text-zinc-100 shadow-inner focus:shadow-2xl focus:shadow-indigo-100/50"
+                               className="w-full pl-20 sm:pl-24 pr-6 sm:pr-10 py-6 sm:py-10 bg-zinc-50 border-2 border-zinc-100 rounded-[1.5rem] sm:rounded-[2.5rem] font-black text-3xl sm:text-5xl text-zinc-900 outline-none focus:bg-white focus:border-[#D4A017] transition-all duration-500 placeholder:text-zinc-100 shadow-inner focus:shadow-2xl focus:shadow-black/10"
                              />
                           </div>
                        </div>
@@ -352,7 +352,7 @@ export default function DayClosePage() {
                         <div className={cn(
                           "p-6 sm:p-10 rounded-[1.5rem] sm:rounded-[2.5rem] flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in slide-in-from-top-4 duration-500 shadow-xl",
                           variance === 0 ? "bg-emerald-500 text-white shadow-emerald-200/50" : 
-                          variance > 0 ? "bg-indigo-600 text-white shadow-indigo-200/50" : "bg-rose-500 text-white shadow-rose-200/50"
+                          variance > 0 ? "bg-[#0B0B0B] text-white shadow-black/10" : "bg-rose-500 text-white shadow-rose-200/50"
                         )}>
                            <div className="flex items-center gap-4 sm:gap-6">
                               <div className="p-4 sm:p-5 rounded-2xl shadow-inner bg-white/20">
@@ -385,14 +385,14 @@ export default function DayClosePage() {
                             value={note}
                             onChange={(e) => setNote(e.target.value)}
                             placeholder="Enter any details or reasons for differences here..."
-                            className="w-full p-5 sm:p-8 bg-zinc-50 border-2 border-zinc-100 rounded-[1.5rem] sm:rounded-[2.5rem] font-bold text-base text-zinc-900 outline-none focus:bg-white focus:border-indigo-600 transition-all duration-500 placeholder:text-zinc-200 min-h-[160px] sm:min-h-[220px]"
+                            className="w-full p-5 sm:p-8 bg-zinc-50 border-2 border-zinc-100 rounded-[1.5rem] sm:rounded-[2.5rem] font-bold text-base text-zinc-900 outline-none focus:bg-white focus:border-[#D4A017] transition-all duration-500 placeholder:text-zinc-200 min-h-[160px] sm:min-h-[220px]"
                           />
                        </div>
 
                        <button 
                          onClick={handleCloseDay}
                          disabled={!actualCash || isSubmitting}
-                          className="w-full py-6 sm:py-8 md:py-10 bg-indigo-600 hover:bg-zinc-900 text-white rounded-[1.5rem] sm:rounded-[2.5rem] font-black text-base sm:text-xl uppercase tracking-[0.2em] flex items-center justify-center gap-4 sm:gap-5 transition-all shadow-2xl shadow-indigo-600/30 active:scale-95 disabled:opacity-50 disabled:grayscale group"
+                          className="w-full py-6 sm:py-8 md:py-10 bg-[#0B0B0B] hover:bg-zinc-900 text-white rounded-[1.5rem] sm:rounded-[2.5rem] font-black text-base sm:text-xl uppercase tracking-[0.2em] flex items-center justify-center gap-4 sm:gap-5 transition-all shadow-2xl shadow-black/10 active:scale-95 disabled:opacity-50 disabled:grayscale group"
                        >
                          {isSubmitting ? <Loader2 className="w-6 h-6 sm:w-8 sm:h-8 animate-spin" /> : (
                            <>

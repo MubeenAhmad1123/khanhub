@@ -116,7 +116,7 @@ function ProformaSinglePage({
       {/* ── TOP SECTION: HEADER & DETAILS ────────────────────────────────────────── */}
       <div>
         {/* 1. Header Row: Logo, Title, SECP Seal */}
-        <div className="flex items-center justify-between pb-2 border-b-2 border-double border-black">
+        <div className="flex items-center justify-between pb-2 border-b-2 border-[#D4A017]">
           {/* Left: Khan Hub Logo */}
           <div className="w-16 h-16 flex items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -189,8 +189,8 @@ function ProformaSinglePage({
         <div className="w-full mt-1.5 overflow-x-auto">
           <table className="w-full border-collapse border border-black text-black table-fixed text-[8pt]">
             <thead>
-              {/* Header Row: Black background, white bold text */}
-              <tr className="bg-black text-white leading-tight font-bold text-[7pt]">
+              {/* Header Row: Ink-saving white/soft paper with crisp black text & gold bottom border */}
+              <tr className="bg-[#F7F7F5] print:bg-white text-[#0B0B0B] border-b-2 border-[#D4A017] leading-tight font-bold text-[7pt]">
                 <th
                   style={{ width: '26px' }}
                   className="border border-black py-1 px-0.5 text-center font-bold"
@@ -205,7 +205,7 @@ function ProformaSinglePage({
                     key={d.date}
                     style={{ width: `${100 / (pageDays.length + 8)}%` }}
                     className={`border border-black py-0.5 px-0.5 text-center font-bold ${
-                      d.isSunday ? 'bg-slate-900' : 'bg-black'
+                      d.isSunday ? 'bg-[#EFECE4] print:bg-white' : 'bg-[#F7F7F5] print:bg-white'
                     }`}
                   >
                     <div className="text-[6.5pt] uppercase leading-none opacity-90">{d.weekday}</div>
@@ -367,7 +367,7 @@ function PerformanceCheckbox({ label, checked }: { label: string; checked: boole
     <span className="inline-flex items-center gap-1 font-semibold">
       <span
         className={`w-3.5 h-3.5 border border-black inline-flex items-center justify-center text-[7.5pt] font-black ${
-          checked ? 'bg-black text-white' : 'bg-white text-transparent'
+          checked ? 'bg-white text-[#0B0B0B] border-[#0B0B0B]' : 'bg-white text-transparent'
         }`}
       >
         {checked ? '✓' : ''}

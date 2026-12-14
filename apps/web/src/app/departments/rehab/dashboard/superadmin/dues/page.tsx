@@ -270,7 +270,7 @@ export default function SuperAdminDuesPage() {
   if (sessionLoading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#8A6608]" />
       </div>
     );
   }
@@ -303,7 +303,7 @@ export default function SuperAdminDuesPage() {
       {/* Header Area */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-3xl shadow-xl shadow-zinc-100 border border-zinc-100">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center">
+          <div className="w-12 h-12 bg-[#F7F7F5] text-[#8A6608] rounded-2xl flex items-center justify-center">
             <Calculator size={24} />
           </div>
           <div>
@@ -313,7 +313,7 @@ export default function SuperAdminDuesPage() {
             </p>
           </div>
         </div>
-        <div className="text-xs font-bold bg-purple-50 text-purple-700 px-4 py-2 rounded-xl">
+        <div className="text-xs font-bold bg-[#F7F7F5] text-[#0B0B0B] px-4 py-2 rounded-xl">
           Central Billing Sync Enabled
         </div>
       </div>
@@ -329,7 +329,7 @@ export default function SuperAdminDuesPage() {
               onClick={() => setStatusFilter(status)}
               className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all whitespace-nowrap ${
                 statusFilter === status
-                  ? 'bg-purple-600 text-white shadow-lg shadow-purple-600/20'
+                  ? 'bg-[#0B0B0B] text-white shadow-lg shadow-black/10'
                   : 'bg-zinc-50 text-zinc-400 border border-zinc-100 hover:border-zinc-300'
               }`}
             >
@@ -346,7 +346,7 @@ export default function SuperAdminDuesPage() {
             placeholder="Search by name or ID..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full h-11 bg-zinc-50 border border-zinc-100 rounded-xl pl-11 pr-4 text-xs font-bold outline-none focus:bg-white focus:border-purple-400 transition-all text-zinc-900"
+            className="w-full h-11 bg-zinc-50 border border-zinc-100 rounded-xl pl-11 pr-4 text-xs font-bold outline-none focus:bg-white focus:border-[#D4A017] transition-all text-zinc-900"
           />
         </div>
 
@@ -356,7 +356,7 @@ export default function SuperAdminDuesPage() {
       <div className="bg-white rounded-3xl shadow-xl shadow-zinc-100 border border-zinc-100 overflow-hidden">
         {loading ? (
           <div className="p-20 flex flex-col items-center justify-center gap-3">
-            <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#8A6608]" />
             <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest">Loading Profiles...</p>
           </div>
         ) : filteredPatients.length === 0 ? (
@@ -384,11 +384,11 @@ export default function SuperAdminDuesPage() {
                     <tr key={p.id} className="hover:bg-zinc-50/50 transition-colors group">
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 bg-purple-50 rounded-xl flex items-center justify-center font-black text-purple-700 text-xs">
+                          <div className="w-9 h-9 bg-[#F7F7F5] rounded-xl flex items-center justify-center font-black text-[#0B0B0B] text-xs">
                             {p.name?.slice(0, 2).toUpperCase()}
                           </div>
                           <div>
-                            <p className="text-xs font-black text-zinc-900 group-hover:text-purple-600 transition-colors">
+                            <p className="text-xs font-black text-zinc-900 group-hover:text-[#8A6608] transition-colors">
                               {p.name}
                             </p>
                             <p className="text-[10px] text-zinc-400 font-bold mt-0.5">
@@ -420,7 +420,7 @@ export default function SuperAdminDuesPage() {
                       <td className="px-6 py-4 text-center whitespace-nowrap">
                         <button
                           onClick={() => handleOpenModal(p)}
-                          className="px-3.5 py-2 bg-purple-50 text-purple-700 rounded-xl text-[10px] font-black uppercase tracking-wider hover:bg-purple-600 hover:text-white transition-all shadow-sm flex items-center justify-center gap-1.5 mx-auto"
+                          className="px-3.5 py-2 bg-[#F7F7F5] text-[#0B0B0B] rounded-xl text-[10px] font-black uppercase tracking-wider hover:bg-neutral-800 hover:text-white transition-all shadow-sm flex items-center justify-center gap-1.5 mx-auto"
                         >
                           <Calculator size={12} />
                           Adjust Dues
@@ -486,7 +486,7 @@ export default function SuperAdminDuesPage() {
                     placeholder="0.00"
                     value={newDues}
                     onChange={(e) => setNewDues(e.target.value)}
-                    className="w-full h-12 bg-zinc-50 border border-zinc-200 rounded-xl px-4 text-sm font-black outline-none focus:bg-white focus:border-purple-400 transition-all text-zinc-900"
+                    className="w-full h-12 bg-zinc-50 border border-zinc-200 rounded-xl px-4 text-sm font-black outline-none focus:bg-white focus:border-[#D4A017] transition-all text-zinc-900"
                   />
                 </div>
 
@@ -499,23 +499,23 @@ export default function SuperAdminDuesPage() {
                     placeholder="Package discount, manual waiver, corrected ledger, etc..."
                     value={reason}
                     onChange={(e) => setReason(e.target.value)}
-                    className="w-full bg-zinc-50 border border-zinc-200 rounded-xl p-4 text-xs font-bold outline-none focus:bg-white focus:border-purple-400 transition-all text-zinc-900 resize-none"
+                    className="w-full bg-zinc-50 border border-zinc-200 rounded-xl p-4 text-xs font-bold outline-none focus:bg-white focus:border-[#D4A017] transition-all text-zinc-900 resize-none"
                   />
                 </div>
               </div>
 
               {/* Historical Logs */}
               <div className="space-y-3 pt-2 border-t border-zinc-100">
-                <div className="flex items-center gap-2 text-purple-600">
+                <div className="flex items-center gap-2 text-[#8A6608]">
                   <History size={14} />
-                  <h4 className="text-[10px] font-black uppercase tracking-wider text-purple-700">
+                  <h4 className="text-[10px] font-black uppercase tracking-wider text-[#0B0B0B]">
                     Adjustment Audit Logs
                   </h4>
                 </div>
                 
                 {loadingLogs ? (
                   <div className="py-4 flex justify-center">
-                    <Loader2 size={18} className="animate-spin text-purple-600" />
+                    <Loader2 size={18} className="animate-spin text-[#8A6608]" />
                   </div>
                 ) : patientLogs.length === 0 ? (
                   <p className="text-[10px] text-zinc-400 font-bold italic py-2">
@@ -532,7 +532,7 @@ export default function SuperAdminDuesPage() {
                           <div className="flex items-center gap-1 font-bold text-zinc-800">
                             <span>{formatPKR(log.oldAmount || 0)}</span>
                             <span className="text-zinc-400">→</span>
-                            <span className="font-black text-purple-700">{formatPKR(log.newAmount || 0)}</span>
+                            <span className="font-black text-[#0B0B0B]">{formatPKR(log.newAmount || 0)}</span>
                           </div>
                           {log.reason && (
                             <p className="text-[9px] text-zinc-500 font-medium mt-0.5">
@@ -572,7 +572,7 @@ export default function SuperAdminDuesPage() {
               <button
                 onClick={handleSaveDues}
                 disabled={saving}
-                className="flex-1 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-lg shadow-purple-600/20 flex items-center justify-center gap-2"
+                className="flex-1 py-3 bg-[#0B0B0B] hover:bg-neutral-800 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-lg shadow-black/10 flex items-center justify-center gap-2"
               >
                 {saving ? <Loader2 size={14} className="animate-spin" /> : <Calculator size={14} />}
                 Save & Sync
