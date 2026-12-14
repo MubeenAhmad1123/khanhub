@@ -40,72 +40,70 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const socialMedia = [
-    { platform: 'whatsapp', url: 'https://wa.me/923006395220', icon: SiWhatsapp, label: 'WhatsApp', hoverClass: 'hover:bg-green-50 hover:border-green-400 hover:text-green-600' },
-    { platform: 'facebook', url: SITE.social.facebook, icon: Facebook, label: 'Facebook', hoverClass: 'hover:bg-blue-50 hover:border-blue-400 hover:text-blue-600' },
-    { platform: 'instagram', url: SITE.social.instagram, icon: Instagram, label: 'Instagram', hoverClass: 'hover:bg-pink-50 hover:border-pink-400 hover:text-pink-600' },
-    { platform: 'youtube', url: SITE.social.youtube, icon: Youtube, label: 'YouTube', hoverClass: 'hover:bg-red-50 hover:border-red-400 hover:text-red-600' },
-
-    { platform: 'tiktok', url: SITE.social.tiktok, icon: SiTiktok, label: 'TikTok', hoverClass: 'hover:bg-neutral-100 hover:border-neutral-400 hover:text-black' },
-    { platform: 'linkedin', url: SITE.social.linkedin, icon: Linkedin, label: 'LinkedIn', hoverClass: 'hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700' },
+    { platform: 'whatsapp', url: 'https://wa.me/923006395220', icon: SiWhatsapp, label: 'WhatsApp', hoverClass: 'hover:bg-emerald-950 hover:border-emerald-400 hover:text-emerald-300' },
+    { platform: 'facebook', url: SITE.social.facebook, icon: Facebook, label: 'Facebook', hoverClass: 'hover:bg-[#171717] hover:border-[#D4A017] hover:text-[#D4A017]' },
+    { platform: 'instagram', url: SITE.social.instagram, icon: Instagram, label: 'Instagram', hoverClass: 'hover:bg-[#171717] hover:border-[#D4A017] hover:text-[#D4A017]' },
+    { platform: 'youtube', url: SITE.social.youtube, icon: Youtube, label: 'YouTube', hoverClass: 'hover:bg-red-950 hover:border-red-400 hover:text-red-300' },
+    { platform: 'tiktok', url: SITE.social.tiktok, icon: SiTiktok, label: 'TikTok', hoverClass: 'hover:bg-[#171717] hover:border-white hover:text-white' },
+    { platform: 'linkedin', url: SITE.social.linkedin, icon: Linkedin, label: 'LinkedIn', hoverClass: 'hover:bg-[#171717] hover:border-[#D4A017] hover:text-[#D4A017]' },
   ];
 
   return (
-    <footer className="relative bg-gradient-to-b from-neutral-50 via-white to-neutral-50 border-t border-neutral-200 overflow-hidden">
+    <footer className="relative bg-[#0B0B0B] text-white border-t border-[#D4A017]/40 overflow-hidden">
       {/* Background decoration */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.03]">
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary-400 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-success-400 rounded-full blur-3xl" />
+      <div className="absolute inset-0 pointer-events-none opacity-[0.06]" aria-hidden="true">
+        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#D4A017] rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-white rounded-full blur-3xl" />
       </div>
 
       {/* ── Main Footer Grid ── */}
-      <div className="relative max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-14">
 
           {/* ── Brand & Description ── */}
           <div className="space-y-6">
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 via-primary-600 to-primary-700 flex items-center justify-center shadow-lg shadow-primary-500/30 group-hover:shadow-primary-500/50 transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
+            <Link href="/" className="inline-flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] rounded-xl">
+              <div className="relative w-12 h-12 rounded-xl bg-white border-2 border-[#D4A017] p-0.5 flex items-center justify-center shadow-lg shadow-[#D4A017]/20 transition-all duration-500 group-hover:scale-105">
                 <Image
                   src="/logo.webp"
                   alt={SITE.name}
                   width={48}
                   height={48}
-                  className="w-full h-full object-contain rounded-xl"
+                  className="w-full h-full object-contain rounded-lg"
                 />
-                <div className="absolute inset-0 rounded-xl bg-gradient-to-tr from-white/0 via-white/20 to-white/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
-              <span className="block font-black text-2xl tracking-tighter leading-none text-neutral-900 group-hover:text-primary-600 transition-colors">
-                Khan<span className="text-primary-600 group-hover:text-primary-700">Hub</span>
+              <span className="block font-black text-2xl tracking-tighter leading-none text-white">
+                Khan<span className="text-[#D4A017]">Hub</span>
               </span>
             </Link>
 
-            <p className="text-neutral-600 text-sm leading-relaxed max-w-xs">
+            <p className="text-neutral-300 text-sm leading-relaxed max-w-xs">
               Khan Hub is a multi-department welfare organization dedicated to providing healthcare, education, employment, and social services to underprivileged communities across Pakistan.
             </p>
 
             <div className="space-y-3">
-              <div className="flex items-center gap-3 bg-success-50/50 border border-success-100 px-4 py-3 rounded-xl backdrop-blur-sm group hover:bg-success-50 transition-colors">
-                <span className="text-2xl font-black text-success-600">✓</span>
-                <span className="text-base font-bold text-success-800">16+ Active Departments</span>
+              <div className="flex items-center gap-3 bg-emerald-950/60 border border-emerald-700/60 px-4 py-3 rounded-xl transition-colors">
+                <span className="text-2xl font-black text-emerald-400" aria-hidden="true">✓</span>
+                <span className="text-base font-bold text-emerald-200">16+ Active Departments</span>
               </div>
-              <div className="flex items-center gap-3 bg-primary-50/50 border border-primary-100 px-4 py-3 rounded-xl backdrop-blur-sm group hover:bg-primary-50 transition-colors">
-                <CheckCircle2 className="w-6 h-6 text-primary-600 fill-primary-100" />
-                <span className="text-sm font-bold text-primary-800">Registered NGO, Punjab</span>
+              <div className="flex items-center gap-3 bg-[#D4A017]/15 border border-[#D4A017]/40 px-4 py-3 rounded-xl transition-colors">
+                <CheckCircle2 className="w-6 h-6 text-[#D4A017] shrink-0" aria-hidden="true" />
+                <span className="text-sm font-bold text-[#D4A017]">Registered NGO, Punjab</span>
               </div>
             </div>
 
-            <p className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest pt-4">
+            <p className="text-[11px] font-bold text-neutral-400 uppercase tracking-widest pt-2">
               © {currentYear} Khan Hub (Pvt.) Ltd. All rights reserved.
             </p>
           </div>
 
           {/* ── Organization ── */}
           <div>
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-1 h-6 bg-gradient-to-b from-primary-500 to-primary-600 rounded-full"></div>
-              <h4 className="font-black text-xs uppercase tracking-widest text-neutral-900">Organization</h4>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-1 h-6 bg-[#D4A017] rounded-full" aria-hidden="true" />
+              <h4 className="font-black text-xs uppercase tracking-widest text-white">Organization</h4>
             </div>
-            <ul className="space-y-4">
+            <ul className="space-y-3.5">
               {[
                 { label: 'Media', href: '/media' },
                 { label: 'About Us', href: '/about' },
@@ -114,8 +112,8 @@ export default function Footer() {
                 { label: 'Departments', href: '/departments' }
               ].map((item) => (
                 <li key={item.label} className="flex items-center gap-3 group">
-                  <div className="w-1.5 h-1.5 rounded-full bg-neutral-300 group-hover:bg-primary-500 transition-all duration-300 group-hover:scale-125"></div>
-                  <Link href={item.href} className="text-neutral-600 hover:text-primary-600 text-sm transition-all duration-300 group-hover:translate-x-1">
+                  <div className="w-1.5 h-1.5 rounded-full bg-neutral-500 group-hover:bg-[#D4A017] transition-all duration-300 group-hover:scale-125" aria-hidden="true" />
+                  <Link href={item.href} className="text-neutral-300 hover:text-[#D4A017] text-sm transition-all duration-300 group-hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] rounded">
                     {item.label}
                   </Link>
                 </li>
@@ -125,26 +123,26 @@ export default function Footer() {
 
           {/* ── Services ── */}
           <div>
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-1 h-6 bg-gradient-to-b from-success-500 to-success-600 rounded-full"></div>
-              <h4 className="font-black text-xs uppercase tracking-widest text-neutral-900">Services</h4>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-1 h-6 bg-success-500 rounded-full" aria-hidden="true" />
+              <h4 className="font-black text-xs uppercase tracking-widest text-white">Services</h4>
             </div>
-            <ul className="space-y-4">
+            <ul className="space-y-3.5">
               <li className="flex items-center gap-3 group">
-                <div className="w-1.5 h-1.5 rounded-full bg-neutral-300 group-hover:bg-success-500 transition-all duration-300 group-hover:scale-125"></div>
-                <Link href="/donate" className="text-neutral-600 hover:text-success-600 text-sm transition-all duration-300 group-hover:translate-x-1">
+                <div className="w-1.5 h-1.5 rounded-full bg-neutral-500 group-hover:bg-[#D4A017] transition-all duration-300 group-hover:scale-125" aria-hidden="true" />
+                <Link href="/donate" className="text-neutral-300 hover:text-[#D4A017] text-sm transition-all duration-300 group-hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] rounded">
                   Donate
                 </Link>
               </li>
               <li className="flex items-center gap-3 group">
-                <div className="w-1.5 h-1.5 rounded-full bg-neutral-300 group-hover:bg-success-500 transition-all duration-300 group-hover:scale-125"></div>
-                <Link href="/contact" className="text-neutral-600 hover:text-success-600 text-sm transition-all duration-300 group-hover:translate-x-1">
+                <div className="w-1.5 h-1.5 rounded-full bg-neutral-500 group-hover:bg-[#D4A017] transition-all duration-300 group-hover:scale-125" aria-hidden="true" />
+                <Link href="/contact" className="text-neutral-300 hover:text-[#D4A017] text-sm transition-all duration-300 group-hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] rounded">
                   Contact
                 </Link>
               </li>
               <li className="flex items-center gap-3 group">
-                <div className="w-1.5 h-1.5 rounded-full bg-neutral-300 group-hover:bg-success-500 transition-all duration-300 group-hover:scale-125"></div>
-                <Link href="/emergency" className="text-neutral-600 hover:text-success-600 text-sm transition-all duration-300 group-hover:translate-x-1">
+                <div className="w-1.5 h-1.5 rounded-full bg-red-500 group-hover:bg-red-400 transition-all duration-300 group-hover:scale-125" aria-hidden="true" />
+                <Link href="/emergency" className="text-red-300 hover:text-red-200 text-sm font-semibold transition-all duration-300 group-hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400 rounded">
                   Emergency
                 </Link>
               </li>
@@ -152,36 +150,36 @@ export default function Footer() {
           </div>
 
           {/* ── Contact Us ── */}
-          <div className="space-y-8">
+          <div className="space-y-6">
             <div className="flex items-center gap-3">
-              <div className="w-1 h-6 bg-gradient-to-b from-primary-500 to-primary-600 rounded-full"></div>
-              <h4 className="font-black text-xs uppercase tracking-widest text-neutral-900">Contact Us</h4>
+              <div className="w-1 h-6 bg-[#D4A017] rounded-full" aria-hidden="true" />
+              <h4 className="font-black text-xs uppercase tracking-widest text-white">Contact Us</h4>
             </div>
-            <ul className="space-y-6">
+            <ul className="space-y-4">
               <li className="flex items-center gap-4 group hover:translate-x-1 transition-transform">
                 <div className="relative">
-                  <MessageCircle className="w-5 h-5 text-neutral-400 group-hover:text-success-600 transition-colors shrink-0" />
-                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-success-500 border-2 border-white rounded-full"></span>
+                  <MessageCircle className="w-5 h-5 text-emerald-400 shrink-0" aria-hidden="true" />
+                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 border-2 border-[#0B0B0B] rounded-full" />
                 </div>
-                <Link href="/whatsapp" className="text-neutral-600 hover:text-success-600 text-sm transition-colors font-medium">
+                <Link href="/whatsapp" className="text-neutral-300 hover:text-emerald-300 text-sm transition-colors font-medium">
                   Whatsapp
                 </Link>
               </li>
               <li className="flex items-center gap-4 group hover:translate-x-1 transition-transform">
-                <Phone className="w-5 h-5 text-neutral-400 group-hover:text-primary-600 transition-colors shrink-0" />
-                <a href={`tel:${SITE.phone}`} className="text-neutral-600 text-sm hover:text-primary-600 transition-colors">
+                <Phone className="w-5 h-5 text-[#D4A017] shrink-0" aria-hidden="true" />
+                <a href={`tel:${SITE.phone}`} className="text-neutral-300 text-sm hover:text-[#D4A017] transition-colors">
                   {SITE.phone}
                 </a>
               </li>
               <li className="flex items-center gap-4 group hover:translate-x-1 transition-transform">
-                <Mail className="w-5 h-5 text-neutral-400 group-hover:text-primary-600 transition-colors shrink-0" />
-                <a href={`mailto:${SITE.email}`} className="text-neutral-600 hover:text-primary-600 transition-colors text-sm truncate">
+                <Mail className="w-5 h-5 text-[#D4A017] shrink-0" aria-hidden="true" />
+                <a href={`mailto:${SITE.email}`} className="text-neutral-300 hover:text-[#D4A017] transition-colors text-sm truncate">
                   {SITE.email}
                 </a>
               </li>
               <li className="flex gap-4 group hover:translate-x-1 transition-transform">
-                <MapPin className="w-5 h-5 text-neutral-400 group-hover:text-primary-600 transition-colors shrink-0" />
-                <span className="text-neutral-600 group-hover:text-neutral-900 text-sm leading-relaxed transition-colors">
+                <MapPin className="w-5 h-5 text-[#D4A017] shrink-0 mt-0.5" aria-hidden="true" />
+                <span className="text-neutral-300 group-hover:text-white text-sm leading-relaxed transition-colors">
                   Khan Hub (Pvt.) Ltd. Multan Road Peer Muraad Vehari
                 </span>
               </li>
@@ -194,18 +192,17 @@ export default function Footer() {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`relative w-10 h-10 rounded-xl bg-white border-2 border-neutral-200 flex items-center justify-center text-neutral-500 transition-all duration-300 hover:scale-110 hover:-rotate-3 shadow-sm hover:shadow-md ${hoverClass}`}
+                  className={`relative w-11 h-11 rounded-xl bg-[#171717] border border-[#262626] flex items-center justify-center text-neutral-200 transition-all duration-300 hover:scale-105 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] ${hoverClass}`}
                   aria-label={label}
                 >
                   <Icon className="w-5 h-5" />
-                  <span className="absolute -top-1 -right-1 w-3 h-3 bg-success-500 border-2 border-white rounded-full shadow-sm"></span>
                 </a>
               ))}
 
               {/* Dashboard Login Button */}
               <Link
                 href="/auth/signin"
-                className="flex items-center justify-center w-10 h-10 rounded-xl bg-white text-neutral-500 hover:bg-blue-50 hover:text-blue-600 transition-all border-2 border-neutral-200 hover:border-blue-200 shadow-sm hover:shadow-md group"
+                className="flex items-center justify-center w-11 h-11 rounded-xl bg-[#171717] text-[#D4A017] hover:bg-[#D4A017] hover:text-[#0B0B0B] transition-all border border-[#D4A017]/50 shadow-sm group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 aria-label="Dashboard Login"
               >
                 <CgLogIn className="w-5 h-5 group-hover:scale-110 transition-transform" />
@@ -214,10 +211,10 @@ export default function Footer() {
               {/* Mobile App Button */}
               <Link
                 href="/download-app"
-                className="flex items-center justify-center w-10 h-10 rounded-xl bg-white text-neutral-500 hover:bg-success-50 hover:text-success-600 transition-all border-2 border-neutral-200 hover:border-success-200 shadow-sm hover:shadow-md group"
+                className="flex items-center justify-center w-11 h-11 rounded-xl bg-white text-[#0B0B0B] hover:border-[#D4A017] transition-all border-2 border-neutral-300 shadow-sm group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]"
                 aria-label="Download Mobile App"
               >
-                <div className="animate-flip group-hover:scale-110 transition-transform">
+                <div className="group-hover:scale-110 transition-transform">
                   <Image src="/app-download.webp" alt="App" width={20} height={20} className="rounded-md" />
                 </div>
               </Link>
@@ -226,30 +223,30 @@ export default function Footer() {
         </div>
 
         {/* ── Bottom Bar ── */}
-        <div className="mt-16 pt-10 border-t border-neutral-200 flex flex-col md:flex-row justify-between items-center gap-6 text-[12px] font-bold text-neutral-500">
+        <div className="mt-12 pt-8 border-t border-[#262626] flex flex-col md:flex-row justify-between items-center gap-6 text-[12px] font-bold text-neutral-400">
           <div className="flex items-center gap-2 flex-wrap justify-center md:justify-start">
-            Built with <Heart className="w-3.5 h-3.5 fill-red-500 text-red-500 animate-pulse" /> for <span className="text-neutral-900">Khan Hub (Pvt.) Ltd.</span> — Empowering Communities Across Pakistan
+            Built with <Heart className="w-3.5 h-3.5 fill-red-500 text-red-500" aria-hidden="true" /> for <span className="text-white">Khan Hub (Pvt.) Ltd.</span> — Empowering Communities Across Pakistan
           </div>
           <div className="flex items-center gap-6 flex-wrap justify-center md:justify-end">
             <GoogleTranslateWidget />
-            <Link href="/privacy-policy" className="hover:text-primary-600 transition-colors hover:underline underline-offset-2">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-primary-600 transition-colors hover:underline underline-offset-2">Terms & Conditions</Link>
+            <Link href="/privacy-policy" className="text-neutral-300 hover:text-[#D4A017] transition-colors hover:underline underline-offset-2">Privacy Policy</Link>
+            <Link href="/terms" className="text-neutral-300 hover:text-[#D4A017] transition-colors hover:underline underline-offset-2">Terms & Conditions</Link>
           </div>
         </div>
       </div>
 
       {/* ── Specialized Departments Dropdown ── */}
-      <div className="relative bg-white/50 backdrop-blur-sm border-t border-neutral-200">
-        <div className="max-w-7xl mx-auto px-6">
+      <div className="relative bg-[#141414] border-t border-[#262626]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <FooterDropdown title="Our Specialized Departments">
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 py-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 py-6">
               {DEPARTMENTS.map((dept) => (
                 <Link
                   key={dept.slug}
                   href={`/departments/${dept.slug}`}
-                  className="group flex items-center gap-3 text-neutral-500 hover:text-primary-600 transition-all bg-white/80 backdrop-blur-sm hover:bg-white p-3 rounded-xl border border-neutral-200/60 hover:border-primary-300 shadow-sm hover:shadow-md hover:scale-105"
+                  className="group flex items-center gap-3 text-neutral-200 hover:text-[#D4A017] transition-all bg-[#1C1C1C] hover:bg-[#262626] p-3 rounded-xl border border-[#262626] hover:border-[#D4A017]/60 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]"
                 >
-                  <span className="w-10 h-10 rounded-lg bg-gradient-to-br from-neutral-50 to-neutral-100 flex items-center justify-center text-xl shadow-inner group-hover:scale-110 group-hover:from-primary-50 group-hover:to-primary-100 transition-all border border-neutral-100 group-hover:border-primary-200">
+                  <span className="w-10 h-10 rounded-lg bg-[#0B0B0B] flex items-center justify-center text-xl border border-[#262626] group-hover:border-[#D4A017]/60 transition-all shrink-0" aria-hidden="true">
                     {dept.icon}
                   </span>
                   <span className="text-sm font-bold truncate">
@@ -271,26 +268,27 @@ function FooterDropdown({ title, children }: { title: string; children: React.Re
   return (
     <div className="w-full">
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between group py-6 transition-all duration-300"
+        aria-expanded={isOpen}
+        className="w-full flex items-center justify-between group py-5 transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] rounded-xl"
       >
         <div className="flex items-center gap-4">
-          <div className="w-1.5 h-8 bg-gradient-to-b from-primary-500 to-primary-600 rounded-full"></div>
-          <h4 className="text-neutral-900 font-black text-xl tracking-tighter transition-colors group-hover:text-primary-600">
+          <div className="w-1.5 h-8 bg-[#D4A017] rounded-full" aria-hidden="true" />
+          <h4 className="text-white font-black text-lg sm:text-xl tracking-tight transition-colors group-hover:text-[#D4A017]">
             {title}
           </h4>
         </div>
-        <div className="flex items-center justify-center w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm border border-neutral-200 group-hover:bg-primary-50 group-hover:border-primary-300 transition-all duration-500 shadow-sm">
+        <div className="flex items-center justify-center w-10 h-10 rounded-full bg-[#1C1C1C] border border-[#262626] group-hover:bg-[#D4A017] group-hover:border-[#D4A017] transition-all duration-300 shadow-sm">
           {isOpen ? (
-            <ChevronUp className="w-5 h-5 text-neutral-600 group-hover:text-primary-600 transition-colors" />
+            <ChevronUp className="w-5 h-5 text-white group-hover:text-[#0B0B0B] transition-colors" />
           ) : (
-            <ChevronDown className="w-5 h-5 text-neutral-600 group-hover:text-primary-600 transition-colors" />
+            <ChevronDown className="w-5 h-5 text-white group-hover:text-[#0B0B0B] transition-colors" />
           )}
         </div>
       </button>
 
-      <div className={`overflow-hidden transition-all duration-700 ease-in-out ${isOpen ? "max-h-[3500px] opacity-100" : "max-h-0 opacity-0"
-        }`}>
+      <div className={`overflow-hidden transition-all duration-500 ease-in-out ${isOpen ? "max-h-[3500px] opacity-100" : "max-h-0 opacity-0"}`}>
         {children}
       </div>
     </div>

@@ -107,37 +107,47 @@ export default function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
       document.body.style.overflow = 'unset';
       setQuery('');
     }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
   }, [isOpen]);
 
   // Handle escape key
   useEffect(() => {
+    if (!isOpen) return;
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
-  }, [onClose]);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-start justify-center pt-20 sm:pt-32 px-4">
+    <div
+      className="fixed inset-0 z-[100] flex items-start justify-center pt-16 sm:pt-28 px-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search Khan Hub"
+    >
       {/* Backdrop */}
       <div 
-        className="absolute inset-0 bg-neutral-900/60 backdrop-blur-md animate-in fade-in duration-300"
+        className="absolute inset-0 bg-[#0B0B0B]/70 backdrop-blur-md animate-in fade-in duration-300"
         onClick={onClose}
+        aria-hidden="true"
       />
 
       {/* Search Container */}
-      <div className="relative w-full max-w-2xl bg-white rounded-[2rem] shadow-2xl border border-neutral-200 overflow-hidden animate-in zoom-in-95 slide-in-from-top-10 duration-300">
+      <div className="relative w-full max-w-2xl bg-white rounded-[2rem] shadow-2xl border-2 border-[#D4A017]/50 overflow-hidden animate-in zoom-in-95 slide-in-from-top-10 duration-300">
         <div className="p-4 sm:p-6">
           <div className="relative flex items-center">
-            <Search className="absolute left-4 w-6 h-6 text-neutral-400" />
+            <Search className="absolute left-4 w-6 h-6 text-neutral-500" aria-hidden="true" />
             <input
               ref={inputRef}
               type="text"
               placeholder="Search departments, courses, programs..."
-              className="w-full pl-14 pr-12 py-4 bg-neutral-100 border-none rounded-2xl text-lg font-bold text-neutral-900 focus:ring-4 focus:ring-primary-500/10 placeholder:text-neutral-400 transition-all"
+              className="w-full pl-14 pr-12 py-4 bg-neutral-100 border border-neutral-200 rounded-2xl text-lg font-bold text-[#0B0B0B] focus:outline-none focus:ring-2 focus:ring-[#D4A017] placeholder:text-neutral-500 transition-all"
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -147,10 +157,12 @@ export default function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
             />
             {query && (
               <button 
+                type="button"
                 onClick={() => setQuery('')}
-                className="absolute right-4 p-1 hover:bg-neutral-200 rounded-lg transition-colors"
+                className="absolute right-4 p-1.5 hover:bg-neutral-200 rounded-lg transition-colors cursor-pointer"
+                aria-label="Clear search query"
               >
-                <X className="w-5 h-5 text-neutral-500" />
+                <X className="w-5 h-5 text-neutral-600" />
               </button>
             )}
           </div>
@@ -159,16 +171,17 @@ export default function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
           <div className="mt-6 min-h-[100px] max-h-[60vh] overflow-y-auto custom-scrollbar">
             {!query && (
               <div className="py-8 text-center">
-                <div className="w-16 h-16 bg-neutral-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                  <Search className="w-8 h-8 text-neutral-300" />
+                <div className="w-16 h-16 bg-[#FBF6E6] border border-[#D4A017]/40 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                  <Search className="w-8 h-8 text-[#8A6508]" aria-hidden="true" />
                 </div>
-                <p className="text-neutral-500 font-bold">Start typing to search across Khan Hub</p>
+                <p className="text-neutral-600 font-bold">Start typing to search across Khan Hub</p>
                 <div className="mt-6 flex flex-wrap justify-center gap-2">
                   {['Medical', 'Education', 'Job Placement', 'Rehab'].map(tag => (
                     <button 
+                      type="button"
                       key={tag}
                       onClick={() => setQuery(tag)}
-                      className="px-4 py-2 bg-neutral-50 hover:bg-primary-50 border border-neutral-200 hover:border-primary-200 rounded-xl text-xs font-black text-neutral-600 hover:text-primary-600 uppercase tracking-widest transition-all"
+                      className="px-4 py-2 bg-neutral-100 hover:bg-[#D4A017] border border-neutral-300 hover:border-[#D4A017] rounded-xl text-xs font-black text-[#0B0B0B] uppercase tracking-widest transition-all cursor-pointer"
                     >
                       {tag}
                     </button>
@@ -180,16 +193,16 @@ export default function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
             {query && results.length === 0 && !isSearching && (
               <div className="py-12 text-center">
                 <div className="w-16 h-16 bg-red-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                  <Search className="w-8 h-8 text-red-200" />
+                  <Search className="w-8 h-8 text-red-400" aria-hidden="true" />
                 </div>
-                <p className="text-neutral-900 font-black text-xl mb-1">No results found</p>
-                <p className="text-neutral-500">We couldn't find anything matching "{query}"</p>
+                <p className="text-[#0B0B0B] font-black text-xl mb-1">No results found</p>
+                <p className="text-neutral-600">We couldn't find anything matching "{query}"</p>
               </div>
             )}
 
             {query && results.length > 0 && (
               <div className="space-y-2 pb-4">
-                <p className="text-[10px] font-black text-neutral-400 uppercase tracking-[0.2em] px-4 mb-4">
+                <p className="text-[10px] font-black text-neutral-500 uppercase tracking-[0.2em] px-4 mb-4">
                   {results.length} Search Results
                 </p>
                 {results.map((result) => (
@@ -197,32 +210,32 @@ export default function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
                     key={result.id}
                     href={result.href}
                     onClick={onClose}
-                    className="flex items-center gap-4 p-4 rounded-2xl hover:bg-primary-50 group transition-all border border-transparent hover:border-primary-100"
+                    className="flex items-center gap-4 p-4 rounded-2xl hover:bg-[#FBF6E6] group transition-all border border-transparent hover:border-[#D4A017]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B0B0B]"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-white border-2 border-neutral-100 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform shadow-sm">
+                    <div className="w-12 h-12 rounded-xl bg-white border-2 border-neutral-200 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform shadow-sm">
                       {result.icon || (result.type === 'department' ? '🏢' : '📄')}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-0.5">
-                        <span className="text-sm font-black text-neutral-900 line-clamp-1 group-hover:text-primary-700 transition-colors">
+                        <span className="text-sm font-black text-[#0B0B0B] line-clamp-1">
                           {result.title}
                         </span>
                         <span className={cn(
                           "px-2 py-0.5 rounded-md text-[8px] font-black uppercase tracking-widest",
-                          result.type === 'department' ? "bg-blue-100 text-blue-600" : 
-                          result.type === 'program' ? "bg-purple-100 text-purple-600" :
-                          "bg-emerald-100 text-emerald-600"
+                          result.type === 'department' ? "bg-[#D4A017]/25 text-[#0B0B0B]" : 
+                          result.type === 'program' ? "bg-[#0B0B0B] text-white" :
+                          "bg-emerald-100 text-emerald-800"
                         )}>
                           {result.type}
                         </span>
                       </div>
                       {result.description && (
-                        <p className="text-xs text-neutral-500 line-clamp-1">
+                        <p className="text-xs text-neutral-600 line-clamp-1">
                           {result.description}
                         </p>
                       )}
                     </div>
-                    <ArrowRight className="w-5 h-5 text-neutral-300 group-hover:text-primary-500 transition-all group-hover:translate-x-1" />
+                    <ArrowRight className="w-5 h-5 text-neutral-400 group-hover:text-[#0B0B0B] transition-all group-hover:translate-x-1" aria-hidden="true" />
                   </Link>
                 ))}
               </div>
@@ -231,41 +244,25 @@ export default function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
         </div>
 
         {/* Footer */}
-        <div className="bg-neutral-50 border-t border-neutral-100 px-6 py-4 flex items-center justify-between">
+        <div className="bg-[#0B0B0B] text-white border-t border-[#262626] px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1.5 text-[10px] text-neutral-400 font-bold">
-              <kbd className="px-1.5 py-0.5 bg-white border border-neutral-300 rounded shadow-sm text-neutral-600 font-sans">ESC</kbd>
+            <div className="flex items-center gap-1.5 text-[10px] text-neutral-300 font-bold">
+              <kbd className="px-1.5 py-0.5 bg-white/10 border border-white/20 rounded shadow-sm text-white font-sans">ESC</kbd>
               to close
             </div>
           </div>
           <LogoIcon />
         </div>
       </div>
-
-      <style jsx>{`
-        .custom-scrollbar::-webkit-scrollbar {
-          width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-          background: transparent;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: #e5e7eb;
-          border-radius: 10px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: #d1d5db;
-        }
-      `}</style>
     </div>
   );
 }
 
 function LogoIcon() {
   return (
-    <div className="flex items-center gap-2 opacity-30">
-      <div className="w-5 h-5 bg-primary-600 rounded-md" />
-      <span className="text-xs font-black tracking-tighter">KHANHUB</span>
+    <div className="flex items-center gap-2">
+      <div className="w-4 h-4 bg-[#D4A017] rounded-sm" />
+      <span className="text-xs font-black tracking-tighter text-[#D4A017]">KHANHUB</span>
     </div>
   );
 }

@@ -26,11 +26,11 @@ const LogoLoader: React.FC<LogoLoaderProps> = ({
   return (
     <div className={`flex flex-col items-center justify-center gap-6 ${className}`}>
       <div className={`${currentSize.box} relative flex items-center justify-center`}>
-        {/* Blue Circular Loader Line */}
-        <div className="absolute -inset-1 border-2 border-transparent border-t-blue-500 border-r-blue-500 rounded-full animate-spin shadow-[0_0_15px_rgba(59,130,246,0.5)]" />
+        {/* Gold Circular Loader Line */}
+        <div className="absolute -inset-1 border-2 border-transparent border-t-[#D4A017] border-r-[#D4A017] rounded-full animate-spin shadow-[0_0_15px_rgba(212,160,23,0.45)]" />
         
         {/* Still Logo Container */}
-        <div className="w-full h-full relative rounded-full overflow-hidden flex items-center justify-center bg-white/5 shadow-inner">
+        <div className="w-full h-full relative rounded-full overflow-hidden flex items-center justify-center bg-white ring-1 ring-[#D4A017]/40 shadow-inner">
           <Image
             src="/logo-circle.webp"
             alt="Khan Hub Logo"
@@ -46,7 +46,7 @@ const LogoLoader: React.FC<LogoLoaderProps> = ({
       </div>
       
       {showText && (
-        <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.4em] animate-pulse">
+        <p className="text-[10px] font-black text-[#8A6508] uppercase tracking-[0.4em] animate-pulse">
           Khan Hub Loading
         </p>
       )}
@@ -59,6 +59,11 @@ const LogoLoader: React.FC<LogoLoaderProps> = ({
         }
         .animate-shine {
           animation: shine 3s infinite ease-in-out;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .animate-shine {
+            animation: none;
+          }
         }
       `}</style>
     </div>

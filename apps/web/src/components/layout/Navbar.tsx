@@ -42,21 +42,20 @@ const NAV_LINKS = [
 // Memoized Logo Component
 const Logo = memo(function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-1.5 sm:gap-2.5 group flex-shrink-0" aria-label="Khan Hub Home">
-      <div className="relative w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-lg sm:rounded-xl bg-gradient-to-br from-primary-500 via-primary-600 to-primary-700 flex items-center justify-center shadow-lg shadow-primary-500/30 group-hover:shadow-primary-500/50 transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
+    <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group flex-shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] rounded-xl" aria-label="Khan Hub Home">
+      <div className="relative w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-lg sm:rounded-xl bg-white border-2 border-[#D4A017] p-0.5 flex items-center justify-center shadow-lg shadow-[#D4A017]/20 transition-all duration-300 group-hover:scale-105">
         <Image
           src="/logo.webp"
           alt={`${SITE.name} Foundation Logo`}
           width={44}
           height={44}
-          className="w-full h-full object-cover rounded-lg sm:rounded-xl"
+          className="w-full h-full object-contain rounded-md sm:rounded-lg"
           priority
           loading="eager"
         />
-        <div className="absolute inset-0 rounded-lg sm:rounded-xl bg-gradient-to-tr from-white/0 via-white/20 to-white/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       </div>
-      <span className="font-display font-bold text-xs sm:text-lg lg:text-xl text-neutral-900 group-hover:text-primary-600 transition-colors duration-300">
-        Khan<span className="text-primary-600 group-hover:text-primary-700">Hub</span>
+      <span className="font-display font-bold text-sm sm:text-lg lg:text-xl text-white transition-colors duration-300">
+        Khan<span className="text-[#D4A017]">Hub</span>
       </span>
     </Link>
   );
@@ -143,12 +142,16 @@ export default function Navbar() {
     setMobileDeptOpen(false);
   }, [pathname]);
 
-  // Keyboard shortcut for search
+  // Keyboard shortcut for search + Escape to close dropdown/mobile drawer
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
         setSearchOpen(true);
+      } else if (e.key === 'Escape') {
+        setDeptOpen(false);
+        setMobileOpen(false);
+        setMobileDeptOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -224,16 +227,13 @@ export default function Navbar() {
       {/* SEO: Semantic header element */}
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out',
+          'fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out bg-[#0B0B0B]/95 backdrop-blur-2xl text-white',
           scrolled
-            ? 'bg-white/95 backdrop-blur-2xl shadow-lg shadow-neutral-200/50 border-b border-neutral-200/60 py-2 sm:py-2.5 lg:py-2'
-            : 'bg-white/80 backdrop-blur-xl border-b border-white/30 py-2.5 sm:py-3 lg:py-4'
+            ? 'shadow-xl shadow-black/40 border-b border-[#D4A017]/40 py-2 sm:py-2.5 lg:py-2'
+            : 'border-b border-[#262626] py-2.5 sm:py-3 lg:py-4'
         )}
         role="banner"
       >
-        {/* Gradient overlay for depth */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/50 to-transparent pointer-events-none" aria-hidden="true" />
-
         <div className="relative w-full max-w-[1400px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <nav className="flex items-center justify-between gap-2 sm:gap-4" aria-label="Main navigation">
             {/* Logo */}
@@ -246,12 +246,13 @@ export default function Navbar() {
                   // Departments dropdown
                   <div key={link.label} className="relative" ref={dropdownRef}>
                     <button
+                      type="button"
                       onMouseEnter={handleDeptMouseEnter}
                       onMouseLeave={handleDeptMouseLeave}
                       onClick={handleDeptClick}
                       className={cn(
-                        'flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 lg:px-4 py-1.5 sm:py-2 rounded-lg text-neutral-700 hover:text-primary-600 hover:bg-primary-50/50 transition-all duration-300 text-xs sm:text-sm lg:text-base font-semibold group',
-                        pathname?.startsWith('/departments') && 'text-primary-600 bg-primary-50/70'
+                        'flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 lg:px-4 py-1.5 sm:py-2 rounded-lg text-neutral-200 hover:text-[#D4A017] hover:bg-white/10 transition-all duration-200 text-xs sm:text-sm lg:text-base font-semibold group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]',
+                        pathname?.startsWith('/departments') && 'text-[#D4A017] bg-white/10 border border-[#D4A017]/30'
                       )}
                       aria-expanded={deptOpen}
                       aria-haspopup="true"
@@ -260,7 +261,7 @@ export default function Navbar() {
                       {link.label}
                       <ChevronDown
                         className={cn(
-                          'w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-300 group-hover:scale-110',
+                          'w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-300',
                           deptOpen && 'rotate-180'
                         )}
                         aria-hidden="true"
@@ -272,86 +273,85 @@ export default function Navbar() {
                       <div
                         onMouseEnter={handleDeptMouseEnter}
                         onMouseLeave={handleDeptMouseLeave}
-                        className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[90vw] max-w-[720px] lg:max-w-[820px] bg-white/95 backdrop-blur-2xl border border-neutral-200/60 rounded-2xl shadow-2xl shadow-neutral-300/50 p-5 lg:p-7 animate-dropdown-in overflow-hidden"
+                        className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[90vw] max-w-[720px] lg:max-w-[820px] bg-white border-2 border-[#D4A017]/40 rounded-2xl shadow-2xl shadow-black/30 p-5 lg:p-7 animate-dropdown-in overflow-hidden text-[#0B0B0B]"
                         role="menu"
                       >
-                        <div className="absolute inset-0 bg-gradient-to-br from-primary-50/30 via-transparent to-success-50/30 pointer-events-none" aria-hidden="true" />
-                        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary-300/50 to-transparent" aria-hidden="true" />
+                        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0B0B0B] via-[#D4A017] to-[#0B0B0B]" aria-hidden="true" />
 
                         <div className="relative z-10">
-                          <div className="grid grid-cols-2 gap-x-12 gap-y-2">
+                          <div className="grid grid-cols-2 gap-x-10 gap-y-2">
                             {/* Left Column - First 8 Departments */}
                             <div className="space-y-1">
-                              <div className="px-3 mb-4 flex items-center gap-2">
-                                <div className="w-1.5 h-1.5 rounded-full bg-primary-600 animate-pulse" />
-                                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400">Core Services</span>
+                              <div className="px-3 mb-3 flex items-center gap-2">
+                                <div className="w-2 h-2 rounded-full bg-[#D4A017]" />
+                                <span className="text-[11px] font-black uppercase tracking-[0.2em] text-neutral-600">Core Services</span>
                               </div>
                               {DEPARTMENTS.slice(0, 8).map((dept) => (
                                 <Link
                                   key={dept.slug}
                                   href={`/departments/${dept.slug}`}
                                   onClick={closeDeptDropdown}
-                                  className="group flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-primary-50 transition-all duration-300 border border-transparent hover:border-primary-100"
+                                  role="menuitem"
+                                  className="group flex items-center gap-4 px-3.5 py-2.5 rounded-2xl hover:bg-[#FBF6E6] transition-all duration-200 border border-transparent hover:border-[#D4A017]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B0B0B]"
                                 >
-                                  <div className="w-10 h-10 rounded-xl bg-neutral-50 group-hover:bg-white flex items-center justify-center text-xl shadow-sm transition-transform group-hover:scale-110 group-hover:rotate-3">
+                                  <div className="w-10 h-10 rounded-xl bg-neutral-100 group-hover:bg-white flex items-center justify-center text-xl shadow-xs transition-transform group-hover:scale-105">
                                     {dept.icon}
                                   </div>
-                                  <div className="flex-1">
-                                    <div className="text-sm font-black text-neutral-900 group-hover:text-primary-700 transition-colors">
+                                  <div className="flex-1 min-w-0">
+                                    <div className="text-sm font-black text-[#0B0B0B] truncate">
                                       {dept.name}
                                     </div>
-                                    <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mt-0.5">
+                                    <div className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mt-0.5">
                                       {Array.isArray(dept.category) ? dept.category[0].replace('-', ' ') : dept.category.replace('-', ' ')}
                                     </div>
                                   </div>
-                                  <ChevronDown className="w-4 h-4 text-neutral-300 -rotate-90 opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-1" />
+                                  <ChevronDown className="w-4 h-4 text-neutral-400 -rotate-90 opacity-0 group-hover:opacity-100 transition-all" aria-hidden="true" />
                                 </Link>
                               ))}
                             </div>
 
                             {/* Right Column - Remaining 8 Departments */}
                             <div className="space-y-1">
-                              <div className="px-3 mb-4 flex items-center gap-2">
-                                <div className="w-1.5 h-1.5 rounded-full bg-success-500 animate-pulse" />
-                                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400">Community & Growth</span>
+                              <div className="px-3 mb-3 flex items-center gap-2">
+                                <div className="w-2 h-2 rounded-full bg-[#0B0B0B]" />
+                                <span className="text-[11px] font-black uppercase tracking-[0.2em] text-neutral-600">Community & Growth</span>
                               </div>
                               {DEPARTMENTS.slice(8, 16).map((dept) => (
                                 <Link
                                   key={dept.slug}
                                   href={`/departments/${dept.slug}`}
                                   onClick={closeDeptDropdown}
-                                  className="group flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-primary-50 transition-all duration-300 border border-transparent hover:border-primary-100"
+                                  role="menuitem"
+                                  className="group flex items-center gap-4 px-3.5 py-2.5 rounded-2xl hover:bg-[#FBF6E6] transition-all duration-200 border border-transparent hover:border-[#D4A017]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B0B0B]"
                                 >
-                                  <div className="w-10 h-10 rounded-xl bg-neutral-50 group-hover:bg-white flex items-center justify-center text-xl shadow-sm transition-transform group-hover:scale-110 group-hover:rotate-3">
+                                  <div className="w-10 h-10 rounded-xl bg-neutral-100 group-hover:bg-white flex items-center justify-center text-xl shadow-xs transition-transform group-hover:scale-105">
                                     {dept.icon}
                                   </div>
-                                  <div className="flex-1">
-                                    <div className="text-sm font-black text-neutral-900 group-hover:text-primary-700 transition-colors">
+                                  <div className="flex-1 min-w-0">
+                                    <div className="text-sm font-black text-[#0B0B0B] truncate">
                                       {dept.name}
                                     </div>
-                                    <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mt-0.5">
+                                    <div className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mt-0.5">
                                       {Array.isArray(dept.category) ? dept.category[0].replace('-', ' ') : dept.category.replace('-', ' ')}
                                     </div>
                                   </div>
-                                  <ChevronDown className="w-4 h-4 text-neutral-300 -rotate-90 opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-1" />
+                                  <ChevronDown className="w-4 h-4 text-neutral-400 -rotate-90 opacity-0 group-hover:opacity-100 transition-all" aria-hidden="true" />
                                 </Link>
                               ))}
                             </div>
                           </div>
 
-                          <div className="mt-8 pt-6 border-t border-neutral-100 flex items-center justify-between px-2">
-                            <p className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest">
+                          <div className="mt-6 pt-5 border-t border-neutral-200 flex items-center justify-between px-2">
+                            <p className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest">
                               Empowering Through Professional Excellence
                             </p>
                             <Link
                               href="/departments"
                               onClick={closeDeptDropdown}
-                              className="text-xs font-black text-primary-600 hover:text-primary-700 transition-all flex items-center gap-2 group/all hover:underline"
+                              className="text-xs font-black bg-[#0B0B0B] text-[#D4A017] hover:bg-[#D4A017] hover:text-[#0B0B0B] px-4 py-2 rounded-xl transition-all flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B0B0B]"
                             >
                               Explore All Departments
-                              <div className="w-6 h-6 rounded-full bg-primary-100 flex items-center justify-center group-hover/all:translate-x-1 transition-transform">
-                                <Search className="w-3 h-3" />
-                              </div>
+                              <Search className="w-3.5 h-3.5" aria-hidden="true" />
                             </Link>
                           </div>
                         </div>
@@ -363,8 +363,8 @@ export default function Navbar() {
                     key={link.label}
                     href={link.href}
                     className={cn(
-                      'px-2.5 sm:px-3 lg:px-4 py-1.5 sm:py-2 rounded-lg text-neutral-700 hover:text-primary-600 hover:bg-primary-50/50 transition-all duration-300 text-xs sm:text-sm lg:text-base font-semibold whitespace-nowrap hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2',
-                      pathname === link.href && 'text-primary-600 bg-primary-50/70'
+                      'px-2.5 sm:px-3 lg:px-4 py-1.5 sm:py-2 rounded-lg text-neutral-200 hover:text-[#D4A017] hover:bg-white/10 transition-all duration-200 text-xs sm:text-sm lg:text-base font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]',
+                      pathname === link.href && 'text-[#D4A017] bg-white/10 border border-[#D4A017]/30'
                     )}
                     aria-current={pathname === link.href ? 'page' : undefined}
                   >
@@ -376,14 +376,15 @@ export default function Navbar() {
 
             {/* Search Button (Desktop/Tablet) */}
             <button
+              type="button"
               onClick={() => setSearchOpen(true)}
-              className="hidden md:flex items-center gap-2 px-3 py-2 rounded-xl text-blue-600 hover:text-blue-700 hover:bg-blue-50/50 transition-all group"
+              className="hidden md:flex items-center gap-2 px-3 py-2 rounded-xl text-neutral-200 hover:text-[#D4A017] hover:bg-white/10 border border-white/15 transition-all group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]"
               aria-label="Open Search"
             >
-              <Search className="w-5 h-5 group-hover:scale-110 transition-transform" />
+              <Search className="w-4 h-4 group-hover:scale-110 transition-transform" aria-hidden="true" />
               <span className="text-xs font-bold uppercase tracking-widest hidden lg:inline">Search</span>
-              <kbd className="hidden lg:inline-flex items-center gap-1 px-1.5 py-0.5 bg-neutral-100 border border-neutral-200 rounded text-[10px] text-neutral-400 font-sans ml-1">
-                ⌘ K
+              <kbd className="hidden lg:inline-flex items-center gap-1 px-1.5 py-0.5 bg-white/10 border border-white/20 rounded text-[10px] text-neutral-300 font-sans ml-1">
+                ⌘K
               </kbd>
             </button>
 
@@ -392,121 +393,90 @@ export default function Navbar() {
               {user && (
                 <Link
                   href={dashboardHref}
-                  className="flex items-center gap-1.5 px-3 sm:px-3.5 lg:px-4 py-1.5 lg:py-2 rounded-lg text-xs sm:text-sm lg:text-sm font-bold text-primary-600 bg-primary-50/70 border-2 border-primary-200/60 hover:bg-primary-100/70 hover:border-primary-300/60 hover:scale-105 transition-all duration-300 whitespace-nowrap group shadow-sm shadow-primary-200/30 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                  className="flex items-center gap-1.5 px-3 sm:px-3.5 lg:px-4 py-1.5 lg:py-2 rounded-lg text-xs sm:text-sm font-bold text-[#D4A017] bg-white/10 border border-[#D4A017]/50 hover:bg-[#D4A017] hover:text-[#0B0B0B] transition-all duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  <span className="animate-pulse" aria-hidden="true">🎯</span>
+                  <span aria-hidden="true">🎯</span>
                   Dashboard
                 </Link>
               )}
               <Link
                 href="/emergency"
-                className="flex items-center gap-1.5 px-3 sm:px-3.5 lg:px-4 py-1.5 lg:py-2 rounded-lg text-xs sm:text-sm lg:text-sm font-bold text-red-600 bg-red-50/70 border-2 border-red-200/60 hover:bg-red-100/70 hover:border-red-300/60 hover:scale-105 transition-all duration-300 whitespace-nowrap group shadow-sm shadow-red-200/30 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+                className="flex items-center gap-1.5 px-3 sm:px-3.5 lg:px-4 py-1.5 lg:py-2 rounded-lg text-xs sm:text-sm font-bold text-white bg-[#D32F2F] hover:bg-[#B71C1C] border border-red-400/50 transition-all duration-200 whitespace-nowrap shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 aria-label="Emergency Services"
               >
                 <span className="animate-pulse-slow" aria-hidden="true">🚨</span>
-                <span className="hidden lg:inline group-hover:text-red-700 transition-colors">Emergency</span>
+                <span className="hidden lg:inline">Emergency</span>
               </Link>
               <Link
                 href="/donate"
-                className="flex items-center gap-2 px-3 sm:px-4 lg:px-5 py-1.5 sm:py-2 lg:py-2.5 rounded-lg text-xs sm:text-sm lg:text-sm font-bold text-white bg-gradient-to-r from-success-500 to-success-600 hover:from-success-600 hover:to-success-700 shadow-lg shadow-success-500/30 hover:shadow-success-500/50 hover:scale-105 transition-all duration-300 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-success-500 focus:ring-offset-2"
+                className="flex items-center gap-2 px-3 sm:px-4 lg:px-5 py-1.5 sm:py-2 lg:py-2.5 rounded-lg text-xs sm:text-sm font-black text-[#0B0B0B] bg-[#D4A017] hover:bg-[#B88912] shadow-lg shadow-[#D4A017]/20 hover:scale-105 transition-all duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span className="hidden sm:inline" aria-hidden="true">💝</span>Donate
               </Link>
               <UserMenu />
               <Link
                 href="/download-app"
-                className="hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-bold text-primary-600 bg-primary-50/70 border-2 border-primary-200/60 hover:bg-primary-100/70 hover:border-primary-300/60 hover:scale-105 transition-all duration-300 whitespace-nowrap group shadow-sm shadow-primary-200/30 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                className="hidden lg:flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-white bg-white/10 border border-white/20 hover:border-[#D4A017] hover:text-[#D4A017] transition-all duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]"
                 aria-label="Download Mobile App"
               >
-                <div className="animate-flip">
-                  <Image src="/app-download.webp" alt="App" width={18} height={18} className="rounded-md" />
-                </div>
+                <Image src="/app-download.webp" alt="App" width={18} height={18} className="rounded-md" />
                 <span>Download App</span>
               </Link>
             </div>
 
-            {/* Mobile Icons Row - Compact to fit all 7 items */}
-            <div className="md:hidden flex items-center gap-0 sm:gap-1 flex-1 justify-end mr-0.5 sm:mr-1">
-              {/* Search Toggle (Mobile) */}
+            {/* Mobile Actions Row - Clean, spacious 40px+ targets for 375px screens */}
+            <div className="md:hidden flex items-center gap-1.5 flex-1 justify-end">
               <button
+                type="button"
                 onClick={() => setSearchOpen(true)}
-                className="p-1 rounded-lg text-blue-600 hover:text-blue-700 transition-colors flex flex-col items-center justify-center gap-0.5 min-w-[28px]"
+                className="min-w-[44px] min-h-[44px] px-2 rounded-xl text-neutral-200 hover:text-[#D4A017] hover:bg-white/10 transition-colors flex flex-col items-center justify-center gap-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]"
                 aria-label="Open Search"
               >
-                <Search className="w-3.5 h-3.5" />
-                <span className="text-[6px] font-black uppercase tracking-tighter leading-none">Search</span>
+                <Search className="w-4 h-4" aria-hidden="true" />
+                <span className="text-[9px] font-bold uppercase tracking-tight leading-none">Search</span>
               </button>
 
-              {Object.entries(SITE.social).map(([platform, url]) => {
-                if (!url) return null;
-                const Icon = platform === 'facebook' ? Facebook :
-                  platform === 'instagram' ? Instagram :
-                    platform === 'youtube' ? Youtube :
-                      platform === 'tiktok' ? SiTiktok :
-                        platform === 'whatsapp' ? SiWhatsapp : null;
-                if (!Icon) return null;
-                return (
-                  <a
-                    key={platform}
-                    href={url || '#'}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-0.5 rounded-lg text-neutral-600 hover:text-primary-600 transition-colors flex-shrink-0 min-w-[24px] min-h-[24px] flex items-center justify-center"
-                    aria-label={`Visit our ${platform} page`}
-                  >
-                    <Icon className="w-[13px] h-[13px]" />
-                  </a>
-                );
-              })}
-
-              {/* Login / Dashboard Mobile Icon */}
               <Link
                 href={dashboardHref}
-                className="flex flex-col items-center justify-center gap-0.5 px-0.5 py-1 rounded-lg text-primary-600 hover:text-primary-700 transition-all duration-300 flex-shrink-0 min-w-[24px] group"
+                className="min-w-[44px] min-h-[44px] px-2 rounded-xl text-[#D4A017] hover:bg-white/10 transition-colors flex flex-col items-center justify-center gap-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 aria-label={user ? "My Dashboard" : "Login to Portal"}
               >
-                <div className="animate-bounce transition-transform group-hover:scale-110">
-                  <div className="rotate-90 flex items-center justify-center">
-                    <CgLogIn className="w-[14px] h-[14px]" />
-                  </div>
-                </div>
-                <span className="text-[6px] font-black uppercase tracking-tighter leading-none whitespace-nowrap">
+                <CgLogIn className="w-4 h-4 rotate-90" aria-hidden="true" />
+                <span className="text-[9px] font-bold uppercase tracking-tight leading-none whitespace-nowrap">
                   {user ? "Dash" : "Login"}
                 </span>
               </Link>
 
-              {/* Download App - Compact Icon only Animates (Moved to Right of Login) */}
-              <a
+              <Link
                 href="/download-app"
-                className="flex flex-col items-center justify-center gap-0.5 px-0.5 py-1 rounded-lg text-primary-600 hover:text-primary-700 transition-all duration-300 flex-shrink-0 min-w-[24px] group"
+                className="min-w-[44px] min-h-[44px] px-2 rounded-xl text-neutral-200 hover:text-[#D4A017] hover:bg-white/10 transition-colors flex flex-col items-center justify-center gap-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]"
                 aria-label="Download Mobile App"
               >
-                <div className="animate-flip">
-                  <Image
-                    src="/app-download.webp"
-                    alt="Download App"
-                    width={12}
-                    height={12}
-                    className="rounded-md shadow-sm"
-                    priority
-                  />
-                </div>
-                <span className="text-[6px] font-black uppercase tracking-tighter leading-none whitespace-nowrap">App</span>
-              </a>
+                <Image
+                  src="/app-download.webp"
+                  alt="App"
+                  width={15}
+                  height={15}
+                  className="rounded-sm"
+                  priority
+                />
+                <span className="text-[9px] font-bold uppercase tracking-tight leading-none whitespace-nowrap">App</span>
+              </Link>
             </div>
 
             {/* Mobile Hamburger Button */}
             <button
+              type="button"
               onClick={toggleMobileMenu}
-              className="md:hidden flex items-center justify-center p-1.5 sm:p-2.5 rounded-lg group relative z-[60] hover:bg-primary-50/50 transition-all duration-300 touch-manipulation min-w-[36px] sm:min-w-[44px] min-h-[36px] sm:min-h-[44px]"
+              className="md:hidden flex items-center justify-center p-2 rounded-xl group relative z-[60] text-white hover:bg-white/10 transition-all duration-200 touch-manipulation min-w-[44px] min-h-[44px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
             >
               {mobileOpen ? (
-                <X className="w-5 h-5 sm:w-6 sm:h-6 text-primary-600" aria-hidden="true" />
+                <X className="w-6 h-6 text-[#D4A017]" aria-hidden="true" />
               ) : (
-                <Menu className="w-5 h-5 sm:w-6 sm:h-6 text-neutral-900 group-hover:text-primary-600" aria-hidden="true" />
+                <Menu className="w-6 h-6 text-white group-hover:text-[#D4A017]" aria-hidden="true" />
               )}
             </button>
           </nav>
@@ -516,7 +486,7 @@ export default function Navbar() {
       {/* Mobile Menu Overlay */}
       {mobileOpen && (
         <div
-          className="md:hidden fixed inset-0 bg-neutral-900/30 backdrop-blur-sm z-40 animate-fade-in"
+          className="md:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-40 animate-fade-in"
           onClick={closeMobileMenu}
           aria-hidden="true"
         />
@@ -525,32 +495,32 @@ export default function Navbar() {
       {/* Mobile Menu */}
       <nav
         id="mobile-menu"
+        aria-hidden={!mobileOpen}
         className={cn(
-          'md:hidden fixed top-[56px] sm:top-[60px] left-0 right-0 bottom-0 z-[45] transition-all duration-500 ease-out',
-          mobileOpen ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
+          'md:hidden fixed top-[60px] sm:top-[64px] left-0 right-0 bottom-0 z-[45] transition-all duration-300 ease-out',
+          mobileOpen ? 'translate-y-0 opacity-100 visible' : '-translate-y-full opacity-0 pointer-events-none invisible'
         )}
         aria-label="Mobile navigation"
       >
-        <div className="h-full overflow-y-auto bg-white/95 backdrop-blur-2xl border-t border-neutral-200/60 shadow-2xl shadow-neutral-300/50 overscroll-contain">
-          <div className="absolute inset-0 bg-gradient-to-b from-primary-50/20 via-transparent to-success-50/20 pointer-events-none" aria-hidden="true" />
-
+        <div className="h-full overflow-y-auto bg-[#0B0B0B] text-white border-t border-[#262626] shadow-2xl overscroll-contain">
           <div className="relative px-4 py-6 space-y-1.5">
             {NAV_LINKS.map((link) =>
               link.label === 'Departments' ? (
                 <div key={link.label}>
                   <button
+                    type="button"
                     onClick={toggleMobileDept}
-                    className="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl text-neutral-700 hover:bg-primary-50/70 hover:text-primary-700 transition-all duration-300 group border border-transparent hover:border-primary-200/50 touch-manipulation min-h-[44px]"
+                    className="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl text-neutral-200 hover:bg-white/10 hover:text-[#D4A017] transition-all duration-200 group border border-transparent hover:border-[#D4A017]/30 touch-manipulation min-h-[44px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]"
                     aria-expanded={mobileDeptOpen}
                     aria-controls="mobile-departments"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="text-lg group-hover:scale-110 transition-transform" aria-hidden="true">{link.icon}</span>
+                      <span className="text-lg" aria-hidden="true">{link.icon}</span>
                       <span className="font-bold text-sm">{link.label}</span>
                     </div>
                     <ChevronDown
                       className={cn(
-                        'w-4 h-4 transition-transform duration-300 text-neutral-600 group-hover:text-primary-600',
+                        'w-4 h-4 transition-transform duration-300 text-neutral-400 group-hover:text-[#D4A017]',
                         mobileDeptOpen && 'rotate-180'
                       )}
                       aria-hidden="true"
@@ -559,23 +529,23 @@ export default function Navbar() {
 
                   {/* Mobile Departments Submenu - Simplified List */}
                   {mobileDeptOpen && (
-                    <div id="mobile-departments" className="mt-2 ml-4 pl-4 border-l-2 border-primary-300/50 space-y-1 animate-fade-in">
+                    <div id="mobile-departments" className="mt-2 ml-4 pl-4 border-l-2 border-[#D4A017]/50 space-y-1 animate-fade-in">
                       <div className="grid grid-cols-1 gap-1">
                         {DEPARTMENTS.map((dept) => (
                           <Link
                             key={dept.slug}
                             href={`/departments/${dept.slug}`}
                             onClick={closeMobileMenu}
-                            className="flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-primary-50/70 transition-all duration-300 group/dept border border-transparent hover:border-primary-200/50 touch-manipulation min-h-[44px]"
+                            className="flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-white/10 transition-all duration-200 group/dept border border-transparent hover:border-[#D4A017]/30 touch-manipulation min-h-[44px]"
                           >
-                            <span className="text-xl group-hover/dept:scale-110 transition-transform flex-shrink-0" aria-hidden="true">
+                            <span className="text-xl flex-shrink-0" aria-hidden="true">
                               {dept.icon}
                             </span>
                             <div className="flex-1">
-                              <span className="text-sm text-neutral-800 group-hover/dept:text-primary-700 transition-colors font-bold leading-tight block">
+                              <span className="text-sm text-white group-hover/dept:text-[#D4A017] transition-colors font-bold leading-tight block">
                                 {dept.name}
                               </span>
-                              <span className="text-[9px] font-bold text-neutral-400 uppercase tracking-widest block">
+                              <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest block">
                                 {Array.isArray(dept.category) ? dept.category[0].replace('-', ' ') : dept.category.replace('-', ' ')}
                               </span>
                             </div>
@@ -585,7 +555,7 @@ export default function Navbar() {
                       <Link
                         href="/departments"
                         onClick={closeMobileMenu}
-                        className="flex items-center gap-2 px-3 py-3 rounded-xl text-primary-600 hover:bg-primary-50/70 hover:text-primary-700 transition-all duration-300 text-sm font-bold mt-2 border border-primary-200/50 touch-manipulation min-h-[44px]"
+                        className="flex items-center gap-2 px-3 py-3 rounded-xl text-[#D4A017] hover:bg-white/10 transition-all duration-200 text-sm font-bold mt-2 border border-[#D4A017]/40 touch-manipulation min-h-[44px]"
                       >
                         View All Departments
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -601,56 +571,54 @@ export default function Navbar() {
                   href={link.href}
                   onClick={closeMobileMenu}
                   className={cn(
-                    'flex items-center gap-3 px-4 py-3.5 rounded-xl text-neutral-700 hover:bg-primary-50/70 hover:text-primary-700 hover:scale-105 transition-all duration-300 group border border-transparent hover:border-primary-200/50 touch-manipulation min-h-[44px]',
-                    pathname === link.href && 'bg-primary-50/70 text-primary-700 border-primary-200/50'
+                    'flex items-center gap-3 px-4 py-3.5 rounded-xl text-neutral-200 hover:bg-white/10 hover:text-[#D4A017] transition-all duration-200 group border border-transparent hover:border-[#D4A017]/30 touch-manipulation min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]',
+                    pathname === link.href && 'bg-[#D4A017] text-[#0B0B0B] border-[#D4A017]'
                   )}
                   aria-current={pathname === link.href ? 'page' : undefined}
                 >
-                  <span className="text-lg group-hover:scale-110 transition-transform" aria-hidden="true">{link.icon}</span>
+                  <span className="text-lg" aria-hidden="true">{link.icon}</span>
                   <span className="font-bold text-sm">{link.label}</span>
                 </Link>
               )
             )}
 
             {/* Mobile CTAs */}
-            <div className="pt-4 mt-4 border-t border-neutral-200/60 space-y-2.5">
+            <div className="pt-4 mt-4 border-t border-[#262626] space-y-2.5">
               {user && (
                 <Link
                   href={dashboardHref}
                   onClick={closeMobileMenu}
-                  className="flex items-center justify-center gap-2.5 px-4 py-4 rounded-xl bg-primary-50/70 border-2 border-primary-200/60 text-primary-600 hover:bg-primary-100/70 hover:border-primary-300/60 hover:scale-105 text-sm font-bold transition-all duration-300 group shadow-sm shadow-primary-200/30 touch-manipulation min-h-[48px]"
+                  className="flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl bg-white/10 border border-[#D4A017]/50 text-[#D4A017] hover:bg-[#D4A017] hover:text-[#0B0B0B] text-sm font-bold transition-all duration-200 touch-manipulation min-h-[48px]"
                 >
-                  <span className="animate-pulse text-lg" aria-hidden="true">🎯</span>
+                  <span aria-hidden="true">🎯</span>
                   My Dashboard
                 </Link>
               )}
               <Link
                 href="/emergency"
                 onClick={closeMobileMenu}
-                className="flex items-center justify-center gap-2.5 px-4 py-4 rounded-xl bg-red-50/70 border-2 border-red-200/60 text-red-600 hover:bg-red-100/70 hover:border-red-300/60 hover:scale-105 text-sm font-bold transition-all duration-300 group shadow-sm shadow-red-200/30 touch-manipulation min-h-[44px]"
+                className="flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl bg-[#D32F2F] hover:bg-[#B71C1C] text-white border border-red-400/50 text-sm font-bold transition-all duration-200 touch-manipulation min-h-[44px]"
               >
                 <span className="animate-pulse-slow text-lg" aria-hidden="true">🚨</span>
-                <span className="group-hover:text-red-700 transition-colors">Emergency Services</span>
+                <span>Emergency Services</span>
               </Link>
               <Link
                 href="/donate"
                 onClick={closeMobileMenu}
-                className="flex items-center justify-center gap-2 px-4 py-4 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-success-500 to-success-600 hover:from-success-600 hover:to-success-700 shadow-lg shadow-success-500/30 hover:shadow-success-500/50 hover:scale-105 transition-all duration-300 touch-manipulation min-h-[44px]"
+                className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-sm font-black text-[#0B0B0B] bg-[#D4A017] hover:bg-[#B88912] shadow-lg shadow-[#D4A017]/20 transition-all duration-200 touch-manipulation min-h-[44px]"
               >
                 <span aria-hidden="true">💝</span> Donate Now
               </Link>
               <Link
                 href="/download-app"
                 onClick={closeMobileMenu}
-                className="flex items-center justify-center gap-2.5 px-4 py-4 rounded-xl bg-primary-50/70 border-2 border-primary-200/60 text-primary-600 hover:bg-primary-100/70 hover:border-primary-300/60 hover:scale-105 text-sm font-bold transition-all duration-300 group shadow-sm shadow-primary-200/30 touch-manipulation min-h-[44px]"
+                className="flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl bg-[#171717] border border-[#262626] text-white hover:border-[#D4A017] hover:text-[#D4A017] text-sm font-bold transition-all duration-200 touch-manipulation min-h-[44px]"
               >
-                <div className="animate-flip">
-                  <Image src="/app-download.webp" alt="App" width={20} height={20} className="rounded-md" />
-                </div>
+                <Image src="/app-download.webp" alt="App" width={20} height={20} className="rounded-md" />
                 Download Mobile App
               </Link>
 
-              <div className="flex flex-col items-center gap-4 pt-4 border-t border-neutral-100">
+              <div className="flex flex-col items-center gap-4 pt-4 border-t border-[#262626]">
                 <UserMenu />
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   {Object.entries(SITE.social).map(([platform, url]) => {
@@ -667,23 +635,20 @@ export default function Navbar() {
                         href={url || '#'}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-1.5 rounded-full bg-neutral-50 text-neutral-600 hover:bg-primary-50 hover:text-primary-600 transition-colors border border-neutral-200"
+                        className="w-10 h-10 rounded-full bg-[#171717] text-neutral-200 hover:bg-[#D4A017] hover:text-[#0B0B0B] transition-colors border border-[#262626] flex items-center justify-center"
                         aria-label={platform}
                       >
                         <Icon className="w-4 h-4" />
                       </a>
                     );
                   })}
-                  {/* Download App in Menu */}
                   <a
                     href="/download-app"
-                    className="flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl bg-neutral-50 text-neutral-600 hover:bg-primary-50 hover:text-primary-600 transition-all border border-neutral-200 flex-shrink-0"
+                    className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white text-[#0B0B0B] border border-[#D4A017]/60 flex-shrink-0 font-bold text-xs min-h-[40px]"
                     aria-label="Download Mobile App"
                   >
-                    <div className="animate-flip">
-                      <Image src="/app-download.webp" alt="Download App" width={18} height={18} className="rounded-md" />
-                    </div>
-                    <span className="text-[8px] font-bold uppercase tracking-wider">Mobile App</span>
+                    <Image src="/app-download.webp" alt="Download App" width={16} height={16} className="rounded-sm" />
+                    <span>App</span>
                   </a>
                 </div>
               </div>
@@ -709,20 +674,7 @@ export default function Navbar() {
         }
 
         .animate-dropdown-in {
-          animation: dropdown-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @keyframes fade-in {
-          from {
-            opacity: 0;
-          }
-          to {
-            opacity: 1;
-          }
-        }
-
-        .animate-fade-in {
-          animation: fade-in 0.3s ease-out forwards;
+          animation: dropdown-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         @keyframes pulse-slow {
@@ -731,12 +683,19 @@ export default function Navbar() {
             opacity: 1;
           }
           50% {
-            opacity: 0.5;
+            opacity: 0.6;
           }
         }
 
         .animate-pulse-slow {
           animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .animate-dropdown-in,
+          .animate-pulse-slow {
+            animation: none;
+          }
         }
 
         /* Improve touch target sizes on mobile */
@@ -745,31 +704,9 @@ export default function Navbar() {
             touch-action: manipulation;
             -webkit-tap-highlight-color: transparent;
           }
-        }
-
-        /* Prevent zoom on mobile inputs/buttons */
-        @media (max-width: 768px) {
-          button, input, select, textarea {
-            font-size: 16px !important;
+          input, select, textarea {
+            font-size: 16px;
           }
-        }
-
-        @keyframes flip {
-          0% {
-            transform: perspective(400px) rotateY(0);
-          }
-          100% {
-            transform: perspective(400px) rotateY(360deg);
-          }
-        }
-
-        .animate-flip {
-          animation: flip 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-          transform-style: preserve-3d;
-        }
-
-        .animate-flip:hover {
-          animation-play-state: paused;
         }
       `}</style>
     </>
