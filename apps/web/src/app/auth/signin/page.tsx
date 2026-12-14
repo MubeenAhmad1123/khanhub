@@ -36,10 +36,10 @@ export default function SignInPage() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
+            <div className="min-h-screen bg-[#F7F7F5] flex items-center justify-center">
                 <div className="text-center">
-                    <Loader2 className="w-12 h-12 animate-spin text-blue-600 mx-auto mb-4" />
-                    <p className="text-gray-500 font-bold uppercase tracking-widest text-[10px]">Verifying Session...</p>
+                    <Loader2 className="w-12 h-12 animate-spin text-[#0B0B0B] mx-auto mb-4" />
+                    <p className="text-neutral-600 font-bold uppercase tracking-widest text-[10px]">Verifying Session...</p>
                 </div>
             </div>
         );
@@ -105,77 +105,80 @@ export default function SignInPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center px-4 py-12 relative overflow-hidden">
+        <div className="min-h-screen bg-[#0B0B0B] flex items-center justify-center px-4 py-12 relative overflow-hidden">
             {/* Background Decorations */}
-            <div className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-40">
-                <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-400/20 blur-[120px] rounded-full" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-emerald-400/20 blur-[120px] rounded-full" />
+            <div className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-40" aria-hidden="true">
+                <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#D4A017]/20 blur-[120px] rounded-full" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-white/10 blur-[120px] rounded-full" />
             </div>
 
             <div className="relative max-w-lg w-full">
                 {/* Branding Section */}
-                <div className="text-center mb-10">
-                    <div className="flex justify-center mb-6">
+                <div className="text-center mb-8">
+                    <div className="flex justify-center mb-5">
                         <Link href="/" className="group flex flex-col items-center">
-                            <div className="w-20 h-20 rounded-[2.5rem] bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center shadow-2xl shadow-blue-500/20 transition-transform group-hover:scale-105 duration-500">
+                            <div className="w-20 h-20 rounded-[2rem] bg-white border-2 border-[#D4A017] p-1.5 flex items-center justify-center shadow-2xl shadow-[#D4A017]/20 transition-transform group-hover:scale-105 duration-300">
                                 <Image
                                     src="/logo.webp"
                                     alt="Khan Hub"
                                     width={80}
                                     height={80}
-                                    className="w-16 h-16 object-contain rounded-2xl"
+                                    className="w-full h-full object-contain rounded-2xl"
                                 />
                             </div>
-                            <h2 className="mt-4 font-black text-3xl tracking-tighter text-gray-900">
-                                Khan<span className="text-blue-600">Hub</span>
+                            <h2 className="mt-4 font-black text-3xl tracking-tighter text-white">
+                                Khan<span className="text-[#D4A017]">Hub</span>
                             </h2>
-                            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 mt-1">Universal Access Portal</p>
+                            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-neutral-400 mt-1">Universal Access Portal</p>
                         </Link>
                     </div>
                 </div>
 
                 {/* Main Auth Card */}
-                <div className="bg-white/70 backdrop-blur-2xl rounded-[3rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] border border-white/80 p-8 md:p-12 transition-all duration-500">
+                <div className="bg-white rounded-[2.5rem] shadow-2xl border-2 border-[#D4A017]/50 p-6 sm:p-8 md:p-10 transition-all duration-300">
 
                     {/* Method Toggle */}
-                    <div className="flex p-1 bg-gray-100 rounded-2xl mb-8">
+                    <div className="flex p-1 bg-neutral-100 border border-neutral-200 rounded-2xl mb-8">
                         <button
+                            type="button"
                             onClick={() => setAuthType('google')}
-                            className={`flex-1 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all ${authType === 'google' ? 'bg-white shadow-sm text-blue-600' : 'text-gray-500 hover:text-gray-700'}`}>
+                            className={`flex-1 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all cursor-pointer ${authType === 'google' ? 'bg-[#0B0B0B] shadow-sm text-[#D4A017]' : 'text-neutral-600 hover:text-[#0B0B0B]'}`}>
                             Google Sign-in
                         </button>
                         <button
+                            type="button"
                             onClick={() => setAuthType('id')}
-                            className={`flex-1 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all ${authType === 'id' ? 'bg-white shadow-sm text-blue-600' : 'text-gray-500 hover:text-gray-700'}`}>
+                            className={`flex-1 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all cursor-pointer ${authType === 'id' ? 'bg-[#0B0B0B] shadow-sm text-[#D4A017]' : 'text-neutral-600 hover:text-[#0B0B0B]'}`}>
                             User ID &amp; Pass
                         </button>
                     </div>
 
                     {authType === 'google' ? (
-                        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                        <div className="space-y-7 animate-in fade-in slide-in-from-bottom-4 duration-500">
                             <div className="text-center">
-                                <h3 className="text-xl font-black text-gray-900">Secure Access</h3>
-                                <p className="text-gray-500 text-sm mt-2">Continue with your official Google account</p>
+                                <h3 className="text-xl font-black text-[#0B0B0B]">Secure Access</h3>
+                                <p className="text-neutral-600 text-sm mt-2">Continue with your official Google account</p>
                             </div>
 
                             {/* Superadmin notice */}
-                            <div className="flex items-start gap-3 bg-indigo-50 border border-indigo-100 p-4 rounded-2xl">
-                                <ShieldCheck size={16} className="text-indigo-500 mt-0.5 shrink-0" />
-                                <p className="text-[11px] font-medium text-indigo-700 leading-relaxed">
+                            <div className="flex items-start gap-3 bg-[#FBF6E6] border border-[#D4A017]/50 p-4 rounded-2xl">
+                                <ShieldCheck size={16} className="text-[#8A6508] mt-0.5 shrink-0" />
+                                <p className="text-[11px] font-medium text-[#0B0B0B] leading-relaxed">
                                     HQ Superadmin access is granted via Google only. Only authorized accounts will be directed to the admin portal.
                                 </p>
                             </div>
 
                             <button
+                                type="button"
                                 onClick={handleGoogleSignIn}
                                 disabled={isLoading}
-                                className="w-full group relative px-6 py-5 bg-white hover:bg-gray-50 border-2 border-gray-100 hover:border-blue-200 rounded-[1.5rem] font-bold text-gray-700 hover:text-gray-900 transition-all duration-300 flex items-center justify-center gap-4 shadow-sm hover:shadow-xl disabled:opacity-50"
+                                className="w-full group relative px-6 py-4 bg-white hover:bg-[#F7F7F5] border-2 border-[#0B0B0B] hover:border-[#D4A017] rounded-2xl font-bold text-[#0B0B0B] transition-all duration-300 flex items-center justify-center gap-4 shadow-sm hover:shadow-lg disabled:opacity-50 cursor-pointer"
                             >
                                 {isLoading ? (
-                                    <Loader2 className="w-5 h-5 animate-spin text-blue-600" />
+                                    <Loader2 className="w-5 h-5 animate-spin text-[#0B0B0B]" />
                                 ) : (
                                     <span className="flex items-center gap-4">
-                                        <svg className="w-6 h-6" viewBox="0 0 24 24">
+                                        <svg className="w-6 h-6" viewBox="0 0 24 24" aria-hidden="true">
                                             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
                                             <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
                                             <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
@@ -191,33 +194,34 @@ export default function SignInPage() {
                             <div className="space-y-4">
                                 <div className="relative group">
                                     <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
-                                        <UserIcon size={18} className="text-gray-400 group-focus-within:text-blue-500 transition-colors" />
+                                        <UserIcon size={18} className="text-neutral-500 group-focus-within:text-[#0B0B0B] transition-colors" />
                                     </div>
                                     <input
                                         type="text"
                                         placeholder="User ID (e.g. REHAB-STF-001)"
                                         value={customId}
                                         onChange={(e) => setCustomId(e.target.value)}
-                                        className="w-full bg-gray-50 border border-gray-100 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/5 rounded-2xl py-5 pl-14 pr-5 font-bold text-gray-900 placeholder:text-gray-400 transition-all outline-none"
+                                        className="w-full bg-neutral-100 border border-neutral-300 focus:border-[#0B0B0B] focus:ring-2 focus:ring-[#D4A017]/40 rounded-2xl py-4 pl-14 pr-5 font-bold text-[#0B0B0B] placeholder:text-neutral-500 transition-all outline-none"
                                         required
                                     />
                                 </div>
                                 <div className="relative group">
                                     <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
-                                        <Lock size={18} className="text-gray-400 group-focus-within:text-blue-500 transition-colors" />
+                                        <Lock size={18} className="text-neutral-500 group-focus-within:text-[#0B0B0B] transition-colors" />
                                     </div>
                                     <input
                                         type={showPassword ? "text" : "password"}
                                         placeholder="Password"
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
-                                        className="w-full bg-gray-50 border border-gray-100 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/5 rounded-2xl py-5 pl-14 pr-14 font-bold text-gray-900 placeholder:text-gray-400 transition-all outline-none"
+                                        className="w-full bg-neutral-100 border border-neutral-300 focus:border-[#0B0B0B] focus:ring-2 focus:ring-[#D4A017]/40 rounded-2xl py-4 pl-14 pr-14 font-bold text-[#0B0B0B] placeholder:text-neutral-500 transition-all outline-none"
                                         required
                                     />
                                     <button
                                         type="button"
                                         onClick={() => setShowPassword(!showPassword)}
-                                        className="absolute inset-y-0 right-0 pr-5 flex items-center text-gray-400 hover:text-blue-500 transition-colors"
+                                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                        className="absolute inset-y-0 right-0 pr-5 flex items-center text-neutral-500 hover:text-[#0B0B0B] transition-colors cursor-pointer"
                                     >
                                         {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                                     </button>
@@ -227,7 +231,7 @@ export default function SignInPage() {
                             <button
                                 type="submit"
                                 disabled={isLoading}
-                                className="w-full group py-5 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 rounded-2xl font-black text-white shadow-xl shadow-blue-500/30 transition-all hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-3 disabled:opacity-50 disabled:translate-y-0"
+                                className="w-full group py-4 bg-[#D4A017] hover:bg-[#B88912] rounded-2xl font-black text-[#0B0B0B] shadow-lg shadow-[#D4A017]/20 transition-all hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-3 disabled:opacity-50 disabled:translate-y-0 cursor-pointer"
                             >
                                 {isLoading ? <Loader2 className="w-6 h-6 animate-spin" /> : (
                                     <>
@@ -240,10 +244,10 @@ export default function SignInPage() {
                     )}
 
                     {/* Footer Info */}
-                    <div className="mt-10 pt-8 border-t border-gray-100">
-                        <div className="flex items-start gap-3 bg-blue-50/50 p-4 rounded-2xl">
-                            <Info size={16} className="text-blue-600 mt-0.5 shrink-0" />
-                            <p className="text-[11px] font-medium text-blue-800/70 leading-relaxed italic">
+                    <div className="mt-8 pt-6 border-t border-neutral-200">
+                        <div className="flex items-start gap-3 bg-[#F7F7F5] border border-neutral-200 p-4 rounded-2xl">
+                            <Info size={16} className="text-[#8A6508] mt-0.5 shrink-0" />
+                            <p className="text-[11px] font-medium text-neutral-700 leading-relaxed italic">
                                 Use your departmental credentials provided by the administrator. Universal login supports all staff, managers, and specialized roles across 7 departments.
                             </p>
                         </div>
@@ -252,9 +256,9 @@ export default function SignInPage() {
 
                 {/* Secondary Links */}
                 <div className="mt-8 flex justify-center gap-8">
-                    <Link href="/about" className="text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-blue-600 transition-colors">About Us</Link>
-                    <Link href="/terms" className="text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-blue-600 transition-colors">Terms</Link>
-                    <Link href="/privacy-policy" className="text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-blue-600 transition-colors">Privacy</Link>
+                    <Link href="/about" className="text-[11px] font-black uppercase tracking-widest text-neutral-300 hover:text-[#D4A017] transition-colors">About Us</Link>
+                    <Link href="/terms" className="text-[11px] font-black uppercase tracking-widest text-neutral-300 hover:text-[#D4A017] transition-colors">Terms</Link>
+                    <Link href="/privacy-policy" className="text-[11px] font-black uppercase tracking-widest text-neutral-300 hover:text-[#D4A017] transition-colors">Privacy</Link>
                 </div>
             </div>
         </div>

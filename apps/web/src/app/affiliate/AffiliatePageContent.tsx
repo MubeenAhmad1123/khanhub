@@ -411,12 +411,12 @@ export default function AffiliatePageContent() {
                         <FadeInSection delay={200}>
                             <div className="relative group">
                                 <div className="absolute -inset-4 bg-emerald-100/50 rounded-[2.5rem] blur-2xl group-hover:bg-emerald-200/50 transition-colors" />
-                                <div className="relative aspect-video rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white">
+                                <div className="relative aspect-video rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-[#D4A017]/50 bg-white">
                                     <Image
                                         src="/logo.webp"
                                         alt="Khan Hub Impact"
                                         fill
-                                        className="object-contain p-20 bg-emerald-50 group-hover:scale-105 transition-transform duration-700"
+                                        className="object-contain p-10 sm:p-16 bg-white group-hover:scale-105 transition-transform duration-700"
                                     />
                                 </div>
                                 {/* Stats Overlay on mobile/tablet */}

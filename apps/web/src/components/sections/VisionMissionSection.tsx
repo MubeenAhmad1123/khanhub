@@ -28,15 +28,15 @@ export function VisionMissionSection() {
     <section
       id="vision-mission"
       aria-labelledby="vision-mission-heading"
-      className="relative overflow-hidden bg-[#FCFBF4] border-y border-neutral-200 px-4 py-14 sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-white border-y border-neutral-200 px-4 py-14 sm:py-20 lg:py-24"
     >
       {/* Subtle Ambient Background Accents */}
       <div
-        className="pointer-events-none absolute -top-28 -left-28 w-72 h-72 rounded-full bg-primary-100/40 blur-3xl"
+        className="pointer-events-none absolute -top-28 -left-28 w-72 h-72 rounded-full bg-[#D4A017]/10 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-28 -right-28 w-72 h-72 rounded-full bg-success-100/40 blur-3xl"
+        className="pointer-events-none absolute -bottom-28 -right-28 w-72 h-72 rounded-full bg-neutral-200/50 blur-3xl"
         aria-hidden="true"
       />
 
@@ -49,11 +49,11 @@ export function VisionMissionSection() {
           transition={{ duration: 0.5 }}
           className="max-w-3xl mx-auto text-center mb-10 sm:mb-14"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-50 border border-primary-200 mb-4">
-            <div className="w-4 h-4 relative flex-shrink-0">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B0B0B] border border-[#D4A017]/50 mb-4">
+            <div className="w-5 h-5 rounded-full bg-white p-0.5 relative flex-shrink-0 overflow-hidden">
               <Image src="/logo-circle.webp" alt="Khan Hub" fill className="object-contain" />
             </div>
-            <span className="text-xs font-bold uppercase tracking-widest text-primary-700 font-display">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#D4A017] font-display">
               Purpose &amp; Direction
             </span>
           </div>

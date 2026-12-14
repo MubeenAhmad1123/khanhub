@@ -124,17 +124,17 @@ export function DonateCTASection() {
     ];
 
     const avatarColors = [
-        'bg-primary-500',
-        'bg-success-500',
-        'bg-blue-500',
-        'bg-purple-500',
-        'bg-pink-500',
+        'bg-[#0B0B0B]',
+        'bg-success-600',
+        'bg-[#8A6508]',
+        'bg-neutral-800',
+        'bg-neutral-700',
     ];
 
     const impactItems = [
-        { emoji: '🏥', text: 'PKR 500 = Medical Care', color: 'border-primary-200 bg-primary-50' },
+        { emoji: '🏥', text: 'PKR 500 = Medical Care', color: 'border-[#D4A017]/50 bg-[#FBF6E6]' },
         { emoji: '📚', text: 'PKR 1000 = Education', color: 'border-success-200 bg-success-50' },
-        { emoji: '🍲', text: 'PKR 2000 = Food Aid', color: 'border-blue-200 bg-blue-50' },
+        { emoji: '🍲', text: 'PKR 2000 = Food Aid', color: 'border-neutral-300 bg-[#F7F7F5]' },
     ];
 
     // Animated counter for total donors
@@ -268,7 +268,7 @@ export function DonateCTASection() {
                         >
                             <Link
                                 href="/donate"
-                                className="group inline-flex items-center gap-2 sm:gap-3 px-8 sm:px-12 py-4 sm:py-5 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 rounded-xl font-bold text-white text-base sm:text-lg transition-all duration-300 hover:scale-105 shadow-xl shadow-primary-500/30 hover:shadow-2xl hover:shadow-primary-500/40 w-full sm:w-auto justify-center touch-manipulation min-h-[56px]"
+                                className="group inline-flex items-center gap-2 sm:gap-3 px-8 sm:px-12 py-4 sm:py-5 bg-[#D4A017] hover:bg-[#B88912] rounded-xl font-black text-[#0B0B0B] text-base sm:text-lg transition-all duration-300 hover:scale-105 shadow-xl shadow-[#D4A017]/25 w-full sm:w-auto justify-center touch-manipulation min-h-[56px]"
                                 itemProp="url"
                             >
                                 <Heart className="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" aria-hidden="true" />

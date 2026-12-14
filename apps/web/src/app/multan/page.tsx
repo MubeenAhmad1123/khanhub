@@ -53,17 +53,17 @@ export default function MultanCityPage() {
       />
 
       {/* ── HERO SECTION ── */}
-      <section className="relative min-h-[70vh] flex items-center bg-gradient-to-br from-neutral-900 via-neutral-800 to-primary-950 py-24 text-white">
-        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.15),transparent_50%)]" />
+      <section className="relative min-h-[70vh] flex items-center bg-[#0B0B0B] py-24 text-white">
+        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top_right,rgba(212,160,23,0.18),transparent_55%)]" />
         <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-neutral-50 to-transparent pointer-events-none" />
         <div className="max-w-7xl mx-auto px-6 relative w-full">
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 bg-success-500/10 border border-success-500/30 px-4 py-2 rounded-full backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-success-400 animate-pulse"></span>
-              <span className="text-sm font-black tracking-wider uppercase text-success-300">Regional Outreach</span>
+            <div className="inline-flex items-center gap-2 bg-[#D4A017]/15 border border-[#D4A017]/50 px-4 py-2 rounded-full backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-[#D4A017] animate-pulse"></span>
+              <span className="text-sm font-black tracking-wider uppercase text-[#D4A017]">Regional Outreach</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-tight">
-              Leading Social Welfare Transformation in <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-success-400 to-primary-300">Multan</span>
+            <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-tight text-white">
+              Leading Social Welfare Transformation in <span className="text-[#D4A017]">Multan</span>
             </h1>
             <p className="text-lg md:text-xl text-neutral-300 leading-relaxed max-w-2xl">
               Bringing state-of-the-art free healthcare, quality education, and employment support to Multan and neighboring communities to build a brighter future for all.
@@ -71,9 +71,9 @@ export default function MultanCityPage() {
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
               <Link
                 href="/donate"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-success-500 hover:bg-success-600 active:bg-success-700 text-white font-bold rounded-2xl shadow-lg shadow-success-500/20 hover:shadow-success-500/30 transition-all hover:scale-105"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#D4A017] hover:bg-[#B88912] text-[#0B0B0B] font-black rounded-2xl shadow-lg shadow-[#D4A017]/20 transition-all hover:scale-105"
               >
-                <Heart className="w-5 h-5 fill-white/20" />
+                <Heart className="w-5 h-5" />
                 <span>Donate to Support</span>
               </Link>
               <a

@@ -92,7 +92,7 @@ export function BrutalistCalendar({ value, onChange, label, className }: Brutali
           isSelected 
             ? "bg-black text-white shadow-lg scale-90" 
             : isToday
-              ? "bg-indigo-50 text-indigo-600 font-black"
+              ? "bg-[#FBF6E6] text-[#0B0B0B] border border-[#D4A017] font-black"
               : "text-zinc-600 hover:bg-zinc-100"
         )}
       >

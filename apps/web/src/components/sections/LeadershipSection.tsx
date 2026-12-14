@@ -103,13 +103,13 @@ function getAccentStyles(accent: 'primary' | 'indigo' | 'success') {
     case 'indigo':
       return {
         borderClass:
-          'border-indigo-100 hover:border-indigo-300 shadow-sm hover:shadow-lg',
-        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-        portraitBorder: 'border-indigo-200 ring-4 ring-indigo-50',
-        accentBarClass: 'bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-800',
-        quoteBgClass: 'bg-indigo-50 text-indigo-600 border-indigo-100',
-        closingClass: 'border-l-4 border-indigo-500 bg-indigo-50/60 text-indigo-900',
-        mottoPillClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+          'border-[#D4A017]/35 hover:border-[#D4A017] shadow-sm hover:shadow-lg',
+        badgeClass: 'bg-[#0B0B0B] text-[#D4A017] border-[#D4A017]/50',
+        portraitBorder: 'border-[#D4A017]/60 ring-4 ring-[#FBF6E6]',
+        accentBarClass: 'bg-gradient-to-r from-[#0B0B0B] via-[#D4A017] to-[#0B0B0B]',
+        quoteBgClass: 'bg-[#FBF6E6] text-[#8A6508] border-[#D4A017]/40',
+        closingClass: 'border-l-4 border-[#D4A017] bg-[#FBF6E6]/70 text-[#0B0B0B]',
+        mottoPillClass: 'bg-[#0B0B0B] text-[#D4A017] border-[#D4A017]/40',
       };
     case 'success':
       return {
@@ -130,19 +130,19 @@ export function LeadershipSection() {
     <section
       id="leadership"
       aria-labelledby="leadership-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-[#F4F8FC] via-white to-[#F4FBF6] border-b border-neutral-200 px-4 py-14 sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-[#F7F7F5] border-b border-neutral-200 px-4 py-14 sm:py-20 lg:py-24"
     >
       {/* Ambient Background Accents */}
       <div
-        className="pointer-events-none absolute top-0 left-1/4 w-80 h-80 rounded-full bg-primary-100/25 blur-3xl"
+        className="pointer-events-none absolute top-0 left-1/4 w-80 h-80 rounded-full bg-[#D4A017]/10 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute top-1/3 right-1/4 w-72 h-72 rounded-full bg-indigo-100/20 blur-3xl"
+        className="pointer-events-none absolute top-1/3 right-1/4 w-72 h-72 rounded-full bg-neutral-200/40 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-success-100/25 blur-3xl"
+        className="pointer-events-none absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-success-100/20 blur-3xl"
         aria-hidden="true"
       />
 

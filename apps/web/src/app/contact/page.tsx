@@ -77,23 +77,23 @@ export default function ContactPage() {
               </div>
 
               {/* Email */}
-              <div className="group relative overflow-hidden rounded-2xl border border-neutral-200/60 bg-white p-5 hover:border-accent-300 hover:shadow-xl hover:shadow-accent-500/5 transition-all duration-300 hover:-translate-y-1">
-                <div className="absolute inset-0 bg-gradient-to-br from-accent-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="group relative overflow-hidden rounded-2xl border border-neutral-200/60 bg-white p-5 hover:border-[#D4A017] hover:shadow-xl hover:shadow-black/5 transition-all duration-300 hover:-translate-y-1">
+                <div className="absolute inset-0 bg-gradient-to-br from-[#FBF6E6]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="relative flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-accent-50 border border-accent-100 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">📧</div>
+                  <div className="w-10 h-10 rounded-xl bg-[#FBF6E6] border border-[#D4A017]/30 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">📧</div>
                   <h4 className="font-display font-semibold text-neutral-900 text-sm">Email</h4>
                 </div>
-                <a href={`mailto:${SITE.email}`} className="relative text-accent-600 text-sm font-medium hover:text-accent-700 transition-colors">{SITE.email}</a>
+                <a href={`mailto:${SITE.email}`} className="relative text-[#8A6508] text-sm font-medium hover:text-[#0B0B0B] transition-colors break-all">{SITE.email}</a>
               </div>
 
               {/* Emergency */}
-              <div className="bg-red-500/10 border border-red-500/30 rounded-2xl p-5">
+              <div className="bg-red-50 border border-red-200 rounded-2xl p-5">
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center text-xl">🚨</div>
-                  <h4 className="font-display font-semibold text-red-400 text-sm">Emergency</h4>
+                  <div className="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center text-xl">🚨</div>
+                  <h4 className="font-display font-semibold text-red-700 text-sm">Emergency</h4>
                 </div>
-                <a href={`tel:${SITE.emergency.replace(/\D/g, '')}`} className="text-red-400 text-sm font-bold hover:text-red-300 transition-colors">{SITE.emergency}</a>
-                <p className="text-red-500 text-xs mt-1">Available 24/7</p>
+                <a href={`tel:${SITE.emergency.replace(/\D/g, '')}`} className="text-red-700 text-sm font-bold hover:text-red-800 transition-colors">{SITE.emergency}</a>
+                <p className="text-red-600 text-xs mt-1 font-medium">Available 24/7</p>
               </div>
             </div>
 

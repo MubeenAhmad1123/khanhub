@@ -10,6 +10,7 @@ export function TestimonialsSection() {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
     const [itemsPerPage, setItemsPerPage] = useState(1);
+    const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
     useEffect(() => {
         const handleResize = () => {
@@ -38,13 +39,13 @@ export function TestimonialsSection() {
     }, [isPaused, nextSlide]);
 
     return (
-        <section className="py-16 md:py-24 bg-gradient-to-b from-neutral-50 to-[#F9F9FB] overflow-hidden relative" id="testimonials">
+        <section className="py-16 md:py-24 bg-[#F7F7F5] overflow-hidden relative" id="testimonials">
             <div className="container-custom px-4 md:px-6 relative z-10">
                 {/* Section Header */}
                 <div className="text-center mb-12 md:mb-16">
-                    <div className="flex items-center justify-center gap-2 mb-3">
-                        <Star className="w-4 h-4 fill-[#F59E0B] text-[#F59E0B] animate-pulse" />
-                        <span className="text-[#F59E0B] font-extrabold text-xs tracking-widest uppercase font-display">
+                    <div className="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B0B0B] border border-[#D4A017]/50 mb-4">
+                        <Star className="w-4 h-4 fill-[#D4A017] text-[#D4A017]" aria-hidden="true" />
+                        <span className="text-[#D4A017] font-extrabold text-xs tracking-widest uppercase font-display">
                             Testimonials
                         </span>
                     </div>
@@ -111,20 +112,32 @@ export function TestimonialsSection() {
                                         {/* Rating */}
                                         <div className="flex items-center gap-0.5 mb-3">
                                             {[...Array(review.stars)].map((_, i) => (
-                                                <Star key={i} className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
+                                                <Star key={i} className="w-3.5 h-3.5 fill-[#D4A017] text-[#D4A017]" aria-hidden="true" />
                                             ))}
-                                            <CheckCircle2 className="w-3.5 h-3.5 text-blue-500 fill-blue-500/10 ml-1.5" />
+                                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 fill-emerald-500/10 ml-1.5" aria-hidden="true" />
                                         </div>
 
                                         {/* Review Text */}
                                         <div className={cn(
-                                            "text-neutral-600 text-xs md:text-sm leading-relaxed mb-2 select-text",
+                                            "text-neutral-700 text-xs md:text-sm leading-relaxed mb-2 select-text",
                                             review.isRtl && "text-right font-medium"
                                         )} dir={review.isRtl ? 'rtl' : 'ltr'}>
                                             {review.text.length > 150 ? (
                                                 <>
-                                                    {review.text.substring(0, 150)}...
-                                                    <button className="text-neutral-400 text-xs ml-2 hover:text-neutral-600 font-semibold">Read more</button>
+                                                    {expandedIds[review.id] ? review.text : `${review.text.substring(0, 150)}...`}
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            setExpandedIds((prev) => ({
+                                                                ...prev,
+                                                                [review.id]: !prev[review.id],
+                                                            }))
+                                                        }
+                                                        aria-expanded={Boolean(expandedIds[review.id])}
+                                                        className="text-[#8A6508] underline underline-offset-2 text-xs ml-2 hover:text-[#0B0B0B] font-bold cursor-pointer"
+                                                    >
+                                                        {expandedIds[review.id] ? 'Show less' : 'Read more'}
+                                                    </button>
                                                 </>
                                             ) : (
                                                 review.text
@@ -138,14 +151,18 @@ export function TestimonialsSection() {
 
                     {/* Navigation Controls */}
                     <button
+                        type="button"
                         onClick={prevSlide}
-                        className="absolute -left-2 md:-left-6 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white border border-neutral-200 shadow-lg flex items-center justify-center text-neutral-600 hover:bg-neutral-50 transition-all z-20 md:opacity-0 md:group-hover:opacity-100 hover:scale-105 active:scale-95"
+                        aria-label="Previous testimonials"
+                        className="absolute left-1 md:-left-6 top-1/2 -translate-y-1/2 w-11 h-11 md:w-12 md:h-12 rounded-full bg-white border border-neutral-300 shadow-lg flex items-center justify-center text-[#0B0B0B] hover:bg-[#D4A017] hover:border-[#D4A017] transition-all z-20 md:opacity-0 md:group-hover:opacity-100 hover:scale-105 active:scale-95 cursor-pointer"
                     >
                         <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
                     </button>
                     <button
+                        type="button"
                         onClick={nextSlide}
-                        className="absolute -right-2 md:-right-6 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white border border-neutral-200 shadow-lg flex items-center justify-center text-neutral-600 hover:bg-neutral-50 transition-all z-20 md:opacity-0 md:group-hover:opacity-100 hover:scale-105 active:scale-95"
+                        aria-label="Next testimonials"
+                        className="absolute right-1 md:-right-6 top-1/2 -translate-y-1/2 w-11 h-11 md:w-12 md:h-12 rounded-full bg-white border border-neutral-300 shadow-lg flex items-center justify-center text-[#0B0B0B] hover:bg-[#D4A017] hover:border-[#D4A017] transition-all z-20 md:opacity-0 md:group-hover:opacity-100 hover:scale-105 active:scale-95 cursor-pointer"
                     >
                         <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
                     </button>
@@ -157,7 +174,7 @@ export function TestimonialsSection() {
                         href="https://g.page/r/CRlw4v0AEnHaEBM/review"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="bg-[#F59E0B] hover:bg-[#D97706] text-white px-8 py-4 rounded-xl font-bold shadow-lg shadow-[#F59E0B]/20 hover:scale-[1.03] active:scale-95 transition-all duration-300 text-sm md:text-base text-center"
+                        className="bg-[#D4A017] hover:bg-[#B88912] text-[#0B0B0B] px-8 py-4 rounded-xl font-black shadow-lg shadow-[#D4A017]/20 hover:scale-[1.03] active:scale-95 transition-all duration-300 text-sm md:text-base text-center"
                     >
                         Post Your Review
                     </a>
