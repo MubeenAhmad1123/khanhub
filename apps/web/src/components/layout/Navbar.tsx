@@ -36,6 +36,8 @@ const NAV_LINKS = [
   { label: 'Certificates', href: '/certificates', icon: '🏆' },
   { label: 'Affiliate Program', href: '/affiliate', icon: '🤝', mobileOnly: true },
   { label: 'Success Stories', href: '/success-stories', icon: '🌟', mobileOnly: true },
+  { label: 'Organogram', href: '/organogram', icon: '🏛️', mobileOnly: true },
+  { label: 'Leadership', href: '/leadership', icon: '👔', mobileOnly: true },
   { label: 'About', href: '/about', icon: 'ℹ️' },
 ] as const;
 
@@ -341,10 +343,24 @@ export default function Navbar() {
                             </div>
                           </div>
 
-                          <div className="mt-6 pt-5 border-t border-neutral-200 flex items-center justify-between px-2">
-                            <p className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest">
-                              Empowering Through Professional Excellence
-                            </p>
+                          <div className="mt-6 pt-5 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-3 px-2">
+                            <div className="flex flex-wrap items-center gap-3">
+                              <Link
+                                href="/organogram"
+                                onClick={closeDeptDropdown}
+                                className="text-xs font-bold text-[#0B0B0B] hover:text-[#8A6508] underline underline-offset-4 transition-colors"
+                              >
+                                Organogram Tree
+                              </Link>
+                              <span className="text-neutral-300" aria-hidden="true">&middot;</span>
+                              <Link
+                                href="/leadership"
+                                onClick={closeDeptDropdown}
+                                className="text-xs font-bold text-[#0B0B0B] hover:text-[#8A6508] underline underline-offset-4 transition-colors"
+                              >
+                                Executive Leadership
+                              </Link>
+                            </div>
                             <Link
                               href="/departments"
                               onClick={closeDeptDropdown}

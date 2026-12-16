@@ -64,7 +64,7 @@ const DepartmentCard = memo(function DepartmentCard({
                     <div
                         className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none -z-10"
                         style={{
-                            boxShadow: `0 0 0 2px ${theme.primary}, 0 20px 40px -10px ${theme.primary}40`
+                            boxShadow: `0 0 0 2px ${theme.accent}, 0 20px 40px -10px ${theme.accent}40`
                         }}
                     />
 
@@ -105,7 +105,7 @@ const DepartmentCard = memo(function DepartmentCard({
                         <div className="absolute top-3 right-3">
                             <span
                                 className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white/95 backdrop-blur-sm border shadow-sm"
-                                style={styles.primaryBorder}
+                                style={{ borderColor: theme.accent }}
                             >
                                 <span style={styles.primaryText}>{categoryLabels}</span>
                             </span>
@@ -118,7 +118,7 @@ const DepartmentCard = memo(function DepartmentCard({
                         {/* Floating Icon Badge with Theme */}
                         <div
                             className="absolute -top-6 left-5 w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white border-2 shadow-lg flex items-center justify-center text-2xl transition-all duration-300 group-hover:shadow-xl group-hover:-translate-y-1"
-                            style={styles.primaryBorder}
+                            style={{ borderColor: theme.accent }}
                         >
                             <span className="transition-transform duration-300 group-hover:scale-110">
                                 {department.icon}
@@ -126,17 +126,16 @@ const DepartmentCard = memo(function DepartmentCard({
                             {/* Icon glow effect */}
                             <div
                                 className="absolute inset-0 rounded-xl blur-md opacity-0 group-hover:opacity-30 transition-opacity duration-300 -z-10"
-                                style={styles.primaryBg}
+                                style={styles.accentBg}
                             />
                         </div>
 
                         {/* Title with Theme */}
                         <h3
                             className="text-lg sm:text-xl font-bold text-neutral-900 mb-2 mt-8 sm:mt-10 line-clamp-2 font-display transition-colors duration-300"
-                            style={{ '--hover-color': theme.primary } as React.CSSProperties}
                             itemProp="name"
                         >
-                            <span className="group-hover:text-[var(--hover-color)] transition-colors">
+                            <span className="group-hover:text-[#8A6508] transition-colors">
                                 {department.name}
                             </span>
                         </h3>
@@ -158,8 +157,7 @@ const DepartmentCard = memo(function DepartmentCard({
                                         } as React.CSSProperties}
                                     >
                                         <div
-                                            className="text-lg sm:text-xl font-bold font-display mb-0.5 transition-colors"
-                                            style={styles.primaryText}
+                                            className="text-lg sm:text-xl font-bold font-display mb-0.5 text-[#8A6508] transition-colors"
                                         >
                                             {stat.value}
                                         </div>
@@ -184,7 +182,7 @@ const DepartmentCard = memo(function DepartmentCard({
                                             color: theme.primary
                                         }}
                                     >
-                                        <svg className="w-3 h-3 mr-1.5" fill="currentColor" viewBox="0 0 20 20">
+                                        <svg className="w-3 h-3 mr-1.5 text-[#8A6508]" fill="currentColor" viewBox="0 0 20 20">
                                             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                                         </svg>
                                         {typeof service === 'string' ? service : service.title}
@@ -250,7 +248,7 @@ const DepartmentCard = memo(function DepartmentCard({
                     <div
                         className="absolute bottom-0 right-0 w-32 h-32 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-tl-full blur-2xl"
                         style={{
-                            background: `linear-gradient(135deg, ${theme.primary}15, transparent)`
+                            background: `linear-gradient(135deg, ${theme.accent}25, transparent)`
                         }}
                     />
                 </div>

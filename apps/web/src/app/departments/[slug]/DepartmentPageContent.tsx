@@ -52,16 +52,16 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
         <main className="min-h-screen bg-neutral-50">
             {/* ── HERO SECTION ── */}
             <section
-                className="relative overflow-hidden"
+                className="relative overflow-hidden border-b-2 border-[#D4A017]/40"
                 style={{
                     background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`
                 }}
             >
-                <div className="absolute inset-0 opacity-10">
+                <div className="absolute inset-0 opacity-15">
                     <div
                         className="absolute inset-0"
                         style={{
-                            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+                            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4A017' fill-opacity='0.45'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
                         }}
                     />
                 </div>
@@ -69,7 +69,7 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                 <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
                     <Link
                         href="/departments"
-                        className="inline-flex items-center gap-2 text-white/90 hover:text-white text-sm font-medium mb-8 transition-colors group focus:outline-none focus:ring-2 focus:ring-white/50 rounded-lg px-3 py-2 -ml-3 bg-black/10 backdrop-blur-sm"
+                        className="inline-flex items-center gap-2 text-white/90 hover:text-white text-sm font-medium mb-8 transition-colors group focus:outline-none focus:ring-2 focus:ring-[#D4A017]/60 rounded-lg px-3 py-2 -ml-3 bg-white/5 border border-[#D4A017]/30 hover:border-[#D4A017] backdrop-blur-sm"
                     >
                         <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
                         Back to All Departments
@@ -90,10 +90,10 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                     {department.stats.map((stat, idx) => (
                                         <div
                                             key={idx}
-                                            className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl px-4 py-3 hover:bg-white/15 transition-colors"
+                                            className="bg-white/5 backdrop-blur-md border border-[#D4A017]/35 rounded-xl px-4 py-3 hover:border-[#D4A017]/70 transition-colors"
                                         >
-                                            <div className="text-2xl font-bold font-display leading-none">{stat.value}</div>
-                                            <div className="text-[10px] mt-1 opacity-80 uppercase tracking-widest font-bold">{stat.label}</div>
+                                            <div className="text-2xl font-bold font-display leading-none text-[#D4A017]">{stat.value}</div>
+                                            <div className="text-[10px] mt-1 text-white/85 uppercase tracking-widest font-bold">{stat.label}</div>
                                         </div>
                                     ))}
                                 </div>
@@ -103,7 +103,7 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                 {department.slug === 'job-placement' && (
                                     <Link 
                                         href="/departments/job-center/login"
-                                        className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-neutral-900 rounded-2xl font-bold hover:bg-neutral-50 transition-all shadow-xl hover:shadow-2xl active:scale-95 group"
+                                        className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#D4A017] text-[#0B0B0B] rounded-2xl font-bold hover:bg-[#E2BE4C] transition-all shadow-xl hover:shadow-2xl active:scale-95 group"
                                     >
                                         <Users className="w-5 h-5 transition-transform group-hover:scale-110" />
                                         Portal Login
@@ -118,8 +118,8 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                             className={cn(
                                                 "inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold transition-all shadow-xl hover:shadow-2xl active:scale-95 group",
                                                 department.slug === 'job-placement' 
-                                                    ? "bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 hover:bg-white/20"
-                                                    : "bg-white text-neutral-900 hover:bg-neutral-50"
+                                                    ? "bg-white/10 backdrop-blur-sm text-white border-2 border-[#D4A017]/50 hover:border-[#D4A017] hover:bg-[#D4A017]/15"
+                                                    : "bg-[#D4A017] text-[#0B0B0B] hover:bg-[#E2BE4C]"
                                             )}
                                         >
                                             <ZoomIn className="w-5 h-5 transition-transform group-hover:scale-110" />
@@ -129,7 +129,7 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                             href={department.externalUrl}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 rounded-2xl font-bold hover:bg-white/20 transition-all active:scale-95"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-sm text-white border-2 border-[#D4A017]/50 rounded-2xl font-bold hover:border-[#D4A017] hover:bg-[#D4A017]/15 transition-all active:scale-95"
                                         >
                                             <ArrowLeft className="w-5 h-5 rotate-180" />
                                             Apply for Jobs
@@ -139,14 +139,14 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                     <>
                                         <a
                                             href={`tel:${department.contactPhone}`}
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-neutral-900 rounded-2xl font-bold hover:bg-neutral-50 transition-all shadow-xl hover:shadow-2xl active:scale-95 group"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#D4A017] text-[#0B0B0B] rounded-2xl font-bold hover:bg-[#E2BE4C] transition-all shadow-xl hover:shadow-2xl active:scale-95 group"
                                         >
                                             <Phone className="w-5 h-5 transition-transform group-hover:rotate-12" />
                                             Contact Now
                                         </a>
                                         <a
                                             href="#inquiry-form"
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 rounded-2xl font-bold hover:bg-white/20 transition-all active:scale-95"
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-sm text-white border-2 border-[#D4A017]/50 rounded-2xl font-bold hover:border-[#D4A017] hover:bg-[#D4A017]/15 transition-all active:scale-95"
                                         >
                                             <Mail className="w-5 h-5" />
                                             Send Inquiry
@@ -189,10 +189,10 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                             <div className="bg-white rounded-2xl border-2 border-neutral-200 p-6 sm:p-8 shadow-sm">
                                 <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-4 font-display flex items-center gap-3">
                                     <div
-                                        className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-md"
+                                        className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-md border border-[#D4A017]/40"
                                         style={{ backgroundColor: theme.light }}
                                     >
-                                        <span style={{ color: theme.primary }}>{department.icon}</span>
+                                        <span className="text-[#8A6508]">{department.icon}</span>
                                     </div>
                                     About {department.shortName}
                                 </h2>
@@ -203,7 +203,7 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                     <div className="mt-8 grid sm:grid-cols-2 gap-4">
                                         {department.features.map((feature, idx) => (
                                             <div key={idx} className="flex items-center gap-3">
-                                                <div className="w-2 h-2 rounded-full" style={{ backgroundColor: theme.primary }} />
+                                                <div className="w-2 h-2 rounded-full bg-[#D4A017]" />
                                                 <span className="font-medium text-neutral-800">{feature}</span>
                                             </div>
                                         ))}
@@ -218,37 +218,37 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                         label: 'Rehab Portal',
                                         path: '/departments/rehab/login',
                                         description: 'Access patient records, medical history, and staff management.',
-                                        color: 'from-cyan-600 to-sky-600'
+                                        color: 'from-[#0B0B0B] to-[#1C1910]'
                                     },
                                     'job-placement': {
                                         label: 'Job Center Portal',
                                         path: '/departments/job-center/login',
                                         description: 'Manage job listings, seeker profiles, and employer placements.',
-                                        color: 'from-blue-600 to-indigo-600'
+                                        color: 'from-[#0B0B0B] to-[#1C1910]'
                                     },
                                     'social-welfare': {
                                         label: 'Welfare Portal',
                                         path: '/departments/welfare/login',
                                         description: 'Manage beneficiaries, distribution records, and child protection cases.',
-                                        color: 'from-teal-600 to-emerald-600'
+                                        color: 'from-[#0B0B0B] to-[#1C1910]'
                                     },
                                     'medical-center': {
                                         label: 'Hospital Portal',
                                         path: '/departments/hospital/login',
                                         description: 'Access HIS, patient appointments, and clinical management.',
-                                        color: 'from-rose-600 to-red-600'
+                                        color: 'from-[#0B0B0B] to-[#1C1910]'
                                     },
                                     'institute-health-sciences': {
                                         label: 'SPIMS Portal',
                                         path: '/departments/spims/login',
                                         description: 'Student records, attendance, and educational administration.',
-                                        color: 'from-blue-700 to-blue-900'
+                                        color: 'from-[#0B0B0B] to-[#1C1910]'
                                     },
                                     'sukoon-center': {
                                         label: 'Sukoon Portal',
                                         path: '/departments/sukoon/login',
                                         description: 'Counseling schedules, mental health records, and staff portal.',
-                                        color: 'from-emerald-600 to-teal-700'
+                                        color: 'from-[#0B0B0B] to-[#1C1910]'
                                     }
                                 };
 
@@ -257,16 +257,16 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
 
                                 return (
                                     <section className={cn(
-                                        "mt-8 bg-gradient-to-r rounded-3xl p-6 sm:p-10 text-white shadow-2xl overflow-hidden relative group border-4 border-white/20 animate-in fade-in slide-in-from-bottom-4 duration-500",
+                                        "mt-8 bg-gradient-to-r rounded-3xl p-6 sm:p-10 text-white shadow-2xl overflow-hidden relative group border-2 border-[#D4A017]/50 animate-in fade-in slide-in-from-bottom-4 duration-500",
                                         portal.color
                                     )}>
-                                        <div className="absolute top-[-20px] right-[-20px] opacity-10 group-hover:rotate-12 transition-transform duration-700 pointer-events-none">
+                                        <div className="absolute top-[-20px] right-[-20px] opacity-10 group-hover:rotate-12 transition-transform duration-700 pointer-events-none text-[#D4A017]">
                                             <Users size={160} strokeWidth={1} />
                                         </div>
                                         <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
                                             <div className="max-w-xl">
-                                                <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-[10px] font-black uppercase tracking-widest mb-4">
-                                                    <div className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                                                <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#D4A017]/15 border border-[#D4A017]/40 text-[#D4A017] backdrop-blur-md rounded-full text-[10px] font-black uppercase tracking-widest mb-4">
+                                                    <div className="w-2 h-2 rounded-full bg-[#D4A017] animate-pulse" />
                                                     Verified Portal Access
                                                 </div>
                                                 <h2 className="text-3xl sm:text-4xl font-black mb-3 font-display leading-tight">{portal.label}</h2>
@@ -276,7 +276,7 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                             </div>
                                             <Link 
                                                 href={portal.path}
-                                                className="bg-white text-neutral-900 px-10 py-4 sm:py-5 rounded-2xl font-black text-lg hover:bg-neutral-50 transition-all shadow-xl active:scale-95 whitespace-nowrap flex items-center gap-3 group/btn"
+                                                className="bg-[#D4A017] text-[#0B0B0B] px-10 py-4 sm:py-5 rounded-2xl font-black text-lg hover:bg-[#E2BE4C] transition-all shadow-xl active:scale-95 whitespace-nowrap flex items-center gap-3 group/btn"
                                             >
                                                 Portal Login
                                                 <ArrowLeft className="w-5 h-5 rotate-180 transition-transform group-hover/btn:translate-x-1" />
@@ -298,7 +298,7 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                             {/* Campus Gallery */}
                             {department.gallery && department.gallery.length > 0 && (
                                 <div className="space-y-6 mb-12">
-                                    <h2 className="text-3xl font-bold text-neutral-900 font-display border-l-4 pl-4" style={{ borderColor: theme.primary }}>
+                                    <h2 className="text-3xl font-bold text-neutral-900 font-display border-l-4 border-[#D4A017] pl-4">
                                         Campus Gallery
                                     </h2>
                                     {department.gallery.map((section, idx) => (
@@ -333,10 +333,10 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                 <div className="bg-white rounded-2xl border-2 border-neutral-200 p-6 sm:p-8 shadow-sm mb-12">
                                     <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-6 font-display flex items-center gap-3">
                                         <div
-                                            className="w-12 h-12 rounded-xl flex items-center justify-center shadow-md"
+                                            className="w-12 h-12 rounded-xl flex items-center justify-center shadow-md border border-[#D4A017]/40"
                                             style={{ backgroundColor: theme.light }}
                                         >
-                                            <MapPin className="w-6 h-6" style={{ color: theme.primary }} />
+                                            <MapPin className="w-6 h-6 text-[#8A6508]" />
                                         </div>
                                         Our Facilities
                                     </h2>
@@ -344,9 +344,9 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                         {department.facilities.map((facility, idx) => (
                                             <div
                                                 key={idx}
-                                                className="flex items-start gap-3 p-4 rounded-xl border-2 border-neutral-100 hover:shadow-md transition-all"
+                                                className="flex items-start gap-3 p-4 rounded-xl border-2 border-neutral-100 hover:border-[#D4A017]/40 hover:shadow-md transition-all"
                                             >
-                                                <Award className="w-5 h-5 mt-0.5" style={{ color: theme.primary }} />
+                                                <Award className="w-5 h-5 mt-0.5 text-[#8A6508]" />
                                                 <span className="text-neutral-800 font-medium">{facility}</span>
                                             </div>
                                         ))}
@@ -377,7 +377,7 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                                     >
                                                         <div
                                                             className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl -z-10"
-                                                            style={{ background: `radial-gradient(circle at 50% 50%, ${theme.primary}33, transparent 70%)` }}
+                                                            style={{ background: `radial-gradient(circle at 50% 50%, ${theme.accent ?? '#D4A017'}33, transparent 70%)` }}
                                                         />
                                                         <div className="relative aspect-[4/5] sm:aspect-square w-full overflow-hidden">
                                                             {course.image && (
@@ -395,7 +395,7 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                                                     <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
                                                                     <span className="text-[10px] font-bold uppercase tracking-widest text-white/80">Success Rate: High</span>
                                                                 </div>
-                                                                <h3 className="text-lg sm:text-xl font-bold font-display leading-tight group-hover:text-primary-400 transition-colors">
+                                                                <h3 className="text-lg sm:text-xl font-bold font-display leading-tight group-hover:text-[#D4A017] transition-colors">
                                                                     {course.name}
                                                                 </h3>
                                                             </div>
@@ -406,8 +406,8 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                                             </p>
                                                             <div className="mt-auto flex items-center justify-between gap-2 border-t border-neutral-100 pt-3">
                                                                 <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider">{course.duration}</span>
-                                                                <div className="w-8 h-8 rounded-full flex items-center justify-center bg-neutral-50 group-hover:bg-primary-50 transition-colors">
-                                                                    <ArrowLeft className="w-4 h-4 rotate-180 text-neutral-400 group-hover:text-primary-600 transition-all" />
+                                                                <div className="w-8 h-8 rounded-full flex items-center justify-center bg-neutral-50 group-hover:bg-[#FBF6E6] transition-colors">
+                                                                    <ArrowLeft className="w-4 h-4 rotate-180 text-neutral-400 group-hover:text-[#8A6508] transition-all" />
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -420,7 +420,7 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                             ) : department.subDepartments ? (
                                 <div className="space-y-8">
                                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-8">
-                                        <h2 className="text-3xl font-bold text-neutral-900 font-display border-l-4 pl-4" style={{ borderColor: theme.primary }}>
+                                        <h2 className="text-3xl font-bold text-neutral-900 font-display border-l-4 border-[#D4A017] pl-4">
                                             Our Departments & Courses
                                         </h2>
                                         <div className="flex flex-wrap gap-2">
@@ -431,10 +431,9 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                                     className={cn(
                                                         "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 border-2 flex items-center gap-2",
                                                         activeTag === cat.key
-                                                            ? "bg-primary-600 border-primary-600 text-white shadow-lg shadow-primary-600/20"
-                                                            : "bg-white border-neutral-200 text-neutral-600 hover:border-primary-400"
+                                                            ? "bg-[#0B0B0B] border-[#D4A017] text-[#D4A017] shadow-lg"
+                                                            : "bg-white border-neutral-200 text-neutral-700 hover:border-[#D4A017]"
                                                     )}
-                                                    style={activeTag === cat.key ? { backgroundColor: theme.primary, borderColor: theme.primary } : {}}
                                                 >
                                                     <span>{cat.icon}</span>
                                                     {cat.label}
@@ -446,7 +445,7 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                     {filteredSubDepartments && filteredSubDepartments.length > 0 && filteredSubDepartments.map((subDept, idx) => (
                                         <div key={idx} className="bg-white rounded-2xl border-2 border-neutral-100 overflow-hidden shadow-lg hover:shadow-xl transition-shadow animate-fade-in">
                                             <div
-                                                className="p-4 sm:p-6 text-white"
+                                                className="p-4 sm:p-6 text-white border-b-2 border-[#D4A017]"
                                                 style={{ background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})` }}
                                             >
                                                 <h3 className="text-xl sm:text-2xl font-bold font-display">{subDept.title}</h3>
@@ -486,11 +485,11 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                                                 </Link>
                                                                 <div className="flex items-center gap-4 mt-2 text-sm text-neutral-600">
                                                                     <span className="flex items-center gap-1.5 bg-white px-2 py-1 rounded-md border border-neutral-100">
-                                                                        <Calendar className="w-4 h-4 text-primary-500" /> {course.duration}
+                                                                        <Calendar className="w-4 h-4 text-[#8A6508]" /> {course.duration}
                                                                     </span>
                                                                     {course.degree && (
                                                                         <span className="flex items-center gap-1.5 bg-white px-2 py-1 rounded-md border border-neutral-100 font-medium">
-                                                                            <Award className="w-4 h-4 text-amber-500" /> {course.degree}
+                                                                            <Award className="w-4 h-4 text-[#8A6508]" /> {course.degree}
                                                                         </span>
                                                                     )}
                                                                 </div>
@@ -507,8 +506,7 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                                                         href={department.externalUrl || `/departments/${department.slug}/${course.slug}`}
                                                                         target={department.externalUrl ? "_blank" : undefined}
                                                                         rel={department.externalUrl ? "noopener noreferrer" : undefined}
-                                                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border-2 text-sm font-bold transition-all hover:shadow-md active:scale-95 hover:bg-neutral-50"
-                                                                        style={{ borderColor: theme.primary, color: theme.primary }}
+                                                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border-2 border-[#0B0B0B] text-[#0B0B0B] text-sm font-bold transition-all hover:shadow-md active:scale-95 hover:bg-[#0B0B0B] hover:text-[#D4A017]"
                                                                     >
                                                                         {department.externalUrl ? "Visit Program" : "View Program"}
                                                                         <ArrowLeft className="w-4 h-4 rotate-180" />
@@ -527,10 +525,10 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                     <div className="bg-white rounded-2xl border-2 border-neutral-200 p-6 sm:p-8 shadow-sm">
                                         <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-6 font-display flex items-center gap-3">
                                             <div
-                                                className="w-12 h-12 rounded-xl flex items-center justify-center shadow-md"
+                                                className="w-12 h-12 rounded-xl flex items-center justify-center shadow-md border border-[#D4A017]/40"
                                                 style={{ backgroundColor: theme.light }}
                                             >
-                                                <Calendar className="w-6 h-6" style={{ color: theme.primary }} />
+                                                <Calendar className="w-6 h-6 text-[#8A6508]" />
                                             </div>
                                             Programs & Services
                                         </h2>
@@ -574,12 +572,12 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                                                 className="flex items-start gap-3 mb-3 group/link"
                                                             >
                                                                 <div
-                                                                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform group-hover/link:scale-110"
+                                                                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 border border-[#D4A017]/40 transition-transform group-hover/link:scale-110"
                                                                     style={{ backgroundColor: theme.light }}
                                                                 >
-                                                                    <Check className="w-4 h-4" style={{ color: theme.primary }} />
+                                                                    <Check className="w-4 h-4 text-[#8A6508]" />
                                                                 </div>
-                                                                <h3 className="font-bold text-neutral-900 leading-tight group-hover/link:text-primary-600 transition-colors">
+                                                                <h3 className="font-bold text-neutral-900 leading-tight group-hover/link:text-[#8A6508] transition-colors">
                                                                     {programName}
                                                                 </h3>
                                                             </Link>
@@ -593,8 +591,7 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                                                     href={department.externalUrl || `/departments/${department.slug}/${programSlug}`}
                                                                     target={department.externalUrl ? "_blank" : undefined}
                                                                     rel={department.externalUrl ? "noopener noreferrer" : undefined}
-                                                                    className="mt-auto flex items-center gap-2 text-sm font-bold group/btn"
-                                                                    style={{ color: theme.primary }}
+                                                                    className="mt-auto flex items-center gap-2 text-sm font-bold text-[#8A6508] hover:text-[#0B0B0B] transition-colors group/btn"
                                                                 >
                                                                     Learn More
                                                                     <span className="transition-transform group-hover/btn:translate-x-1">→</span>
@@ -618,7 +615,7 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                         <div className="space-y-6">
                             <div className="lg:sticky lg:top-24 space-y-6">
                                 <div
-                                    className="rounded-2xl p-6 shadow-lg text-white"
+                                    className="rounded-2xl p-6 shadow-lg text-white border border-[#D4A017]/40"
                                     style={{ background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})` }}
                                 >
                                     <h3 className="text-xl sm:text-2xl font-bold mb-6 font-display">
@@ -627,9 +624,9 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                     <div className="space-y-4">
                                         <a
                                             href={`tel:${department.contactPhone}`}
-                                            className="flex items-start gap-3 p-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all group min-h-[56px]"
+                                            className="flex items-start gap-3 p-3 rounded-xl bg-white/5 backdrop-blur-sm border border-[#D4A017]/25 hover:border-[#D4A017]/60 hover:bg-[#D4A017]/10 transition-all group min-h-[56px]"
                                         >
-                                            <div className="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center flex-shrink-0">
+                                            <div className="w-10 h-10 rounded-lg bg-[#D4A017]/15 border border-[#D4A017]/30 text-[#D4A017] flex items-center justify-center flex-shrink-0">
                                                 <Phone className="w-5 h-5" />
                                             </div>
                                             <div className="flex-1 min-w-0">
@@ -642,9 +639,9 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
 
                                         <a
                                             href={`mailto:${department.contactEmail}`}
-                                            className="flex items-start gap-3 p-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all group min-h-[56px]"
+                                            className="flex items-start gap-3 p-3 rounded-xl bg-white/5 backdrop-blur-sm border border-[#D4A017]/25 hover:border-[#D4A017]/60 hover:bg-[#D4A017]/10 transition-all group min-h-[56px]"
                                         >
-                                            <div className="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center flex-shrink-0">
+                                            <div className="w-10 h-10 rounded-lg bg-[#D4A017]/15 border border-[#D4A017]/30 text-[#D4A017] flex items-center justify-center flex-shrink-0">
                                                 <Mail className="w-5 h-5" />
                                             </div>
                                             <div className="flex-1 min-w-0">
@@ -655,8 +652,8 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                             </div>
                                         </a>
 
-                                        <div className="flex items-start gap-3 p-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20">
-                                            <div className="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center flex-shrink-0">
+                                        <div className="flex items-start gap-3 p-3 rounded-xl bg-white/5 backdrop-blur-sm border border-[#D4A017]/25">
+                                            <div className="w-10 h-10 rounded-lg bg-[#D4A017]/15 border border-[#D4A017]/30 text-[#D4A017] flex items-center justify-center flex-shrink-0">
                                                 <Users className="w-5 h-5" />
                                             </div>
                                             <div className="flex-1">
@@ -679,8 +676,7 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                                             href={department.externalUrl || "#inquiry-form"}
                                             target={department.externalUrl ? "_blank" : undefined}
                                             rel={department.externalUrl ? "noopener noreferrer" : undefined}
-                                            className="block w-full px-4 py-3 rounded-xl border-2 text-center font-semibold transition-all hover:shadow-md min-h-[48px] flex items-center justify-center"
-                                            style={{ borderColor: theme.primary, color: theme.primary, background: theme.light }}
+                                            className="block w-full px-4 py-3 rounded-xl border-2 border-[#0B0B0B] bg-[#D4A017] text-[#0B0B0B] hover:bg-[#E2BE4C] text-center font-bold transition-all hover:shadow-md min-h-[48px] flex items-center justify-center"
                                         >
                                             {department.externalUrl ? "Go to Job Portal" : "Apply Now"}
                                         </a>
@@ -698,10 +694,10 @@ export default function DepartmentPageContent({ department, theme, heroImage }: 
                     <div className="bg-white rounded-2xl border-2 border-neutral-200 p-6 sm:p-8 shadow-lg">
                         <div className="text-center mb-8">
                             <div
-                                className="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4 shadow-md"
+                                className="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4 shadow-md border border-[#D4A017]/40"
                                 style={{ backgroundColor: theme.light }}
                             >
-                                <Mail className="w-8 h-8" style={{ color: theme.primary }} />
+                                <Mail className="w-8 h-8 text-[#8A6508]" />
                             </div>
                             <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-3 font-display">
                                 Online Admission Inquiry

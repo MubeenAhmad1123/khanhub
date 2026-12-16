@@ -59,7 +59,7 @@ const TrustBadges = memo(function TrustBadges() {
     <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-4 pb-4 border-t border-b border-neutral-200">
       {trustBadges.map((badge, index) => (
         <div key={index} className="flex items-center gap-2">
-          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-success-100 text-success-600 flex items-center justify-center text-xs sm:text-sm font-bold">
+          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#FBF6E6] border border-[#D4A017]/50 text-[#8A6508] flex items-center justify-center text-xs sm:text-sm font-bold">
             {badge.icon}
           </div>
           <span className="text-xs sm:text-sm font-medium text-neutral-700">{badge.label}</span>
@@ -72,9 +72,9 @@ const TrustBadges = memo(function TrustBadges() {
 // Memoized Stats Card Component
 const StatsCard = memo(function StatsCard() {
   const stats = [
-    { value: '50,000+', label: 'Lives Impacted', color: 'text-primary-600' },
-    { value: '16+', label: 'Departments', color: 'text-success-600' },
-    { value: '24/7', label: 'Emergency', color: 'text-primary-600' },
+    { value: '50,000+', label: 'Lives Impacted', color: 'text-[#0B0B0B]' },
+    { value: '16+', label: 'Departments', color: 'text-[#8A6508]' },
+    { value: '24/7', label: 'Emergency', color: 'text-[#0B0B0B]' },
   ];
 
   return (
@@ -190,8 +190,8 @@ export function MissionSection() {
             <StatsCard />
 
             {/* Decorative Elements - Desktop Only */}
-            <div className="hidden lg:block absolute -bottom-4 -right-4 w-32 h-32 bg-primary-500/10 rounded-full blur-3xl -z-10" aria-hidden="true" />
-            <div className="hidden lg:block absolute -top-4 -left-4 w-32 h-32 bg-success-500/10 rounded-full blur-3xl -z-10" aria-hidden="true" />
+            <div className="hidden lg:block absolute -bottom-4 -right-4 w-32 h-32 bg-[#D4A017]/10 rounded-full blur-3xl -z-10" aria-hidden="true" />
+            <div className="hidden lg:block absolute -top-4 -left-4 w-32 h-32 bg-neutral-300/20 rounded-full blur-3xl -z-10" aria-hidden="true" />
           </motion.div>
 
           {/* RIGHT: Content */}
@@ -231,7 +231,7 @@ export function MissionSection() {
 
               <Link
                 href="/departments"
-                className="group px-6 sm:px-8 py-3 sm:py-4 bg-primary-500 hover:bg-primary-600 rounded-xl font-semibold text-white transition-all duration-300 hover:scale-105 shadow-primary-md hover:shadow-primary-lg inline-flex items-center justify-center gap-2 touch-manipulation min-h-[48px]"
+                className="group px-6 sm:px-8 py-3 sm:py-4 bg-[#0B0B0B] hover:bg-[#D4A017] text-white hover:text-[#0B0B0B] border border-[#D4A017]/50 rounded-xl font-semibold transition-all duration-300 hover:scale-105 shadow-md inline-flex items-center justify-center gap-2 touch-manipulation min-h-[48px]"
               >
                 <span className="text-sm sm:text-base">Explore Our Services</span>
                 <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />

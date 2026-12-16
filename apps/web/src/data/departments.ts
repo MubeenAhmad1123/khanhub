@@ -52,127 +52,33 @@ export const DEPARTMENT_CATEGORIES: DepartmentCategory[] = [
 ];
 
 // ── DEPARTMENT COLOR THEMES ──
-// Professional color palettes inspired by industry leaders
+// Unified Khan Hub Brand Palette (Black #0B0B0B / Gold #D4A017 / White #FFFFFF)
+const KHAN_HUB_UNIFIED_THEME = {
+  primary: '#0B0B0B',
+  secondary: '#1C1910',
+  accent: '#D4A017',
+  light: '#FBF6E6',
+  gradient: 'from-[#0B0B0B] to-[#1C1910]'
+} as const;
+
 export const DEPARTMENT_THEMES = {
-  'institute-health-sciences': {
-    primary: '#2563EB',      // Blue - Trust & Medical Excellence
-    secondary: '#1E40AF',
-    accent: '#60A5FA',
-    light: '#DBEAFE',
-    gradient: 'from-blue-600 to-blue-800'
-  },
-  'education': {
-    primary: '#059669',      // Green - Growth & Learning
-    secondary: '#047857',
-    accent: '#34D399',
-    light: '#D1FAE5',
-    gradient: 'from-emerald-600 to-green-700'
-  },
-  'medical-center': {
-    primary: '#DC2626',      // Red - Emergency & Healthcare (KEEP ORIGINAL)
-    secondary: '#B91C1C',
-    accent: '#F87171',
-    light: '#FEE2E2',
-    gradient: 'from-red-600 to-red-800'
-  },
-  'transport': {
-    primary: '#F59E0B',      // Amber - Movement & Energy
-    secondary: '#D97706',
-    accent: '#FBBF24',
-    light: '#FEF3C7',
-    gradient: 'from-amber-600 to-orange-600'
-  },
-  'surgical-services': {
-    primary: '#7C3AED',      // Purple - Precision & Excellence
-    secondary: '#6D28D9',
-    accent: '#A78BFA',
-    light: '#EDE9FE',
-    gradient: 'from-violet-600 to-purple-700'
-  },
-  'surgical-repair': {
-    primary: '#DB2777',      // Pink - Care & Restoration
-    secondary: '#BE185D',
-    accent: '#F472B6',
-    light: '#FCE7F3',
-    gradient: 'from-pink-600 to-rose-600'
-  },
-  'social-welfare': {
-    primary: '#0D9488',      // Teal - Community & Support
-    secondary: '#0F766E',
-    accent: '#2DD4BF',
-    light: '#CCFBF1',
-    gradient: 'from-teal-600 to-cyan-700'
-  },
-  'job-placement': {
-    primary: '#0EA5E9',      // Sky Blue - Opportunity & Career
-    secondary: '#0284C7',
-    accent: '#38BDF8',
-    light: '#E0F2FE',
-    gradient: 'from-sky-600 to-blue-600'
-  },
-  'skill-development': {
-    primary: '#EA580C',      // Orange - Skills & Training
-    secondary: '#C2410C',
-    accent: '#FB923C',
-    light: '#FFEDD5',
-    gradient: 'from-orange-600 to-amber-700'
-  },
-  'residential-services': {
-    primary: '#7C3AED',      // Purple - Housing & Development
-    secondary: '#6D28D9',
-    accent: '#A78BFA',
-    light: '#EDE9FE',
-    gradient: 'from-purple-600 to-violet-700'
-  },
-  'rehabilitation': {
-    primary: '#0891B2',      // Cyan - Recovery & Healing
-    secondary: '#0E7490',
-    accent: '#22D3EE',
-    light: '#CFFAFE',
-    gradient: 'from-cyan-600 to-sky-600'
-  },
-  'tourism': {
-    primary: '#16A34A',      // Green - Nature & Tourism
-    secondary: '#15803D',
-    accent: '#4ADE80',
-    light: '#DCFCE7',
-    gradient: 'from-green-600 to-emerald-700'
-  },
-  'marketing': {
-    primary: '#EF4444',      // Red - Energy & Marketing
-    secondary: '#DC2626',
-    accent: '#F87171',
-    light: '#FEE2E2',
-    gradient: 'from-red-500 to-rose-600'
-  },
-  'prosthetic-services': {
-    primary: '#4F46E5',      // Indigo - Technology & Innovation
-    secondary: '#4338CA',
-    accent: '#818CF8',
-    light: '#E0E7FF',
-    gradient: 'from-indigo-600 to-blue-700'
-  },
-  'enterprises': {
-    primary: '#7C3AED',      // Purple - Business & Enterprise
-    secondary: '#6D28D9',
-    accent: '#A78BFA',
-    light: '#EDE9FE',
-    gradient: 'from-purple-600 to-violet-800'
-  },
-  'sukoon-center': {
-    primary: '#14B8A6',      // Teal - Peace & Mental Health
-    secondary: '#0D9488',
-    accent: '#5EEAD4',
-    light: '#CCFBF1',
-    gradient: 'from-teal-600 to-emerald-600'
-  },
-  'it': {
-    primary: '#6366F1',      // Violet/Indigo - Modern Tech
-    secondary: '#4F46E5',
-    accent: '#818CF8',
-    light: '#EEF2FF',
-    gradient: 'from-indigo-500 to-indigo-800'
-  }
+  'institute-health-sciences': KHAN_HUB_UNIFIED_THEME,
+  'education': KHAN_HUB_UNIFIED_THEME,
+  'medical-center': KHAN_HUB_UNIFIED_THEME,
+  'transport': KHAN_HUB_UNIFIED_THEME,
+  'surgical-services': KHAN_HUB_UNIFIED_THEME,
+  'surgical-repair': KHAN_HUB_UNIFIED_THEME,
+  'social-welfare': KHAN_HUB_UNIFIED_THEME,
+  'job-placement': KHAN_HUB_UNIFIED_THEME,
+  'skill-development': KHAN_HUB_UNIFIED_THEME,
+  'residential-services': KHAN_HUB_UNIFIED_THEME,
+  'rehabilitation': KHAN_HUB_UNIFIED_THEME,
+  'tourism': KHAN_HUB_UNIFIED_THEME,
+  'marketing': KHAN_HUB_UNIFIED_THEME,
+  'prosthetic-services': KHAN_HUB_UNIFIED_THEME,
+  'enterprises': KHAN_HUB_UNIFIED_THEME,
+  'sukoon-center': KHAN_HUB_UNIFIED_THEME,
+  'it': KHAN_HUB_UNIFIED_THEME
 } as const;
 
 export const DEPARTMENTS: Department[] = [
@@ -191,7 +97,7 @@ export const DEPARTMENTS: Department[] = [
       { value: '24/7', label: 'Emergency' }
     ],
     isActive: true,
-    colorHex: '#DC2626',
+    colorHex: '#D4A017',
     programs: [
       {
         slug: 'emergency-services',
@@ -268,7 +174,7 @@ export const DEPARTMENTS: Department[] = [
       { value: '90%', label: 'Recovery' }
     ],
     isActive: true,
-    colorHex: '#0891B2',
+    colorHex: '#D4A017',
     programs: [
       {
         slug: 'physical-rehabilitation',
@@ -443,7 +349,7 @@ export const DEPARTMENTS: Department[] = [
       { value: '15M+', label: 'Students' }
     ],
     isActive: true,
-    colorHex: '#059669',
+    colorHex: '#D4A017',
     programs: [
       {
         slug: 'primary-education',
@@ -520,7 +426,7 @@ export const DEPARTMENTS: Department[] = [
       { value: '98%', label: 'Positive Feedback' }
     ],
     isActive: true,
-    colorHex: '#14B8A6',
+    colorHex: '#D4A017',
     programs: ['Individual Counseling', 'Group Therapy', 'Mindfulness Workshops', 'Yoga & Meditation'],
     facilities: ['Meditation Rooms', 'Therapy Suites', 'Relaxation Gardens'],
     contactPhone: '0300-6395220',
@@ -541,7 +447,7 @@ export const DEPARTMENTS: Department[] = [
       { value: '85%', label: 'Success Rate' }
     ],
     isActive: true,
-    colorHex: '#0EA5E9',
+    colorHex: '#D4A017',
     programs: [
       {
         slug: 'job-portal',
@@ -608,7 +514,7 @@ export const DEPARTMENTS: Department[] = [
       { value: '200+', label: 'Courses' }
     ],
     isActive: true,
-    colorHex: '#EA580C',
+    colorHex: '#D4A017',
     programs: ['IT Training', 'Welding & Fabrication', 'Electrical Work', 'Plumbing', 'Beautician Courses', 'Tailoring'],
     facilities: ['Training Workshops', 'Computer Labs', 'Practice Areas', 'Certification Centers'],
     contactPhone: '0300-6395220',
@@ -629,7 +535,7 @@ export const DEPARTMENTS: Department[] = [
       { value: '24/7', label: 'Available' }
     ],
     isActive: true,
-    colorHex: '#DB2777',
+    colorHex: '#D4A017',
     programs: ['Reconstructive Surgery', 'Cosmetic Surgery', 'Burn Unit', 'Trauma Surgery', 'Microsurgery'],
     facilities: ['Specialized Operating Theaters', 'Burn Unit', 'Recovery Rooms', 'Physiotherapy', 'Counseling Center'],
     contactPhone: '0300-6395220',
@@ -650,7 +556,7 @@ export const DEPARTMENTS: Department[] = [
       { value: '5M+', label: 'Licenses' }
     ],
     isActive: true,
-    colorHex: '#F59E0B',
+    colorHex: '#D4A017',
     programs: [
       {
         slug: 'driving-license',
@@ -705,7 +611,7 @@ export const DEPARTMENTS: Department[] = [
       { value: '95%', label: 'Success Rate' }
     ],
     isActive: true,
-    colorHex: '#7C3AED',
+    colorHex: '#D4A017',
     programs: ['General Surgery', 'Orthopedic Surgery', 'Cardiac Surgery', 'Neurosurgery', 'Laparoscopic Surgery'],
     facilities: ['Modern Operating Rooms', 'Recovery Wards', 'ICU', 'Surgical Equipment', 'Sterilization Units'],
     contactPhone: '0300-6395220',
@@ -726,7 +632,7 @@ export const DEPARTMENTS: Department[] = [
       { value: '95%', label: 'Satisfaction' }
     ],
     isActive: true,
-    colorHex: '#4F46E5',
+    colorHex: '#D4A017',
     programs: ['Custom Prosthetics', 'Orthotic Solutions', 'Adaptive Technology', 'Mobility Training'],
     facilities: ['Prosthetic Labs', 'Assessment Rooms', 'Training Centers'],
     contactPhone: '0300-6395220',
@@ -747,7 +653,7 @@ export const DEPARTMENTS: Department[] = [
       { value: '200K+', label: 'Units' }
     ],
     isActive: true,
-    colorHex: '#7C3AED',
+    colorHex: '#D4A017',
     programs: ['Affordable Housing', 'Urban Development', 'Building Permits', 'Infrastructure Development'],
     facilities: ['Planning Offices', 'Approval Centers', 'Display Centers', 'Customer Service'],
     contactPhone: '0300-6395220',
@@ -768,7 +674,7 @@ export const DEPARTMENTS: Department[] = [
       { value: '2M+', label: 'Visitors' }
     ],
     isActive: true,
-    colorHex: '#16A34A',
+    colorHex: '#D4A017',
     programs: ['Tourist Guides', 'Heritage Conservation', 'Tourism Promotion', 'Hospitality Training'],
     facilities: ['Information Centers', 'Tourist Facilitation Centers', 'Heritage Museums', 'Rest Areas'],
     contactPhone: '0300-6395220',
@@ -789,7 +695,7 @@ export const DEPARTMENTS: Department[] = [
       { value: '1K+', label: 'Businesses' }
     ],
     isActive: true,
-    colorHex: '#EF4444',
+    colorHex: '#D4A017',
     programs: ['Digital Marketing', 'Trade Fairs', 'Export Support', 'Brand Development', 'Market Analysis'],
     facilities: ['Marketing Centers', 'Exhibition Halls', 'Conference Rooms', 'Media Studios'],
     contactPhone: '0300-6395220',
@@ -810,7 +716,7 @@ export const DEPARTMENTS: Department[] = [
       { value: '500+', label: 'Jobs Created' }
     ],
     isActive: true,
-    colorHex: '#7C3AED',
+    colorHex: '#D4A017',
     programs: ['Startup Incubator', 'SME Support', 'Investment Network', 'Business Training'],
     facilities: ['Co-working Spaces', 'Meeting Rooms', 'Innovation Hubs'],
     contactPhone: '0300-6395220',
@@ -832,7 +738,7 @@ export const DEPARTMENTS: Department[] = [
       { value: '100%', label: 'Practical Training' }
     ],
     isActive: true,
-    colorHex: '#2563EB',
+    colorHex: '#D4A017',
     programs: ['Pharmacy Technician', 'LHV', 'CNA', 'OTT', 'MLT'],
     facilities: ['Modern Labs', 'Hostel Facility', 'Digital Library', 'Clinical Training'],
     contactPhone: '0300-6395220',
@@ -1139,7 +1045,7 @@ export const DEPARTMENTS: Department[] = [
       { value: '100+', label: 'Centers' }
     ],
     isActive: true,
-    colorHex: '#0D9488',
+    colorHex: '#D4A017',
     programs: [
       {
         slug: 'pension-programs',
@@ -1205,7 +1111,7 @@ export const DEPARTMENTS: Department[] = [
       { value: '500+', label: 'Devices' }
     ],
     isActive: true,
-    colorHex: '#6366F1',
+    colorHex: '#D4A017',
     programs: [
       {
         slug: 'internship',

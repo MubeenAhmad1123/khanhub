@@ -77,7 +77,7 @@ export default async function ProgramDetailPage({ params }: { params: Params }) 
         <main className="min-h-screen bg-neutral-50">
             {/* ── HERO SECTION ── */}
             <section
-                className="relative overflow-hidden"
+                className="relative overflow-hidden border-b-2 border-[#D4A017]/40"
                 style={{
                     background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`
                 }}
@@ -103,13 +103,13 @@ export default async function ProgramDetailPage({ params }: { params: Params }) 
                             <div className="flex flex-wrap gap-4">
                                 <a
                                     href="#enrollment"
-                                    className="px-8 py-4 bg-white text-neutral-900 rounded-xl font-bold hover:bg-neutral-100 transition-all shadow-lg"
+                                    className="px-8 py-4 bg-[#D4A017] text-[#0B0B0B] rounded-xl font-bold hover:bg-[#E2BE4C] transition-all shadow-lg"
                                 >
                                     Enroll Now
                                 </a>
                                 <Link
                                     href="/contact"
-                                    className="px-8 py-4 bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 rounded-xl font-bold hover:bg-white/20 transition-all"
+                                    className="px-8 py-4 bg-white/10 backdrop-blur-sm text-white border-2 border-[#D4A017]/50 rounded-xl font-bold hover:border-[#D4A017] hover:bg-[#D4A017]/15 transition-all"
                                 >
                                     Ask a Question
                                 </Link>
@@ -146,10 +146,10 @@ export default async function ProgramDetailPage({ params }: { params: Params }) 
                                         {(programData.features as string[]).map((feature: string, idx: number) => (
                                             <div key={idx} className="flex items-start gap-4">
                                                 <div
-                                                    className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                                                    className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border border-[#D4A017]/40"
                                                     style={{ backgroundColor: theme.light }}
                                                 >
-                                                    <Check className="w-5 h-5" style={{ color: theme.primary }} />
+                                                    <Check className="w-5 h-5 text-[#8A6508]" />
                                                 </div>
                                                 <span className="text-lg text-neutral-700 font-medium">{feature}</span>
                                             </div>
@@ -193,7 +193,7 @@ export default async function ProgramDetailPage({ params }: { params: Params }) 
                             )}
 
                             <div
-                                className="rounded-3xl p-8 text-white"
+                                className="rounded-3xl p-8 text-white border border-[#D4A017]/40"
                                 style={{ background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})` }}
                             >
                                 <h3 className="text-xl font-bold mb-6 font-display outline-none">

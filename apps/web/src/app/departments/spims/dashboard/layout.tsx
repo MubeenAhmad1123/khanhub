@@ -265,8 +265,8 @@ export default function SpimsDashboardLayout({ children }: { children: React.Rea
           </Link>
 
           <div className="flex items-center gap-4 mb-8">
-            <div className="w-12 h-12 rounded-2xl bg-white border-2 border-[#D4A017] p-1 flex items-center justify-center shadow-lg shadow-[#D4A017]/15 flex-shrink-0">
-              <img src="/logo.webp" alt="Khan Hub" className="w-full h-full object-contain" />
+            <div className="w-12 h-12 rounded-full bg-white border-2 border-[#D4A017] p-0.5 flex items-center justify-center overflow-hidden shadow-lg shadow-[#D4A017]/15 flex-shrink-0">
+              <img src="/logo-circle.webp" alt="Khan Hub" className="w-full h-full object-cover rounded-full" />
             </div>
             <div>
               <p className="font-black text-lg leading-tight tracking-tight text-white">
@@ -455,9 +455,14 @@ export default function SpimsDashboardLayout({ children }: { children: React.Rea
           >
             <Menu size={20} />
           </button>
-          <div className="flex flex-col items-center min-w-0">
-            <span className="font-black text-xs uppercase tracking-[0.2em] text-white truncate">SPIMS Grid</span>
-            <span className="text-[8px] font-bold text-[#D4A017] uppercase tracking-widest mt-0.5">Academic Network</span>
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="w-8 h-8 rounded-full bg-white border border-[#D4A017] p-0.5 overflow-hidden flex-shrink-0">
+              <img src="/logo-circle.webp" alt="Khan Hub" className="w-full h-full object-cover rounded-full" />
+            </div>
+            <div className="flex flex-col items-start min-w-0">
+              <span className="font-black text-xs uppercase tracking-[0.2em] text-white truncate">SPIMS Grid</span>
+              <span className="text-[8px] font-bold text-[#D4A017] uppercase tracking-widest mt-0.5">Academic Network</span>
+            </div>
           </div>
           <div className="flex items-center gap-2 flex-shrink-0">
             {user?.uid && <StaffNotifications uid={user.uid} dept="spims" />}

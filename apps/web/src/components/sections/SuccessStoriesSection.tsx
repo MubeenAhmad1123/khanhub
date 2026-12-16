@@ -21,8 +21,8 @@ export const SuccessStoriesSection: React.FC = () => {
         <section className="section bg-white overflow-hidden" id="success-stories">
             <div className="section-inner relative">
                 {/* Decorative elements */}
-                <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary-100/30 blur-3xl rounded-full pointer-events-none" />
-                <div className="absolute -bottom-12 -left-12 w-48 h-48 bg-success-100/20 blur-3xl rounded-full pointer-events-none" />
+                <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#D4A017]/15 blur-3xl rounded-full pointer-events-none" />
+                <div className="absolute -bottom-12 -left-12 w-48 h-48 bg-neutral-200/40 blur-3xl rounded-full pointer-events-none" />
 
                 <div className="relative z-10">
                     <SectionHeader
@@ -47,7 +47,7 @@ export const SuccessStoriesSection: React.FC = () => {
                     <div className="mt-16 text-center animate-fade-in" style={{ animationDelay: '0.6s', animationFillMode: 'forwards' }}>
                         <button
                             onClick={() => setIsSelectorOpen(true)}
-                            className="group inline-flex items-center gap-2 bg-neutral-900 text-white px-8 py-4 rounded-xl font-bold transition-all duration-300 hover:bg-primary-600 hover:shadow-xl hover:shadow-primary-500/20 active:scale-95"
+                            className="group inline-flex items-center gap-2 bg-[#0B0B0B] text-[#D4A017] border border-[#D4A017]/50 px-8 py-4 rounded-xl font-bold transition-all duration-300 hover:bg-[#D4A017] hover:text-[#0B0B0B] hover:shadow-xl active:scale-95 cursor-pointer"
                         >
                             <span>Read More Success Stories</span>
                             <svg

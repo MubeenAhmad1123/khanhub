@@ -107,7 +107,7 @@ export default function DepartmentsListingClient() {
 
                 {/* Ambient blurs */}
                 <div className="absolute top-10 left-10 w-64 sm:w-72 h-64 sm:h-72 bg-primary-500 rounded-full blur-3xl opacity-[0.06] pointer-events-none" aria-hidden="true" />
-                <div className="absolute bottom-10 right-10 w-80 sm:w-96 h-80 sm:h-96 bg-success-500 rounded-full blur-3xl opacity-[0.06] pointer-events-none" aria-hidden="true" />
+                <div className="absolute bottom-10 right-10 w-80 sm:w-96 h-80 sm:h-96 bg-[#D4A017] rounded-full blur-3xl opacity-[0.08] pointer-events-none" aria-hidden="true" />
 
                 <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     {/* Badge */}
@@ -119,7 +119,7 @@ export default function DepartmentsListingClient() {
                     {/* Title */}
                     <h1 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-neutral-900 mb-4 leading-tight">
                         Our{' '}
-                        <span className="bg-gradient-to-r from-primary-600 to-success-600 bg-clip-text text-transparent">
+                        <span className="bg-gradient-to-r from-[#0B0B0B] to-[#8A6508] bg-clip-text text-transparent">
                             Departments
                         </span>
                     </h1>

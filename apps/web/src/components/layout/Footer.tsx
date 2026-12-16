@@ -105,6 +105,8 @@ export default function Footer() {
             </div>
             <ul className="space-y-3.5">
               {[
+                { label: 'Organogram', href: '/organogram' },
+                { label: 'Leadership', href: '/leadership' },
                 { label: 'Media', href: '/media' },
                 { label: 'About Us', href: '/about' },
                 { label: 'Certificates', href: '/certificates' },
@@ -124,7 +126,7 @@ export default function Footer() {
           {/* ── Services ── */}
           <div>
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-1 h-6 bg-success-500 rounded-full" aria-hidden="true" />
+              <div className="w-1 h-6 bg-[#D4A017] rounded-full" aria-hidden="true" />
               <h4 className="font-black text-xs uppercase tracking-widest text-white">Services</h4>
             </div>
             <ul className="space-y-3.5">

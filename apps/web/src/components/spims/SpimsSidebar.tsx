@@ -31,8 +31,8 @@ export default function SpimsSidebar({ role, studentId }: { role: SpimsRole; stu
   return (
     <aside className="w-64 bg-[#0B0B0B] text-white border-r border-white/10 flex-shrink-0 flex flex-col min-h-screen">
       <div className="p-6 border-b border-white/10 flex items-center gap-3">
-        <div className="w-9 h-9 rounded-lg bg-white border border-[#D4A017] p-1 flex items-center justify-center flex-shrink-0">
-          <img src="/logo.webp" alt="Khan Hub" className="w-full h-full object-contain" />
+        <div className="w-10 h-10 rounded-full bg-white border border-[#D4A017] p-0.5 flex items-center justify-center overflow-hidden flex-shrink-0">
+          <img src="/logo-circle.webp" alt="Khan Hub" className="w-full h-full object-cover rounded-full" />
         </div>
         <span className="font-bold text-[#D4A017] text-lg">Spims Portal</span>
       </div>

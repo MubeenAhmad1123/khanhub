@@ -82,4 +82,6 @@ export interface DepartmentTheme {
     primary: string;
     secondary: string;
     light: string;
+    accent?: string;
+    gradient?: string;
 }

@@ -271,17 +271,22 @@ export default function SpimsStudentsListPage() {
       </div>
 
       {/* Responsive Content */}
-      <div className="bg-gray-50/50 rounded-[2.5rem] overflow-hidden md:border border-gray-100">
-        {/* Desktop/Tablet Table View */}
-        <div className="hidden sm:block overflow-x-auto">
+      <div className="bg-gray-50/50 rounded-[2rem] md:rounded-[2.5rem] md:border border-gray-100">
+        {/* Desktop Table View */}
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="SPIMS students directory"
+          className="hidden lg:block overflow-x-auto rounded-[2.5rem]"
+        >
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-white border-b border-gray-100">
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-gray-400">Roll No / Student ID</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-gray-400">Student Name</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-gray-400">Course</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-gray-400">Session</th>
-                <th className="px-6 py-5 text-[10px] font-black uppercase tracking-widest text-gray-400 text-right">Action</th>
+                <th className="px-4 py-4 xl:px-6 xl:py-5 text-[10px] font-black uppercase tracking-widest text-gray-400 whitespace-nowrap">Roll No / Student ID</th>
+                <th className="px-4 py-4 xl:px-6 xl:py-5 text-[10px] font-black uppercase tracking-widest text-gray-400">Student Name</th>
+                <th className="px-4 py-4 xl:px-6 xl:py-5 text-[10px] font-black uppercase tracking-widest text-gray-400">Course</th>
+                <th className="px-4 py-4 xl:px-6 xl:py-5 text-[10px] font-black uppercase tracking-widest text-gray-400 whitespace-nowrap">Session</th>
+                <th className="sticky right-0 bg-white px-4 py-4 xl:px-6 xl:py-5 text-[10px] font-black uppercase tracking-widest text-gray-400 text-right whitespace-nowrap">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
@@ -294,25 +299,25 @@ export default function SpimsStudentsListPage() {
               ) : (
                 filtered.map((st) => (
                   <tr key={st.id} className="bg-white hover:bg-gray-50/80 transition-all group">
-                    <td className="px-6 py-5">
-                      <span className="text-[10px] font-black bg-[#F7F7F5] text-[#8A6608] px-3 py-1 rounded-lg">
+                    <td className="px-4 py-4 xl:px-6 xl:py-5 whitespace-nowrap">
+                      <span className="inline-block text-[10px] font-black bg-[#F7F7F5] text-[#8A6608] px-3 py-1 rounded-lg whitespace-nowrap">
                         {st.rollNo || '—'} / {st.studentId || '—'}
                       </span>
                     </td>
-                    <td className="px-6 py-5">
-                      <div className="flex flex-col">
-                        <span className="text-sm font-black text-gray-900 leading-none mb-1 flex items-center gap-2 flex-wrap">
-                          {st.name}
+                    <td className="px-4 py-4 xl:px-6 xl:py-5 min-w-0">
+                      <div className="flex flex-col min-w-0">
+                        <span className="text-sm font-black text-gray-900 leading-snug mb-1 flex items-center gap-2 flex-wrap">
+                          <span className="break-words">{st.name}</span>
                           {st.isVirtual && (
-                            <span className="text-[8px] bg-amber-100 text-amber-600 px-1.5 py-0.5 rounded-md border border-amber-200 uppercase">
+                            <span className="text-[8px] bg-amber-100 text-amber-600 px-1.5 py-0.5 rounded-md border border-amber-200 uppercase whitespace-nowrap">
                               Login Only
                             </span>
                           )}
-                          <span className={`text-[8px] px-1.5 py-0.5 rounded-md border uppercase font-black ${(st.activity || 'Active') === 'Active' ? 'bg-emerald-50 text-emerald-600 border-emerald-200' : 'bg-gray-100 text-gray-500 border-gray-200'}`}>
+                          <span className={`text-[8px] px-1.5 py-0.5 rounded-md border uppercase font-black whitespace-nowrap ${(st.activity || 'Active') === 'Active' ? 'bg-emerald-50 text-emerald-600 border-emerald-200' : 'bg-gray-100 text-gray-500 border-gray-200'}`}>
                             {st.activity || 'Active'}
                           </span>
                           {st.status && st.status !== 'Active' && st.status !== 'Inactive' && (
-                            <span className="text-[8px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded-md border border-blue-200 uppercase font-black">
+                            <span className="text-[8px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded-md border border-blue-200 uppercase font-black whitespace-nowrap">
                               {st.status}
                             </span>
                           )}
@@ -320,18 +325,18 @@ export default function SpimsStudentsListPage() {
                         <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{st.contact || (st as any).phone || 'N/A'}</span>
                       </div>
                     </td>
-                    <td className="px-6 py-5">
-                      <span className="text-[10px] font-black uppercase text-gray-500 tracking-tight">{st.course}</span>
+                    <td className="px-4 py-4 xl:px-6 xl:py-5">
+                      <span className="text-[10px] font-black uppercase text-gray-500 tracking-tight break-words">{st.course}</span>
                     </td>
-                    <td className="px-6 py-5">
-                      <span className="text-[10px] font-black uppercase text-gray-400 tracking-wider font-mono">{st.session}</span>
+                    <td className="px-4 py-4 xl:px-6 xl:py-5 whitespace-nowrap">
+                      <span className="text-[10px] font-black uppercase text-gray-400 tracking-wider font-mono whitespace-nowrap">{st.session}</span>
                     </td>
-                    <td className="px-6 py-5 text-right">
+                    <td className="sticky right-0 bg-white group-hover:bg-gray-50/95 px-4 py-4 xl:px-6 xl:py-5 text-right whitespace-nowrap">
                       <Link
                         href={`/departments/spims/dashboard/admin/students/${st.id}`}
-                        className="inline-flex items-center gap-2 bg-[#0B0B0B] text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-black/10 transition-all duration-300 hover:scale-105 active:scale-95"
+                        className="inline-flex items-center justify-center gap-1.5 bg-[#0B0B0B] text-white hover:bg-[#D4A017] hover:text-[#0B0B0B] px-3.5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap shrink-0 shadow-sm transition-all duration-200 hover:scale-105 active:scale-95"
                       >
-                        Profile
+                        <span>Profile</span>
                       </Link>
                     </td>
                   </tr>
@@ -341,8 +346,8 @@ export default function SpimsStudentsListPage() {
           </table>
         </div>
 
-        {/* Improved Mobile View - No fixed height to allow full page scroll */}
-        <div className="sm:hidden space-y-4">
+        {/* Mobile & Tablet Card View */}
+        <div className="lg:hidden space-y-3 sm:space-y-4">
           {filtered.length === 0 ? (
              <div className="py-20 text-center bg-white rounded-[2rem] border border-dashed border-gray-200">
                 <p className="text-gray-400 font-bold uppercase text-[10px] tracking-widest">No students found</p>
@@ -352,35 +357,36 @@ export default function SpimsStudentsListPage() {
               <Link 
                 href={`/departments/spims/dashboard/admin/students/${st.id}`}
                 key={st.id} 
-                className="bg-white p-5 rounded-[2rem] border border-gray-100 shadow-sm active:scale-[0.97] transition-all flex items-center justify-between gap-4 group hover:border-[#D4A017]/50"
+                className="bg-white p-4 sm:p-5 rounded-2xl sm:rounded-[2rem] border border-gray-100 shadow-sm active:scale-[0.98] transition-all flex items-center justify-between gap-3 sm:gap-4 group hover:border-[#D4A017]/50"
               >
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[9px] font-black bg-[#F7F7F5] text-[#8A6608] px-2 py-0.5 rounded-md">
+                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span className="text-[9px] font-black bg-[#F7F7F5] text-[#8A6608] px-2 py-0.5 rounded-md whitespace-nowrap">
                       {st.rollNo || '—'} / {st.studentId || '—'}
                     </span>
-                    <span className="text-[8px] font-black uppercase text-gray-400 tracking-tighter">{st.course}</span>
+                    <span className="text-[9px] font-black uppercase text-gray-400 tracking-tight break-words">{st.course}</span>
                   </div>
                   <h3 className="text-sm font-black text-gray-900 truncate mb-1 flex items-center gap-2">
-                    {st.name}
+                    <span className="truncate">{st.name}</span>
                     {st.isVirtual && (
-                      <span className="text-[7px] bg-amber-100 text-amber-600 px-1 py-0.5 rounded-md border border-amber-200 uppercase font-black">
+                      <span className="text-[7px] bg-amber-100 text-amber-600 px-1 py-0.5 rounded-md border border-amber-200 uppercase font-black shrink-0">
                         Login Only
                       </span>
                     )}
                   </h3>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className="text-[8px] font-black uppercase text-gray-500">{st.session}</span>
+                    <span className="text-[9px] font-black uppercase text-gray-500 whitespace-nowrap">{st.session}</span>
                     <span className="w-0.5 h-0.5 rounded-full bg-gray-300" />
-                    <span className="text-[8px] font-black text-gray-400 uppercase">
+                    <span className="text-[9px] font-black text-gray-400 uppercase whitespace-nowrap">
                       {(st.activity || 'Active')} {st.status && st.status !== 'Active' && st.status !== 'Inactive' ? `• ${st.status}` : ''}
                     </span>
-                    <span className="text-[8px] font-black text-gray-400 font-mono">{st.contact || (st as any).phone || 'N/A'}</span>
+                    <span className="text-[9px] font-black text-gray-400 font-mono whitespace-nowrap">{st.contact || (st as any).phone || 'N/A'}</span>
                   </div>
                 </div>
-                <div className="shrink-0 w-10 h-10 flex items-center justify-center rounded-2xl bg-gray-50 text-gray-400 group-active:bg-[#0B0B0B] group-active:text-white transition-all transform group-hover:translate-x-1">
-                  <ArrowRight size={18} />
-                </div>
+                <span className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0B0B0B] text-white group-hover:bg-[#D4A017] group-hover:text-[#0B0B0B] text-[10px] font-black uppercase tracking-wider whitespace-nowrap transition-colors">
+                  <span>Profile</span>
+                  <ArrowRight size={13} />
+                </span>
               </Link>
             ))
           )}

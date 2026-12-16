@@ -46,7 +46,7 @@ export default function InquiryForm({ department }: InquiryFormProps) {
     return (
       <div className="text-center py-10">
         <div className="text-5xl mb-3">✅</div>
-        <h3 className="font-display font-semibold text-white text-lg mb-1">Inquiry Submitted!</h3>
+        <h3 className="font-display font-semibold text-neutral-900 text-lg mb-1">Inquiry Submitted!</h3>
         <p className="text-neutral-500 text-sm mb-6">Our team will reach out to you shortly.</p>
 
         <div className="flex flex-col gap-3">
@@ -65,7 +65,7 @@ export default function InquiryForm({ department }: InquiryFormProps) {
               setSuccess(false);
               setForm({ name: '', email: '', phone: '', message: '' });
             }}
-            className="text-neutral-500 hover:text-white text-xs font-medium transition-colors"
+            className="text-neutral-600 hover:text-neutral-900 text-xs font-medium transition-colors"
           >
             Submit Another Inquiry
           </button>

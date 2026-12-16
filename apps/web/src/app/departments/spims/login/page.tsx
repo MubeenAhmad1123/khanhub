@@ -50,8 +50,8 @@ export default function SpimsLoginPage() {
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(212,160,23,0.16),transparent_60%)]" aria-hidden="true" />
       <div className="relative z-10 w-full max-w-lg bg-white p-6 sm:p-10 rounded-[2rem] sm:rounded-[2.5rem] shadow-2xl border-2 border-[#D4A017]/50 flex flex-col gap-7 sm:gap-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
         <div className="text-center">
-          <div className="w-16 h-16 rounded-2xl bg-white border-2 border-[#D4A017] p-1.5 mx-auto mb-4 shadow-md flex items-center justify-center">
-            <img src="/logo.webp" alt="Khan Hub" className="w-full h-full object-contain" />
+          <div className="w-16 h-16 rounded-full bg-white border-2 border-[#D4A017] p-0.5 mx-auto mb-4 shadow-md flex items-center justify-center overflow-hidden">
+            <img src="/logo-circle.webp" alt="Khan Hub" className="w-full h-full object-cover rounded-full" />
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-[#0B0B0B] tracking-tight mb-2">SPIMS Portal</h1>
           <p className="text-[#8A6508] font-black uppercase text-xs tracking-[0.3em]">College Access</p>
