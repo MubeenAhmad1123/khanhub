@@ -8,6 +8,7 @@ import SocialMediaSidebar from '@/components/SocialMediaSidebar';
 import FloatingAffiliateButton from '@/components/FloatingAffiliateButton';
 import FloatingDonateButton from '@/components/FloatingDonateButton';
 import LogoCutoutReveal from '@/components/ui/LogoCutoutReveal';
+import WinterSnowfall from '@/components/ui/WinterSnowfall';
 
 export default function ConditionalShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
@@ -56,6 +57,7 @@ export default function ConditionalShell({ children }: { children: React.ReactNo
 
   return (
     <>
+      <WinterSnowfall />
       <LogoCutoutReveal />
       <Navbar />
       <main className="min-h-screen">
