@@ -660,12 +660,12 @@ html {
   0% {
     clip-path: circle(0% at 50% 50%);
     opacity: 0.9;
-    transform: scale(0.92);
+    transform: scale(0.9);
   }
-  45% {
+  50% {
     clip-path: circle(56% at 50% 50%);
     opacity: 1;
-    transform: scale(1.02);
+    transform: scale(1.03);
   }
   100% {
     clip-path: circle(75% at 50% 50%);
@@ -677,65 +677,134 @@ html {
 @keyframes kh-cutout-curtain-open {
   0% {
     opacity: 1;
-    clip-path: circle(145% at 50% 50%);
+    transform: scale(1);
   }
-  38% {
+  62% {
     opacity: 1;
-    clip-path: circle(145% at 50% 50%);
+    transform: scale(1);
   }
   100% {
     opacity: 0;
-    clip-path: circle(0% at 50% 50%);
+    transform: scale(1.08);
   }
 }
 
-@keyframes kh-cutout-badge-pop {
+@keyframes kh-cutout-medallion-iris {
   0% {
     opacity: 0;
-    transform: scale(0.78);
+    transform: scale(0.72) rotate(-8deg);
     clip-path: circle(0% at 50% 50%);
   }
-  28% {
+  30% {
     opacity: 1;
-    transform: scale(1.04);
-    clip-path: circle(55% at 50% 50%);
+    transform: scale(1.05) rotate(0deg);
+    clip-path: circle(54% at 50% 50%);
   }
-  72% {
+  68% {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(1) rotate(0deg);
     clip-path: circle(75% at 50% 50%);
   }
   100% {
     opacity: 0;
-    transform: scale(1.12);
+    transform: scale(1.16);
     clip-path: circle(75% at 50% 50%);
+  }
+}
+
+@keyframes kh-cutout-wordmark-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+    letter-spacing: 0.45em;
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.35em;
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes kh-cutout-ring-rotate {
+  0% {
+    transform: rotate(0deg) scale(0.86);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+    transform: rotate(60deg) scale(1);
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: rotate(240deg) scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes kh-cutout-ripple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
   }
 }
 
 @keyframes kh-cutout-gold-sweep {
   0% {
-    transform: translateX(-160%) skewX(-24deg);
+    transform: translateX(-180%) skewX(-24deg);
   }
   100% {
-    transform: translateX(220%) skewX(-24deg);
+    transform: translateX(240%) skewX(-24deg);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .kh-cutout-hero {
-    animation: kh-cutout-aperture 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: kh-cutout-aperture 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .kh-cutout-curtain {
-    animation: kh-cutout-curtain-open 1.55s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+    animation: kh-cutout-curtain-open 1.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
   }
 
-  .kh-cutout-badge {
-    animation: kh-cutout-badge-pop 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  .kh-cutout-medallion {
+    animation: kh-cutout-medallion-iris 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .kh-cutout-wordmark {
+    animation: kh-cutout-wordmark-rise 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .kh-cutout-ring {
+    animation: kh-cutout-ring-rotate 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .kh-cutout-ripple {
+    animation: kh-cutout-ripple 1.25s 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   .kh-cutout-sweep {
-    animation: kh-cutout-gold-sweep 1.1s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: kh-cutout-gold-sweep 1.05s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .kh-cutout-hero-sweep {
+    animation: kh-cutout-gold-sweep 1.4s 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 }
 

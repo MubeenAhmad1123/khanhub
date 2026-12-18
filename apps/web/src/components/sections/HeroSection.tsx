@@ -177,6 +177,11 @@ const ImageCarousel = memo(function ImageCarousel() {
               )}
             </motion.div>
           </AnimatePresence>
+          {/* Subtle Gold Cutout Gleam Sweep */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#D4A017]/30 to-transparent kh-cutout-hero-sweep"
+          />
         </div>
       </div>
 

@@ -4,10 +4,10 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 
-const INTRO_STORAGE_KEY = 'kh_logo_cutout_intro_v1';
+const INTRO_STORAGE_KEY = 'kh_logo_cutout_intro_v2';
 
 /**
- * Non-blocking circular logo cutout reveal animation.
+ * Circular iris logo cutout reveal animation.
  * Plays once per browser session on the homepage, respects prefers-reduced-motion,
  * and never blocks SSR content or LCP on inner/blog pages.
  */
@@ -33,7 +33,7 @@ export default function LogoCutoutReveal() {
     setVisible(true);
     const timer = window.setTimeout(() => {
       setVisible(false);
-    }, 1650);
+    }, 1850);
 
     return () => window.clearTimeout(timer);
   }, [pathname]);
@@ -43,7 +43,7 @@ export default function LogoCutoutReveal() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-[70] pointer-events-none flex items-center justify-center bg-[#0B0B0B] kh-cutout-curtain"
+      className="fixed inset-0 z-[70] pointer-events-none flex items-center justify-center bg-[#0B0B0B] overflow-hidden kh-cutout-curtain"
       onAnimationEnd={(e) => {
         if (e.target === e.currentTarget) {
           setVisible(false);
@@ -52,29 +52,49 @@ export default function LogoCutoutReveal() {
     >
       {/* Subtle Radial Gold Backdrop */}
       <div
-        className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,160,23,0.22)_0%,transparent_58%)]"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,160,23,0.26)_0%,rgba(212,160,23,0.06)_36%,transparent_65%)]"
       />
 
-      {/* Centered Circular Cutout Badge */}
-      <div className="relative flex flex-col items-center gap-4 kh-cutout-badge">
-        <div className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-white p-1 border-4 border-[#D4A017] shadow-[0_0_50px_rgba(212,160,23,0.45)] overflow-hidden">
-          <Image
-            src="/logo-circle.webp"
-            alt=""
-            width={160}
-            height={160}
-            priority
-            className="w-full h-full object-cover rounded-full"
+      {/* Centered Circular Cutout Ensemble */}
+      <div className="relative flex flex-col items-center gap-5">
+        <div className="relative flex items-center justify-center">
+          {/* Expanding Gold Shockwave Ring */}
+          <div className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full border-2 border-[#D4A017]/60 kh-cutout-ripple" />
+
+          {/* Rotating Conic Gold Precision Halo */}
+          <div
+            className="absolute -inset-3 rounded-full kh-cutout-ring"
+            style={{
+              background:
+                'conic-gradient(from 0deg, #D4A017, transparent 35%, #F5E7B8 55%, transparent 78%, #D4A017)',
+              padding: '2px',
+              WebkitMask:
+                'radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px))',
+              mask: 'radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px))',
+            }}
           />
-          {/* Diagonal Gold Sheen Sweep */}
-          <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#D4A017]/50 to-transparent kh-cutout-sweep" />
+
+          {/* Circular Iris Cutout Medallion */}
+          <div className="relative w-32 h-32 sm:w-44 sm:h-44 rounded-full bg-white p-1 border-4 border-[#D4A017] shadow-[0_0_60px_rgba(212,160,23,0.5)] overflow-hidden kh-cutout-medallion">
+            <Image
+              src="/logo-circle.webp"
+              alt=""
+              width={176}
+              height={176}
+              priority
+              className="w-full h-full object-cover rounded-full"
+            />
+            {/* Metallic Diagonal Gold Gleam */}
+            <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#D4A017]/60 to-transparent kh-cutout-sweep" />
+          </div>
         </div>
 
-        <div className="text-center">
-          <p className="font-display font-extrabold text-sm sm:text-base tracking-[0.35em] uppercase text-[#D4A017]">
+        {/* Crisp Brand Wordmark */}
+        <div className="text-center kh-cutout-wordmark">
+          <p className="font-display font-extrabold text-base sm:text-lg uppercase text-[#D4A017] drop-shadow-[0_2px_10px_rgba(212,160,23,0.35)]">
             KHAN HUB
           </p>
-          <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-300 mt-1">
+          <p className="text-[11px] font-semibold tracking-[0.24em] uppercase text-neutral-300 mt-1">
             Dreams into Reality
           </p>
         </div>
