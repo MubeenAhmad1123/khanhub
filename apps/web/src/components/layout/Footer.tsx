@@ -101,7 +101,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-3 mb-6">
               <div className="w-1 h-6 bg-[#D4A017] rounded-full" aria-hidden="true" />
-              <h4 className="font-black text-xs uppercase tracking-widest text-white">Organization</h4>
+              <p className="font-black text-xs uppercase tracking-widest text-white">Organization</p>
             </div>
             <ul className="space-y-3.5">
               {[
@@ -128,12 +128,12 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-3 mb-6">
               <div className="w-1 h-6 bg-[#D4A017] rounded-full" aria-hidden="true" />
-              <h4 className="font-black text-xs uppercase tracking-widest text-white">Services</h4>
+              <p className="font-black text-xs uppercase tracking-widest text-white">Services</p>
             </div>
             <ul className="space-y-3.5">
               <li className="flex items-center gap-3 group">
                 <div className="w-1.5 h-1.5 rounded-full bg-neutral-500 group-hover:bg-[#D4A017] transition-all duration-300 group-hover:scale-125" aria-hidden="true" />
-                <Link href="/donate" className="text-neutral-300 hover:text-[#D4A017] text-sm transition-all duration-300 group-hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] rounded">
+                <Link href="/donate" prefetch={false} className="text-neutral-300 hover:text-[#D4A017] text-sm transition-all duration-300 group-hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] rounded">
                   Donate
                 </Link>
               </li>
@@ -156,7 +156,7 @@ export default function Footer() {
           <div className="space-y-6">
             <div className="flex items-center gap-3">
               <div className="w-1 h-6 bg-[#D4A017] rounded-full" aria-hidden="true" />
-              <h4 className="font-black text-xs uppercase tracking-widest text-white">Contact Us</h4>
+              <p className="font-black text-xs uppercase tracking-widest text-white">Contact Us</p>
             </div>
             <ul className="space-y-4">
               <li className="flex items-center gap-4 group hover:translate-x-1 transition-transform">
@@ -198,17 +198,18 @@ export default function Footer() {
                   className={`relative w-11 h-11 rounded-xl bg-[#171717] border border-[#262626] flex items-center justify-center text-neutral-200 transition-all duration-300 hover:scale-105 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] ${hoverClass}`}
                   aria-label={label}
                 >
-                  <Icon className="w-5 h-5" />
+                  <Icon className="w-5 h-5" aria-hidden="true" />
                 </a>
               ))}
 
               {/* Dashboard Login Button */}
               <Link
                 href="/auth/signin"
+                prefetch={false}
                 className="flex items-center justify-center w-11 h-11 rounded-xl bg-[#171717] text-[#D4A017] hover:bg-[#D4A017] hover:text-[#0B0B0B] transition-all border border-[#D4A017]/50 shadow-sm group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 aria-label="Dashboard Login"
               >
-                <CgLogIn className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                <CgLogIn className="w-5 h-5 group-hover:scale-110 transition-transform" aria-hidden="true" />
               </Link>
 
               {/* Mobile App Button */}
@@ -278,15 +279,15 @@ function FooterDropdown({ title, children }: { title: string; children: React.Re
       >
         <div className="flex items-center gap-4">
           <div className="w-1.5 h-8 bg-[#D4A017] rounded-full" aria-hidden="true" />
-          <h4 className="text-white font-black text-lg sm:text-xl tracking-tight transition-colors group-hover:text-[#D4A017]">
+          <span className="text-white font-black text-lg sm:text-xl tracking-tight transition-colors group-hover:text-[#D4A017]">
             {title}
-          </h4>
+          </span>
         </div>
-        <div className="flex items-center justify-center w-10 h-10 rounded-full bg-[#1C1C1C] border border-[#262626] group-hover:bg-[#D4A017] group-hover:border-[#D4A017] transition-all duration-300 shadow-sm">
+        <div className="flex items-center justify-center w-10 h-10 rounded-full bg-[#1C1C1C] border border-[#262626] group-hover:bg-[#D4A017] group-hover:border-[#D4A017] transition-all duration-300 shadow-sm" aria-hidden="true">
           {isOpen ? (
-            <ChevronUp className="w-5 h-5 text-white group-hover:text-[#0B0B0B] transition-colors" />
+            <ChevronUp className="w-5 h-5 text-white group-hover:text-[#0B0B0B] transition-colors" aria-hidden="true" />
           ) : (
-            <ChevronDown className="w-5 h-5 text-white group-hover:text-[#0B0B0B] transition-colors" />
+            <ChevronDown className="w-5 h-5 text-white group-hover:text-[#0B0B0B] transition-colors" aria-hidden="true" />
           )}
         </div>
       </button>

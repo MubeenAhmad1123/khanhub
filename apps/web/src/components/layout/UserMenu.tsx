@@ -44,6 +44,7 @@ export default function UserMenu() {
         return (
             <Link
                 href="/auth/signin"
+                prefetch={false}
                 className="px-4 lg:px-5 py-2.5 bg-[#D4A017] hover:bg-[#B88912] text-[#0B0B0B] rounded-xl font-black shadow-md shadow-[#D4A017]/20 hover:scale-105 transition-all duration-300 inline-flex items-center gap-2 group whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
                 <div className="w-6 h-6 rounded-lg bg-[#0B0B0B]/15 flex items-center justify-center group-hover:rotate-12 transition-transform">
@@ -132,7 +133,7 @@ export default function UserMenu() {
                             </svg>
                             <span className="text-sm font-medium text-neutral-700 group-hover:text-[#0B0B0B]">My Profile</span>
                         </Link>
-                        <Link href={dashboardHref} role="menuitem" className="flex items-center gap-3 px-4 py-3 hover:bg-[#F7F7F5] transition-colors group" onClick={() => setIsOpen(false)}>
+                        <Link href={dashboardHref} prefetch={false} role="menuitem" className="flex items-center gap-3 px-4 py-3 hover:bg-[#F7F7F5] transition-colors group" onClick={() => setIsOpen(false)}>
                             <svg className="w-5 h-5 text-neutral-500 group-hover:text-[#0B0B0B]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
                             </svg>

@@ -1,54 +1,100 @@
-// src/hooks/useAuth.ts (CREATE THIS FILE)
+// src/hooks/useAuth.ts
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import type { User } from 'firebase/auth';
 import {
-    User,
-    signInWithPopup,
-    signOut as firebaseSignOut,
-    onAuthStateChanged
-} from 'firebase/auth';
-import { auth, googleProvider } from '@/lib/firebase';
+    isAuthActiveRoute,
+    setFirebaseAuthHint,
+    shouldLoadFirebaseAuth,
+} from '@/lib/auth/shouldLoadAuth';
 
 export function useAuth() {
+    const pathname = usePathname();
+    const isAuthRoute = isAuthActiveRoute(pathname);
     const [user, setUser] = useState<User | null>(null);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(isAuthRoute);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (user) => {
-            setUser(user);
-            setLoading(false);
-            setError(null);
-        }, (error) => {
-            console.error('Auth state change error:', error);
-            setError(error.message);
-            setLoading(false);
-        });
+        let active = true;
+        let unsubscribe: (() => void) | undefined;
 
-        return () => unsubscribe();
-    }, []);
+        async function initAuth() {
+            const shouldLoad = await shouldLoadFirebaseAuth(pathname);
+            if (!active || !shouldLoad) {
+                if (active) setLoading(false);
+                return;
+            }
+
+            if (active) setLoading(true);
+
+            const [{ onAuthStateChanged }, { auth }] = await Promise.all([
+                import('firebase/auth'),
+                import('@/lib/firebase'),
+            ]);
+
+            if (!active) return;
+
+            unsubscribe = onAuthStateChanged(
+                auth,
+                (firebaseUser) => {
+                    if (!active) return;
+                    setUser(firebaseUser);
+                    setFirebaseAuthHint(Boolean(firebaseUser));
+                    setLoading(false);
+                    setError(null);
+                },
+                (err) => {
+                    if (!active) return;
+                    console.error('Auth state change error:', err);
+                    setError(err.message);
+                    setLoading(false);
+                }
+            );
+        }
+
+        initAuth();
+
+        return () => {
+            active = false;
+            if (unsubscribe) unsubscribe();
+        };
+    }, [pathname]);
 
     const signInWithGoogle = async () => {
         try {
             setError(null);
+            const [{ signInWithPopup }, { auth, googleProvider }] = await Promise.all([
+                import('firebase/auth'),
+                import('@/lib/firebase'),
+            ]);
             const result = await signInWithPopup(auth, googleProvider);
+            setFirebaseAuthHint(true);
+            setUser(result.user);
             return result.user;
-        } catch (error: any) {
-            console.error('Error signing in with Google:', error);
-            setError(error.message || 'Failed to sign in with Google');
-            throw error;
+        } catch (err: any) {
+            console.error('Error signing in with Google:', err);
+            setError(err.message || 'Failed to sign in with Google');
+            throw err;
         }
     };
 
     const signOut = async () => {
         try {
             setError(null);
+            const [{ signOut: firebaseSignOut }, { auth }] = await Promise.all([
+                import('firebase/auth'),
+                import('@/lib/firebase'),
+            ]);
             await firebaseSignOut(auth);
-        } catch (error: any) {
-            console.error('Error signing out:', error);
-            setError(error.message || 'Failed to sign out');
-            throw error;
+            setFirebaseAuthHint(false);
+            setUser(null);
+        } catch (err: any) {
+            console.error('Error signing out:', err);
+            setError(err.message || 'Failed to sign out');
+            throw err;
         }
     };
 

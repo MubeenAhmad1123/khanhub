@@ -2,19 +2,21 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 
 const INTRO_STORAGE_KEY = 'kh_logo_cutout_intro_v1';
 
 /**
  * Non-blocking circular logo cutout reveal animation.
- * Plays once per browser session on public routes, respects prefers-reduced-motion,
- * and never hides SSR page content from crawlers or LCP measurement.
+ * Plays once per browser session on the homepage, respects prefers-reduced-motion,
+ * and never blocks SSR content or LCP on inner/blog pages.
  */
 export default function LogoCutoutReveal() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || pathname !== '/') return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
@@ -34,7 +36,7 @@ export default function LogoCutoutReveal() {
     }, 1650);
 
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [pathname]);
 
   if (!visible) return null;
 

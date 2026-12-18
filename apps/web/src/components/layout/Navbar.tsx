@@ -45,7 +45,7 @@ const NAV_LINKS = [
 // Memoized Logo Component
 const Logo = memo(function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group flex-shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] rounded-xl" aria-label="Khan Hub Home">
+    <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group flex-shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] rounded-xl" aria-label="KhanHub Home">
       <div className="relative w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-lg sm:rounded-xl bg-white border-2 border-[#D4A017] p-0.5 flex items-center justify-center shadow-lg shadow-[#D4A017]/20 transition-all duration-300 group-hover:scale-105">
         <Image
           src="/logo.webp"
@@ -410,6 +410,7 @@ export default function Navbar() {
               {user && (
                 <Link
                   href={dashboardHref}
+                  prefetch={false}
                   className="flex items-center gap-1.5 px-3 sm:px-3.5 lg:px-4 py-1.5 lg:py-2 rounded-lg text-xs sm:text-sm font-bold text-[#D4A017] bg-white/10 border border-[#D4A017]/50 hover:bg-[#D4A017] hover:text-[#0B0B0B] transition-all duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <span aria-hidden="true">🎯</span>
@@ -426,6 +427,7 @@ export default function Navbar() {
               </Link>
               <Link
                 href="/donate"
+                prefetch={false}
                 className="flex items-center gap-2 px-3 sm:px-4 lg:px-5 py-1.5 sm:py-2 lg:py-2.5 rounded-lg text-xs sm:text-sm font-black text-[#0B0B0B] bg-[#D4A017] hover:bg-[#B88912] shadow-lg shadow-[#D4A017]/20 hover:scale-105 transition-all duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span className="hidden sm:inline" aria-hidden="true">💝</span>Donate
@@ -455,6 +457,7 @@ export default function Navbar() {
 
               <Link
                 href={dashboardHref}
+                prefetch={false}
                 className="min-w-[44px] min-h-[44px] px-2 rounded-xl text-[#D4A017] hover:bg-white/10 transition-colors flex flex-col items-center justify-center gap-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 aria-label={user ? "My Dashboard" : "Login to Portal"}
               >
@@ -604,6 +607,7 @@ export default function Navbar() {
               {user && (
                 <Link
                   href={dashboardHref}
+                  prefetch={false}
                   onClick={closeMobileMenu}
                   className="flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl bg-white/10 border border-[#D4A017]/50 text-[#D4A017] hover:bg-[#D4A017] hover:text-[#0B0B0B] text-sm font-bold transition-all duration-200 touch-manipulation min-h-[48px]"
                 >
@@ -621,6 +625,7 @@ export default function Navbar() {
               </Link>
               <Link
                 href="/donate"
+                prefetch={false}
                 onClick={closeMobileMenu}
                 className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-sm font-black text-[#0B0B0B] bg-[#D4A017] hover:bg-[#B88912] shadow-lg shadow-[#D4A017]/20 transition-all duration-200 touch-manipulation min-h-[44px]"
               >
@@ -655,7 +660,7 @@ export default function Navbar() {
                         className="w-10 h-10 rounded-full bg-[#171717] text-neutral-200 hover:bg-[#D4A017] hover:text-[#0B0B0B] transition-colors border border-[#262626] flex items-center justify-center"
                         aria-label={platform}
                       >
-                        <Icon className="w-4 h-4" />
+                        <Icon className="w-4 h-4" aria-hidden="true" />
                       </a>
                     );
                   })}

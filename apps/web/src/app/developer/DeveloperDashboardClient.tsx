@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
+import { isSuperadminEmail } from '@/lib/hq/auth/superadminWhitelist';
 import { doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { toast } from 'react-hot-toast';
@@ -38,6 +39,13 @@ function dateToDatetimeLocalString(date: Date | null): string {
 
 export default function DeveloperDashboardClient({ developerEmail }: DeveloperDashboardClientProps) {
   const { user, loading: authLoading, signInWithGoogle, signOut } = useAuth();
+  const allowedEmails = developerEmail
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+  const isAuthorizedDeveloper = Boolean(
+    user?.email && (allowedEmails.includes(user.email.toLowerCase().trim()) || isSuperadminEmail(user.email))
+  );
   
   // Real-time Firestore live state
   const [liveIsBlocked, setLiveIsBlocked] = useState<boolean>(false);
@@ -56,7 +64,7 @@ export default function DeveloperDashboardClient({ developerEmail }: DeveloperDa
 
   // Sync with Firestore settings/siteBlock
   useEffect(() => {
-    if (!user || user.email !== developerEmail) return;
+    if (!user || !isAuthorizedDeveloper) return;
 
     const docRef = doc(db, 'settings', 'siteBlock');
     const unsubscribe = onSnapshot(docRef, (docSnap) => {
@@ -113,12 +121,12 @@ export default function DeveloperDashboardClient({ developerEmail }: DeveloperDa
     });
 
     return () => unsubscribe();
-  }, [user, developerEmail]);
+  }, [user, isAuthorizedDeveloper]);
 
   // Handle Save
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user || user.email !== developerEmail) return;
+    if (!user || !isAuthorizedDeveloper) return;
 
     setSaving(true);
     const docRef = doc(db, 'settings', 'siteBlock');
@@ -201,7 +209,7 @@ export default function DeveloperDashboardClient({ developerEmail }: DeveloperDa
   }
 
   // Logged in but NOT developer screen (Light)
-  if (user.email !== developerEmail) {
+  if (!isAuthorizedDeveloper) {
     return (
       <div className="min-h-screen w-full relative flex items-center justify-center bg-slate-50 overflow-hidden font-sans">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-50 pointer-events-none" />

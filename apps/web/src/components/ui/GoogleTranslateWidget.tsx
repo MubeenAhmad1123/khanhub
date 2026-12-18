@@ -19,23 +19,6 @@ export default function GoogleTranslateWidget() {
         // Only run on the client side
         if (typeof window === 'undefined') return;
 
-        // Initialize script if it doesn't exist
-        if (!document.querySelector('script[src*="translate.google.com"]')) {
-            const script = document.createElement('script');
-            script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-            script.async = true;
-            document.body.appendChild(script);
-        }
-
-        window.googleTranslateElementInit = () => {
-            if (window.google && window.google.translate) {
-                new window.google.translate.TranslateElement(
-                    { pageLanguage: 'en', autoDisplay: false },
-                    'google_translate_element'
-                );
-            }
-        };
-
         // Check language from cookie (googtrans=/en/ur)
         const match = document.cookie.match(/(^|;) ?googtrans=([^;]*)(;|$)/);
         const lang = match ? match[2].split('/').pop() : 'en';
@@ -44,6 +27,24 @@ export default function GoogleTranslateWidget() {
             setCurrentLang('ur');
             document.documentElement.dir = 'rtl';
             document.documentElement.lang = 'ur';
+
+            // Defer external Google Translate script until translation is actually active
+            window.googleTranslateElementInit = () => {
+                if (window.google && window.google.translate) {
+                    new window.google.translate.TranslateElement(
+                        { pageLanguage: 'en', autoDisplay: false },
+                        'google_translate_element'
+                    );
+                }
+            };
+
+            if (!document.querySelector('script[src*="translate.google.com"]')) {
+                const script = document.createElement('script');
+                script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+                script.defer = true;
+                script.setAttribute('fetchpriority', 'low');
+                document.body.appendChild(script);
+            }
         }
 
         // Close dropdown when clicking outside
@@ -95,36 +96,43 @@ export default function GoogleTranslateWidget() {
             `}} />
 
             <button
+                type="button"
+                aria-expanded={isOpen}
                 onClick={() => setIsOpen(!isOpen)}
-                className="flex items-center gap-2 hover:opacity-80 transition-opacity text-sm font-bold text-blue-600 active:scale-95"
+                className="flex items-center gap-2 hover:text-white transition-colors text-sm font-bold text-[#D4A017] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] rounded-lg"
             >
+                <span className="sr-only">Select language: </span>
                 {/* Fallback globe if image not added yet by user */}
                 <img
                     src="/translation.webp"
-                    alt="Translate"
-                    className="w-7 h-7 object-contain mix-blend-multiply"
+                    alt=""
+                    width={28}
+                    height={28}
+                    className="w-7 h-7 object-contain bg-white rounded-full p-0.5"
                     onError={(e) => {
                         e.currentTarget.style.display = 'none';
                         e.currentTarget.nextElementSibling?.classList.remove('hidden');
                     }}
                 />
-                <span className="hidden">🌐</span>
+                <span className="hidden" aria-hidden="true">🌐</span>
                 <span className="mb-0.5">{currentLang === 'ur' ? 'اردو' : 'English'}</span>
-                <ChevronDown className={`w-3.5 h-3.5 text-blue-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-3.5 h-3.5 text-[#D4A017] transition-transform ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
 
             {isOpen && (
-                <div className="absolute right-0 top-full mt-2 w-32 bg-white rounded-xl shadow-2xl border border-slate-100 py-1 z-[200] animate-in fade-in zoom-in duration-200">
+                <div className="absolute right-0 top-full mt-2 w-32 bg-white rounded-xl shadow-2xl border border-neutral-200 py-1 z-[200] animate-in fade-in zoom-in duration-200">
                     <button
+                        type="button"
                         onClick={() => changeLanguage('en')}
-                        className={`w-full text-left px-4 py-2 text-sm font-bold hover:bg-slate-50 transition-colors ${currentLang === 'en' ? 'text-blue-600 bg-blue-50/50' : 'text-slate-700'}`}
+                        className={`w-full text-left px-4 py-2 text-sm font-bold hover:bg-neutral-100 transition-colors ${currentLang === 'en' ? 'text-[#8A6508] bg-[#FBF6E6]' : 'text-neutral-800'}`}
                         dir="ltr"
                     >
                         English
                     </button>
                     <button
+                        type="button"
                         onClick={() => changeLanguage('ur')}
-                        className={`w-full text-left px-4 py-2 text-sm font-bold hover:bg-slate-50 transition-colors ${currentLang === 'ur' ? 'text-blue-600 bg-blue-50/50' : 'text-slate-700'}`}
+                        className={`w-full text-left px-4 py-2 text-sm font-bold hover:bg-neutral-100 transition-colors ${currentLang === 'ur' ? 'text-[#8A6508] bg-[#FBF6E6]' : 'text-neutral-800'}`}
                         dir="rtl"
                     >
                         اردو (Urdu)

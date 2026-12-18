@@ -1,7 +1,9 @@
+const path = require('path');
+
 const withPWA = require('@ducanh2912/next-pwa').default({
   dest: 'public',
-  cacheOnFrontEndNav: true,
-  aggressiveFrontEndNavCaching: true,
+  cacheOnFrontEndNav: false,
+  aggressiveFrontEndNavCaching: false,
   reloadOnOnline: true,
   swcMinify: true,
   disable: process.env.NODE_ENV === 'development',
@@ -10,6 +12,10 @@ const withPWA = require('@ducanh2912/next-pwa').default({
     runtimeCaching: [
       {
         urlPattern: /^\/_vercel\/.*/i,
+        handler: 'NetworkOnly',
+      },
+      {
+        urlPattern: /\/_next\/image.*/i,
         handler: 'NetworkOnly',
       },
     ],
@@ -21,6 +27,7 @@ const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
   compress: true,
+  transpilePackages: ['lucide-react'],
   images: {
     remotePatterns: [
       {
@@ -61,6 +68,14 @@ const nextConfig = {
   experimental: {
     serverComponentsExternalPackages: ['firebase-admin'],
     optimizePackageImports: ['lucide-react', 'framer-motion'],
+  },
+  webpack(config) {
+    // Ensure server SSR and client bundles resolve the exact same lucide-react version in the monorepo
+    config.resolve.alias = {
+      ...(config.resolve.alias || {}),
+      'lucide-react': path.resolve(__dirname, 'node_modules/lucide-react'),
+    };
+    return config;
   },
   async headers() {
     return [

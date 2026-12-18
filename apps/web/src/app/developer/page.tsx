@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default function DeveloperPage() {
-  const developerEmail = process.env.DEVELOPER_EMAIL || 'mubeenahma1123@gmail.com';
+  const developerEmail = process.env.DEVELOPER_EMAIL || 'mubeenahma1123@gmail.com,khanhubnetwork@gmail.com';
   
   return <DeveloperDashboardClient developerEmail={developerEmail} />;
 }

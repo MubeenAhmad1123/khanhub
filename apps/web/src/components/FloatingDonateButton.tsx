@@ -20,10 +20,12 @@ const FloatingDonateButton: React.FC = () => {
             >
                 <Link
                     href="/donate"
+                    prefetch={false}
+                    aria-label="Donate Now"
                     className="group flex items-center justify-center gap-3 bg-gradient-to-r from-red-500 via-pink-600 to-red-500 bg-[length:200%_auto] hover:bg-[100%_center] transition-all duration-500 text-white w-16 lg:w-auto lg:px-6 lg:py-4 h-14 rounded-full shadow-[0_5px_15px_rgba(239,68,68,0.4)] hover:shadow-[0_8px_25px_rgba(239,68,68,0.6)] border-2 border-white/20"
                 >
-                    <div className="relative">
-                        <Heart className="w-6 h-6 fill-white group-hover:scale-125 transition-transform duration-300 animate-pulse" />
+                    <div className="relative" aria-hidden="true">
+                        <Heart className="w-6 h-6 fill-white group-hover:scale-125 transition-transform duration-300 animate-pulse" aria-hidden="true" />
                         <div className="absolute -inset-2 bg-white/30 rounded-full blur-sm animate-ping opacity-0 group-hover:opacity-100" />
                     </div>
                     <span className="font-display font-black text-sm uppercase tracking-widest hidden lg:inline">Donate Now</span>

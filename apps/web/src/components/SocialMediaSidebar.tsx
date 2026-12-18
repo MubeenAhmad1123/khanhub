@@ -271,11 +271,19 @@ export default function SocialMediaSidebar() {
             }`}
           aria-label="Toggle Social Media"
         >
-          <Image src="/social-media.webp" alt="Connect" fill className="object-contain p-1 rounded-full" priority />
+          <Image
+            src="/social-media.webp"
+            alt="Connect"
+            fill
+            sizes="56px"
+            quality={75}
+            loading="lazy"
+            className="object-contain p-1 rounded-full"
+          />
           <span className="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 bg-[#25D366] border-2 border-white rounded-full shadow-sm z-20" />
           {isOpen && (
             <div className="absolute -top-1 -right-1 bg-neutral-900/80 text-white rounded-full p-0.5 scale-75 animate-in fade-in zoom-in z-30">
-              <X className="w-3 h-3" />
+              <X className="w-3 h-3" aria-hidden="true" />
             </div>
           )}
         </button>
@@ -327,7 +335,7 @@ export default function SocialMediaSidebar() {
                 >
                   {/* Icon — pinned to the screen-edge side of the button */}
                   <div className={`absolute ${isRight ? 'right-0' : 'left-0'} w-10 h-10 rounded-full flex items-center justify-center z-10`}>
-                    <Icon className="w-5 h-5 drop-shadow-sm" />
+                    <Icon className="w-5 h-5 drop-shadow-sm" aria-hidden="true" />
                   </div>
 
                   {/* Label — slides in from the screen-edge side */}

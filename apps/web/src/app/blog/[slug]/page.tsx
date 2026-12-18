@@ -238,7 +238,8 @@ export default async function BlogPostPage({ params }: { params: Params }) {
               width={post.heroImage.width}
               height={post.heroImage.height}
               priority
-              sizes="(max-width: 768px) 100vw, 1152px"
+              quality={80}
+              sizes="(max-width: 768px) calc(100vw - 32px), 1152px"
               className="w-full h-auto block"
             />
           </div>
@@ -842,9 +843,9 @@ export default async function BlogPostPage({ params }: { params: Params }) {
             <section className="rounded-2xl bg-[#F7F7F5] border border-neutral-200 p-5 sm:p-6 space-y-3">
               <div className="flex items-center gap-2.5">
                 <Award className="w-5 h-5 text-[#8A6508]" aria-hidden="true" />
-                <h3 className="font-display font-bold text-lg text-[#0B0B0B]">
+                <h2 className="font-display font-bold text-lg text-[#0B0B0B]">
                   About {SITE.fullName}
-                </h3>
+                </h2>
               </div>
               <p className="text-sm sm:text-base text-neutral-700 leading-relaxed">
                 Founded in {SITE.founded} and headquartered at {SITE.address}, {SITE.fullName} operates 16
