@@ -31,6 +31,7 @@ import { useDashboardPath } from '@/hooks/useDashboardPath';
 const NAV_LINKS = [
   { label: 'Home', href: '/', icon: '🏠' },
   { label: 'Departments', href: '/departments', icon: '🏢' },
+  { label: 'Blog', href: '/blog', icon: '📝' },
   { label: 'Media', href: '/media', icon: '📸' },
   { label: 'Contact', href: '/contact', icon: '📞' },
   { label: 'Certificates', href: '/certificates', icon: '🏆' },

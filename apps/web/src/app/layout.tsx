@@ -1,32 +1,40 @@
 // apps/web/src/app/layout.tsx
-import type { Metadata, Viewport } from 'next'
-import { Sora, DM_Sans, JetBrains_Mono } from 'next/font/google'
-import { Toaster } from 'react-hot-toast'
-import '@/styles/globals.css'
-import ConditionalShell from '@/components/layout/ConditionalShell'
+import type { Metadata, Viewport } from 'next';
+import { Sora, DM_Sans, JetBrains_Mono, Noto_Nastaliq_Urdu } from 'next/font/google';
+import { Toaster } from 'react-hot-toast';
+import '@/styles/globals.css';
+import ConditionalShell from '@/components/layout/ConditionalShell';
+import { AuthProvider } from '@/components/providers/AuthProvider';
+import SiteBlockGate from '@/components/shared/SiteBlockGate';
 
 const sora = Sora({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700', '800'],
   variable: '--font-sora',
   display: 'swap',
-})
+});
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
   variable: '--font-dm-sans',
   display: 'swap',
-})
+});
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   variable: '--font-jetbrains-mono',
   display: 'swap',
-})
+});
 
-// ─── Viewport ────────────────────────────────────────────────────────────────
+const notoNastaliqUrdu = Noto_Nastaliq_Urdu({
+  subsets: ['arabic'],
+  weight: ['400', '700'],
+  variable: '--font-urdu',
+  display: 'swap',
+});
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -35,9 +43,12 @@ export const viewport: Viewport = {
     { media: '(prefers-color-scheme: light)', color: '#0B0B0B' },
     { media: '(prefers-color-scheme: dark)', color: '#0B0B0B' },
   ],
-}
+};
 
-// ─── Metadata ─────────────────────────────────────────────────────────────────
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+const yandexVerification = process.env.NEXT_PUBLIC_YANDEX_SITE_VERIFICATION;
+const fbVerification = process.env.NEXT_PUBLIC_FACEBOOK_DOMAIN_VERIFICATION;
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://khanhub.com.pk'),
 
@@ -47,30 +58,23 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Khan Hub is Pakistan's leading digital-first social welfare organization transforming healthcare, free education, rehabilitation, child sponsorship/orphan care, old age support (Sukoon), and job placements (Job Center). Serving 50,000+ families across Lahore, Multan, Vehari, and beyond.",
+    "Khan Hub is Pakistan's leading digital-first social welfare organization transforming healthcare, education, medical diplomas, rehabilitation, orphan care, old age support (Sukoon), and job placements across Vehari, Multan, Lahore, and Punjab.",
 
   keywords: [
     'Khan Hub',
     'Khan Hub Welfare',
+    'medical diploma courses in Pakistan 2027',
+    'Khan Hub Educational Complex Vehari',
     'NGO in Pakistan',
     'best welfare organization Pakistan',
-    'free healthcare services Pakistan',
-    'quality free education Pakistan',
-    'rehabilitation center Lahore Multan',
-    'orphan care sponsorship Pakistan',
-    'child adoption services Punjab',
-    'old age home Pakistan Sukoon',
+    'rehabilitation center Vehari Punjab',
     'job center placement Pakistan',
     'donate zakat sadqah online',
-    'social services Vehari Punjab',
-    'emergency ambulance assistance Pakistan',
-    'nonprofit community development',
-    'volunteer opportunities Pakistan',
   ],
 
   authors: [{ name: 'Khan Hub', url: 'https://khanhub.com.pk' }],
   creator: 'Khan Hub',
-  publisher: 'Khan Hub',
+  publisher: 'Khan Hub (Pvt.) Ltd.',
 
   formatDetection: {
     email: false,
@@ -78,10 +82,8 @@ export const metadata: Metadata = {
     telephone: false,
   },
 
-  // ✅ PWA Manifest — this is what makes the APK work
   manifest: '/manifest.json',
 
-  // ✅ App Icons — PNG files you generate from your logo-circle.webp
   icons: {
     icon: [
       { url: '/icons/icon-48x48.png', sizes: '48x48', type: 'image/png' },
@@ -102,7 +104,7 @@ export const metadata: Metadata = {
     url: 'https://khanhub.com.pk',
     siteName: 'Khan Hub',
     title: 'Khan Hub - Empowering Lives Through Care',
-    description: "Leading Pakistan's social welfare transformation with 16+ specialized departments",
+    description: "Leading Pakistan's healthcare, education, and social welfare initiatives across 16+ specialized departments.",
     images: [
       {
         url: '/og-image.jpg',
@@ -116,9 +118,9 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Khan Hub - Empowering Lives Through Care',
-    description: "Leading Pakistan's social welfare transformation",
+    description: "Leading Pakistan's healthcare, medical education, and social welfare transformation.",
     images: ['/twitter-image.jpg'],
-    creator: '@Khan Hub',
+    creator: '@KhanHubPK',
   },
 
   robots: {
@@ -140,17 +142,20 @@ export const metadata: Metadata = {
     },
   },
 
-  verification: {
-    google: 'your-google-verification-code',
-    yandex: 'your-yandex-verification-code',
-    other: {
-      'facebook-domain-verification': 'your-fb-verification-code',
-    },
-  },
+  ...(googleVerification || yandexVerification || fbVerification
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(yandexVerification ? { yandex: yandexVerification } : {}),
+          ...(fbVerification
+            ? { other: { 'facebook-domain-verification': fbVerification } }
+            : {}),
+        },
+      }
+    : {}),
 
   category: 'nonprofit',
 
-  // ✅ PWA / installable app meta tags
   other: {
     'mobile-web-app-capable': 'yes',
     'apple-mobile-web-app-capable': 'yes',
@@ -160,19 +165,18 @@ export const metadata: Metadata = {
     'msapplication-TileColor': '#0B0B0B',
     'msapplication-TileImage': '/icons/icon-144x144.png',
   },
-}
+};
 
-import { AuthProvider } from '@/components/providers/AuthProvider'
-import SiteBlockGate from '@/components/shared/SiteBlockGate'
-
-// ─── Root Layout ──────────────────────────────────────────────────────────────
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${sora.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      className={`${sora.variable} ${dmSans.variable} ${jetbrainsMono.variable} ${notoNastaliqUrdu.variable}`}
+    >
       <body className="antialiased selection:bg-[#D4A017]/25 selection:text-[#0B0B0B]">
         <AuthProvider>
           <SiteBlockGate>
@@ -184,5 +188,5 @@ export default function RootLayout({
         <Toaster position="bottom-right" />
       </body>
     </html>
-  )
+  );
 }

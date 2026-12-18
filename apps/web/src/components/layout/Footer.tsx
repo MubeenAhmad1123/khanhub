@@ -105,6 +105,7 @@ export default function Footer() {
             </div>
             <ul className="space-y-3.5">
               {[
+                { label: 'Blog', href: '/blog' },
                 { label: 'Organogram', href: '/organogram' },
                 { label: 'Leadership', href: '/leadership' },
                 { label: 'Media', href: '/media' },

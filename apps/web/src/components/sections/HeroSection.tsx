@@ -146,7 +146,7 @@ const ImageCarousel = memo(function ImageCarousel() {
         <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-white/20 to-transparent pointer-events-none" />
 
         {/* This wrapper ensures the animated image blinks perfectly inside the static 3D circle background without breaking its structure */}
-        <div className="relative w-[92%] h-[92%] rounded-full overflow-hidden flex items-center justify-center bg-white shadow-inner">
+        <div className="relative w-[92%] h-[92%] rounded-full overflow-hidden flex items-center justify-center bg-white shadow-inner kh-cutout-hero">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentIndex}

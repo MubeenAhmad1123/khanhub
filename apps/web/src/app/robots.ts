@@ -1,15 +1,46 @@
-import { MetadataRoute } from 'next';
-import { SITE } from '@/data/site';
+// apps/web/src/app/robots.ts
+import type { MetadataRoute } from 'next';
+import { CANONICAL_ORIGIN } from '@/lib/seo/structuredData';
+
+const DISALLOW_PRIVATE_ROUTES = [
+  '/api/',
+  '/hq/',
+  '/admin/',
+  '/auth/',
+  '/dashboard',
+  '/profile',
+  '/developer',
+  '/*/dashboard/',
+  '/*/login',
+  '/*/setup',
+  '/*/register',
+];
+
+const EXPLICIT_CRAWLERS = [
+  '*',
+  'Googlebot',
+  'Bingbot',
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Google-Extended',
+  'Applebot-Extended',
+  'CCBot',
+];
 
 export default function robots(): MetadataRoute.Robots {
-    const baseUrl = SITE.url || 'https://khanhub.com.pk';
-
-    return {
-        rules: {
-            userAgent: '*',
-            allow: '/',
-            disallow: ['/dashboard/', '/profile/', '/auth/'],
-        },
-        sitemap: `${baseUrl}/sitemap.xml`,
-    };
+  return {
+    rules: EXPLICIT_CRAWLERS.map((userAgent) => ({
+      userAgent,
+      allow: ['/'],
+      disallow: DISALLOW_PRIVATE_ROUTES,
+    })),
+    sitemap: `${CANONICAL_ORIGIN}/sitemap.xml`,
+    host: CANONICAL_ORIGIN,
+  };
 }

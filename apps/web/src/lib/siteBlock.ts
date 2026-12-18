@@ -1,49 +1,52 @@
 // apps/web/src/lib/siteBlock.ts
-import { adminDb } from '@/lib/firebaseAdmin';
+import { unstable_cache } from 'next/cache';
+import { getAdminDb } from '@/lib/firebaseAdmin';
 
-export async function getSiteBlockState(): Promise<{
+export interface SiteBlockState {
   isBlocked: boolean;
   heading: string;
   message: string;
-  scheduledUnblockAt: Date | null;
-}> {
-  const docRef = adminDb.doc('settings/siteBlock');
-  const defaults = {
-    isBlocked: false,
-    heading: 'Site Unavailable',
-    message: 'This site is currently unavailable.',
-    scheduledUnblockAt: null as Date | null,
-  };
+  scheduledUnblockAt: string | null;
+}
 
+const DEFAULT_SITE_BLOCK: SiteBlockState = {
+  isBlocked: false,
+  heading: 'Site Unavailable',
+  message: 'This site is currently unavailable.',
+  scheduledUnblockAt: null,
+};
+
+async function fetchSiteBlockStateUncached(): Promise<SiteBlockState> {
   try {
+    const adminDb = getAdminDb();
+    const docRef = adminDb.doc('settings/siteBlock');
     const docSnap = await docRef.get();
 
     if (!docSnap.exists) {
-      return defaults;
+      return DEFAULT_SITE_BLOCK;
     }
 
     const data = docSnap.data();
     if (!data) {
-      return defaults;
+      return DEFAULT_SITE_BLOCK;
     }
 
-    const isBlocked = typeof data.isBlocked === 'boolean' ? data.isBlocked : defaults.isBlocked;
-    const heading = typeof data.heading === 'string' ? data.heading : defaults.heading;
-    const message = typeof data.message === 'string' ? data.message : defaults.message;
-    
-    let scheduledUnblockAt: Date | null = null;
+    const isBlocked = typeof data.isBlocked === 'boolean' ? data.isBlocked : DEFAULT_SITE_BLOCK.isBlocked;
+    const heading = typeof data.heading === 'string' ? data.heading : DEFAULT_SITE_BLOCK.heading;
+    const message = typeof data.message === 'string' ? data.message : DEFAULT_SITE_BLOCK.message;
+
+    let scheduledDate: Date | null = null;
     if (data.scheduledUnblockAt) {
       if (typeof data.scheduledUnblockAt.toDate === 'function') {
-        scheduledUnblockAt = data.scheduledUnblockAt.toDate();
+        scheduledDate = data.scheduledUnblockAt.toDate();
       } else if (data.scheduledUnblockAt instanceof Date) {
-        scheduledUnblockAt = data.scheduledUnblockAt;
+        scheduledDate = data.scheduledUnblockAt;
       } else if (typeof data.scheduledUnblockAt === 'string') {
-        scheduledUnblockAt = new Date(data.scheduledUnblockAt);
+        scheduledDate = new Date(data.scheduledUnblockAt);
       }
     }
 
-    // Check if auto-unblock is scheduled and has passed
-    if (scheduledUnblockAt && scheduledUnblockAt.getTime() < Date.now()) {
+    if (scheduledDate && !isNaN(scheduledDate.getTime()) && scheduledDate.getTime() < Date.now()) {
       await docRef.update({
         isBlocked: false,
         scheduledUnblockAt: null,
@@ -62,10 +65,15 @@ export async function getSiteBlockState(): Promise<{
       isBlocked,
       heading,
       message,
-      scheduledUnblockAt,
+      scheduledUnblockAt: scheduledDate && !isNaN(scheduledDate.getTime()) ? scheduledDate.toISOString() : null,
     };
-  } catch (error) {
-    console.error('[siteBlock] Failed to read or update site block settings:', error);
-    return defaults;
+  } catch {
+    return DEFAULT_SITE_BLOCK;
   }
 }
+
+export const getSiteBlockState = unstable_cache(
+  fetchSiteBlockStateUncached,
+  ['site-block-state-v1'],
+  { revalidate: 60 }
+);

@@ -7,6 +7,7 @@ import Footer from '@/components/layout/Footer';
 import SocialMediaSidebar from '@/components/SocialMediaSidebar';
 import FloatingAffiliateButton from '@/components/FloatingAffiliateButton';
 import FloatingDonateButton from '@/components/FloatingDonateButton';
+import LogoCutoutReveal from '@/components/ui/LogoCutoutReveal';
 
 export default function ConditionalShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
@@ -55,6 +56,7 @@ export default function ConditionalShell({ children }: { children: React.ReactNo
 
   return (
     <>
+      <LogoCutoutReveal />
       <Navbar />
       <main className="min-h-screen">
         {children}

@@ -1,5 +1,5 @@
 // apps/web/src/components/media/MediaPageContent.tsx
-import React from 'react';
+import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { PageHero } from '@/components/ui';
 import { PublicMediaListResult } from '@/lib/media/types';
@@ -49,13 +49,15 @@ export default function MediaPageContent({
 
       {/* Main Content Section */}
       <section id="gallery-view" className="section bg-gradient-light py-10 sm:py-16">
-        <MediaClientView
-          initialResult={initialResult}
-          currentDeptSlug={currentDeptSlug}
-          departmentName={departmentName}
-          totalPhotosOverall={totalPhotosOverall}
-          totalVideosOverall={totalVideosOverall}
-        />
+        <Suspense fallback={<div className="max-w-7xl mx-auto px-4 py-12 text-center text-sm text-neutral-500">Loading gallery…</div>}>
+          <MediaClientView
+            initialResult={initialResult}
+            currentDeptSlug={currentDeptSlug}
+            departmentName={departmentName}
+            totalPhotosOverall={totalPhotosOverall}
+            totalVideosOverall={totalVideosOverall}
+          />
+        </Suspense>
       </section>
 
       {/* Success Stories CTA Section (Preserved brand section) */}

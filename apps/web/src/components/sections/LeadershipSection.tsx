@@ -169,13 +169,13 @@ export function LeadershipSection() {
             '@context': 'https://schema.org',
             '@type': 'Organization',
             name: 'Khan Hub Private Limited',
-            url: 'https://www.khanhub.com.pk',
+            url: 'https://khanhub.com.pk',
             slogan: 'Dreams into Reality.',
             member: LEADERS.map((l) => ({
               '@type': 'Person',
               name: l.name,
               jobTitle: l.role,
-              image: `https://www.khanhub.com.pk${l.imageSrc}`,
+              image: `https://khanhub.com.pk${l.imageSrc}`,
               worksFor: {
                 '@type': 'Organization',
                 name: l.organization,
