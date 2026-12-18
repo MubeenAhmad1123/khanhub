@@ -19,7 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/certificates', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/contact', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/leadership', changeFrequency: 'monthly', priority: 0.8 },
-    { path: '/organogram', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/donate', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/emergency', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/success-stories', changeFrequency: 'weekly', priority: 0.7 },

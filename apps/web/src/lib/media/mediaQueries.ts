@@ -4,6 +4,7 @@
 import { unstable_cache } from 'next/cache';
 import { getAdminDb } from '@/lib/firebaseAdmin';
 import { PublicMediaItem, PublicMediaListResult } from './types';
+import { attachYouTubeViews } from './youtubeViews';
 
 /**
  * Underlying query to fetch public media items from Firestore Admin SDK.
@@ -104,15 +105,58 @@ export async function getPublicMediaPaginated(params: {
   }
 
   const pageItems = allItems.slice(startIndex, startIndex + pageSize);
+  const enrichedItems = await attachYouTubeViews(pageItems);
   const hasMore = startIndex + pageSize < allItems.length;
   const nextCursor = hasMore && pageItems.length > 0 ? pageItems[pageItems.length - 1].sortKey : undefined;
 
   return {
-    items: pageItems,
+    items: enrichedItems,
     nextCursor,
     hasMore,
     totalCount: allItems.length
   };
+}
+
+function getKarachiDateString(): string {
+  try {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Karachi',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date());
+  } catch {
+    return new Date().toISOString().slice(0, 10);
+  }
+}
+
+/**
+ * Selects daily showcase media posts for the homepage:
+ * prioritizes posts published today (Asia/Karachi), then rotates through
+ * recent posts by day so visitors see fresh daily items with pagination.
+ */
+export async function getDailyHomepageMedia(maxItems = 10): Promise<{
+  items: PublicMediaItem[];
+  todayDate: string;
+}> {
+  const todayDate = getKarachiDateString();
+  const allItems = await getCachedPublicMedia('all');
+  if (allItems.length === 0) {
+    return { items: [], todayDate };
+  }
+
+  const todayPosts = allItems.filter((item) => item.publishedDate === todayDate);
+  const olderPosts = allItems.filter((item) => item.publishedDate !== todayDate);
+
+  // Rotate older showcase pool daily while preserving recency within a top window
+  const pool = olderPosts.slice(0, Math.max(maxItems * 2, 16));
+  const dayNumber = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+  const offset = pool.length > 0 ? (dayNumber * 2) % pool.length : 0;
+  const rotatedOlder = pool.length > 0 ? [...pool.slice(offset), ...pool.slice(0, offset)] : [];
+
+  const combined = [...todayPosts, ...rotatedOlder].slice(0, maxItems);
+  const enriched = await attachYouTubeViews(combined);
+  return { items: enriched, todayDate };
 }
 
 /**

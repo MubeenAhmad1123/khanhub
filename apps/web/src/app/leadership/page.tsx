@@ -3,12 +3,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Network } from 'lucide-react';
 import { LeadershipSection } from '@/components/sections/LeadershipSection';
+import { LoggedInOnly } from '@/components/layout/LoggedInOnly';
 import { SITE } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'Executive Leadership - Khan Hub Group of Companies',
   description:
-    'Read messages from Khan Hub executive leadership: Chief Executive Officer Muhammad Khan, Executive Director (Operations & Projects), and Managing Director Shazma Malik.',
+    'Read messages from Khan Hub executive leadership: Chief Executive Officer Muhammad Khan, Executive Director (Operations & Projects) Ahmad Shaban, and Managing Director Shazma Malik.',
   alternates: {
     canonical: `${SITE.url || 'https://khanhub.com.pk'}/leadership`,
   },
@@ -45,13 +46,15 @@ export default function LeadershipPage() {
             measurable healthcare, education, employment, and welfare impact.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/organogram"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#D4A017] text-[#0B0B0B] hover:bg-[#E2BE4C] font-bold text-sm transition-colors"
-            >
-              <Network className="w-4 h-4" aria-hidden="true" />
-              View Organizational Tree
-            </Link>
+            <LoggedInOnly>
+              <Link
+                href="/organogram"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#D4A017] text-[#0B0B0B] hover:bg-[#E2BE4C] font-bold text-sm transition-colors"
+              >
+                <Network className="w-4 h-4" aria-hidden="true" />
+                View Organizational Tree
+              </Link>
+            </LoggedInOnly>
             <Link
               href="/departments"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 text-white border border-[#D4A017]/40 hover:border-[#D4A017] hover:bg-[#D4A017]/15 font-bold text-sm transition-colors"

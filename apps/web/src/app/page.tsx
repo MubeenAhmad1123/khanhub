@@ -2,37 +2,43 @@
 // ─────────────────────────────────────────────
 // HOME PAGE — revamped structured layout (khanhub.com.pk).
 // 1. Hero & Impact Overview
-// 2. Departments & Services Directory
-// 3. Vision & Mission
-// 4. Interactive Organogram Tree (Group Governance & Units)
-// 5. Video Mission Story & Trust Metrics
-// 6. Success Stories & Community Testimonials
-// 7. Compact Executive Leadership Glimpse (links to /leadership)
-// 8. Support / Donation CTA
+// 2. Daily Media Showcase (directly below Hero, pagination dots + CTA to /media & /blog)
+// 3. Departments & Services Directory
+// 4. Vision & Mission
+// 5. Protected Interactive Organogram Tree (logged-in users only)
+// 6. Video Mission Story & Trust Metrics
+// 7. Success Stories & Community Testimonials
+// 8. Compact Executive Leadership Glimpse (links to /leadership)
+// 9. Support / Donation CTA
 // ─────────────────────────────────────────────
 
 import HeroSection from '@/components/sections/HeroSection';
+import { DailyMediaShowcaseSection } from '@/components/sections/DailyMediaShowcaseSection';
 import DepartmentsSection from '@/components/sections/DepartmentsSection';
 import { VisionMissionSection } from '@/components/sections/VisionMissionSection';
-import { OrganogramSection } from '@/components/sections/OrganogramSection';
+import { ProtectedOrganogram } from '@/components/sections/ProtectedOrganogram';
 import { MissionSection } from '@/components/sections/MissionSection';
 import { SuccessStoriesSection } from '@/components/sections/SuccessStoriesSection';
 import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
 import { LeadershipGlimpseSection } from '@/components/sections/LeadershipGlimpseSection';
 import { DonateCTASection } from '@/components/sections/Donationsection';
-import { getPublicOrganogramData } from '@/lib/publicOrganogram';
+import { getDailyHomepageMedia } from '@/lib/media/mediaQueries';
 
 export const revalidate = 3600;
 
 export default async function HomePage() {
-  const organogramData = await getPublicOrganogramData();
+  const dailyMedia = await getDailyHomepageMedia(10);
 
   return (
     <main className="w-full overflow-x-hidden relative bg-white">
       <HeroSection />
+      <DailyMediaShowcaseSection
+        items={dailyMedia.items}
+        todayDate={dailyMedia.todayDate}
+      />
       <DepartmentsSection />
       <VisionMissionSection />
-      <OrganogramSection data={organogramData} variant="homepage" />
+      <ProtectedOrganogram variant="homepage" />
       <MissionSection />
       <SuccessStoriesSection />
       <TestimonialsSection />

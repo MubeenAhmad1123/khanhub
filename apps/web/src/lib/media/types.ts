@@ -24,6 +24,7 @@ export interface PublicMediaItem {
   clientToken: string;
   youtubeVideoId?: string | null;
   externalUrl?: string | null;
+  viewCount?: number | null;
 }
 
 export type MediaLogAction =

@@ -10,6 +10,7 @@ const DISALLOW_PRIVATE_ROUTES = [
   '/dashboard',
   '/profile',
   '/developer',
+  '/organogram',
   '/*/dashboard/',
   '/*/login',
   '/*/setup',

@@ -15,10 +15,12 @@ import {
   Loader2,
   ExternalLink,
   Building2,
-  Play
+  Play,
+  Eye
 } from 'lucide-react';
 import { PublicMediaItem, PublicMediaListResult } from '@/lib/media/types';
 import { loadMorePublicMedia } from '@/lib/media/mediaQueries';
+import { formatYouTubeViews } from '@/lib/media/youtubeUtils';
 import MediaEventsContent from './MediaEventsContent';
 import { DEPARTMENTS } from '@/data/departments';
 
@@ -550,11 +552,22 @@ export default function MediaClientView({
                         >
                           {video.title}
                         </h4>
-                        <div className="mt-3 text-[11px] text-gray-500 flex items-center justify-between">
+                        <div className="mt-3 text-[11px] text-gray-500 flex items-center justify-between gap-2 flex-wrap">
                           <span>{video.publishedDate}</span>
-                          <span className="text-cyan-600 font-bold inline-flex items-center gap-1 group-hover:underline">
-                            Watch Video &rarr;
-                          </span>
+                          <div className="flex items-center gap-2.5">
+                            {typeof video.viewCount === 'number' && (
+                              <span
+                                className="inline-flex items-center gap-1 font-semibold text-neutral-700"
+                                title={`${video.viewCount.toLocaleString()} YouTube views`}
+                              >
+                                <Eye size={13} className="text-[#8A6508]" aria-hidden="true" />
+                                {formatYouTubeViews(video.viewCount)}
+                              </span>
+                            )}
+                            <span className="text-cyan-600 font-bold inline-flex items-center gap-1 group-hover:underline">
+                              Watch &rarr;
+                            </span>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -738,11 +751,19 @@ export default function MediaClientView({
                 <h3 className="text-sm sm:text-base font-semibold leading-snug truncate" title={activeVideoItem.title}>
                   {activeVideoItem.title}
                 </h3>
-                {videoItems.length > 1 && videoModalIndex !== null && (
-                  <p className="text-xs text-zinc-400 mt-0.5">
-                    Video {videoModalIndex + 1} of {videoItems.length}
-                  </p>
-                )}
+                <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-400 mt-0.5">
+                  {videoItems.length > 1 && videoModalIndex !== null && (
+                    <span>
+                      Video {videoModalIndex + 1} of {videoItems.length}
+                    </span>
+                  )}
+                  {typeof activeVideoItem.viewCount === 'number' && (
+                    <span className="inline-flex items-center gap-1 text-[#D4A017] font-semibold">
+                      <Eye size={13} aria-hidden="true" />
+                      {activeVideoItem.viewCount.toLocaleString()} views
+                    </span>
+                  )}
+                </div>
               </div>
 
               <div className="flex items-center gap-2 self-end sm:self-center shrink-0">

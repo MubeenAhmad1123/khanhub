@@ -15,7 +15,7 @@ const SESSION_HINT_KEYS = [
   'it_session',
 ];
 
-const AUTH_ROUTE_PREFIXES = ['/hq', '/auth', '/developer', '/dashboard', '/admin', '/profile'];
+const AUTH_ROUTE_PREFIXES = ['/hq', '/auth', '/developer', '/dashboard', '/admin', '/profile', '/organogram'];
 
 export function isAuthActiveRoute(pathname: string | null | undefined): boolean {
   if (!pathname) return false;

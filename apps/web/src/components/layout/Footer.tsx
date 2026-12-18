@@ -35,9 +35,11 @@ import { CgLogIn } from 'react-icons/cg';
 import { SITE } from '@/data/site';
 import { DEPARTMENTS } from '@/data/departments';
 import GoogleTranslateWidget from '@/components/ui/GoogleTranslateWidget';
+import { useAuth } from '@/hooks/useAuth';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const { user } = useAuth();
 
   const socialMedia = [
     { platform: 'whatsapp', url: 'https://wa.me/923006395220', icon: SiWhatsapp, label: 'WhatsApp', hoverClass: 'hover:bg-emerald-950 hover:border-emerald-400 hover:text-emerald-300' },
@@ -106,7 +108,7 @@ export default function Footer() {
             <ul className="space-y-3.5">
               {[
                 { label: 'Blog', href: '/blog' },
-                { label: 'Organogram', href: '/organogram' },
+                ...(user ? [{ label: 'Organogram', href: '/organogram' }] : []),
                 { label: 'Leadership', href: '/leadership' },
                 { label: 'Media', href: '/media' },
                 { label: 'About Us', href: '/about' },

@@ -139,6 +139,12 @@ export default function UserMenu() {
                             </svg>
                             <span className="text-sm font-medium text-neutral-700 group-hover:text-[#0B0B0B]">Dashboard</span>
                         </Link>
+                        <Link href="/organogram" prefetch={false} role="menuitem" className="flex items-center gap-3 px-4 py-3 hover:bg-[#F7F7F5] transition-colors group" onClick={() => setIsOpen(false)}>
+                            <svg className="w-5 h-5 text-neutral-500 group-hover:text-[#0B0B0B]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+                            </svg>
+                            <span className="text-sm font-medium text-neutral-700 group-hover:text-[#0B0B0B]">Organogram</span>
+                        </Link>
                         {showHqButton && (
                             <Link href="/hq/login" role="menuitem" className="flex items-center gap-3 px-4 py-3 hover:bg-[#FBF6E6] transition-colors group" onClick={() => setIsOpen(false)}>
                                 <svg className="w-5 h-5 text-[#8A6508] group-hover:text-[#0B0B0B]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

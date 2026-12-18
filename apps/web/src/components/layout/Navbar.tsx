@@ -346,14 +346,18 @@ export default function Navbar() {
 
                           <div className="mt-6 pt-5 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-3 px-2">
                             <div className="flex flex-wrap items-center gap-3">
-                              <Link
-                                href="/organogram"
-                                onClick={closeDeptDropdown}
-                                className="text-xs font-bold text-[#0B0B0B] hover:text-[#8A6508] underline underline-offset-4 transition-colors"
-                              >
-                                Organogram Tree
-                              </Link>
-                              <span className="text-neutral-300" aria-hidden="true">&middot;</span>
+                              {user && (
+                                <>
+                                  <Link
+                                    href="/organogram"
+                                    onClick={closeDeptDropdown}
+                                    className="text-xs font-bold text-[#0B0B0B] hover:text-[#8A6508] underline underline-offset-4 transition-colors"
+                                  >
+                                    Organogram Tree
+                                  </Link>
+                                  <span className="text-neutral-300" aria-hidden="true">&middot;</span>
+                                </>
+                              )}
                               <Link
                                 href="/leadership"
                                 onClick={closeDeptDropdown}
@@ -524,7 +528,7 @@ export default function Navbar() {
       >
         <div className="h-full overflow-y-auto bg-[#0B0B0B] text-white border-t border-[#262626] shadow-2xl overscroll-contain">
           <div className="relative px-4 py-6 space-y-1.5">
-            {NAV_LINKS.map((link) =>
+            {NAV_LINKS.filter((link) => link.href !== '/organogram' || Boolean(user)).map((link) =>
               link.label === 'Departments' ? (
                 <div key={link.label}>
                   <button

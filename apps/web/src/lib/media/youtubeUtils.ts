@@ -48,3 +48,19 @@ export function getYouTubeEmbedUrl(videoId: string, autoplay = true): string {
   return `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
 }
 
+/**
+ * Formats a numeric YouTube view count cleanly for UI badges.
+ */
+export function formatYouTubeViews(views: number): string {
+  if (!Number.isFinite(views) || views < 0) return '0 views';
+  if (views >= 1_000_000) {
+    const formatted = (views / 1_000_000).toFixed(views >= 10_000_000 ? 0 : 1).replace(/\.0$/, '');
+    return `${formatted}M views`;
+  }
+  if (views >= 1_000) {
+    const formatted = (views / 1_000).toFixed(views >= 10_000 ? 0 : 1).replace(/\.0$/, '');
+    return `${formatted}K views`;
+  }
+  return `${views.toLocaleString()} ${views === 1 ? 'view' : 'views'}`;
+}
+

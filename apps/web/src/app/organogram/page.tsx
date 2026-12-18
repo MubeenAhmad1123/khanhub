@@ -1,24 +1,23 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Award } from 'lucide-react';
-import { OrganogramSection } from '@/components/sections/OrganogramSection';
-import { getPublicOrganogramData } from '@/lib/publicOrganogram';
+import { ProtectedOrganogram } from '@/components/sections/ProtectedOrganogram';
 import { SITE } from '@/data/site';
-
-export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'Organizational Structure (Organogram) - Khan Hub Group of Companies',
   description:
-    'Interactive organizational chart of Khan Hub Group of Companies: CEO, Managing Director, Executive Director, Finance Director, General Manager, six project units, and ten central support departments.',
+    'Interactive organizational chart of Khan Hub Group of Companies for authorized logged-in members.',
+  robots: {
+    index: false,
+    follow: false,
+  },
   alternates: {
     canonical: `${SITE.url || 'https://khanhub.com.pk'}/organogram`,
   },
 };
 
-export default async function OrganogramPage() {
-  const organogramData = await getPublicOrganogramData();
-
+export default function OrganogramPage() {
   return (
     <main className="min-h-screen bg-[#F7F7F5]">
       {/* Compact Top Bar */}
@@ -42,7 +41,7 @@ export default async function OrganogramPage() {
         </div>
       </div>
 
-      <OrganogramSection data={organogramData} variant="fullpage" />
+      <ProtectedOrganogram variant="fullpage" />
     </main>
   );
 }
