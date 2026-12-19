@@ -160,7 +160,9 @@ export default function HqLoginPage() {
       window.location.href = '/hq/dashboard/superadmin';
     } catch (err: any) {
       console.error('[HQ Google Login] Error:', err);
-      if (err.code === 'auth/invalid-credential') {
+      if (err.code === 'auth/user-disabled') {
+        setError('This account is disabled in Firebase Authentication. Enable it in Firebase Console -> Authentication -> Users.');
+      } else if (err.code === 'auth/invalid-credential') {
         setError('Google Authentication credential error. Please check Google OAuth settings in Firebase Console.');
       } else if (err.code === 'auth/unauthorized-domain') {
         setError('This domain is not authorized in Firebase Auth settings.');

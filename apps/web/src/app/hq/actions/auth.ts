@@ -125,12 +125,22 @@ export async function provisionSuperadminAndSetSession(idToken: string): Promise
       await userRef.set(finalData);
     } else {
       finalData = userSnap.data() as Record<string, any>;
+      const updates: Record<string, any> = {};
       if (finalData.role !== 'superadmin') {
-        await userRef.update({ role: 'superadmin' });
+        updates.role = 'superadmin';
         finalData.role = 'superadmin';
       }
+      // Verified whitelisted superadmins must never stay locked out by a stale isActive: false flag
       if (finalData.isActive === false) {
-        return { success: false, error: 'Account is disabled.' };
+        updates.isActive = true;
+        finalData.isActive = true;
+      }
+      if (decoded.email && !finalData.email) {
+        updates.email = decoded.email;
+        finalData.email = decoded.email;
+      }
+      if (Object.keys(updates).length > 0) {
+        await userRef.update(updates);
       }
     }
 
@@ -191,20 +201,22 @@ export async function setHqSessionCookieFromIdToken(idToken: string) {
       }
     }
 
+    const isWhitelistedSuperadmin = Boolean(decoded.email_verified && isSuperadminEmail(decoded.email));
+
     if (hqDocSnap.exists) {
       const data = hqDocSnap.data() || {};
-      const role = normalizeHqRole(data.role);
-      if (role !== 'superadmin' && data.isActive === false) {
+      const role = isWhitelistedSuperadmin ? 'superadmin' : normalizeHqRole(data.role);
+      if (!isWhitelistedSuperadmin && role !== 'superadmin' && data.isActive === false) {
         return { success: false, error: 'Account is inactive.' };
       }
       await setSignedHqSessionCookie({
         uid: decoded.uid,
-        customId: String(data.customId || '').toUpperCase(),
+        customId: String(data.customId || (isWhitelistedSuperadmin ? 'SUPER-ADMIN' : '')).toUpperCase(),
         name: String(data.name || data.displayName || decoded.name || ''),
         role,
         loginTime: Date.now(),
       });
-    } else if (decoded.email_verified && isSuperadminEmail(decoded.email)) {
+    } else if (isWhitelistedSuperadmin) {
       await setSignedHqSessionCookie({
         uid: decoded.uid,
         customId: 'SUPER-ADMIN',

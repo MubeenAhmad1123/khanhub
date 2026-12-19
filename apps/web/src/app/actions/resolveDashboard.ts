@@ -3,6 +3,7 @@
 import { initializeApp, getApps, cert, App } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { getAuth } from 'firebase-admin/auth';
+import { isSuperadminEmail } from '@/lib/hq/auth/superadminWhitelist';
 
 function getAdminApp(): App {
   const existing = getApps().find((a) => a.name === 'dashboard-resolver');
@@ -60,6 +61,13 @@ export async function resolveDashboardPathOnServer(uid: string): Promise<string 
     const db = getFirestore(app);
     const auth = getAuth(app);
 
+    const user = await auth.getUser(uid);
+    const email = user.email || '';
+
+    if (user.emailVerified && isSuperadminEmail(email)) {
+      return '/hq/dashboard/superadmin';
+    }
+
     // 1. Check Routing Cache (HIGHEST EFFICIENCY)
     const cacheDoc = await db.collection('system_routing_cache').doc(uid).get();
     if (cacheDoc.exists) {
@@ -67,8 +75,6 @@ export async function resolveDashboardPathOnServer(uid: string): Promise<string 
       if (cachedPath) return cachedPath;
     }
 
-    const user = await auth.getUser(uid);
-    const email = user.email || '';
     let resolvedPath: string | null = null;
 
     // 2. Fast Track by Email Domain

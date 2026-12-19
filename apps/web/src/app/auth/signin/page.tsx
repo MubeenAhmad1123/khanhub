@@ -67,9 +67,13 @@ export default function SignInPage() {
             } else {
                 toast.error(result.error || 'Failed to sign in.');
             }
-        } catch (error) {
+        } catch (error: any) {
             console.error('Sign-in error:', error);
-            toast.error('Failed to sign in. Please try again.');
+            if (error?.code === 'auth/user-disabled') {
+                toast.error('This account is disabled in Firebase Authentication. Enable it in Firebase Console -> Authentication -> Users.');
+            } else {
+                toast.error(error?.message || 'Failed to sign in. Please try again.');
+            }
         } finally {
             setIsLoading(false);
         }
